@@ -468,12 +468,20 @@ nw14_rus_civil_war_start = {
 		ARM = { set_capital = { state = 230 } set_country_flag = nw14_fragment
 			set_country_flag = nw14_cw_participant
 			set_country_flag = nw14_cw_active set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+		TUR = {
+			if = { limit = { has_character = TUR_mustafa_kemal_ataturk } retire_character = TUR_mustafa_kemal_ataturk }
+		}
 		TRP = {
 			set_capital = { state = 353 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
 			set_party_name = { ideology = neutrality name = nw14_cw_trp_party long_name = nw14_cw_trp_party_long }
-			create_country_leader = { name = "Временный национальный совет Турецкой республики" picture = GFX_NW14_CW_Collective_TRP ideology = despotism expire = "2000.1.1" traits = { } }
+			recruit_character = TUR_mustafa_kemal_ataturk
+			TUR_mustafa_kemal_ataturk = {
+				set_portraits = {
+					civilian = { large = GFX_portrait_TUR_mustafa_kemal_ataturk_military }
+				}
+			}
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 30000
 			set_country_flag = nw14_fragment

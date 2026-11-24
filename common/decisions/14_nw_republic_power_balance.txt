@@ -1,0 +1,27 @@
+nw14_republic_power_balance_category = {
+	nw14_republic_hear_factory_delegates = {
+		cost = 25
+		days_re_enable = 30
+		available = {
+			has_power_balance = { id = nw14_republic_power_balance }
+			power_balance_value = { id = nw14_republic_power_balance value > -1 }
+		}
+		complete_effect = {
+			add_power_balance_value = { id = nw14_republic_power_balance value = -0.15 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	nw14_republic_meet_local_councils = {
+		cost = 25
+		days_re_enable = 30
+		available = {
+			has_power_balance = { id = nw14_republic_power_balance }
+			power_balance_value = { id = nw14_republic_power_balance value < 1 }
+		}
+		complete_effect = {
+			add_power_balance_value = { id = nw14_republic_power_balance value = 0.15 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

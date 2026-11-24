@@ -235,6 +235,25 @@ on_actions = {
 				}
 				set_global_flag = nw14_russian_cw_ended
 			}
+
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = nw_rus_war_started
+					NOT = { has_global_flag = nw14_russian_cw_ended }
+					has_capitulated = no
+					has_any_power_balance = no
+				}
+				set_power_balance = { id = nw14_republic_power_balance }
+			}
+			else_if = {
+				limit = {
+					tag = SOV
+					has_power_balance = { id = nw14_republic_power_balance }
+					OR = { has_global_flag = nw14_russian_cw_ended has_capitulated = yes }
+				}
+				remove_power_balance = { id = nw14_republic_power_balance }
+			}
 			if = {
 				limit = {
 					has_global_flag = nw14_russian_cw_ended
