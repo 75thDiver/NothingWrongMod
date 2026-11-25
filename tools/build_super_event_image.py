@@ -32,7 +32,7 @@ def build():
     # Approximate layout preview, not an HOI4 screenshot. Game text stays localised.
     preview = panel.copy()
     canvas = ImageDraw.Draw(preview)
-    loc = (ROOT / 'localisation/replace/nw14_l_russian.yml').read_text(encoding='utf-8-sig')
+    loc = (ROOT / 'localisation/russian/nw_civil_war_l_russian.yml').read_text(encoding='utf-8-sig')
     def text(key):
         return re.search(r'^\s*' + re.escape(key) + r':\d+ "(.*)"', loc, re.M).group(1)
     title_font = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 32)

@@ -8,7 +8,7 @@ from pathlib import Path
 from pdx_source import atom, parse, val, vals, walk
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'common/scripted_effects/14_nw_russian_civil_war.txt'
+SOURCE = ROOT / 'common/scripted_effects/nw_russian_civil_war.txt'
 ROYAL = 'event_target:nw14_rus_royal'
 
 

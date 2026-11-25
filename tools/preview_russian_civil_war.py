@@ -156,7 +156,8 @@ def color(hex_string):
 
 def load_names():
     paths = [GAME / "localisation/russian/state_names_l_russian.yml",
-             MOD / "localisation/replace/nw_state_names_l_russian.yml"]
+             MOD / "localisation/russian/nw_state_names_l_russian.yml",
+             MOD / "localisation/russian/replace/nw_state_names_l_russian.yml"]
     names = {}
     pattern = re.compile(r'^\s*STATE_(\d+):\d*\s+"([^"]+)"')
     for path in paths:

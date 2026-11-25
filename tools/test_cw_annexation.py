@@ -4,7 +4,7 @@ from pathlib import Path
 from pdx_source import atom, parse, val, walk
 
 ROOT = Path(__file__).resolve().parents[1]
-HOOK = ROOT / 'common/on_actions/14_nw_russian_civil_war_capitulation.txt'
+HOOK = ROOT / 'common/on_actions/nw_russian_civil_war_capitulation.txt'
 EVENTS = ROOT / 'events/14_nw_russian_civil_war_super_event.txt'
 
 

@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = ROOT / "DESIGN" / "previews" / "russian_civil_war" / "preview_territories.csv"
-EFFECT = ROOT / "common" / "scripted_effects" / "14_nw_russian_civil_war.txt"
-LEGACY_EFFECTS = ROOT / "common" / "scripted_effects" / "14_nw_mechanics.txt"
+EFFECT = ROOT / "common" / "scripted_effects" / "nw_russian_civil_war.txt"
+LEGACY_EFFECTS = ROOT / "common" / "scripted_effects" / "nw_mechanics.txt"
 EVENTS = ROOT / "events" / "14_nw_politics.txt"
 SUPEREVENT = ROOT / "events" / "14_nw_russian_civil_war_super_event.txt"
 SUPEREVENT_GFX = ROOT / "interface" / "nw14_russian_civil_war.gfx"
@@ -20,12 +20,18 @@ SUPEREVENT_ASSET = ROOT / "sound" / "nw14_super_events.asset"
 SUPEREVENT_IMAGE = ROOT / "gfx" / "interface" / "nw14_super_events" / "russia_on_fire.png"
 SUPEREVENT_MUSIC = ROOT / "sound" / "super_events" / "nw14_russia_on_fire.wav"
 SUPEREVENT_GUI = ROOT / "interface" / "nw14_super_events.gui"
-SUPEREVENT_SGUI = ROOT / "common" / "scripted_guis" / "nw14_super_events.txt"
-LOCALISATION = ROOT / "localisation" / "replace" / "nw14_l_russian.yml"
-CAPITULATION = ROOT / "common" / "on_actions" / "14_nw_russian_civil_war_capitulation.txt"
+SUPEREVENT_SGUI = ROOT / "common" / "scripted_guis" / "nw_super_events.txt"
+LOCALISATION_ROOT = ROOT / "localisation" / "russian"
+
+
+def russian_localisation_text() -> str:
+    return "\n".join(path.read_text(encoding="utf-8-sig") for path in sorted(LOCALISATION_ROOT.rglob("*.yml")))
+
+
+CAPITULATION = ROOT / "common" / "on_actions" / "nw_russian_civil_war_capitulation.txt"
 LEADER_GFX = ROOT / "interface" / "nw14_russian_civil_war_leaders.gfx"
-PARTY_LOCALISATION = ROOT / "localisation" / "replace" / "nw_parties_l_russian.yml"
-COUNTRY_LOCALISATION = ROOT / "localisation" / "replace" / "nw_countries_l_russian.yml"
+PARTY_LOCALISATION = ROOT / "localisation" / "russian" / "nw_parties_l_russian.yml"
+COUNTRY_LOCALISATION = ROOT / "localisation" / "russian" / "nw_countries_l_russian.yml"
 
 
 def approved_state_ids() -> set[int]:
@@ -263,7 +269,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertIn(expected, self.effect)
         self.assertNotIn('create_country_leader = { name = "Лука Быч"', self.effect)
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         for key in ("nw14_cw_don_party", "nw14_cw_don_party_long", "nw14_cw_kub_party", "nw14_cw_kub_party_long"):
             with self.subTest(key=key):
                 self.assertRegex(loc, rf"(?m)^\s{{1,2}}{re.escape(key)}:")
@@ -318,12 +324,12 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertIn("elections_allowed = yes", setup)
                 self.assertIn("set_popularities = { democratic = 100 }", setup)
                 self.assertIn(f"NW_{tag}_democratic_party", setup)
-        party_loc = PARTY_LOCALISATION.read_text(encoding="utf-8-sig")
+        party_loc = russian_localisation_text()
         self.assertNotRegex(party_loc, r"(?s)NW_FIN_neutrality_party:0\s+\"Династия Романовых\"|NW_FIN_neutrality_party_long:0\s+\"Династия Романовых\"")
         self.assertNotRegex(party_loc, r"(?s)NW_POL_neutrality_party:0\s+\"Династия Романовых\"|NW_POL_neutrality_party_long:0\s+\"Династия Романовых\"")
         self.assertIn('NW_FIN_democratic_party:0 "Республиканский союз Финляндии"', party_loc)
         self.assertIn('NW_POL_democratic_party:0 "Республиканский союз Польши"', party_loc)
-        country_loc = COUNTRY_LOCALISATION.read_text(encoding="utf-8-sig")
+        country_loc = russian_localisation_text()
         self.assertIn('FIN_democratic:0 "Республика Финляндия"', country_loc)
         self.assertIn('POL_democratic:0 "Польская Республика"', country_loc)
 
@@ -446,7 +452,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertIn("puppet = DON", self.effect)
         self.assertIn("puppet = KUB", self.effect)
         self.assertNotIn("target = AKV type = annex_everything", self.effect)
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         self.assertRegex(loc, r'(?m)^\s*nw14_white_movement_faction:0\s+"Белое движение"')
 
     def test_white_leadership_also_opens_separatist_fronts(self) -> None:
@@ -535,7 +541,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertIn("fire_only_once = yes", body)
                 self.assertIn("has_country_flag = nw_rus_war_started", body)
                 self.assertIn("nw14_rus_civil_war_declare_external_wars = yes", body)
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         self.assertIn("nw14cw.1.t", loc)
 
     def test_fixed_country_names_and_fer_democratic_setup_are_present(self) -> None:
@@ -544,7 +550,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             with self.subTest(tag=key):
                 self.assertIn(f"{key} = {{", effect)
         self.assertRegex(effect, r"(?s)FER\s*=\s*\{\s*set_capital\s*=\s*\{\s*state\s*=\s*408\s*\}\s*set_politics\s*=\s*\{\s*ruling_party\s*=\s*democratic")
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         for expected in ("Область Войска Донского", "Кубанская область", "Российское Государство", "Киргизская Народная Республика", "Белорусская Народная Республика", "Алаш-Орда", "Туркестанское ханство"):
             with self.subTest(name=expected):
                 self.assertIn(f'"{expected}"', loc)
@@ -655,7 +661,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         event = SUPEREVENT.read_text(encoding="utf-8-sig")
         gfx = SUPEREVENT_GFX.read_text(encoding="utf-8-sig")
         asset = SUPEREVENT_ASSET.read_text(encoding="utf-8-sig")
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         self.assertTrue(SUPEREVENT_IMAGE.is_file())
         self.assertTrue(SUPEREVENT_MUSIC.is_file())
         self.assertIn("hidden = yes", event)
@@ -689,7 +695,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertNotIn("clr_global_flag", sgui)
         self.assertNotIn("scoped_sound_effect", sgui)  # No playback on visibility ticks.
         self.assertEqual(event.count("scoped_sound_effect = nw14_cw_super_event_sound"), 1)
-        loc = ROOT / "localisation/russian/nw14_super_events_l_russian.yml"
+        loc = ROOT / "localisation/russian/nw_civil_war_l_russian.yml"
         self.assertTrue(loc.read_bytes().startswith(b"\xef\xbb\xbf"))
         self.assertIn("nw14cw.close:", loc.read_text(encoding="utf-8-sig"))
 
@@ -728,12 +734,12 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
 
     def test_all_new_actor_tags_have_definitions_history_and_names(self) -> None:
         tags = ("AFS", "DNR", "AKV", "NCR", "TCF", "TRP", "BLF", "BLW", "KIR", "ALA", "TRK")
-        tag_file = (ROOT / "common" / "country_tags" / "14_nw_civilwar.txt").read_text(encoding="utf-8-sig")
-        loc = LOCALISATION.read_text(encoding="utf-8-sig")
+        tag_file = (ROOT / "common" / "country_tags" / "nw_civil_war.txt").read_text(encoding="utf-8-sig")
+        loc = russian_localisation_text()
         for tag in tags:
             with self.subTest(tag=tag):
                 self.assertRegex(tag_file, rf"(?m)^{tag}\s*=")
-                self.assertTrue((ROOT / "common" / "countries" / f"NW14_{tag}.txt").is_file())
+                self.assertTrue((ROOT / "common" / "countries" / f"nw_{tag.lower()}.txt").is_file())
                 self.assertTrue((ROOT / "history" / "countries" / f"{tag} - NW14.txt").is_file())
                 self.assertRegex(loc, rf"(?m)^\s{{1,2}}{tag}:")
 

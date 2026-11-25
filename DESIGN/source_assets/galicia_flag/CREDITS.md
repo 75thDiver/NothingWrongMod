@@ -1,0 +1,1 @@
+Flag of the Kingdom of Galicia and Lodomeria, Samhanin and Wikimedia Commons contributors, https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Galicia_and_Lodomeria.svg , CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ . Resized for HOI4.

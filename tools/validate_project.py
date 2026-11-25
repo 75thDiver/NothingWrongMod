@@ -136,7 +136,10 @@ for path in localisation_files:
     raw = path.read_bytes()
     check(path.relative_to(MOD).as_posix() + ": UTF-8 BOM", raw.startswith(b"\xef\xbb\xbf"))
     text = raw.decode("utf-8-sig")
-    check(path.relative_to(MOD).as_posix() + ": russian header", text.startswith("l_russian:"))
+    language = "english" if "english" in path.parts else "russian"
+    check(path.relative_to(MOD).as_posix() + ": language header", text.startswith("l_" + language + ":"))
+    if language != "russian":
+        continue
     for line_number, line in enumerate(text.splitlines(), 1):
         match = key_pattern.match(line)
         if not match:
