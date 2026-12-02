@@ -1,0 +1,143 @@
+# Scope: Russia. Apply claims only to states still belonging to Romania.
+nw_rp_bessarabia_open_demands = {
+ if = {
+  limit = { OR = { 78 = { is_owned_by = ROM } 766 = { is_owned_by = ROM } } }
+  if = {
+   limit = { has_war_with = ROM }
+   78 = { if = { limit = { is_owned_by = ROM } add_claim_by = SOV } }
+   766 = { if = { limit = { is_owned_by = ROM } add_claim_by = SOV } }
+  }
+  else = { ROM = { country_event = { id = nw_bessarabia.1 hours = 12 } } }
+ }
+ else = { country_event = { id = nw_bessarabia.7 } }
+}
+
+# Scope: the Romanian recipient of the Russian note or the authority running the plebiscite.
+nw_rp_bessarabia_cede = {
+ 78 = { if = { limit = { is_owned_by = ROM } transfer_state_to = SOV add_core_of = SOV } }
+ 766 = { if = { limit = { is_owned_by = ROM } transfer_state_to = SOV add_core_of = SOV } }
+}
+
+# Scope: Soviet Russia or the Kadet/Federal government.
+nw_rp_bessarabia_enforce = {
+ if = {
+  limit = { 78 = { is_owned_by = ROM } 766 = { is_owned_by = ROM } }
+  78 = { add_claim_by = SOV }
+  766 = { add_claim_by = SOV }
+  create_wargoal = { type = take_state_focus target = ROM generator = { 78 766 } expire = 365 }
+ }
+ else_if = {
+  limit = { 78 = { is_owned_by = ROM } }
+  78 = { add_claim_by = SOV }
+  create_wargoal = { type = take_state_focus target = ROM generator = { 78 } expire = 365 }
+ }
+ else_if = {
+  limit = { 766 = { is_owned_by = ROM } }
+  766 = { add_claim_by = SOV }
+  create_wargoal = { type = take_state_focus target = ROM generator = { 766 } expire = 365 }
+ }
+}
+
+# Scope: Russia. The two sides of the Dniester receive separate governments.
+nw_rp_bessarabia_begin_uprising = {
+ set_country_flag = nw_rp_bessarabian_revolution
+ nw_rp_bessarabia_secure_balta = yes
+ every_owned_state = {
+  limit = { OR = { state = 78 state = 766 } is_fully_controlled_by = SOV }
+  transfer_state_to = MOL
+  add_core_of = MOL
+ }
+ if = {
+  limit = { MOL = { exists = no } }
+  if = {
+   limit = { 78 = { is_owned_by = ROM is_fully_controlled_by = ROM } }
+   78 = { transfer_state_to = MOL add_core_of = MOL }
+  }
+  else_if = {
+   limit = { 766 = { is_owned_by = ROM is_fully_controlled_by = ROM } }
+   766 = { transfer_state_to = MOL add_core_of = MOL }
+  }
+ }
+ if = {
+  limit = { MOL = { exists = yes NOT = { has_war_with = SOV } OR = { is_subject = no is_subject_of = SOV } } }
+  MOL = {
+   set_country_flag = nw_rp_bessarabian_uprising
+   if = { limit = { owns_state = 78 } set_capital = { state = 78 } }
+   else_if = { limit = { owns_state = 766 } set_capital = { state = 766 } }
+   nw_rp_radical_equip_new_polity = yes
+   nw_rp_bessarabia_raise_militias = yes
+   if = {
+    limit = { ROM = { exists = yes } NOT = { has_war_with = ROM } }
+    declare_war_on = { target = ROM type = annex_everything }
+   }
+   if = {
+    limit = { has_war_with = ROM }
+    ROM = { set_variable = { nw_sr_republic_successor = PREV } }
+    SOV = {
+     add_to_war = {
+      targeted_alliance = MOL
+      enemy = ROM
+      hostility_reason = asked_to_join
+      single_target_only = yes
+     }
+    }
+   }
+   nw_rp_radical_admit_partner = yes
+  }
+  country_event = { id = nw_bessarabia.8 }
+ }
+}
+
+# Transfer Balta only from Russia or its Ukrainian subject when the state is secured.
+nw_rp_bessarabia_secure_balta = {
+ if = {
+  limit = {
+   BTR = { exists = no }
+   834 = {
+    OR = {
+     AND = { is_owned_by = SOV is_fully_controlled_by = SOV }
+     AND = { is_owned_by = UKR is_fully_controlled_by = UKR UKR = { is_subject_of = SOV } }
+    }
+   }
+  }
+  834 = { transfer_state_to = BTR add_core_of = BTR }
+  BTR = {
+   set_capital = { state = 834 }
+   nw_rp_radical_equip_new_polity = yes
+   nw_rp_radical_admit_partner = yes
+  }
+ }
+}
+
+nw_rp_bessarabia_raise_militias = {
+ set_variable = { nw_nr_reinforcement_count = 3 }
+ nw_nr_spawn_militia = yes
+ clear_variable = nw_nr_reinforcement_count
+}
+
+# Scope: the Moldavian republic. It must control a Romanian state beyond the borderlands.
+nw_rp_bessarabia_activate_romanian_republic = {
+ random_controlled_state = {
+  limit = { nw_rp_bessarabia_romanian_state = yes is_fully_controlled_by = MOL }
+  save_event_target_as = nw_rp_bessarabia_romanian_seat
+  transfer_state_to = RMR
+  add_core_of = RMR
+ }
+ RMR = {
+  if = {
+   limit = { exists = yes has_event_target = nw_rp_bessarabia_romanian_seat }
+   set_capital = { state = event_target:nw_rp_bessarabia_romanian_seat }
+   nw_rp_radical_equip_new_polity = yes
+   nw_rp_bessarabia_raise_militias = yes
+   if = {
+    limit = { ROM = { exists = yes } NOT = { has_war_with = ROM } }
+    declare_war_on = { target = ROM type = annex_everything }
+   }
+   nw_rp_radical_admit_partner = yes
+   SOV = {
+    set_country_flag = nw_rp_romanian_republic_raised
+    country_event = { id = nw_bessarabia.9 }
+   }
+  }
+ }
+}

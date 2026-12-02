@@ -1,0 +1,53 @@
+add_namespace = nw_rp_radical
+
+country_event = {
+ id = nw_rp_radical.1
+ title = nw_rp_radical.1.t
+ desc = {
+  trigger = { SOV = { has_country_flag = nw_rp_mandate_bolshevik } }
+  text = nw_rp_radical.1.sov
+ }
+ desc = {
+  trigger = { SOV = { has_country_flag = nw_rp_mandate_anarchist } }
+  text = nw_rp_radical.1.ana
+ }
+ desc = {
+  trigger = { SOV = { has_country_flag = nw_rp_mandate_agrarian } }
+  text = nw_rp_radical.1.agr
+ }
+ is_triggered_only = yes
+
+ option = {
+  name = nw_rp_radical.1.a
+  trigger = { nw_rp_can_send_foreign_note = yes has_war = no }
+  ai_chance = {
+   factor = 55
+   modifier = { factor = 1.5 has_country_flag = nw_rp_radical_departed }
+   modifier = { factor = 0.35 is_major = yes }
+  }
+  nw_rp_radical_admit_partner = yes
+  SOV = { country_event = { id = nw_rp_radical.2 } }
+ }
+ option = {
+  name = nw_rp_radical.1.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nw_rp_radical_refused
+  SOV = { country_event = { id = nw_rp_radical.3 } }
+ }
+}
+
+country_event = {
+ id = nw_rp_radical.2
+ title = nw_rp_radical.2.t
+ desc = nw_rp_radical.2.d
+ is_triggered_only = yes
+ option = { name = nw_rp_radical.2.a }
+}
+
+country_event = {
+ id = nw_rp_radical.3
+ title = nw_rp_radical.3.t
+ desc = nw_rp_radical.3.d
+ is_triggered_only = yes
+ option = { name = nw_rp_radical.3.a }
+}

@@ -1,0 +1,58 @@
+on_actions = {
+ on_daily_SOV = {
+  effect = {
+   if = {
+    limit = { has_country_flag = nw_rp_bessarabian_revolution }
+    nw_rp_bessarabia_secure_balta = yes
+   }
+   if = {
+    limit = {
+     has_country_flag = nw_rp_bessarabian_revolution
+     NOT = { has_country_flag = nw_rp_romanian_republic_raised }
+     RMR = { exists = no }
+     MOL = {
+      exists = yes
+      has_country_flag = nw_rp_bessarabian_uprising
+      is_subject_of = SOV
+      has_war_with = ROM
+      any_controlled_state = { nw_rp_bessarabia_romanian_state = yes is_fully_controlled_by = MOL }
+     }
+    }
+    MOL = { nw_rp_bessarabia_activate_romanian_republic = yes }
+   }
+  }
+ }
+ on_capitulation = {
+  effect = {
+   if = {
+    limit = {
+     tag = ROM
+     SOV = { has_country_flag = nw_rp_bessarabian_revolution }
+     MOL = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_bessarabian_uprising }
+     FROM = { OR = { tag = MOL tag = RMR } has_war_with = ROOT }
+    }
+    if = {
+     limit = {
+      SOV = { NOT = { has_country_flag = nw_rp_romanian_republic_raised } }
+      RMR = { exists = no }
+      MOL = { any_controlled_state = { nw_rp_bessarabia_romanian_state = yes is_fully_controlled_by = MOL } }
+     }
+     MOL = { nw_rp_bessarabia_activate_romanian_republic = yes }
+    }
+    every_owned_state = {
+     limit = { OR = { state = 78 state = 766 } }
+     transfer_state_to = MOL
+     add_core_of = MOL
+    }
+    if = {
+     limit = { RMR = { exists = yes is_subject_of = SOV } }
+     every_owned_state = {
+      limit = { is_core_of = ROM }
+      transfer_state_to = RMR
+      add_core_of = RMR
+     }
+    }
+   }
+  }
+ }
+}

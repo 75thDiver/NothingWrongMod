@@ -1,0 +1,130 @@
+add_namespace = nw_bessarabia
+
+country_event = {
+ id = nw_bessarabia.1
+ title = nw_bessarabia.1.t
+ desc = { trigger = { SOV = { has_country_flag = nw_rp_bess_plebiscite } } text = nw_bessarabia.1.vote }
+ desc = { trigger = { SOV = { has_country_flag = nw_rp_bess_entente } } text = nw_bessarabia.1.entente }
+ desc = {
+  trigger = { SOV = { NOT = { has_country_flag = nw_rp_bess_plebiscite has_country_flag = nw_rp_bess_entente } } }
+  text = nw_bessarabia.1.ultimatum
+ }
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ timeout_days = 14
+ trigger = { tag = ROM OR = { owns_state = 78 owns_state = 766 } NOT = { has_war_with = SOV } }
+
+ option = {
+  name = nw_bessarabia.1.a
+  trigger = {
+   OR = {
+    NOT = { SOV = { has_country_flag = nw_rp_bess_entente } }
+    AND = {
+     nw_rpr_can_join_entente = yes
+     SOV = { is_faction_leader = yes nw_rpr_has_entente = yes }
+    }
+   }
+  }
+  ai_chance = {
+   base = 40
+   modifier = { factor = 2 SOV = { has_country_flag = nw_rp_bess_entente } }
+   modifier = { factor = 1.5 SOV = { has_country_flag = nw_rp_bess_plebiscite } }
+   modifier = { factor = 0 SOV = { has_country_flag = nw_rp_bess_entente } NOT = { nw_rpr_can_join_entente = yes } }
+  }
+  if = {
+   limit = { SOV = { has_country_flag = nw_rp_bess_plebiscite } }
+   country_event = { id = nw_bessarabia.2 days = 14 }
+  }
+  else = {
+   nw_rp_bessarabia_cede = yes
+   if = {
+    limit = { SOV = { has_country_flag = nw_rp_bess_entente is_faction_leader = yes } }
+    set_rule = { can_join_factions = yes }
+    if = { limit = { NOT = { is_in_faction_with = SOV } } SOV = { add_to_faction = ROM } }
+   }
+   SOV = { country_event = { id = nw_bessarabia.3 hours = 1 } }
+  }
+ }
+ option = {
+  name = nw_bessarabia.1.b
+  ai_chance = { base = 60 }
+  SOV = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_rp_bess_entente has_country_flag = nw_rp_bess_plebiscite } }
+    nw_rp_bessarabia_enforce = yes
+   }
+   country_event = { id = nw_bessarabia.4 hours = 1 }
+  }
+ }
+}
+
+country_event = {
+ id = nw_bessarabia.2
+ title = nw_bessarabia.2.t
+ desc = nw_bessarabia.2.d
+ is_triggered_only = yes
+ trigger = { tag = ROM OR = { owns_state = 78 owns_state = 766 } NOT = { has_war_with = SOV } }
+ option = {
+  name = nw_bessarabia.2.a
+  random_list = {
+   65 = { nw_rp_bessarabia_cede = yes SOV = { country_event = { id = nw_bessarabia.5 hours = 1 } } }
+   35 = { SOV = { country_event = { id = nw_bessarabia.6 hours = 1 } } }
+  }
+ }
+}
+
+country_event = {
+ id = nw_bessarabia.3
+ title = nw_bessarabia.3.t
+ desc = nw_bessarabia.3.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.4
+ title = nw_bessarabia.4.t
+ desc = nw_bessarabia.4.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.5
+ title = nw_bessarabia.5.t
+ desc = nw_bessarabia.5.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.6
+ title = nw_bessarabia.6.t
+ desc = nw_bessarabia.6.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.7
+ title = nw_bessarabia.7.t
+ desc = nw_bessarabia.7.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.8
+ title = nw_bessarabia.8.t
+ desc = nw_bessarabia.8.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}
+
+country_event = {
+ id = nw_bessarabia.9
+ title = nw_bessarabia.9.t
+ desc = nw_bessarabia.9.d
+ is_triggered_only = yes
+ option = { name = nw_bessarabia.ok }
+}

@@ -1,0 +1,1005 @@
+# Transfers follow their geographic charter even when the enemy owner is a different tag.
+
+nw_sr_liberate_xsk = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { XSK = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { XSK = { exists = no } }
+   add_core_of = XSK
+   transfer_state_to = XSK
+   XSK = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = XSK
+   transfer_state_to = XSK
+  }
+  if = {
+   limit = { XSK = { exists = yes } }
+   every_state = {
+    limit = { nw_sr_states_xsk = yes is_owned_by = SOV nw_sr_can_repartition_state = yes }
+    add_core_of = XSK
+    transfer_state_to = XSK
+   }
+  }
+  XSK = {
+   nw_sr_charter_xsk = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_xsk = yes
+ }
+}
+
+nw_sr_liberate_parallel_xsk = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ XSK = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = XSK
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_XSK } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_xsk = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_kor = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { KOR = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { KOR = { exists = no } }
+   add_core_of = KOR
+   transfer_state_to = KOR
+   KOR = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = KOR
+   transfer_state_to = KOR
+  }
+  KOR = {
+   nw_sr_charter_kor = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_kor = yes
+ }
+}
+
+nw_sr_liberate_parallel_kor = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ KOR = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = KOR
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_KOR } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_kor = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_mon = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { MON = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { MON = { exists = no } }
+   add_core_of = MON
+   transfer_state_to = MON
+   MON = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = MON
+   transfer_state_to = MON
+  }
+  MON = {
+   nw_sr_charter_mon = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_mon = yes
+ }
+}
+
+nw_sr_liberate_parallel_mon = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ MON = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = MON
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_MON } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_mon = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_sik = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { SIK = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { SIK = { exists = no } }
+   add_core_of = SIK
+   transfer_state_to = SIK
+   SIK = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = SIK
+   transfer_state_to = SIK
+  }
+  SIK = {
+   nw_sr_charter_sik = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_sik = yes
+ }
+}
+
+nw_sr_liberate_parallel_sik = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ SIK = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = SIK
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_SIK } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_sik = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_man = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { MAN = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { MAN = { exists = no } }
+   add_core_of = MAN
+   transfer_state_to = MAN
+   MAN = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = MAN
+   transfer_state_to = MAN
+  }
+  MAN = {
+   nw_sr_charter_man = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_man = yes
+ }
+}
+
+nw_sr_liberate_parallel_man = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ MAN = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = MAN
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_MAN } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_man = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_chi = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { CHI = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { CHI = { exists = no } }
+   add_core_of = CHI
+   transfer_state_to = CHI
+   CHI = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = CHI
+   transfer_state_to = CHI
+  }
+  CHI = {
+   nw_sr_charter_chi = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_chi = yes
+ }
+}
+
+nw_sr_liberate_parallel_chi = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ CHI = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = CHI
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_CHI } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_chi = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_pre = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { PRE = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { PRE = { exists = no } }
+   add_core_of = PRE
+   transfer_state_to = PRE
+   PRE = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = PRE
+   transfer_state_to = PRE
+  }
+  PRE = {
+   nw_sr_charter_pre = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_pre = yes
+ }
+}
+
+nw_sr_liberate_parallel_pre = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ PRE = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = PRE
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_PRE } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_pre = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_bay = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { BAY = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { BAY = { exists = no } }
+   add_core_of = BAY
+   transfer_state_to = BAY
+   BAY = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = BAY
+   transfer_state_to = BAY
+  }
+  BAY = {
+   nw_sr_charter_bay = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_bay = yes
+ }
+}
+
+nw_sr_liberate_parallel_bay = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ BAY = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = BAY
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_BAY } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_bay = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_sax = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { SAX = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { SAX = { exists = no } }
+   add_core_of = SAX
+   transfer_state_to = SAX
+   SAX = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = SAX
+   transfer_state_to = SAX
+  }
+  SAX = {
+   nw_sr_charter_sax = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_sax = yes
+ }
+}
+
+nw_sr_liberate_parallel_sax = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ SAX = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = SAX
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_SAX } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_sax = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_han = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { HAN = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { HAN = { exists = no } }
+   add_core_of = HAN
+   transfer_state_to = HAN
+   HAN = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = HAN
+   transfer_state_to = HAN
+  }
+  HAN = {
+   nw_sr_charter_han = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_han = yes
+ }
+}
+
+nw_sr_liberate_parallel_han = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ HAN = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = HAN
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_HAN } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_han = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_mek = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { MEK = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { MEK = { exists = no } }
+   add_core_of = MEK
+   transfer_state_to = MEK
+   MEK = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = MEK
+   transfer_state_to = MEK
+  }
+  MEK = {
+   nw_sr_charter_mek = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_mek = yes
+ }
+}
+
+nw_sr_liberate_parallel_mek = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ MEK = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = MEK
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_MEK } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_mek = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}
+
+nw_sr_liberate_wur = {
+ if = {
+  # A neutral or hostile government of the canonical tag retains its original identity.
+  limit = { WUR = { OR = { exists = no is_subject_of = SOV } } }
+  owner = { save_event_target_as = nw_sr_region_old_owner }
+  controller = { save_event_target_as = nw_sr_region_liberator }
+  save_event_target_as = nw_sr_region_seat
+  if = {
+   limit = { WUR = { exists = no } }
+   add_core_of = WUR
+   transfer_state_to = WUR
+   WUR = {
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+  }
+  else = {
+   add_core_of = WUR
+   transfer_state_to = WUR
+  }
+  WUR = {
+   nw_sr_charter_wur = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ else = {
+  nw_sr_liberate_parallel_wur = yes
+ }
+}
+
+nw_sr_liberate_parallel_wur = {
+ clear_global_event_target = nw_sr_region_recipient
+ save_event_target_as = nw_sr_region_seat
+ owner = { save_event_target_as = nw_sr_region_old_owner }
+ controller = { save_event_target_as = nw_sr_region_liberator }
+ WUR = {
+  if = {
+   limit = { has_variable = nw_sr_regional_successor var:nw_sr_regional_successor = { exists = yes is_subject_of = SOV } }
+   var:nw_sr_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+  }
+  else = {
+   create_dynamic_country = {
+    original_tag = WUR
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_new_regional_successor
+   }
+   if = {
+    limit = { has_event_target = nw_sr_new_regional_successor }
+    set_variable = { nw_sr_regional_successor = event_target:nw_sr_new_regional_successor }
+    event_target:nw_sr_new_regional_successor = { save_global_event_target_as = nw_sr_region_recipient }
+   }
+  }
+ }
+ if = {
+  limit = { has_event_target = nw_sr_region_recipient }
+  add_core_of = event_target:nw_sr_region_recipient
+  transfer_state_to = event_target:nw_sr_region_recipient
+  event_target:nw_sr_region_recipient = {
+   if = {
+    limit = { NOT = { has_country_flag = nw_sr_chartered_WUR } }
+    set_capital = { state = event_target:nw_sr_region_seat remember_old_capital = no }
+    nw_rp_radical_equip_new_polity = yes
+   }
+   nw_sr_charter_wur = yes
+   if = {
+    limit = {
+     event_target:nw_sr_region_old_owner = { exists = yes has_war_with = event_target:nw_sr_region_liberator }
+     NOT = { has_war_with = event_target:nw_sr_region_old_owner }
+    }
+    add_to_war = { targeted_alliance = event_target:nw_sr_region_liberator enemy = event_target:nw_sr_region_old_owner hostility_reason = asked_to_join single_target_only = yes }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_new_regional_successor
+ clear_global_event_target = nw_sr_region_recipient
+}

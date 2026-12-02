@@ -1,0 +1,311 @@
+# The flag is reserved for the wartime faction created by the scenario.
+nw14_cw_dissolve_new_russia = {
+ if = {
+  limit = {
+   is_faction_leader = yes
+   OR = {
+    has_country_flag = nw14_cw_leads_new_russia
+    AND = {
+     NOT = { has_country_flag = nw14_cw_new_russia_dissolved has_completed_focus = NW_RP_eagle }
+     has_country_flag = nw_rus_war_started
+    }
+   }
+  }
+  every_other_country = {
+   limit = { is_in_faction_with = SOV NOT = { has_country_flag = nw14_cw_finnish_temporary_alliance } }
+   set_country_flag = nw14_cw_former_new_russia_member
+  }
+  dismantle_faction = yes
+  clr_country_flag = nw14_cw_leads_new_russia
+  set_country_flag = nw14_cw_new_russia_dissolved
+  log = "[NW14 CW] New Russia wartime faction dissolved"
+ }
+}
+
+# Dispatch to each republic independently, and resolve outstanding requests after two weeks.
+nw14_cw_update_caucasus_offers = {
+ if = {
+  limit = {
+   OR = {
+    has_country_flag = nw14_cw_don_caucasus_policy
+    has_country_flag = nw14_cw_federal_caucasus_policy
+    AND = {
+     has_completed_focus = NW14_SOV_caucasus_fate
+     NOT = { has_completed_focus = NW14_SOV_don_caucasus }
+     TCF = { nw14_cw_border_partner = yes }
+     OR = { NCR = { nw14_cw_border_partner = yes } ABK = { nw14_cw_border_partner = yes } }
+    }
+   }
+   NOT = { has_country_flag = nw14_cw_caucasus_dispatch_started }
+  }
+  set_country_flag = nw14_cw_caucasus_dispatch_started
+  if = {
+   limit = {
+    NCR = { nw14_cw_border_partner = yes }
+    OR = {
+     AND = { has_country_flag = nw14_cw_don_caucasus_policy DNR = { nw14_cw_border_partner = yes } }
+     AND = { NOT = { has_country_flag = nw14_cw_don_caucasus_policy } TCF = { nw14_cw_border_partner = yes } }
+    }
+   }
+   NCR = {
+    set_country_flag = nw14_cw_caucasus_border_pending
+    country_event = { id = nw_theatres.31 hours = 1 }
+   }
+  }
+  else = { country_event = { id = nw_theatres.36 hours = 1 } }
+  if = {
+   limit = { ABK = { nw14_cw_border_partner = yes } TCF = { nw14_cw_border_partner = yes } }
+   ABK = {
+    set_country_flag = nw14_cw_caucasus_border_pending
+    country_event = { id = nw_theatres.32 hours = 1 }
+   }
+  }
+  else = { country_event = { id = nw_theatres.37 hours = 1 } }
+ }
+ if = {
+  limit = { NCR = { has_country_flag = { flag = nw14_cw_caucasus_border_pending days > 14 } } }
+  NCR = { clr_country_flag = nw14_cw_caucasus_border_pending }
+  country_event = { id = nw_theatres.36 hours = 1 }
+ }
+ if = {
+  limit = { ABK = { has_country_flag = { flag = nw14_cw_caucasus_border_pending days > 14 } } }
+  ABK = { clr_country_flag = nw14_cw_caucasus_border_pending }
+  country_event = { id = nw_theatres.37 hours = 1 }
+ }
+}
+
+# Scope is the acceding country. Abkhazia always belongs to the Caucasus route.
+nw14_cw_caucasus_accession = {
+ save_event_target_as = nw14_cw_caucasus_accession_country
+ clr_country_flag = nw14_cw_caucasus_border_pending
+ set_country_flag = nw14_cw_capitulation_annexed
+ if = {
+  limit = { tag = NCR SOV = { has_country_flag = nw14_cw_don_caucasus_policy } }
+  every_owned_state = { add_core_of = DNR }
+  DNR = {
+   annex_country = { target = event_target:nw14_cw_caucasus_accession_country transfer_troops = yes }
+   set_cosmetic_tag = NW14_DON_CAUCASUS_UNION
+  }
+ }
+ else = {
+  every_owned_state = { add_core_of = TCF }
+  TCF = {
+   annex_country = { target = event_target:nw14_cw_caucasus_accession_country transfer_troops = yes }
+   set_cosmetic_tag = NW14_CAUCASUS_FEDERATION
+  }
+ }
+}
+
+# Scope is the refusing country. On the federal route sovereignty is respected.
+nw14_cw_caucasus_refusal = {
+ clr_country_flag = nw14_cw_caucasus_border_pending
+ if = {
+  limit = { SOV = { has_country_flag = nw14_cw_don_caucasus_policy } }
+  set_country_flag = nw14_cw_caucasus_ultimatum_refused
+  set_country_flag = nw14_cw_independence_disabled
+  save_event_target_as = nw14_cw_caucasus_refuser
+  if = {
+   limit = { is_subject = yes OVERLORD = { nw14_cw_border_partner = yes } }
+   OVERLORD = { end_puppet = event_target:nw14_cw_caucasus_refuser }
+  }
+  if = { limit = { is_in_faction_with = SOV } leave_faction = yes }
+  SOV = {
+   if = {
+    limit = { NOT = { has_war_with = event_target:nw14_cw_caucasus_refuser } }
+    declare_war_on = { target = event_target:nw14_cw_caucasus_refuser type = annex_everything }
+   }
+  }
+  if = {
+   limit = { tag = NCR }
+   DNR = {
+    if = {
+     limit = { exists = yes NOT = { has_war_with = NCR } }
+     declare_war_on = { target = NCR type = annex_everything }
+    }
+   }
+  }
+  else = {
+   TCF = {
+    if = {
+     limit = { exists = yes NOT = { has_war_with = ABK } }
+     declare_war_on = { target = ABK type = annex_everything }
+    }
+   }
+  }
+ }
+ else = {
+  # Renounce mutual claims among the governments that stayed separate.
+  if = {
+   limit = { tag = NCR }
+   every_owned_state = { remove_claim_by = TCF remove_claim_by = ABK }
+   TCF = { every_owned_state = { remove_claim_by = NCR } }
+   ABK = { every_owned_state = { remove_claim_by = NCR } }
+  }
+  else = {
+   every_owned_state = { remove_claim_by = TCF remove_claim_by = NCR }
+   TCF = { every_owned_state = { remove_claim_by = ABK } }
+   NCR = { every_owned_state = { remove_claim_by = ABK } }
+  }
+ }
+}
+
+# Scope is SOV. Do not take land from a third party through the focus.
+nw14_cw_apply_bialystok = {
+ if = {
+  limit = {
+   97 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+   NOT = { has_country_flag = nw14_cw_bialystok_no_recognition }
+   BLR = { nw14_cw_border_partner = yes }
+  }
+  BLR = { transfer_state = 97 }
+ }
+}
+
+nw14_cw_apply_crimea = {
+ if = {
+  limit = {
+   137 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+   has_country_flag = nw14_cw_crimea_ukrainian
+   UKR = { nw14_cw_border_partner = yes }
+  }
+  137 = { transfer_state_to = UKR add_core_of = UKR }
+ }
+ else_if = {
+  limit = {
+   137 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+   has_country_flag = nw14_cw_crimea_independent
+   CRI = { exists = no }
+  }
+  137 = { transfer_state_to = CRI add_core_of = CRI }
+  CRI = {
+   set_capital = { state = 137 }
+   set_politics = { ruling_party = democratic elections_allowed = yes }
+   set_popularities = { democratic = 80 neutrality = 20 }
+   set_cosmetic_tag = NW14_CRIMEAN_REPUBLIC
+   set_party_name = { ideology = democratic name = nw14_cw_cri_party long_name = nw14_cw_cri_party }
+   create_country_leader = { name = nw14_cw_cri_council ideology = liberalism expire = "2000.1.1" traits = { } }
+   random_character = {
+    limit = { is_country_leader = yes }
+    set_character_name = nw14_cw_cri_council
+   }
+   load_focus_tree = { tree = NW_generic_development keep_completed = no }
+  }
+ }
+}
+
+# Country scope. The global threat token is a 0–1 fraction, while the named effect
+# consumes percentage points. Two fighting majors on opposite sides block the reduction.
+nw14_cw_reduce_world_tension = {
+ if = {
+  limit = {
+   NOT = {
+    any_country = {
+     is_major = yes
+     has_capitulated = no
+     any_enemy_country = {
+      is_major = yes
+      has_capitulated = no
+      has_war_with = PREV
+     }
+    }
+   }
+  }
+  set_temp_variable = { nw_cw_tension_change = threat }
+  multiply_temp_variable = { nw_cw_tension_change = -80 }
+  if = {
+   limit = { check_variable = { nw_cw_tension_change < 0 } }
+   meta_effect = {
+    text = { add_named_threat = { threat = [CHANGE] name = nw14_cw_tension_settled_name } }
+    CHANGE = "[?nw_cw_tension_change|.3]"
+   }
+  }
+ }
+}
+
+# Scope: Russia. Apply the chosen borders only on territory Russia actually holds.
+nw14_cw_apply_liberated_borders = {
+ if = {
+  limit = {
+   OR = { has_country_flag = nw14_cw_don_kuban has_country_flag = nw14_cw_two_southern_peoples }
+   any_owned_state = {
+    is_fully_controlled_by = SOV
+    OR = {
+     state = 217 state = 218 state = 227 state = 228 state = 233 state = 234
+     state = 235 state = 236 state = 237 state = 238 state = 245 state = 265
+    }
+   }
+  }
+  nw14_cw_distribute_reclaimed_steppe = yes
+ }
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_karelian_route
+   KAR = { nw14_cw_border_partner = yes }
+   722 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+  }
+  722 = { transfer_state_to = KAR add_core_of = KAR }
+ }
+ if = {
+  limit = {
+   OR = { has_country_flag = nw14_cw_don_caucasus_policy has_country_flag = nw14_cw_federal_caucasus_policy }
+   TCF = { nw14_cw_border_partner = yes }
+   826 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+  }
+  826 = { transfer_state_to = TCF add_core_of = TCF }
+  TCF = { set_cosmetic_tag = NW14_CAUCASUS_FEDERATION }
+ }
+ if = {
+  limit = { has_country_flag = nw14_cw_don_caucasus_policy DNR = { nw14_cw_border_partner = yes } }
+  every_owned_state = {
+   limit = { is_fully_controlled_by = SOV OR = { state = 232 state = 821 state = 827 state = 828 } }
+   transfer_state_to = DNR
+   add_core_of = DNR
+   DNR = { set_cosmetic_tag = NW14_DON_CAUCASUS_UNION }
+  }
+ }
+ else_if = {
+  limit = { has_country_flag = nw14_cw_federal_caucasus_policy TCF = { nw14_cw_border_partner = yes } }
+  every_owned_state = {
+   limit = { is_fully_controlled_by = SOV OR = { state = 232 state = 821 state = 827 state = 828 } }
+   transfer_state_to = TCF
+   add_core_of = TCF
+   TCF = { set_cosmetic_tag = NW14_CAUCASUS_FEDERATION }
+  }
+ }
+ if = {
+  limit = {
+   OR = { has_country_flag = nw14_cw_baltic_partition_policy has_country_flag = nw14_cw_lithuanian_uprising }
+  }
+  if = {
+   limit = {
+    LIT = { NOT = { has_war_with = SOV } }
+    any_owned_state = { is_core_of = LIT is_fully_controlled_by = SOV }
+   }
+   nw14_cw_lithuanian_settlement = yes
+  }
+  if = {
+   limit = { BLW = { nw14_cw_border_partner = yes } }
+   every_owned_state = {
+    limit = {
+     is_fully_controlled_by = SOV
+     NOT = { is_core_of = LIT }
+     OR = { is_core_of = BLF is_core_of = BLW is_core_of = EST is_core_of = LAT }
+    }
+    transfer_state_to = BLW
+    add_core_of = BLW
+   }
+  }
+ }
+ else_if = {
+  limit = {
+   OR = { has_country_flag = nw14_cw_baltic_union_policy has_country_flag = nw14_cw_baltic_offer_sent }
+   NOT = { has_country_flag = nw14_cw_lithuania_independent }
+   BLW = { nw14_cw_border_partner = yes }
+   any_owned_state = {
+    is_fully_controlled_by = SOV
+    OR = { is_core_of = BLF is_core_of = BLW is_core_of = LIT is_core_of = EST is_core_of = LAT }
+   }
+  }
+  BLW = { nw14_cw_recognize_united_baltics = yes }
+ }
+}

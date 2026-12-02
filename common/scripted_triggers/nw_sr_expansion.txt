@@ -1,0 +1,55 @@
+# Scope: current or dormant organiser tag.
+nw_sr_campaign_allowed = {
+ has_country_flag = nw_sr_organised
+ NOT = { has_country_flag = nw_sr_rising_done }
+ OR = {
+  AND = {
+   exists = yes
+   has_capitulated = no
+   NOT = { has_government = communism is_subject_of = SOV is_in_faction_with = SOV }
+  }
+  AND = { exists = no nw_sr_can_raise_dormant = yes }
+ }
+}
+
+nw_sr_can_raise_dormant = {
+ OR = {
+  AND = { tag = CZE 9 = { nw_sr_danubian_seed = yes } }
+  AND = { tag = SLO 70 = { nw_sr_danubian_seed = yes } }
+ }
+}
+
+nw_sr_danubian_seed = {
+ is_capital = no
+ owner = {
+  check_variable = { num_owned_states > 1 }
+  OR = { tag = AUS is_subject_of = AUS }
+  NOT = { has_war_with = SOV is_in_faction_with = SOV }
+ }
+ is_fully_controlled_by = OWNER
+}
+
+nw_sr_can_launch_rising = {
+ nw_sr_campaign_allowed = yes
+ NOT = { has_country_flag = nw_sr_bessarabia_special }
+ OR = {
+  AND = {
+   exists = yes
+   communism > 0.449999
+   has_civil_war = no
+   num_of_controlled_states > 1
+   NOT = { has_war_with = SOV }
+  }
+  AND = {
+   exists = no
+   check_variable = { var = nw_sr_local_communism value = 0.45 compare = greater_than_or_equals }
+  }
+ }
+}
+
+# State scope. All provinces must be held by one participating republic.
+nw_sr_enemy_state_for_republic = {
+ controller = { nw_sr_union_member = yes has_war_with = PREV.OWNER }
+ is_fully_controlled_by = CONTROLLER
+ owner = { exists = yes }
+}

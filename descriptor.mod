@@ -6,5 +6,5 @@ tags={
 	"Gameplay"
 	"Events"
 }
-supported_version="1.19.*"
+supported_version="1.20.*"
 version="0.27-enginefix3-candidate"

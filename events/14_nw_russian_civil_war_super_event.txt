@@ -1,6 +1,6 @@
 add_namespace = nw14cw
 
-# Presentation follows Kaiserredux's hidden event -> scripted GUI -> sound effect.
+# The hidden event opens the GUI and selects a track on each player's music channel.
 country_event = {
 	id = nw14cw.1
 	hidden = yes
@@ -14,7 +14,7 @@ country_event = {
 			every_country = {
 				limit = { is_ai = no }
 				set_country_flag = nw14_cw_super_event_visible
-				scoped_sound_effect = nw14_cw_super_event_sound
+				scoped_play_song = "nw_workers_marseillaise"
 			}
 		}
 	}
@@ -58,6 +58,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 	trigger = {
+		NOT = { has_country_flag = nw14_cw_independence_disabled }
 		tag = FIN
 		has_country_flag = nw14_fin_white_offer_fired
 		has_country_flag = nw14_cw_active
@@ -99,3 +100,51 @@ country_event = {
 	}
 }
 
+
+# The daily SOV handler records victory; this event presents it to players.
+country_event = {
+ id = nw14cw.5
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = {
+  every_country = {
+   limit = { is_ai = no }
+   set_country_flag = nw_republic_victory_visible
+   scoped_play_song = "nw_hymn_of_free_russia"
+  }
+ }
+}
+
+# Resolve the Finnish settlement after the engine finishes the capitulation tick.
+# ROOT is the Russian Republic. Only states owned by Finland at surrender are eligible.
+country_event = {
+	id = nw14cw.6
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { tag = SOV has_country_flag = nw14_fin_settlement_pending }
+	immediate = {
+		clr_country_flag = nw14_fin_settlement_pending
+		every_state = {
+			limit = { has_state_flag = nw14_fin_settlement_state }
+			clr_state_flag = nw14_fin_settlement_state
+			if = {
+				limit = { is_owned_by = ROOT }
+				set_state_owner_to = FIN
+			}
+			if = {
+				limit = { is_owned_by = FIN }
+				set_state_province_controller = {
+					controller = FIN
+					limit = { OR = { tag = ROOT is_in_faction_with = ROOT } }
+				}
+			}
+		}
+		if = {
+			limit = { FIN = { exists = yes } }
+			FIN = { set_cosmetic_tag = NW_FINNISH_FEDERATION }
+			puppet = FIN
+			log = "[NW14 CW] capitulation puppet loser=FIN overlord=SOV"
+		}
+	}
+}

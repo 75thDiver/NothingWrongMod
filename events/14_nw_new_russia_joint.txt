@@ -41,7 +41,7 @@ country_event = {
  trigger = {
   NOT = { has_global_flag = nw14_russian_cw_ended }
   NOT = { has_country_flag = nw_nr_event_2_resolved }
-  NOT = { AND = { is_subject_of = SOV has_autonomy_state = autonomy_dominion } }
+  NOT = { AND = { nw14_cw_is_russian_dominion = yes } }
  }
  option = {
   name = nw_nr.2.a
@@ -59,7 +59,7 @@ country_event = {
     custom_effect_tooltip = nw_nr_dominion_arms_tt
     hidden_effect = {
      every_other_country = {
-      limit = { exists = yes is_subject_of = SOV has_autonomy_state = autonomy_dominion is_in_faction_with = SOV }
+      limit = { exists = yes nw14_cw_is_russian_dominion = yes is_in_faction_with = SOV }
       SOV = { random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
      }
     }
@@ -82,7 +82,7 @@ country_event = {
     custom_effect_tooltip = nw_nr_dominion_civilian_tt
     hidden_effect = {
      every_other_country = {
-      limit = { exists = yes is_subject_of = SOV has_autonomy_state = autonomy_dominion is_in_faction_with = SOV }
+      limit = { exists = yes nw14_cw_is_russian_dominion = yes is_in_faction_with = SOV }
       SOV = { random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
      }
     }
@@ -126,20 +126,24 @@ country_event = {
  title = nw_nr.4.t
  desc = nw_nr.4.d
  is_triggered_only = yes
- trigger = { tag = SOV NOT = { has_global_flag = nw14_russian_cw_ended } NOT = { has_country_flag = nw_nr_event_4_resolved } }
+ trigger = { tag = SOV has_country_flag = nw_rus_war_started NOT = { has_country_flag = nw_nr_event_4_resolved } }
  option = {
   name = nw_nr.4.a
   set_country_flag = nw_nr_event_4_resolved
   every_other_country = {
-   limit = { nw14_new_russia_joint_member = yes }
+   limit = { nw14_cw_can_attend_russian_congress = yes }
    country_event = { id = nw_nr.5 days = 1 }
   }
  }
  option = {
   name = nw_nr.4.b
   set_country_flag = nw_nr_event_4_resolved
-  add_to_variable = { var = nw_nr_cooperation_production value = 0.05 }
-  force_update_dynamic_modifier = yes
+  if = {
+   limit = { NOT = { has_global_flag = nw14_russian_cw_ended } }
+   add_to_variable = { var = nw_nr_cooperation_production value = 0.05 }
+   force_update_dynamic_modifier = yes
+  }
+  else = { add_political_power = 25 }
  }
 }
 country_event = {
@@ -147,15 +151,16 @@ country_event = {
  title = nw_nr.5.t
  desc = nw_nr.5.d
  is_triggered_only = yes
- trigger = { nw14_new_russia_joint_member = yes SOV = { exists = yes } }
+ trigger = { nw14_cw_can_attend_russian_congress = yes SOV = { exists = yes } }
  option = {
   name = nw_nr.5.a
   ai_chance = { factor = 70 }
-  SOV = {
-   puppet = ROOT
-   set_autonomy = { target = ROOT autonomy_state = autonomy_dominion end_wars = no end_civil_wars = no }
+  if = {
+   limit = { nw14_cw_can_attend_russian_congress = yes }
+   SOV = { country_event = { id = nw_theatres.20 } }
+   transfer_units_fraction = { target = SOV size = 0 army_ratio = 1 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0 }
+   SOV = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion end_wars = no end_civil_wars = no } }
   }
-  transfer_units_fraction = { target = SOV size = 0 army_ratio = 1 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0 }
  }
  option = {
   name = nw_nr.5.b
@@ -172,7 +177,7 @@ country_event = {
  option = {
   name = nw_nr.6.a
   trigger = { FROM = { is_in_faction_with = SOV } }
-  FROM = { leave_faction = yes remove_dynamic_modifier = { modifier = nw14_new_russia_cooperation_dynamic_modifier } set_country_flag = nw_nr_rebel_against_centralization }
+  FROM = { leave_faction = yes remove_dynamic_modifier = { modifier = nw14_new_russia_cooperation_dynamic_modifier } set_country_flag = nw_nr_rebel_against_centralization set_country_flag = nw14_cw_separatist }
   declare_war_on = { target = FROM type = annex_everything }
  }
  option = { name = nw_nr.6.b }

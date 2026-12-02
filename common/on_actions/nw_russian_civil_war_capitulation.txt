@@ -4,6 +4,71 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
+					tag = TRP
+					has_country_flag = nw14_cw_participant
+					NOT = { has_country_flag = nw14_cw_capitulation_annexed }
+					FROM = { tag = TUR has_war_with = ROOT }
+				}
+				set_country_flag = nw14_cw_capitulation_annexed
+				# Van can follow the Anatolian settlement if held by either Turkish side
+				# or inherited by the Republic after Armenia ceased to exist.
+				800 = {
+					if = {
+						limit = {
+							OR = { is_owned_by = ARM is_owned_by = SOV }
+							OR = {
+								is_fully_controlled_by = TUR
+								is_fully_controlled_by = TRP
+								AND = {
+									is_owned_by = SOV
+									ARM = { exists = no has_country_flag = nw14_cw_participant }
+								}
+							}
+						}
+						TUR = { transfer_state = 800 }
+					}
+				}
+				TUR = {
+					log = "[NW14 CW] Ottoman settlement loser=TRP recipient=TUR"
+					annex_country = { target = ROOT transfer_troops = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = nw14_cw_capitulation_annexed }
+					SOV = {
+						OR = { has_country_flag = nw14_cw_don_caucasus_policy has_country_flag = nw14_cw_federal_caucasus_policy }
+					}
+					FROM = { has_war_with = ROOT }
+					OR = {
+						AND = {
+							tag = NCR
+							SOV = { has_country_flag = nw14_cw_don_caucasus_policy }
+							DNR = { nw14_cw_border_partner = yes }
+							FROM = { OR = { tag = DNR nw14_cw_aligned_with_republic = yes } }
+						}
+						AND = {
+							OR = { tag = ABK AND = { tag = NCR SOV = { has_country_flag = nw14_cw_federal_caucasus_policy } } }
+							TCF = { nw14_cw_border_partner = yes }
+							FROM = { OR = { tag = TCF nw14_cw_aligned_with_republic = yes } }
+						}
+					}
+				}
+				nw14_cw_caucasus_accession = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = nw14_cw_capitulation_annexed }
+					FROM = { has_war_with = ROOT }
+					OR = {
+						AND = { has_country_flag = nw14_cw_peasant_union_actor NOT = { tag = POL } FROM = { tag = POL } }
+						AND = { tag = POL has_global_flag = nw14_russian_cw_ended FROM = { has_country_flag = nw14_cw_peasant_union_actor } }
+					}
+				}
+				nw14_cw_finish_polish_rising = yes
+			}
+			else_if = {
+				limit = {
 					has_country_flag = nw14_cw_participant
 					has_country_flag = nw14_cw_active
 					NOT = { has_country_flag = nw14_cw_capitulation_annexed }
@@ -14,8 +79,16 @@ on_actions = {
 				if = {
 					limit = {
 						tag = POL
-						FROM = { tag = BLR }
 						owns_state = 97
+						SOV = { NOT = { has_country_flag = nw14_cw_bialystok_no_recognition } }
+						OR = {
+							FROM = { tag = BLR }
+							AND = {
+								SOV = { has_country_flag = nw14_cw_bialystok_belarus }
+								BLR = { nw14_cw_border_partner = yes }
+								FROM = { nw14_cw_aligned_with_republic = yes }
+							}
+						}
 					}
 					BLR = { transfer_state = 97 }
 					log = "[NW14 CW] Poland capitulated to Belarus; transferred Bialystok (97) to BLR"
@@ -30,7 +103,7 @@ on_actions = {
 								has_country_flag = nw14_cw_active
 								is_subject = no
 								has_capitulated = no
-								NOT = { has_country_flag = nw14_fin_white_offer_fired }
+								NOT = { has_country_flag = nw14_fin_white_offer_fired has_country_flag = nw14_cw_independence_disabled }
 								event_target:nw14_rus_royal = { exists = yes }
 							}
 							set_country_flag = nw14_fin_white_offer_fired
@@ -43,6 +116,99 @@ on_actions = {
 				# existing civil-war resolution below.
 				if = {
 					limit = {
+						has_country_flag = nw14_cw_eastern_uprising
+						OR = {
+							AND = { OR = { tag = TRK tag = UZB tag = TAJ tag = KYR } FROM = { tag = TMS } }
+							AND = { OR = { tag = YAK tag = BYA } FROM = { tag = RSB } }
+						}
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					FROM = { annex_country = { target = ROOT transfer_troops = no } }
+				}
+				else_if = {
+					limit = {
+						OR = { tag = DON tag = KAL tag = AKV tag = KUB }
+						SOV = { exists = yes has_country_flag = nw14_cw_don_kuban }
+						FROM = { nw14_cw_aligned_with_republic = yes }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					nw14_cw_settle_for_dnr = yes
+				}
+				else_if = {
+					limit = {
+						tag = FIN
+						SOV = { has_country_flag = nw14_cw_karelian_route }
+						FROM = { OR = { tag = SOV is_ally_with = SOV } }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					if = {
+						limit = { KAR = { exists = no } }
+						capital_scope = { transfer_state_to = KAR }
+						KAR = { set_cosmetic_tag = NW14_KARELO_FINNISH_REPUBLIC nw14_cw_join_new_republic = yes nw14_cw_make_republican_dominion = yes }
+					}
+					if = { limit = { FIN = { exists = yes } } KAR = { annex_country = { target = FIN transfer_troops = yes } } }
+					722 = { if = { limit = { is_owned_by = SOV } transfer_state_to = KAR } if = { limit = { is_owned_by = KAR } add_core_of = KAR } }
+				}
+				else_if = {
+					limit = {
+						OR = { tag = KAZ tag = TMS }
+						SOV = { has_country_flag = nw14_cw_unite_central }
+						KIR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+						FROM = { nw14_cw_aligned_with_republic = yes }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					KIR = { annex_country = { target = ROOT transfer_troops = yes } }
+				}
+				else_if = {
+					limit = {
+						tag = TMS
+						SOV = { has_country_flag = nw14_cw_partition_central }
+						FROM = { nw14_cw_aligned_with_republic = yes }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					nw14_cw_distribute_central_partition = yes
+					if = { limit = { TMS = { exists = yes } } SOV = { annex_country = { target = TMS transfer_troops = yes } } }
+				}
+				else_if = {
+					limit = {
+						tag = KAZ
+						KIR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+						FROM = { nw14_cw_aligned_with_republic = yes }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					log = "[NW14 CW] Alash-Orda capitulated; recipient=KIR"
+					KIR = { annex_country = { target = ROOT transfer_troops = yes } }
+				}
+				else_if = {
+					limit = {
+						tag = TMS
+						SOV = { has_completed_focus = NW14_SOV_turkestan_uprising }
+						FROM = { nw14_cw_aligned_with_republic = yes }
+						TRK = { OR = { exists = no NOT = { has_war_with = SOV } } }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					if = {
+						limit = { TRK = { exists = no } }
+						capital_scope = { transfer_state_to = TRK }
+						TRK = { nw14_cw_restore_turkestan_republic = yes }
+					}
+					if = {
+						limit = { TMS = { exists = yes } }
+						every_owned_state = { add_core_of = TRK }
+						TRK = { annex_country = { target = ROOT transfer_troops = yes } }
+					}
+					log = "[NW14 CW] Turkestan Khanate capitulated; recipient=TRK"
+				}
+				else_if = {
+					limit = {
+						tag = POL
+						event_target:nw14_cw_polish_union = { exists = yes has_capitulated = no NOT = { tag = POL } }
+						FROM = { OR = { nw14_cw_aligned_with_republic = yes has_country_flag = nw14_cw_peasant_union_actor } }
+					}
+					nw14_cw_finish_polish_rising = yes
+				}
+				else_if = {
+					limit = {
 						tag = POL
 						SOV = { exists = yes has_country_flag = nw_rus_war_started }
 						FROM = { OR = { tag = SOV is_in_faction_with = SOV } }
@@ -50,6 +216,8 @@ on_actions = {
 					set_country_flag = nw14_cw_capitulation_annexed
 					set_cosmetic_tag = NW_POLISH_PEOPLES_REPUBLIC
 					SOV = { puppet = ROOT }
+					recruit_character = nw_pol_provisional_committee
+					promote_character = nw_pol_provisional_committee
 					log = "[NW14 CW] capitulation puppet loser=POL overlord=SOV"
 				}
 				else_if = {
@@ -59,9 +227,22 @@ on_actions = {
 						FROM = { OR = { tag = SOV is_in_faction_with = SOV } }
 					}
 					set_country_flag = nw14_cw_capitulation_annexed
-					set_cosmetic_tag = NW_FINNISH_FEDERATION
-					SOV = { puppet = ROOT }
-					log = "[NW14 CW] capitulation puppet loser=FIN overlord=SOV"
+					every_owned_state = { set_state_flag = nw14_fin_settlement_state }
+					# Close the surrender wars before the engine opens a conference.
+					# Change sides only after the capitulation tick has finished.
+					FROM = { white_peace = FIN }
+					every_enemy_country = {
+						limit = {
+							has_country_flag = nw14_cw_participant
+							has_war_with = FIN
+						}
+						white_peace = FIN
+					}
+					log = "[NW14 CW] Finnish surrender wars closed"
+					SOV = {
+						set_country_flag = nw14_fin_settlement_pending
+						country_event = { id = nw14cw.6 hours = 1 }
+					}
 				}
 				else_if = {
 					limit = {
@@ -79,9 +260,26 @@ on_actions = {
 						}
 					}
 					set_country_flag = nw14_cw_capitulation_annexed
-					BLW = {
-						log = "[NW14 CW] claim loser=[ROOT.GetTag] winner=[FROM.GetTag] recipient=[THIS.GetTag]"
-						annex_country = { target = ROOT transfer_troops = yes }
+					if = {
+						limit = {
+							SOV = { has_country_flag = nw14_cw_baltic_partition_policy }
+							LIT = { NOT = { has_war_with = SOV } }
+						}
+						every_owned_state = {
+							limit = { is_core_of = LIT }
+							transfer_state_to = LIT
+						}
+					}
+					if = {
+						limit = { exists = yes }
+						BLW = {
+							log = "[NW14 CW] claim loser=[ROOT.GetTag] winner=[FROM.GetTag] recipient=[THIS.GetTag]"
+							annex_country = { target = ROOT transfer_troops = yes }
+						}
+					}
+					if = {
+						limit = { SOV = { OR = { has_country_flag = nw14_cw_baltic_partition_policy has_country_flag = nw14_cw_lithuanian_uprising } } }
+						SOV = { nw14_cw_lithuanian_settlement = yes }
 					}
 				}
 				else_if = {
@@ -132,17 +330,8 @@ on_actions = {
 				else_if = {
 					limit = {
 						tag = DON
-						DNR = {
-							exists = yes
-							NOT = { has_war_with = FROM }
-							OR = {
-								tag = FROM
-								is_in_faction_with = FROM
-								is_subject_of = FROM
-								FROM = { is_subject_of = DNR }
-								AND = { is_subject = yes OVERLORD = { is_in_faction_with = FROM } }
-							}
-						}
+						FROM = { nw14_cw_aligned_with_republic = yes }
+						DNR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
 					}
 					set_country_flag = nw14_cw_capitulation_annexed
 					DNR = {
@@ -155,38 +344,92 @@ on_actions = {
 				else_if = {
 					limit = {
 						tag = KUB
-						SOV = { exists = yes has_country_flag = nw_rus_war_started }
-						FROM = { OR = { tag = SOV is_in_faction_with = SOV } }
-						DNR = {
-							exists = yes
-							has_capitulated = no
-							NOT = { has_war_with = FROM }
-							OR = { tag = FROM is_in_faction_with = FROM is_subject_of = FROM FROM = { is_subject_of = DNR } AND = { is_subject = yes OVERLORD = { is_in_faction_with = FROM } } }
-						}
+						FROM = { nw14_cw_aligned_with_republic = yes }
+						DNR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
 					}
 					set_country_flag = nw14_cw_capitulation_annexed
 					DNR = {
 						log = "[NW14 CW] Kuban capitulated to New Russia; recipient=DNR"
 						annex_country = { target = ROOT transfer_troops = yes }
+						every_owned_state = { add_core_of = DNR }
+					}
+				}
+				else_if = {
+					limit = {
+						tag = RSB
+						FROM = { OR = { tag = YAK tag = BYA } }
+						FROM = { has_country_flag = nw14_cw_eastern_uprising is_in_faction_with = SOV }
+						SOV = { exists = yes has_capitulated = no }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					SOV = { annex_country = { target = ROOT transfer_troops = yes } }
+				}
+				else_if = {
+					limit = {
+						tag = AFS
+						SOV = { exists = yes has_country_flag = nw_rus_war_started has_capitulated = no }
+						FROM = { OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV } }
+					}
+					SOV = { nw14_cw_annex_afs_camp = yes }
+				}
+				else_if = {
+					limit = { tag = AFS }
+					FROM = {
+						if = {
+							limit = {
+								is_subject = yes
+								OVERLORD = { has_country_flag = nw14_cw_annex_victor has_war_with = ROOT }
+							}
+							OVERLORD = { nw14_cw_annex_afs_camp = yes }
+						}
+						else = { nw14_cw_annex_afs_camp = yes }
+					}
+				}
+				else_if = {
+					limit = {
+						tag = AKV
+						SOV = { exists = yes has_country_flag = nw_rus_war_started }
+						FROM = { OR = { tag = SOV tag = KAL is_in_faction_with = SOV is_subject_of = SOV } }
+					}
+					set_country_flag = nw14_cw_capitulation_annexed
+					if = {
+						limit = {
+							KAL = {
+								exists = yes
+								has_capitulated = no
+								NOT = { has_war_with = FROM }
+								OR = { tag = FROM is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+						KAL = {
+							log = "[NW14 CW] claim loser=AKV winner=[FROM.GetTag] recipient=KAL"
+							annex_country = { target = ROOT transfer_troops = yes }
+						}
+					}
+					else = {
+						SOV = {
+							log = "[NW14 CW] annex loser=AKV winner=[FROM.GetTag] recipient=SOV"
+							annex_country = { target = ROOT transfer_troops = yes }
+						}
 					}
 				}
 				else_if = {
 					limit = {
 						tag = KIR
-						ALA = {
+						KAZ = {
 							exists = yes
 							NOT = { has_war_with = FROM }
 							OR = {
 								tag = FROM
 								is_in_faction_with = FROM
 								is_subject_of = FROM
-								FROM = { is_subject_of = ALA }
+								FROM = { is_subject_of = KAZ }
 								AND = { is_subject = yes OVERLORD = { is_in_faction_with = FROM } }
 							}
 						}
 					}
 					set_country_flag = nw14_cw_capitulation_annexed
-					ALA = {
+					KAZ = {
 						log = "[NW14 CW] claim loser=[ROOT.GetTag] winner=[FROM.GetTag] recipient=[THIS.GetTag]"
 						annex_country = { target = ROOT transfer_troops = yes }
 					}
@@ -204,7 +447,7 @@ on_actions = {
 						OVERLORD = {
 							ROOT = { set_country_flag = nw14_cw_capitulation_annexed }
 							log = "[NW14 CW] annex loser=[ROOT.GetTag] recipient=[THIS.GetTag]"
-						annex_country = { target = ROOT transfer_troops = yes }
+							annex_country = { target = ROOT transfer_troops = yes }
 						}
 					}
 					# Only the known AKV -> DON -> AFS chain receives a second-level rule.
@@ -226,14 +469,52 @@ on_actions = {
 	# Permanent identity is retained; special handling ends after CW fronts close.
 	on_daily = {
 		effect = {
+			if = {
+				limit = {
+					has_global_flag = nw14_russian_cw_ended
+					has_country_flag = nw14_cw_participant
+					NOT = { has_global_flag = nw14_cw_tension_settled }
+				}
+				set_global_flag = nw14_cw_tension_settled
+				nw14_cw_reduce_world_tension = yes
+			}
+			if = {
+				limit = { tag = FIN has_country_flag = nw14_cw_finnish_temporary_alliance has_global_flag = nw14_russian_cw_ended }
+				clr_country_flag = nw14_cw_finnish_temporary_alliance
+				if = { limit = { is_in_faction_with = SOV } leave_faction = yes }
+			}
+			if = {
+				limit = {
+					has_active_mission = nw14_cw_hold_for_independence
+					NOT = { has_country_flag = nw14_cw_independence_year_timer }
+				}
+				set_country_flag = nw14_cw_independence_year_timer
+				add_days_mission_timeout = { mission = nw14_cw_hold_for_independence days = 275 }
+				if = { limit = { tag = TRP } remove_ideas = nw14_trp_defence_of_anatolia add_ideas = nw14_trp_defence_of_anatolia }
+			}
 			# Wait out the initializer's one-day front-opening retry.
 			if = {
 				limit = {
 					has_country_flag = { flag = nw14_cw_participant days > 1 }
 					NOT = { has_global_flag = nw14_russian_cw_ended }
+					OR = { NOT = { country_exists = SOV } SOV = { has_capitulated = yes } }
 					NOT = { nw14_russian_cw_has_open_front = yes }
 				}
 				set_global_flag = nw14_russian_cw_ended
+			}
+
+			if = {
+				limit = {
+					NOT = { has_country_flag = nw14_cw_independence_started }
+					nw14_cw_can_fight_for_independence = yes
+				}
+				activate_mission = nw14_cw_hold_for_independence
+				set_country_flag = nw14_cw_independence_started
+				set_country_flag = nw14_cw_independence_year_timer
+				if = {
+					limit = { tag = TRP }
+					add_ideas = nw14_trp_defence_of_anatolia
+				}
 			}
 
 			if = {
@@ -342,6 +623,113 @@ on_actions = {
 					NOT = { any_enemy_country = { has_country_flag = nw14_cw_participant } }
 				}
 				clr_country_flag = nw14_cw_active
+			}
+		}
+	}
+
+	on_daily_SOV = {
+		effect = {
+			nw14_cw_recover_central_settlements = yes
+			nw14_cw_update_caucasus_offers = yes
+			if = {
+				limit = { NOT = { has_completed_focus = NW_RP_eagle } }
+				nw14_cw_apply_liberated_borders = yes
+			}
+			if = {
+				limit = { has_global_flag = nw14_russian_cw_ended }
+				nw14_cw_dissolve_new_russia = yes
+			}
+			if = {
+				limit = { has_country_flag = nw14_cw_bialystok_belarus owns_state = 97 }
+				nw14_cw_apply_bialystok = yes
+			}
+			if = {
+				limit = {
+					owns_state = 137
+					OR = { has_country_flag = nw14_cw_crimea_ukrainian has_country_flag = nw14_cw_crimea_independent }
+				}
+				nw14_cw_apply_crimea = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = nw_rp_mandate_center
+					has_completed_focus = NW_RP_rdf
+					NOT = { has_country_flag = nw_rp_subject_policy_applied }
+				}
+				nw_rp_integrate_subjects = yes
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = nw_rp_radical_subject_break_applied }
+					OR = {
+						has_completed_focus = NW_RP_bolsheviks
+						has_completed_focus = NW_RP_anarchists
+						has_completed_focus = NW_RP_agrarians
+					}
+				}
+				nw_rp_release_radical_subjects = yes
+			}
+			if = {
+				limit = {
+					has_completed_focus = NW_RP_bolsheviks
+					NOT = { has_country_flag = nw_rp_trotsky_returned }
+					has_country_leader = { character = nw_rp_leon_trotsky ruling_only = yes }
+				}
+				set_country_flag = nw_rp_trotsky_returned
+			}
+			if = {
+				limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_completed_focus = NW_RP_eagle } }
+				nw14_cw_update_territorial_offers = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = nw_rus_war_started
+					NOT = { has_completed_focus = NW_RP_eagle has_country_flag = nw14_cw_territorial_routes_upgraded }
+				}
+				nw14_cw_reconcile_territorial_routes = yes
+			}
+			if = {
+				limit = { has_country_flag = nw14_cw_two_southern_peoples NOT = { has_global_flag = nw14_russian_cw_ended } }
+				nw14_cw_revive_southern_peoples = yes
+			}
+
+			if = {
+				limit = {
+					has_country_flag = nw_rus_war_started
+					NOT = { has_country_flag = nw14_cw_roles_initialized }
+				}
+				nw14_cw_mark_roles = yes
+				# The old build opened these fronts at the scenario start. Credit
+				# old campaigns that have already passed the full survival window.
+				if = {
+					limit = { NOT = { has_completed_focus = NW_RP_eagle } }
+					every_country = {
+						limit = {
+							has_country_flag = { flag = nw14_cw_participant days > 365 }
+							NOT = { has_country_flag = nw14_cw_independence_started }
+							nw14_cw_can_fight_for_independence = yes
+							has_war_with = SOV
+						}
+						activate_mission = nw14_cw_hold_for_independence
+						set_country_flag = nw14_cw_independence_started
+						set_country_flag = nw14_cw_independence_year_timer
+						add_days_mission_timeout = { mission = nw14_cw_hold_for_independence days = -364 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = nw14_russian_cw_ended has_global_flag = nw_republic_victory_announced }
+					nw14_cw_republic_can_conclude = yes
+				}
+				set_global_flag = nw14_russian_cw_ended
+				nw14_cw_dissolve_new_russia = yes
+				if = {
+					limit = { NOT = { has_global_flag = nw_republic_victory_announced } }
+					set_global_flag = nw_republic_victory_announced
+					log = "[NW14 CW] Republican victory registered"
+					country_event = { id = nw14cw.5 }
+				}
 			}
 		}
 	}

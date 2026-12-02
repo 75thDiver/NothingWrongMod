@@ -33,6 +33,7 @@ nw14_rus_civil_war_start = {
 	if = {
 		limit = { NOT = { has_country_flag = nw_rus_war_started } }
 		set_country_flag = nw_rus_war_started
+		nw_rp_roll_trotsky_return = yes
 		set_country_flag = nw_alexei_dead
 		clr_country_flag = nw_rus_war_pending
 
@@ -61,6 +62,8 @@ nw14_rus_civil_war_start = {
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 100 }
 			set_party_name = { ideology = democratic name = NW_POL_democratic_party long_name = NW_POL_democratic_party_long }
+			recruit_character = nw_pol_pilsudski
+			promote_character = nw_pol_pilsudski
 		}
 		DON = {
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = DON } }
@@ -246,23 +249,23 @@ nw14_rus_civil_war_start = {
 		if = { limit = { owns_state = 588 } KIR = { transfer_state = 588 } }
 		if = { limit = { owns_state = 590 } KIR = { transfer_state = 590 } }
 		if = { limit = { owns_state = 882 } KIR = { transfer_state = 882 } }
-		if = { limit = { owns_state = 402 } ALA = { transfer_state = 402 } }
-		if = { limit = { owns_state = 404 } ALA = { transfer_state = 404 } }
-		if = { limit = { owns_state = 406 } ALA = { transfer_state = 406 } }
-		if = { limit = { owns_state = 407 } ALA = { transfer_state = 407 } }
-		if = { limit = { owns_state = 586 } ALA = { transfer_state = 586 } }
-		if = { limit = { owns_state = 587 } ALA = { transfer_state = 587 } }
-		if = { limit = { owns_state = 589 } ALA = { transfer_state = 589 } }
-		if = { limit = { owns_state = 881 } ALA = { transfer_state = 881 } }
-		if = { limit = { owns_state = 405 } TRK = { transfer_state = 405 } }
-		if = { limit = { owns_state = 584 } TRK = { transfer_state = 584 } }
-		if = { limit = { owns_state = 585 } TRK = { transfer_state = 585 } }
-		if = { limit = { owns_state = 732 } TRK = { transfer_state = 732 } }
-		if = { limit = { owns_state = 742 } TRK = { transfer_state = 742 } }
-		if = { limit = { owns_state = 823 } TRK = { transfer_state = 823 } }
-		if = { limit = { owns_state = 830 } TRK = { transfer_state = 830 } }
-		if = { limit = { owns_state = 831 } TRK = { transfer_state = 831 } }
-		if = { limit = { owns_state = 832 } TRK = { transfer_state = 832 } }
+		if = { limit = { owns_state = 402 } KAZ = { transfer_state = 402 } }
+		if = { limit = { owns_state = 404 } KAZ = { transfer_state = 404 } }
+		if = { limit = { owns_state = 406 } KAZ = { transfer_state = 406 } }
+		if = { limit = { owns_state = 407 } KAZ = { transfer_state = 407 } }
+		if = { limit = { owns_state = 586 } KAZ = { transfer_state = 586 } }
+		if = { limit = { owns_state = 587 } KAZ = { transfer_state = 587 } }
+		if = { limit = { owns_state = 589 } KAZ = { transfer_state = 589 } }
+		if = { limit = { owns_state = 881 } KAZ = { transfer_state = 881 } }
+		if = { limit = { owns_state = 405 } TMS = { transfer_state = 405 } }
+		if = { limit = { owns_state = 584 } TMS = { transfer_state = 584 } }
+		if = { limit = { owns_state = 585 } TMS = { transfer_state = 585 } }
+		if = { limit = { owns_state = 732 } TMS = { transfer_state = 732 } }
+		if = { limit = { owns_state = 742 } TMS = { transfer_state = 742 } }
+		if = { limit = { owns_state = 823 } TMS = { transfer_state = 823 } }
+		if = { limit = { owns_state = 830 } TMS = { transfer_state = 830 } }
+		if = { limit = { owns_state = 831 } TMS = { transfer_state = 831 } }
+		if = { limit = { owns_state = 832 } TMS = { transfer_state = 832 } }
 
 		# Each of the four author-approved 50/50 state outcomes is rolled separately.
 		217 = {
@@ -613,7 +616,7 @@ nw14_rus_civil_war_start = {
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
-		ALA = {
+		KAZ = {
 			set_capital = { state = 881 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
@@ -626,7 +629,7 @@ nw14_rus_civil_war_start = {
 			set_rule = { can_join_factions = no can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
-		TRK = {
+		TMS = {
 			set_capital = { state = 405 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
@@ -666,9 +669,9 @@ nw14_rus_civil_war_start = {
 				limit = { OR = { is_core_of = KAZ is_core_of = KYR } }
 				add_core_of = KIR
 			}
-			every_owned_state = { add_core_of = ALA }
+			every_owned_state = { add_core_of = KAZ }
 		}
-		ALA = { every_owned_state = { add_core_of = KIR } }
+		KAZ = { every_owned_state = { add_core_of = KIR } }
 
 		# The Joint Administration claims both Astrakhan and Kalmykia (state IDs 236 and 237).
 		236 = { add_core_of = AKV }
@@ -687,6 +690,7 @@ nw14_rus_civil_war_start = {
 		SOV = {
 			set_rule = { can_create_factions = yes can_join_factions = yes }
 			create_faction = nw14_new_russia_faction
+			set_country_flag = nw14_cw_leads_new_russia
 			set_rule = { can_create_factions = no can_join_factions = yes }
 			UKR = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }
 			FER = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }
@@ -704,6 +708,7 @@ nw14_rus_civil_war_start = {
 			add_to_faction = BLW
 			add_to_faction = KIR
 			add_to_faction = BLR
+			nw_nr_appoint_command = yes
 			if = {
 				limit = { DNR = { exists = yes } }
 				DNR = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }
@@ -762,8 +767,8 @@ nw14_rus_civil_war_start = {
 		POL = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 120000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_POL_CW }
 		FIN = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 90000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6930 } load_oob = NW14_FIN_CW }
 		KIR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_KIR_CW }
-		ALA = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_ALA_CW }
-		TRK = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_TRK_CW }
+		KAZ = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_ALA_CW }
+		TMS = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_TRK_CW }
 		if = { limit = { DNR = { exists = yes } } DNR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 217 } load_oob = NW14_DNR_217 } else = { load_oob = NW14_DNR_265 } } }
 		if = { limit = { AKV = { exists = yes } } AKV = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW14_AKV_236 } else_if = { limit = { owns_state = 237 } load_oob = NW14_AKV_237 } else = { load_oob = NW14_AKV_217 } } }
 		if = { limit = { KAL = { exists = yes } } KAL = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW14_KAL_236 } else = { load_oob = NW14_KAL_237 } } }
@@ -776,10 +781,115 @@ nw14_rus_civil_war_start = {
 		}
 
 		# Open all intended fronts now, after ownership, factions and OOB are final.
+		nw14_cw_mark_roles = yes
 		nw14_rus_civil_war_declare_external_wars = yes
 		# Bounded retries only; countries must not wait a month to enter the war.
 		country_event = { id = nw14cw.2 hours = 1 }
 		country_event = { id = nw14cw.3 days = 1 }
+	}
+}
+
+# Snapshot an overlord and all descendants before changing any subject relations.
+nw14_cw_collect_subject_tree = {
+	clear_temp_array = nw14_subject_tree
+	add_to_temp_array = { array = nw14_subject_tree value = THIS }
+	set_temp_variable = { nw14_subject_cursor = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { nw14_subject_cursor < nw14_subject_tree^num } }
+		var:nw14_subject_tree^nw14_subject_cursor = {
+			every_subject_country = {
+				limit = { exists = yes is_subject_of = PREV }
+				add_to_temp_array = { array = nw14_subject_tree value = THIS }
+			}
+		}
+		add_to_temp_variable = { nw14_subject_cursor = 1 }
+	}
+}
+
+# Scope is the recipient. Annex descendants before their overlords can release them.
+nw14_cw_annex_afs_camp = {
+	AFS = { nw14_cw_collect_subject_tree = yes }
+	set_temp_variable = { nw14_subject_last = nw14_subject_tree^num }
+	subtract_from_temp_variable = { nw14_subject_last = 1 }
+	for_loop_effect = {
+		start = nw14_subject_last
+		end = 0
+		compare = greater_than_or_equals
+		add = -1
+		value = nw14_subject_index
+		if = {
+			limit = { var:nw14_subject_tree^nw14_subject_index = { exists = yes } }
+			var:nw14_subject_tree^nw14_subject_index = {
+				set_country_flag = nw14_cw_capitulation_annexed
+				save_event_target_as = nw14_cw_annex_subject
+			}
+			log = "[NW14 CW] White camp annexed loser=[event_target:nw14_cw_annex_subject.GetTag] recipient=[THIS.GetTag]"
+			if = {
+				limit = {
+					nw14_cw_aligned_with_republic = yes
+					event_target:nw14_cw_annex_subject = { OR = { tag = DON tag = KUB tag = AKV } }
+				}
+				if = {
+					limit = {
+						OR = {
+							SOV = { has_country_flag = nw14_cw_don_kuban }
+							AND = {
+								event_target:nw14_cw_annex_subject = { OR = { tag = DON tag = KUB } }
+								DNR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+							}
+						}
+					}
+					event_target:nw14_cw_annex_subject = { nw14_cw_settle_for_dnr = yes }
+				}
+				else_if = {
+					limit = {
+						event_target:nw14_cw_annex_subject = { tag = AKV }
+						KAL = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+					}
+					KAL = {
+						annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes }
+					}
+				}
+				else = { SOV = { annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes } } }
+			}
+			else = { annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes } }
+
+		}
+	}
+}
+
+# Used at scenario start and once after loading a save from before these flags existed.
+nw14_cw_mark_roles = {
+	set_country_flag = nw14_cw_roles_initialized
+	every_country = {
+		limit = {
+			has_country_flag = nw14_cw_participant
+			OR = { tag = FIN tag = POL tag = ARM tag = BLF tag = TRP tag = KAZ tag = TMS }
+		}
+		set_country_flag = nw14_cw_separatist
+	}
+	event_target:nw14_rus_royal = { set_country_flag = nw14_cw_white }
+	RSB = { set_country_flag = nw14_cw_white }
+	if = {
+		limit = { AFS = { exists = yes } }
+		AFS = { nw14_cw_collect_subject_tree = yes }
+		for_each_scope_loop = {
+			array = nw14_subject_tree
+			set_country_flag = nw14_cw_white
+		}
+	}
+	every_country = {
+		limit = {
+			has_country_flag = nw14_cw_participant
+			OR = { tag = AFS tag = DON tag = KUB tag = AKV }
+			NOT = { is_subject_of = SOV is_in_faction_with = SOV }
+		}
+		set_country_flag = nw14_cw_white
+	}
+	if = {
+		limit = { TRP = { exists = yes has_country_flag = nw14_cw_separatist } }
+		353 = { add_core_of = TRP }
+		354 = { add_core_of = TRP }
 	}
 }
 
@@ -790,8 +900,8 @@ nw14_rus_civil_war_declare_separatist_wars = {
 	if = { limit = { ARM = { exists = yes } NOT = { has_war_with = ARM } } declare_war_on = { target = ARM type = annex_everything } }
 	if = { limit = { BLF = { exists = yes } NOT = { has_war_with = BLF } } declare_war_on = { target = BLF type = annex_everything } }
 	if = { limit = { TRP = { exists = yes } NOT = { has_war_with = TRP } } declare_war_on = { target = TRP type = annex_everything } }
-	if = { limit = { ALA = { exists = yes } NOT = { has_war_with = ALA } } declare_war_on = { target = ALA type = annex_everything } }
-	if = { limit = { TRK = { exists = yes } NOT = { has_war_with = TRK } } declare_war_on = { target = TRK type = annex_everything } }
+	if = { limit = { KAZ = { exists = yes } NOT = { has_war_with = KAZ } } declare_war_on = { target = KAZ type = annex_everything } }
+	if = { limit = { TMS = { exists = yes } NOT = { has_war_with = TMS } } declare_war_on = { target = TMS type = annex_everything } }
 }
 
 nw14_rus_civil_war_declare_new_russia_wars = {

@@ -1,0 +1,43 @@
+on_actions = {
+ on_daily_SOV = {
+  effect = {
+   if = {
+    limit = { nw_sr_union_active = yes }
+    if = {
+     limit = { NOT = { has_country_flag = nw_sr_siberian_autonomy_internal } }
+     nw_sr_repartition_republics = yes
+     nw_sr_ensure_union = yes
+    }
+    if = {
+     limit = { NOT = { has_country_flag = nw_sr_army_revision_applied } }
+     set_country_flag = nw_sr_army_revision_applied
+     nw_sr_ensure_union = yes
+     if = { limit = { has_completed_focus = NW_RP_rad_agr_communications NOT = { has_country_flag = nw_sr_rail_programme_built } } nw_sr_revolutionary_railways = yes }
+    }
+    if = {
+     limit = { NOT = { has_country_flag = nw_sr_leader_upgrade_applied } }
+     set_country_flag = nw_sr_leader_upgrade_applied
+     CIN = { if = { limit = { nw_sr_union_member = yes } nw_sr_install_sheripov = yes } }
+     BYA = { if = { limit = { nw_sr_union_member = yes } nw_sr_install_rinchino = yes } }
+     KBK = { if = { limit = { nw_sr_union_member = yes } nw_sr_install_kalmykov = yes } }
+    }
+    nw_sr_daily_council = yes
+    nw_sr_daily_expansion = yes
+   }
+  }
+ }
+ # ROOT is the new controller; FROM.FROM is the state from the vanilla callback.
+ on_state_control_changed = {
+  effect = {
+   if = {
+    limit = { nw_sr_union_member = yes FROM.FROM = { nw_sr_enemy_state_for_republic = yes } }
+    FROM.FROM = { nw_sr_dispatch_regional_occupation = yes }
+   }
+  }
+ }
+ on_monthly_SOV = {
+  effect = {
+   if = { limit = { nw_sr_union_active = yes } nw_sr_monthly_council = yes }
+  }
+ }
+}

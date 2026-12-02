@@ -1,0 +1,510 @@
+# Scope is SOV. Snapshot descendants and integrate from the leaves up.
+nw_rp_integrate_subjects = {
+ set_country_flag = nw_rp_subject_policy_applied
+ nw14_cw_collect_subject_tree = yes
+ set_temp_variable = { nw_rp_subject_last = nw14_subject_tree^num }
+ subtract_from_temp_variable = { nw_rp_subject_last = 1 }
+ for_loop_effect = {
+  start = nw_rp_subject_last
+  end = 1
+  compare = greater_than_or_equals
+  add = -1
+  value = nw_rp_subject_index
+  if = {
+   limit = { var:nw14_subject_tree^nw_rp_subject_index = { exists = yes } }
+   var:nw14_subject_tree^nw_rp_subject_index = { save_event_target_as = nw_rp_annex_subject }
+   annex_country = { target = event_target:nw_rp_annex_subject transfer_troops = yes }
+  }
+ }
+}
+
+nw_rp_invite_former_republics = {
+ every_country = {
+  limit = {
+   OR = {
+    has_country_flag = nw14_cw_participant
+    has_country_flag = nw14_cw_independence_secured
+    tag = LIT tag = EST tag = LAT
+   }
+   is_subject = no
+   nw_rp_can_accept_federation = yes
+  }
+  set_country_flag = nw_rp_federation_invited
+  country_event = { id = nw_rp.10 days = 1 }
+ }
+}
+
+nw_rp_invite_europe = {
+ every_country = {
+  limit = {
+   nw_rp_can_accept_federation = yes
+   NOT = { has_country_flag = nw_rp_federation_invited }
+   has_government = democratic
+   communism > 0.20
+   capital_scope = { is_on_continent = europe }
+  }
+  set_country_flag = nw_rp_federation_invited
+  country_event = { id = nw_rp.10 days = 1 }
+ }
+}
+
+nw_rp_update_seats = {
+ set_variable = { nw_rp_seats_left_end = nw_rp_seats_1 }
+ set_variable = { nw_rp_seats_center_end = nw_rp_seats_1 }
+ add_to_variable = { nw_rp_seats_center_end = nw_rp_seats_2 }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 0 } } set_variable = { nw_rp_seat_0 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 0 } } set_variable = { nw_rp_seat_0 = 4 } }
+ else = { set_variable = { nw_rp_seat_0 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 1 } } set_variable = { nw_rp_seat_1 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 1 } } set_variable = { nw_rp_seat_1 = 4 } }
+ else = { set_variable = { nw_rp_seat_1 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 2 } } set_variable = { nw_rp_seat_2 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 2 } } set_variable = { nw_rp_seat_2 = 4 } }
+ else = { set_variable = { nw_rp_seat_2 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 3 } } set_variable = { nw_rp_seat_3 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 3 } } set_variable = { nw_rp_seat_3 = 4 } }
+ else = { set_variable = { nw_rp_seat_3 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 4 } } set_variable = { nw_rp_seat_4 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 4 } } set_variable = { nw_rp_seat_4 = 4 } }
+ else = { set_variable = { nw_rp_seat_4 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 5 } } set_variable = { nw_rp_seat_5 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 5 } } set_variable = { nw_rp_seat_5 = 4 } }
+ else = { set_variable = { nw_rp_seat_5 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 6 } } set_variable = { nw_rp_seat_6 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 6 } } set_variable = { nw_rp_seat_6 = 4 } }
+ else = { set_variable = { nw_rp_seat_6 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 7 } } set_variable = { nw_rp_seat_7 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 7 } } set_variable = { nw_rp_seat_7 = 4 } }
+ else = { set_variable = { nw_rp_seat_7 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 8 } } set_variable = { nw_rp_seat_8 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 8 } } set_variable = { nw_rp_seat_8 = 4 } }
+ else = { set_variable = { nw_rp_seat_8 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 9 } } set_variable = { nw_rp_seat_9 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 9 } } set_variable = { nw_rp_seat_9 = 4 } }
+ else = { set_variable = { nw_rp_seat_9 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 10 } } set_variable = { nw_rp_seat_10 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 10 } } set_variable = { nw_rp_seat_10 = 4 } }
+ else = { set_variable = { nw_rp_seat_10 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 11 } } set_variable = { nw_rp_seat_11 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 11 } } set_variable = { nw_rp_seat_11 = 4 } }
+ else = { set_variable = { nw_rp_seat_11 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 12 } } set_variable = { nw_rp_seat_12 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 12 } } set_variable = { nw_rp_seat_12 = 4 } }
+ else = { set_variable = { nw_rp_seat_12 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 13 } } set_variable = { nw_rp_seat_13 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 13 } } set_variable = { nw_rp_seat_13 = 4 } }
+ else = { set_variable = { nw_rp_seat_13 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 14 } } set_variable = { nw_rp_seat_14 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 14 } } set_variable = { nw_rp_seat_14 = 4 } }
+ else = { set_variable = { nw_rp_seat_14 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 15 } } set_variable = { nw_rp_seat_15 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 15 } } set_variable = { nw_rp_seat_15 = 4 } }
+ else = { set_variable = { nw_rp_seat_15 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 16 } } set_variable = { nw_rp_seat_16 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 16 } } set_variable = { nw_rp_seat_16 = 4 } }
+ else = { set_variable = { nw_rp_seat_16 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 17 } } set_variable = { nw_rp_seat_17 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 17 } } set_variable = { nw_rp_seat_17 = 4 } }
+ else = { set_variable = { nw_rp_seat_17 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 18 } } set_variable = { nw_rp_seat_18 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 18 } } set_variable = { nw_rp_seat_18 = 4 } }
+ else = { set_variable = { nw_rp_seat_18 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 19 } } set_variable = { nw_rp_seat_19 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 19 } } set_variable = { nw_rp_seat_19 = 4 } }
+ else = { set_variable = { nw_rp_seat_19 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 20 } } set_variable = { nw_rp_seat_20 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 20 } } set_variable = { nw_rp_seat_20 = 4 } }
+ else = { set_variable = { nw_rp_seat_20 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 21 } } set_variable = { nw_rp_seat_21 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 21 } } set_variable = { nw_rp_seat_21 = 4 } }
+ else = { set_variable = { nw_rp_seat_21 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 22 } } set_variable = { nw_rp_seat_22 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 22 } } set_variable = { nw_rp_seat_22 = 4 } }
+ else = { set_variable = { nw_rp_seat_22 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 23 } } set_variable = { nw_rp_seat_23 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 23 } } set_variable = { nw_rp_seat_23 = 4 } }
+ else = { set_variable = { nw_rp_seat_23 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 24 } } set_variable = { nw_rp_seat_24 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 24 } } set_variable = { nw_rp_seat_24 = 4 } }
+ else = { set_variable = { nw_rp_seat_24 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 25 } } set_variable = { nw_rp_seat_25 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 25 } } set_variable = { nw_rp_seat_25 = 4 } }
+ else = { set_variable = { nw_rp_seat_25 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 26 } } set_variable = { nw_rp_seat_26 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 26 } } set_variable = { nw_rp_seat_26 = 4 } }
+ else = { set_variable = { nw_rp_seat_26 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 27 } } set_variable = { nw_rp_seat_27 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 27 } } set_variable = { nw_rp_seat_27 = 4 } }
+ else = { set_variable = { nw_rp_seat_27 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 28 } } set_variable = { nw_rp_seat_28 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 28 } } set_variable = { nw_rp_seat_28 = 4 } }
+ else = { set_variable = { nw_rp_seat_28 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 29 } } set_variable = { nw_rp_seat_29 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 29 } } set_variable = { nw_rp_seat_29 = 4 } }
+ else = { set_variable = { nw_rp_seat_29 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 30 } } set_variable = { nw_rp_seat_30 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 30 } } set_variable = { nw_rp_seat_30 = 4 } }
+ else = { set_variable = { nw_rp_seat_30 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 31 } } set_variable = { nw_rp_seat_31 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 31 } } set_variable = { nw_rp_seat_31 = 4 } }
+ else = { set_variable = { nw_rp_seat_31 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 32 } } set_variable = { nw_rp_seat_32 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 32 } } set_variable = { nw_rp_seat_32 = 4 } }
+ else = { set_variable = { nw_rp_seat_32 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 33 } } set_variable = { nw_rp_seat_33 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 33 } } set_variable = { nw_rp_seat_33 = 4 } }
+ else = { set_variable = { nw_rp_seat_33 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 34 } } set_variable = { nw_rp_seat_34 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 34 } } set_variable = { nw_rp_seat_34 = 4 } }
+ else = { set_variable = { nw_rp_seat_34 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 35 } } set_variable = { nw_rp_seat_35 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 35 } } set_variable = { nw_rp_seat_35 = 4 } }
+ else = { set_variable = { nw_rp_seat_35 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 36 } } set_variable = { nw_rp_seat_36 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 36 } } set_variable = { nw_rp_seat_36 = 4 } }
+ else = { set_variable = { nw_rp_seat_36 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 37 } } set_variable = { nw_rp_seat_37 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 37 } } set_variable = { nw_rp_seat_37 = 4 } }
+ else = { set_variable = { nw_rp_seat_37 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 38 } } set_variable = { nw_rp_seat_38 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 38 } } set_variable = { nw_rp_seat_38 = 4 } }
+ else = { set_variable = { nw_rp_seat_38 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 39 } } set_variable = { nw_rp_seat_39 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 39 } } set_variable = { nw_rp_seat_39 = 4 } }
+ else = { set_variable = { nw_rp_seat_39 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 40 } } set_variable = { nw_rp_seat_40 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 40 } } set_variable = { nw_rp_seat_40 = 4 } }
+ else = { set_variable = { nw_rp_seat_40 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 41 } } set_variable = { nw_rp_seat_41 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 41 } } set_variable = { nw_rp_seat_41 = 4 } }
+ else = { set_variable = { nw_rp_seat_41 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 42 } } set_variable = { nw_rp_seat_42 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 42 } } set_variable = { nw_rp_seat_42 = 4 } }
+ else = { set_variable = { nw_rp_seat_42 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 43 } } set_variable = { nw_rp_seat_43 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 43 } } set_variable = { nw_rp_seat_43 = 4 } }
+ else = { set_variable = { nw_rp_seat_43 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 44 } } set_variable = { nw_rp_seat_44 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 44 } } set_variable = { nw_rp_seat_44 = 4 } }
+ else = { set_variable = { nw_rp_seat_44 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 45 } } set_variable = { nw_rp_seat_45 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 45 } } set_variable = { nw_rp_seat_45 = 4 } }
+ else = { set_variable = { nw_rp_seat_45 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 46 } } set_variable = { nw_rp_seat_46 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 46 } } set_variable = { nw_rp_seat_46 = 4 } }
+ else = { set_variable = { nw_rp_seat_46 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 47 } } set_variable = { nw_rp_seat_47 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 47 } } set_variable = { nw_rp_seat_47 = 4 } }
+ else = { set_variable = { nw_rp_seat_47 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 48 } } set_variable = { nw_rp_seat_48 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 48 } } set_variable = { nw_rp_seat_48 = 4 } }
+ else = { set_variable = { nw_rp_seat_48 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 49 } } set_variable = { nw_rp_seat_49 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 49 } } set_variable = { nw_rp_seat_49 = 4 } }
+ else = { set_variable = { nw_rp_seat_49 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 50 } } set_variable = { nw_rp_seat_50 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 50 } } set_variable = { nw_rp_seat_50 = 4 } }
+ else = { set_variable = { nw_rp_seat_50 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 51 } } set_variable = { nw_rp_seat_51 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 51 } } set_variable = { nw_rp_seat_51 = 4 } }
+ else = { set_variable = { nw_rp_seat_51 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 52 } } set_variable = { nw_rp_seat_52 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 52 } } set_variable = { nw_rp_seat_52 = 4 } }
+ else = { set_variable = { nw_rp_seat_52 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 53 } } set_variable = { nw_rp_seat_53 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 53 } } set_variable = { nw_rp_seat_53 = 4 } }
+ else = { set_variable = { nw_rp_seat_53 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 54 } } set_variable = { nw_rp_seat_54 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 54 } } set_variable = { nw_rp_seat_54 = 4 } }
+ else = { set_variable = { nw_rp_seat_54 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 55 } } set_variable = { nw_rp_seat_55 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 55 } } set_variable = { nw_rp_seat_55 = 4 } }
+ else = { set_variable = { nw_rp_seat_55 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 56 } } set_variable = { nw_rp_seat_56 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 56 } } set_variable = { nw_rp_seat_56 = 4 } }
+ else = { set_variable = { nw_rp_seat_56 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 57 } } set_variable = { nw_rp_seat_57 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 57 } } set_variable = { nw_rp_seat_57 = 4 } }
+ else = { set_variable = { nw_rp_seat_57 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 58 } } set_variable = { nw_rp_seat_58 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 58 } } set_variable = { nw_rp_seat_58 = 4 } }
+ else = { set_variable = { nw_rp_seat_58 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 59 } } set_variable = { nw_rp_seat_59 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 59 } } set_variable = { nw_rp_seat_59 = 4 } }
+ else = { set_variable = { nw_rp_seat_59 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 60 } } set_variable = { nw_rp_seat_60 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 60 } } set_variable = { nw_rp_seat_60 = 4 } }
+ else = { set_variable = { nw_rp_seat_60 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 61 } } set_variable = { nw_rp_seat_61 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 61 } } set_variable = { nw_rp_seat_61 = 4 } }
+ else = { set_variable = { nw_rp_seat_61 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 62 } } set_variable = { nw_rp_seat_62 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 62 } } set_variable = { nw_rp_seat_62 = 4 } }
+ else = { set_variable = { nw_rp_seat_62 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 63 } } set_variable = { nw_rp_seat_63 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 63 } } set_variable = { nw_rp_seat_63 = 4 } }
+ else = { set_variable = { nw_rp_seat_63 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 64 } } set_variable = { nw_rp_seat_64 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 64 } } set_variable = { nw_rp_seat_64 = 4 } }
+ else = { set_variable = { nw_rp_seat_64 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 65 } } set_variable = { nw_rp_seat_65 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 65 } } set_variable = { nw_rp_seat_65 = 4 } }
+ else = { set_variable = { nw_rp_seat_65 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 66 } } set_variable = { nw_rp_seat_66 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 66 } } set_variable = { nw_rp_seat_66 = 4 } }
+ else = { set_variable = { nw_rp_seat_66 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 67 } } set_variable = { nw_rp_seat_67 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 67 } } set_variable = { nw_rp_seat_67 = 4 } }
+ else = { set_variable = { nw_rp_seat_67 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 68 } } set_variable = { nw_rp_seat_68 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 68 } } set_variable = { nw_rp_seat_68 = 4 } }
+ else = { set_variable = { nw_rp_seat_68 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 69 } } set_variable = { nw_rp_seat_69 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 69 } } set_variable = { nw_rp_seat_69 = 4 } }
+ else = { set_variable = { nw_rp_seat_69 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 70 } } set_variable = { nw_rp_seat_70 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 70 } } set_variable = { nw_rp_seat_70 = 4 } }
+ else = { set_variable = { nw_rp_seat_70 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 71 } } set_variable = { nw_rp_seat_71 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 71 } } set_variable = { nw_rp_seat_71 = 4 } }
+ else = { set_variable = { nw_rp_seat_71 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 72 } } set_variable = { nw_rp_seat_72 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 72 } } set_variable = { nw_rp_seat_72 = 4 } }
+ else = { set_variable = { nw_rp_seat_72 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 73 } } set_variable = { nw_rp_seat_73 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 73 } } set_variable = { nw_rp_seat_73 = 4 } }
+ else = { set_variable = { nw_rp_seat_73 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 74 } } set_variable = { nw_rp_seat_74 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 74 } } set_variable = { nw_rp_seat_74 = 4 } }
+ else = { set_variable = { nw_rp_seat_74 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 75 } } set_variable = { nw_rp_seat_75 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 75 } } set_variable = { nw_rp_seat_75 = 4 } }
+ else = { set_variable = { nw_rp_seat_75 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 76 } } set_variable = { nw_rp_seat_76 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 76 } } set_variable = { nw_rp_seat_76 = 4 } }
+ else = { set_variable = { nw_rp_seat_76 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 77 } } set_variable = { nw_rp_seat_77 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 77 } } set_variable = { nw_rp_seat_77 = 4 } }
+ else = { set_variable = { nw_rp_seat_77 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 78 } } set_variable = { nw_rp_seat_78 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 78 } } set_variable = { nw_rp_seat_78 = 4 } }
+ else = { set_variable = { nw_rp_seat_78 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 79 } } set_variable = { nw_rp_seat_79 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 79 } } set_variable = { nw_rp_seat_79 = 4 } }
+ else = { set_variable = { nw_rp_seat_79 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 80 } } set_variable = { nw_rp_seat_80 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 80 } } set_variable = { nw_rp_seat_80 = 4 } }
+ else = { set_variable = { nw_rp_seat_80 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 81 } } set_variable = { nw_rp_seat_81 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 81 } } set_variable = { nw_rp_seat_81 = 4 } }
+ else = { set_variable = { nw_rp_seat_81 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 82 } } set_variable = { nw_rp_seat_82 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 82 } } set_variable = { nw_rp_seat_82 = 4 } }
+ else = { set_variable = { nw_rp_seat_82 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 83 } } set_variable = { nw_rp_seat_83 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 83 } } set_variable = { nw_rp_seat_83 = 4 } }
+ else = { set_variable = { nw_rp_seat_83 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 84 } } set_variable = { nw_rp_seat_84 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 84 } } set_variable = { nw_rp_seat_84 = 4 } }
+ else = { set_variable = { nw_rp_seat_84 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 85 } } set_variable = { nw_rp_seat_85 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 85 } } set_variable = { nw_rp_seat_85 = 4 } }
+ else = { set_variable = { nw_rp_seat_85 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 86 } } set_variable = { nw_rp_seat_86 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 86 } } set_variable = { nw_rp_seat_86 = 4 } }
+ else = { set_variable = { nw_rp_seat_86 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 87 } } set_variable = { nw_rp_seat_87 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 87 } } set_variable = { nw_rp_seat_87 = 4 } }
+ else = { set_variable = { nw_rp_seat_87 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 88 } } set_variable = { nw_rp_seat_88 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 88 } } set_variable = { nw_rp_seat_88 = 4 } }
+ else = { set_variable = { nw_rp_seat_88 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 89 } } set_variable = { nw_rp_seat_89 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 89 } } set_variable = { nw_rp_seat_89 = 4 } }
+ else = { set_variable = { nw_rp_seat_89 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 90 } } set_variable = { nw_rp_seat_90 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 90 } } set_variable = { nw_rp_seat_90 = 4 } }
+ else = { set_variable = { nw_rp_seat_90 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 91 } } set_variable = { nw_rp_seat_91 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 91 } } set_variable = { nw_rp_seat_91 = 4 } }
+ else = { set_variable = { nw_rp_seat_91 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 92 } } set_variable = { nw_rp_seat_92 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 92 } } set_variable = { nw_rp_seat_92 = 4 } }
+ else = { set_variable = { nw_rp_seat_92 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 93 } } set_variable = { nw_rp_seat_93 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 93 } } set_variable = { nw_rp_seat_93 = 4 } }
+ else = { set_variable = { nw_rp_seat_93 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 94 } } set_variable = { nw_rp_seat_94 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 94 } } set_variable = { nw_rp_seat_94 = 4 } }
+ else = { set_variable = { nw_rp_seat_94 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 95 } } set_variable = { nw_rp_seat_95 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 95 } } set_variable = { nw_rp_seat_95 = 4 } }
+ else = { set_variable = { nw_rp_seat_95 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 96 } } set_variable = { nw_rp_seat_96 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 96 } } set_variable = { nw_rp_seat_96 = 4 } }
+ else = { set_variable = { nw_rp_seat_96 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 97 } } set_variable = { nw_rp_seat_97 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 97 } } set_variable = { nw_rp_seat_97 = 4 } }
+ else = { set_variable = { nw_rp_seat_97 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 98 } } set_variable = { nw_rp_seat_98 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 98 } } set_variable = { nw_rp_seat_98 = 4 } }
+ else = { set_variable = { nw_rp_seat_98 = 5 } }
+ if = { limit = { check_variable = { nw_rp_seats_left_end > 99 } } set_variable = { nw_rp_seat_99 = 2 } }
+ else_if = { limit = { check_variable = { nw_rp_seats_center_end > 99 } } set_variable = { nw_rp_seat_99 = 4 } }
+ else = { set_variable = { nw_rp_seat_99 = 5 } }
+}
+
+# Initialize the shared reform spirit when the first permanent reform takes effect.
+nw_rp_ensure_postwar_program = {
+ if = {
+  limit = { NOT = { has_dynamic_modifier = { modifier = nw_rp_postwar_program } } }
+  set_variable = { nw_rp_program_eff = 0 }
+  set_variable = { nw_rp_program_out = 0 }
+  set_variable = { nw_rp_program_supply = 0 }
+  set_variable = { nw_rp_program_rail = 0 }
+  set_variable = { nw_rp_program_infra = 0 }
+  set_variable = { nw_rp_program_civ = 0 }
+  set_variable = { nw_rp_program_org = 0 }
+  set_variable = { nw_rp_program_mobil = 0 }
+  add_dynamic_modifier = { modifier = nw_rp_postwar_program }
+ }
+}
+
+# Put real projects in eligible national states. If construction is impossible,
+# the focus still applies its other rewards.
+nw_rp_build_program_arms_factory = {
+ random_owned_controlled_state = {
+  limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = no } }
+  add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+ }
+}
+
+nw_rp_build_program_civilian_factory = {
+ random_owned_controlled_state = {
+  limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+ }
+}
+
+nw_rp_build_program_infrastructure = {
+ random_owned_controlled_state = {
+  limit = { is_core_of = ROOT infrastructure < 5 }
+  add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+ }
+}
+
+nw_rp_build_program_railway = {
+ capital_scope = {
+  if = {
+   limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+   random_neighbor_state = {
+    limit = {
+     is_owned_by = ROOT
+     is_controlled_by = ROOT
+     is_core_of = ROOT
+     can_build_railway = { start_state = THIS target_state = ROOT.capital build_only_on_allied = yes }
+    }
+    build_railway = { level = 2 start_state = THIS target_state = ROOT.capital build_only_on_allied = yes }
+   }
+  }
+ }
+}
+
+# Scope: the partner accepting Russia's offer.
+nw_rp_ratify_alliance = {
+ if = {
+  limit = { nw_rp_can_negotiate_alliance = yes }
+  if = {
+   limit = { is_faction_leader = yes }
+   SOV = { set_rule = { can_join_factions = yes } }
+   add_to_faction = SOV
+  }
+  else = {
+   SOV = {
+    if = {
+     limit = { is_in_faction = no }
+     set_rule = { can_create_factions = yes }
+     create_faction = nw_rp_defence_faction
+    }
+    add_to_faction = PREV
+   }
+  }
+ }
+}
+
+# Scope: foreign partner. The existing event decides membership by consent.
+nw_rp_offer_military_alliance = {
+ if = {
+  limit = {
+   nw_rp_can_negotiate_alliance = yes
+   NOT = { has_country_flag = nw_rp_military_alliance_offered }
+  }
+  set_country_flag = nw_rp_military_alliance_offered
+  country_event = { id = nw_rp.40 }
+ }
+}
+
+# Scope: the addressee. Call after checking that these terms can be offered.
+nw_rp_send_kwantung_note = {
+ clr_country_flag = nw_rp_foreign_note_accepted
+ clr_country_flag = nw_rp_foreign_note_refused
+ clr_country_flag = nw_rp_foreign_note_victory
+ set_country_flag = nw_rp_foreign_note_pending
+ set_country_flag = nw_rp_foreign_note_kwantung
+ country_event = { id = nw_rp.50 }
+}
+
+# Scope: the government accepting the Russian terms.
+nw_rp_apply_campaign_terms = {
+ if = {
+  limit = { has_country_flag = nw_rp_foreign_note_korea }
+  if = { limit = { NOT = { KOR = { exists = yes } } } release = KOR }
+  if = { limit = { KOR = { is_subject_of = JAP } } end_puppet = KOR }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_liberation }
+  every_subject_country = {
+   limit = { is_subject_of = ROOT has_war = no has_capitulated = no }
+   overlord = { end_puppet = PREV }
+  }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_protectorate }
+  SOV = { puppet = PREV }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_kwantung }
+  745 = { transfer_state_to = MAN }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_mosul }
+  give_resource_rights = { receiver = SOV state = 676 resources = { oil } }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_market }
+  give_military_access = SOV
+  give_market_access = SOV
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_councils }
+  add_popularity = { ideology = communism popularity = 0.12 }
+  give_military_access = SOV
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_land }
+  add_popularity = { ideology = communism popularity = 0.08 }
+  give_military_access = SOV
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_autonomy }
+  every_subject_country = {
+   limit = { has_capitulated = no }
+   add_autonomy_score = { value = 200 localization = nw_rp_autonomy }
+  }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_nonaggression }
+  diplomatic_relation = { country = SOV relation = non_aggression_pact active = yes }
+ }
+ else = { give_military_access = SOV }
+}

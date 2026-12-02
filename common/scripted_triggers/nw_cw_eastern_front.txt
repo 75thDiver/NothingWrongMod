@@ -1,0 +1,91 @@
+nw14_cw_eastern_program_active = {
+ tag = SOV
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_started has_country_flag = nw_rus_war_started }
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_ended_not NOT = { has_global_flag = nw14_russian_cw_ended } }
+ has_capitulated = no
+ has_war = yes
+}
+
+nw14_cw_can_raise_turkestan = {
+ nw14_cw_eastern_program_active = yes
+ is_faction_leader = yes
+ TRK = { exists = no }
+ TMS = { exists = yes has_capitulated = no has_war_with = SOV }
+ 584 = { is_owned_by = TMS is_fully_controlled_by = TMS is_capital = no }
+}
+
+nw14_cw_can_raise_sakha = {
+ nw14_cw_eastern_program_active = yes
+ is_faction_leader = yes
+ YAK = { exists = no }
+ RSB = { exists = yes has_capitulated = no has_war_with = SOV }
+ 574 = { is_owned_by = RSB is_fully_controlled_by = RSB is_capital = no }
+}
+
+nw14_cw_can_raise_baikal = {
+ nw14_cw_eastern_program_active = yes
+ is_faction_leader = yes
+ BYA = { exists = no }
+ RSB = { exists = yes has_capitulated = no has_war_with = SOV }
+ 564 = { is_owned_by = RSB is_fully_controlled_by = RSB is_capital = no }
+}
+
+nw14_cw_aligned_with_republic = {
+ OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+}
+
+nw14_cw_is_russian_dominion = {
+ is_subject_of = SOV
+ OR = {
+  has_autonomy_state = autonomy_dominion
+  has_autonomy_state = autonomy_formal_dominion
+  has_autonomy_state = autonomy_nw_republican_dominion
+ }
+}
+
+nw14_cw_can_attend_russian_congress = {
+ exists = yes
+ has_capitulated = no
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_participant has_country_flag = nw14_cw_participant }
+ OR = { is_in_faction_with = SOV custom_trigger_tooltip = { tooltip = nw_tt_former_new_russia_member has_country_flag = nw14_cw_former_new_russia_member } }
+ is_subject = no
+ NOT = {
+  tag = SOV
+  custom_trigger_tooltip = { tooltip = nw_tt_finnish_temporary_alliance has_country_flag = nw14_cw_finnish_temporary_alliance }
+  custom_trigger_tooltip = { tooltip = nw_tt_russian_dominion_offer_refused has_country_flag = nw14_cw_dominion_offer_refused }
+  custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_independence_secured has_country_flag = nw14_cw_independence_secured }
+ }
+}
+
+nw14_cw_can_raise_steppe = {
+ OR = { nw14_cw_eastern_program_active = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_ended has_global_flag = nw14_russian_cw_ended } }
+ OR = {
+  AND = {
+   DNR = { exists = no }
+   218 = { OR = { is_owned_by = SOV OWNER = { custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_participant has_country_flag = nw14_cw_participant } has_war_with = SOV } } }
+  }
+  AND = {
+   KAL = { exists = no }
+   237 = { OR = { is_owned_by = SOV OWNER = { custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_participant has_country_flag = nw14_cw_participant } has_war_with = SOV } } }
+  }
+ }
+}
+
+# Scope is the Russian Republic.
+nw14_cw_can_make_ataturk_treaty = {
+ is_faction_leader = yes
+ TRP = { exists = yes has_capitulated = no is_subject = no is_in_faction = no }
+ ARM = { exists = yes owns_state = 230 }
+ TCF = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+}
+
+# Settlements may finish after the wartime faction is dissolved.
+nw14_cw_border_partner = {
+ exists = yes
+ has_capitulated = no
+ NOT = { has_war_with = SOV }
+ OR = {
+  nw14_cw_aligned_with_republic = yes
+  AND = { custom_trigger_tooltip = { tooltip = nw_tt_former_new_russia_member has_country_flag = nw14_cw_former_new_russia_member } is_subject = no is_in_faction = no }
+ }
+}

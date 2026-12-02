@@ -1,16 +1,79 @@
 nw14_new_russia_joint_member = {
- SOV = { exists = yes has_country_flag = nw_rus_war_started is_in_faction = yes }
- NOT = { has_global_flag = nw14_russian_cw_ended }
- exists = yes
- has_capitulated = no
- OR = { tag = SOV is_in_faction_with = SOV }
+ custom_trigger_tooltip = {
+  tooltip = nw_tt_new_russia_joint_member
+  SOV = { exists = yes has_country_flag = nw_rus_war_started is_in_faction = yes }
+  NOT = { has_global_flag = nw14_russian_cw_ended }
+  exists = yes
+  has_capitulated = no
+  OR = { tag = SOV is_in_faction_with = SOV }
+ }
 }
 
-# Country-scoped caller is irrelevant: consider every surviving scenario front.
+# A capitulated country can remain in a war after its front has collapsed.
 nw14_russian_cw_has_open_front = {
  any_country = {
+  exists = yes
+  has_capitulated = no
   has_country_flag = nw14_cw_participant
-  any_enemy_country = { has_country_flag = nw14_cw_participant }
+  any_enemy_country = {
+   exists = yes
+   has_capitulated = no
+   has_country_flag = nw14_cw_participant
+   has_war_with = PREV
+  }
+ }
+}
+
+# The separatist is PREV inside the enemy-country iterators.
+nw14_cw_independence_opponent = {
+ exists = yes
+ has_war_with = PREV
+ has_country_flag = nw14_cw_participant
+ NOT = { tag = TUR }
+ # An Anatolian armistice recognizes independence only on the Russian front.
+ if = {
+  limit = { PREV = { OR = { tag = ARM tag = TRP } } }
+  NOT = { tag = ARM tag = TRP }
+  OR = { tag = SOV has_country_flag = nw14_cw_white is_ally_with = SOV }
+ }
+}
+
+nw14_cw_can_fight_for_independence = {
+ custom_trigger_tooltip = {
+  tooltip = nw_tt_russian_cw_independence_conditions
+  has_country_flag = nw14_cw_separatist
+  NOT = { has_country_flag = nw_nr_rebel_against_centralization has_country_flag = nw14_cw_independence_disabled }
+  exists = yes
+  has_capitulated = no
+  is_subject = no
+  has_war = yes
+  SOV = { has_country_flag = nw_rus_war_started }
+  any_enemy_country = { nw14_cw_independence_opponent = yes }
+ }
+}
+
+nw14_cw_republic_can_conclude = {
+ tag = SOV
+ exists = yes
+ custom_trigger_tooltip = {
+  tooltip = nw_tt_russian_cw_result_ready
+  has_country_flag = { flag = nw_rus_war_started days > 1 }
+  has_country_flag = nw14_cw_roles_initialized
+ }
+ has_capitulated = no
+ custom_trigger_tooltip = {
+  tooltip = nw14_cw_republic_at_peace_tt
+  has_war = no
+ }
+ custom_trigger_tooltip = {
+  tooltip = nw14_cw_white_defeated_tt
+  NOT = {
+   any_country = {
+    exists = yes
+    has_country_flag = nw14_cw_white
+    NOT = { is_subject_of = SOV }
+   }
+  }
  }
 }
 
@@ -18,7 +81,7 @@ nw_nr_can_receive_sov_militia = {
  NOT = { tag = SOV }
  exists = yes
  has_capitulated = no
- has_country_flag = nw14_cw_participant
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_participant has_country_flag = nw14_cw_participant }
  is_in_faction_with = SOV
  capital_scope = { is_controlled_by = PREV }
 }

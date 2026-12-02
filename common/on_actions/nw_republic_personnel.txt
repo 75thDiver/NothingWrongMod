@@ -1,0 +1,43 @@
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					OR = { has_country_flag = nw_rus_war_started has_completed_focus = NW_RP_eagle }
+					NOT = { has_country_flag = nw_nr_officers_registered }
+				}
+				nw_nr_appoint_command = yes
+			}
+			if = {
+				limit = { has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nw_rp_leaders_upgraded } }
+				nw_rp_upgrade_legacy_leader = yes
+				set_country_flag = nw_rp_leaders_upgraded
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = nw_nr_officers_registered }
+					OR = {
+						tag = UKR tag = FER tag = ABK tag = NCR tag = TCF
+						tag = BLW tag = BLR tag = KIR tag = DNR tag = KAL
+						original_tag = POL tag = FIN tag = LIT tag = ARM tag = TRK
+						tag = KAR tag = BYA tag = YAK tag = UZB tag = KYR tag = TAJ
+					}
+					OR = {
+						nw14_new_russia_joint_member = yes
+						AND = {
+							exists = yes
+							has_global_flag = nw14_russian_cw_ended
+							has_country_flag = nw14_cw_former_new_russia_member
+						}
+					}
+				}
+				nw_nr_appoint_command = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+nw14_cw_independence_category = {
+ nw14_cw_hold_for_independence = {
+  icon = generic_civil_war
+  activation = { always = no }
+  available = { always = no }
+  selectable_mission = no
+  fire_only_once = yes
+  is_good = yes
+  days_mission_timeout = 365
+
+  cancel_trigger = { NOT = { nw14_cw_can_fight_for_independence = yes } }
+  cancel_effect = {
+   if = { limit = { tag = TRP } remove_ideas = nw14_trp_defence_of_anatolia }
+  }
+  timeout_effect = {
+   if = { limit = { tag = TRP } remove_ideas = nw14_trp_defence_of_anatolia }
+   if = {
+    limit = { nw14_cw_can_fight_for_independence = yes }
+    set_country_flag = nw14_cw_independence_secured
+    every_enemy_country = {
+     limit = { nw14_cw_independence_opponent = yes }
+     ROOT = { white_peace = PREV }
+    }
+    log = "[NW14 CW] independence recognized for [ROOT.GetTag]"
+   }
+  }
+ }
+}

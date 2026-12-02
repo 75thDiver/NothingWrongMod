@@ -1,0 +1,283 @@
+# Campaign targets are added once, including the dormant Czech and Slovak tags.
+nw_sr_prepare_campaign = {
+ if = {
+  limit = {
+   NOT = { has_country_flag = nw_sr_organised }
+   OR = {
+    AND = { exists = yes NOT = { has_government = communism is_subject_of = SOV } }
+    nw_sr_can_raise_dormant = yes
+   }
+  }
+  set_country_flag = nw_sr_organised
+  SOV = { add_to_array = { array = nw_sr_campaign_targets value = PREV } }
+  nw_sr_prime_revolutionary_mood = yes
+ }
+}
+
+nw_sr_prepare_allied_revolution = {
+ set_country_flag = nw_sr_rising_join
+ nw_sr_prepare_campaign = yes
+}
+nw_sr_prepare_autonomous_revolution = { nw_sr_prepare_campaign = yes }
+nw_sr_prepare_danubian_revolution = {
+ set_country_flag = nw_sr_danubian_organiser
+ nw_sr_prepare_autonomous_revolution = yes
+}
+nw_sr_prepare_bessarabia = {
+ set_country_flag = nw_sr_bessarabia_special
+ nw_sr_prepare_campaign = yes
+}
+
+nw_sr_prime_revolutionary_mood = {
+ if = {
+  limit = { exists = yes }
+  add_timed_idea = { idea = nw_sr_revolutionary_mood days = 365 }
+ }
+ else = { nw_sr_raise_communist_support = yes }
+}
+
+nw_sr_raise_communist_support = {
+ if = {
+  limit = { exists = yes }
+  add_popularity = { ideology = communism popularity = 0.10 }
+  if = {
+   limit = { has_idea = nw_sr_revolutionary_mood }
+   remove_ideas = nw_sr_revolutionary_mood
+  }
+  add_timed_idea = { idea = nw_sr_revolutionary_mood days = 365 }
+ }
+ else = {
+  add_to_variable = { nw_sr_local_communism = 0.15 }
+  clamp_variable = { var = nw_sr_local_communism min = 0 max = 1 }
+ }
+}
+
+nw_sr_start_revolution = {
+ save_event_target_as = nw_sr_old_regime
+ if = {
+  limit = { exists = yes }
+  set_temp_variable = { nw_sr_rising_size = party_popularity@communism }
+  clamp_temp_variable = { var = nw_sr_rising_size min = 0.45 max = 0.65 }
+  start_civil_war = {
+   ideology = communism
+   size = nw_sr_rising_size
+   keep_all_characters = yes
+   save_global_event_target_as = nw_sr_created_revolution
+  }
+ }
+ else_if = {
+  limit = { tag = CZE 9 = { nw_sr_danubian_seed = yes } }
+  9 = {
+   owner = { save_event_target_as = nw_sr_old_regime }
+   add_core_of = CZE
+   transfer_state_to = CZE
+  }
+  CZE = { set_capital = { state = 9 } save_global_event_target_as = nw_sr_created_revolution }
+ }
+ else_if = {
+  limit = { tag = SLO 70 = { nw_sr_danubian_seed = yes } }
+  70 = {
+   owner = { save_event_target_as = nw_sr_old_regime }
+   add_core_of = SLO
+   transfer_state_to = SLO
+  }
+  SLO = { set_capital = { state = 70 } save_global_event_target_as = nw_sr_created_revolution }
+ }
+ if = {
+  limit = { event_target:nw_sr_created_revolution = { exists = yes } }
+  set_country_flag = nw_sr_rising_done
+  if = {
+   limit = { has_country_flag = nw_sr_danubian_organiser }
+   set_variable = { nw_sr_danubian_rebel = event_target:nw_sr_created_revolution }
+  }
+  if = {
+   limit = { has_country_flag = nw_sr_rising_join }
+   event_target:nw_sr_old_regime = {
+    set_variable = { nw_sr_republic_successor = event_target:nw_sr_created_revolution }
+   }
+  }
+  event_target:nw_sr_created_revolution = {
+   nw_sr_set_republic_government = yes
+   add_manpower = 3000
+   add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 600 }
+   if = {
+    limit = { NOT = { has_war_with = event_target:nw_sr_old_regime } }
+    set_variable = { nw_nr_reinforcement_count = 2 }
+    nw_nr_spawn_militia = yes
+    clear_variable = nw_nr_reinforcement_count
+    declare_war_on = { target = event_target:nw_sr_old_regime type = annex_everything }
+   }
+   if = {
+    limit = { PREV = { has_country_flag = nw_sr_rising_join } }
+    SOV = {
+     add_to_war = {
+      targeted_alliance = event_target:nw_sr_created_revolution
+      enemy = event_target:nw_sr_old_regime
+      hostility_reason = asked_to_join
+      single_target_only = yes
+     }
+    }
+    nw_sr_admit_republic = yes
+   }
+   else = {
+    set_country_flag = nw_sr_autonomous_rising
+    SOV = { add_to_array = { array = nw_sr_autonomous_rebels value = PREV } }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_created_revolution
+}
+
+nw_sr_set_republic_government = {
+ set_politics = { ruling_party = communism elections_allowed = no }
+ set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 }
+ if = {
+  limit = { NOT = { has_country_flag = nw_sr_republic_initialised } }
+  set_country_flag = nw_sr_republic_initialised
+  set_party_name = { ideology = communism long_name = nw_sr_foreign_party_long name = nw_sr_foreign_party }
+  set_country_flag = nw_rp_radical_republic_government
+  create_country_leader = { name = nw_rp_radical_sr_council ideology = leninism expire = "2000.1.1" traits = { } }
+ }
+ nw_sr_name_republic_cosmetic = yes
+}
+
+nw_sr_admit_republic = {
+ if = {
+  limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+  leave_faction = yes
+ }
+ if = {
+  limit = { NOT = { is_subject_of = SOV } }
+  SOV = { puppet = { target = PREV end_wars = no end_civil_wars = no } }
+ }
+ if = {
+  limit = { is_subject_of = SOV }
+  set_country_flag = nw_rp_radical_joined
+  clr_country_flag = nw_sr_autonomous_rising
+  SOV = { nw_sr_ensure_union = yes }
+ }
+}
+
+nw_sr_daily_expansion = {
+ nw_sr_check_held_regions = yes
+ every_subject_country = {
+  limit = { nw_sr_union_member = yes has_war = yes }
+  nw_sr_check_held_regions = yes
+ }
+}
+
+nw_sr_check_held_regions = {
+ if = {
+  limit = { has_war = yes }
+  every_controlled_state = {
+   limit = { nw_sr_enemy_state_for_republic = yes }
+   nw_sr_dispatch_regional_occupation = yes
+  }
+ }
+}
+
+# state scope; the owner's variable keeps one successor for all states from the same country.
+nw_sr_found_occupation_republic = {
+ save_event_target_as = nw_sr_occupied_seat
+ owner = { save_event_target_as = nw_sr_occupied_enemy }
+ if = {
+  limit = {
+   is_owned_by = ROM
+   nw_rp_bessarabia_romanian_state = yes
+   RMR = { exists = yes is_subject_of = SOV }
+  }
+  add_core_of = RMR
+  transfer_state_to = RMR
+ }
+ else_if = {
+  limit = {
+   owner = {
+    has_variable = nw_sr_republic_successor
+    var:nw_sr_republic_successor = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined }
+   }
+  }
+  owner = { var:nw_sr_republic_successor = { save_global_event_target_as = nw_sr_occupation_recipient } }
+  add_core_of = event_target:nw_sr_occupation_recipient
+  transfer_state_to = event_target:nw_sr_occupation_recipient
+ }
+ else = {
+  owner = {
+   create_dynamic_country = {
+    original_tag = THIS
+    reserve_dynamic_country = yes
+    save_global_event_target_as = nw_sr_occupation_recipient
+   }
+   if = {
+    limit = { has_event_target = nw_sr_occupation_recipient }
+    set_variable = { nw_sr_republic_successor = event_target:nw_sr_occupation_recipient }
+   }
+  }
+  if = {
+   limit = { has_event_target = nw_sr_occupation_recipient }
+   add_core_of = event_target:nw_sr_occupation_recipient
+   transfer_state_to = event_target:nw_sr_occupation_recipient
+   event_target:nw_sr_occupation_recipient = {
+    set_capital = { state = event_target:nw_sr_occupied_seat remember_old_capital = no }
+    set_research_slots = 2
+    nw_rp_radical_equip_new_polity = yes
+    nw_sr_set_republic_government = yes
+    nw_sr_admit_republic = yes
+    if = {
+     limit = { event_target:nw_sr_occupied_enemy = { exists = yes has_war_with = SOV } }
+     add_to_war = {
+      targeted_alliance = SOV
+      enemy = event_target:nw_sr_occupied_enemy
+      hostility_reason = asked_to_join
+      single_target_only = yes
+     }
+    }
+   }
+  }
+ }
+ clear_global_event_target = nw_sr_occupation_recipient
+}
+
+# Cosmetic tags also resolve when the actual country has a generated D-tag.
+nw_sr_name_republic_cosmetic = {
+ if = { limit = { original_tag = GER } set_cosmetic_tag = NW_SR_DREP_GER }
+ else_if = { limit = { original_tag = FRA } set_cosmetic_tag = NW_SR_DREP_FRA }
+ else_if = { limit = { original_tag = AUS } set_cosmetic_tag = NW_SR_DREP_AUS }
+ else_if = { limit = { original_tag = CRO } set_cosmetic_tag = NW_SR_DREP_CRO }
+ else_if = { limit = { original_tag = HUN } set_cosmetic_tag = NW_SR_DREP_HUN }
+ else_if = { limit = { original_tag = SER } set_cosmetic_tag = NW_SR_DREP_SER }
+ else_if = { limit = { original_tag = GAL } set_cosmetic_tag = NW_SR_DREP_GAL }
+ else_if = { limit = { original_tag = CZE } set_cosmetic_tag = NW_SR_DREP_CZE }
+ else_if = { limit = { original_tag = SLO } set_cosmetic_tag = NW_SR_DREP_SLO }
+ else_if = { limit = { original_tag = GRE } set_cosmetic_tag = NW_SR_DREP_GRE }
+ else_if = { limit = { original_tag = BUL } set_cosmetic_tag = NW_SR_DREP_BUL }
+ else_if = { limit = { original_tag = MON } set_cosmetic_tag = NW_SR_DREP_MON }
+ else_if = { limit = { original_tag = PER } set_cosmetic_tag = NW_SR_DREP_PER }
+ else_if = { limit = { original_tag = AFG } set_cosmetic_tag = NW_SR_DREP_AFG }
+ else_if = { limit = { original_tag = ROM } set_cosmetic_tag = NW_SR_DREP_ROM }
+ else_if = { limit = { original_tag = ITA } set_cosmetic_tag = NW_SR_DREP_ITA }
+ else_if = { limit = { original_tag = SWI } set_cosmetic_tag = NW_SR_DREP_SWI }
+ else_if = { limit = { original_tag = DEN } set_cosmetic_tag = NW_SR_DREP_DEN }
+ else_if = { limit = { original_tag = NOR } set_cosmetic_tag = NW_SR_DREP_NOR }
+ else_if = { limit = { original_tag = SWE } set_cosmetic_tag = NW_SR_DREP_SWE }
+ else_if = { limit = { original_tag = ENG } set_cosmetic_tag = NW_SR_DREP_ENG }
+ else_if = { limit = { original_tag = HOL } set_cosmetic_tag = NW_SR_DREP_HOL }
+ else_if = { limit = { original_tag = BEL } set_cosmetic_tag = NW_SR_DREP_BEL }
+ else_if = { limit = { original_tag = LUX } set_cosmetic_tag = NW_SR_DREP_LUX }
+ else_if = { limit = { original_tag = SPR } set_cosmetic_tag = NW_SR_DREP_SPR }
+ else_if = { limit = { original_tag = POR } set_cosmetic_tag = NW_SR_DREP_POR }
+ else_if = { limit = { original_tag = TUR } set_cosmetic_tag = NW_SR_DREP_TUR }
+ else_if = { limit = { original_tag = JAP } set_cosmetic_tag = NW_SR_DREP_JAP }
+ else_if = { limit = { original_tag = CHI } set_cosmetic_tag = NW_SR_DREP_CHI }
+ else_if = { limit = { original_tag = SIK } set_cosmetic_tag = NW_SR_DREP_SIK }
+ else_if = { limit = { original_tag = RAJ } set_cosmetic_tag = NW_SR_DREP_RAJ }
+ else_if = { limit = { original_tag = ALB } set_cosmetic_tag = NW_SR_DREP_ALB }
+ else_if = { limit = { original_tag = KHI } set_cosmetic_tag = NW_SR_DREP_KHI }
+ else_if = { limit = { original_tag = KKP } set_cosmetic_tag = NW_SR_DREP_KKP }
+ else_if = { limit = { original_tag = UDM } set_cosmetic_tag = NW_SR_DREP_UDM }
+ else_if = { limit = { original_tag = CHU } set_cosmetic_tag = NW_SR_DREP_CHU }
+ else_if = { limit = { original_tag = MEL } set_cosmetic_tag = NW_SR_DREP_MEL }
+ else_if = { limit = { original_tag = VGE } set_cosmetic_tag = NW_SR_DREP_VGE }
+ else_if = { limit = { original_tag = TAJ } set_cosmetic_tag = NW_SR_DREP_TAJ }
+ else = { set_cosmetic_tag = NW_SR_DREP_GENERIC }
+ nw_rp_radical_name_left_sr_republic = yes
+}

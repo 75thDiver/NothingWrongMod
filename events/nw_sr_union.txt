@@ -1,0 +1,45 @@
+add_namespace = nw_sr_union
+
+country_event = {
+ id = nw_sr_union.1
+ title = nw_sr_union.1.t
+ desc = nw_sr_union.1.d
+ is_triggered_only = yes
+ option = {
+  name = nw_sr_union.1.a
+  nw_sr_accept_departure = yes
+  clear_global_event_target = nw_sr_departure
+  ai_chance = { factor = 90 }
+ }
+ option = {
+  name = nw_sr_union.1.b
+  if = {
+   limit = { event_target:nw_sr_departure = { nw_sr_union_member = yes } }
+   nw_sr_accept_departure = yes
+   declare_war_on = { target = event_target:nw_sr_departure type = puppet_wargoal_focus }
+   every_subject_country = {
+    limit = { nw_sr_union_member = yes }
+    subtract_from_variable = { nw_sr_trust = 5 }
+    clamp_variable = { var = nw_sr_trust min = 0 max = 100 }
+   }
+  }
+  else = { nw_sr_accept_departure = yes }
+  clear_global_event_target = nw_sr_departure
+  ai_chance = { factor = 10 }
+ }
+}
+country_event = {
+ id = nw_sr_union.2
+ title = nw_sr_union.2.t
+ desc = nw_sr_union.2.d
+ is_triggered_only = yes
+ option = { name = nw_sr_union.2.a }
+}
+
+country_event = {
+ id = nw_sr_union.3
+ title = nw_sr_union.3.t
+ desc = nw_sr_union.3.d
+ is_triggered_only = yes
+ option = { name = nw_sr_union.3.a }
+}

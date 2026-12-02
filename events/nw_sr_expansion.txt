@@ -1,0 +1,35 @@
+add_namespace = nw_sr_expansion
+country_event = {
+ id = nw_sr_expansion.1
+ title = nw_sr_expansion.1.t
+ desc = nw_sr_expansion.1.d
+ is_triggered_only = yes
+ option = {
+  name = nw_sr_expansion.1.a
+  if = {
+   limit = { has_country_flag = nw_sr_autonomous_rising has_war = no SOV = { nw_sr_union_active = yes } }
+   nw_sr_admit_republic = yes
+   SOV = { country_event = { id = nw_sr_expansion.2 } }
+  }
+  ai_chance = { factor = 80 }
+ }
+ option = {
+  name = nw_sr_expansion.1.b
+  SOV = { country_event = { id = nw_sr_expansion.3 } }
+  ai_chance = { factor = 20 }
+ }
+}
+country_event = {
+ id = nw_sr_expansion.2
+ title = nw_sr_expansion.2.t
+ desc = nw_sr_expansion.2.d
+ is_triggered_only = yes
+ option = { name = nw_sr_expansion.2.a }
+}
+country_event = {
+ id = nw_sr_expansion.3
+ title = nw_sr_expansion.3.t
+ desc = nw_sr_expansion.3.d
+ is_triggered_only = yes
+ option = { name = nw_sr_expansion.3.a }
+}

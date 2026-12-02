@@ -1,0 +1,189 @@
+# Country scope: Russian proclamation or peace settlement. The alternate Finnish charter uses the same register.
+nw_sr_repartition_republics = {
+ nw_sr_partition_pol = yes
+ # Undo the old Belarusian assignment of Kaluga.
+ 205 = {
+  if = {
+   limit = { nw_sr_can_repartition_state = yes is_owned_by = BLR }
+   add_core_of = SOV
+   transfer_state_to = SOV
+   remove_core_of = BLR
+  }
+ }
+ nw_sr_partition_blr = yes
+ nw_sr_partition_ukr = yes
+ # The same charter works when a former Moldavian or Balta puppet still owns the land.
+ if = {
+  limit = {
+   834 = { nw_sr_can_repartition_state = yes }
+   OR = { 78 = { nw_sr_can_repartition_state = yes } 766 = { nw_sr_can_repartition_state = yes } }
+   MOL = { nw_sr_charter_recipient_allowed = yes }
+  }
+  nw_sr_partition_mol = yes
+ }
+ else_if = {
+  limit = {
+   834 = { nw_sr_can_repartition_state = yes }
+   NOT = { OR = { 78 = { nw_sr_can_repartition_state = yes } 766 = { nw_sr_can_repartition_state = yes } } }
+   UKR = { nw_sr_charter_recipient_allowed = yes }
+  }
+  if = {
+   limit = { UKR = { exists = no } }
+   834 = { add_core_of = UKR transfer_state_to = UKR }
+   UKR = { set_capital = { state = 834 remember_old_capital = no } nw_rp_radical_equip_new_polity = yes }
+  }
+  else = { 834 = { add_core_of = UKR transfer_state_to = UKR } }
+  UKR = { nw_sr_charter_ukr = yes }
+ }
+ nw_sr_partition_est = yes
+ nw_sr_partition_lat = yes
+ nw_sr_partition_lit = yes
+ if = {
+  limit = { has_country_flag = nw14_cw_karelian_route }
+  nw_sr_partition_kaf = yes
+ }
+ else = {
+  nw_sr_partition_fin = yes
+  nw_sr_partition_kar = yes
+ }
+ nw_sr_partition_xmu = yes
+ nw_sr_partition_cri = yes
+ nw_sr_partition_dnr = yes
+ nw_sr_partition_kub = yes
+ nw_sr_partition_kal = yes
+ nw_sr_partition_xas = yes
+ nw_sr_partition_cin = yes
+ nw_sr_partition_kbk = yes
+ nw_sr_partition_noa = yes
+ nw_sr_partition_dag = yes
+ nw_sr_partition_abk = yes
+ nw_sr_partition_geo = yes
+ nw_sr_partition_azr = yes
+ nw_sr_partition_arm = yes
+ nw_sr_partition_xyc = yes
+ nw_sr_partition_vge = yes
+ nw_sr_partition_xur = yes
+ nw_sr_partition_bsk = yes
+ nw_sr_partition_tat = yes
+ nw_sr_partition_chu = yes
+ nw_sr_partition_mel = yes
+ nw_sr_partition_udm = yes
+ nw_sr_partition_xvy = yes
+ nw_sr_partition_xar = yes
+ nw_sr_partition_xvo = yes
+ nw_sr_partition_xsb = yes
+ nw_sr_partition_yak = yes
+ nw_sr_partition_eve = yes
+ nw_sr_partition_bya = yes
+ nw_sr_partition_xch = yes
+ nw_sr_partition_xam = yes
+ nw_sr_partition_fer = yes
+ nw_sr_partition_xje = yes
+ nw_sr_partition_xmg = yes
+ nw_sr_partition_ckk = yes
+ nw_sr_partition_kaz = yes
+ nw_sr_partition_kyr = yes
+ nw_sr_partition_taj = yes
+ nw_sr_partition_tms = yes
+ nw_sr_partition_uzb = yes
+ nw_sr_partition_khi = yes
+ nw_sr_partition_kkp = yes
+ # Верный is Kazakh in the current map. Repair the spurious Kyrgyz core in older saves.
+ 586 = {
+  if = {
+   limit = { is_owned_by = KAZ KAZ = { is_subject_of = SOV } is_core_of = KYR }
+   remove_core_of = KYR
+  }
+ }
+ set_country_flag = nw_sr_regional_charters_applied
+ set_country_flag = nw_sr_regional_charters_borders_revised
+ set_country_flag = nw_sr_regional_altai_krai_applied
+ set_country_flag = nw_sr_siberian_autonomy_internal
+}
+
+nw_sr_regional_identity_POL = { set_cosmetic_tag = NW_RP_DREP_POL }
+nw_sr_regional_identity_BLR = { set_cosmetic_tag = NW_RP_DREP_BLR }
+nw_sr_regional_identity_UKR = { set_cosmetic_tag = NW_RP_DREP_UKR }
+nw_sr_regional_identity_EST = { set_cosmetic_tag = NW_RP_DREP_EST }
+nw_sr_regional_identity_LAT = { set_cosmetic_tag = NW_RP_DREP_LAT }
+nw_sr_regional_identity_LIT = { set_cosmetic_tag = NW_RP_DREP_LIT }
+nw_sr_regional_identity_FIN = { set_cosmetic_tag = NW_RP_DREP_FIN }
+nw_sr_regional_identity_KAR = { set_cosmetic_tag = NW_RP_DREP_KAR }
+nw_sr_regional_identity_XMU = { set_cosmetic_tag = NW_SR_REG_XMU set_party_name = { ideology = communism name = nw_sr_party_xmu long_name = nw_sr_party_xmu_long } }
+nw_sr_regional_identity_CRI = { set_cosmetic_tag = NW_RP_DREP_CRI }
+nw_sr_regional_identity_DNR = { set_cosmetic_tag = NW_RP_DREP_DNR }
+nw_sr_regional_identity_KUB = { set_cosmetic_tag = NW_RP_DREP_KUB }
+nw_sr_regional_identity_KAL = { set_cosmetic_tag = NW_RP_DREP_KAL }
+nw_sr_regional_identity_XAS = { set_cosmetic_tag = NW_SR_REG_XAS set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_CIN = { set_cosmetic_tag = NW_SR_REG_CIN nw_sr_install_sheripov = yes }
+nw_sr_regional_identity_KBK = { set_cosmetic_tag = NW_SR_REG_KBK nw_sr_install_kalmykov = yes }
+nw_sr_regional_identity_NOA = { set_cosmetic_tag = NW_SR_REG_NOA }
+nw_sr_regional_identity_DAG = { set_cosmetic_tag = NW_RP_DREP_DAG }
+nw_sr_regional_identity_ABK = { set_cosmetic_tag = NW_RP_DREP_ABK }
+nw_sr_regional_identity_GEO = { set_cosmetic_tag = NW_RP_DREP_GEO }
+nw_sr_regional_identity_AZR = { set_cosmetic_tag = NW_RP_DREP_AZR }
+nw_sr_regional_identity_ARM = { set_cosmetic_tag = NW_RP_DREP_ARM }
+nw_sr_regional_identity_XYC = { set_cosmetic_tag = NW_SR_REG_XYC }
+nw_sr_regional_identity_VGE = { set_cosmetic_tag = NW_SR_REG_VGE }
+nw_sr_regional_identity_XUR = { set_cosmetic_tag = NW_SR_REG_XUR set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_BSK = { set_cosmetic_tag = NW_RP_DREP_BSK }
+nw_sr_regional_identity_TAT = { set_cosmetic_tag = NW_RP_DREP_TAT }
+nw_sr_regional_identity_CHU = { set_cosmetic_tag = NW_SR_DREP_CHU }
+nw_sr_regional_identity_MEL = { set_cosmetic_tag = NW_SR_DREP_MEL }
+nw_sr_regional_identity_UDM = { set_cosmetic_tag = NW_SR_DREP_UDM }
+nw_sr_regional_identity_XVY = { set_cosmetic_tag = NW_SR_REG_XVY set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_XAR = { set_cosmetic_tag = NW_SR_REG_XAR set_party_name = { ideology = communism name = nw_sr_party_xar long_name = nw_sr_party_xar_long } }
+nw_sr_regional_identity_XVO = { set_cosmetic_tag = NW_SR_REG_XVO set_party_name = { ideology = communism name = nw_sr_party_xvo long_name = nw_sr_party_xvo_long } }
+nw_sr_regional_identity_XSB = { set_cosmetic_tag = NW_SR_REG_XSB set_party_name = { ideology = communism name = nw_sr_party_xsb long_name = nw_sr_party_xsb_long } }
+nw_sr_regional_identity_YAK = { set_cosmetic_tag = NW_SR_REG_YAK }
+nw_sr_regional_identity_EVE = { set_cosmetic_tag = NW_SR_REG_EVE }
+nw_sr_regional_identity_XCH = { set_cosmetic_tag = NW_SR_REG_XCH set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_XAM = { set_cosmetic_tag = NW_SR_REG_XAM set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_FER = { set_cosmetic_tag = NW_SR_REG_FER set_party_name = { ideology = communism name = nw_sr_party_fer long_name = nw_sr_party_fer_long } }
+nw_sr_regional_identity_XJE = { set_cosmetic_tag = NW_SR_REG_XJE }
+nw_sr_regional_identity_XMG = { set_cosmetic_tag = NW_SR_REG_XMG set_party_name = { ideology = communism name = nw_sr_party_xmg long_name = nw_sr_party_xmg_long } }
+nw_sr_regional_identity_CKK = { set_cosmetic_tag = NW_SR_REG_CKK set_party_name = { ideology = communism name = nw_sr_party_ckk long_name = nw_sr_party_ckk_long } }
+nw_sr_regional_identity_KAZ = { set_cosmetic_tag = NW_RP_DREP_KAZ }
+nw_sr_regional_identity_KYR = { set_cosmetic_tag = NW_RP_DREP_KYR }
+nw_sr_regional_identity_TAJ = { set_cosmetic_tag = NW_SR_DREP_TAJ }
+nw_sr_regional_identity_TMS = { set_cosmetic_tag = NW_RP_DREP_TMS }
+nw_sr_regional_identity_UZB = { set_cosmetic_tag = NW_RP_DREP_UZB }
+nw_sr_regional_identity_KHI = { set_cosmetic_tag = NW_SR_DREP_KHI }
+nw_sr_regional_identity_KKP = { set_cosmetic_tag = NW_SR_DREP_KKP }
+nw_sr_regional_identity_KAF = { set_cosmetic_tag = NW_SR_REG_KAF }
+nw_sr_regional_identity_XSK = { set_cosmetic_tag = NW_SR_REG_XSK set_party_name = { ideology = communism name = nw_sr_party_xsk long_name = nw_sr_party_xsk_long } }
+nw_sr_regional_identity_KOR = { set_cosmetic_tag = NW_SR_REG_KOR }
+nw_sr_regional_identity_MON = { set_cosmetic_tag = NW_SR_REG_MON }
+nw_sr_regional_identity_SIK = { set_cosmetic_tag = NW_SR_REG_SIK set_party_name = { ideology = communism name = nw_sr_party_sik long_name = nw_sr_party_sik_long } }
+nw_sr_regional_identity_MAN = { set_cosmetic_tag = NW_SR_REG_MAN }
+nw_sr_regional_identity_CHI = { set_cosmetic_tag = NW_SR_REG_CHI }
+nw_sr_regional_identity_PRE = { set_cosmetic_tag = NW_SR_REG_PRE set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+nw_sr_regional_identity_BAY = { set_cosmetic_tag = NW_SR_REG_BAY set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+
+# State scope. Regional charters take precedence over the owner-based wartime fallback.
+nw_sr_dispatch_regional_occupation = {
+ if = { limit = { nw_sr_states_xsk = yes } nw_sr_liberate_xsk = yes }
+ else_if = { limit = { nw_sr_states_kor = yes } nw_sr_liberate_kor = yes }
+ else_if = { limit = { nw_sr_states_mon = yes } nw_sr_liberate_mon = yes }
+ else_if = { limit = { nw_sr_states_sik = yes } nw_sr_liberate_sik = yes }
+ else_if = { limit = { nw_sr_states_man = yes } nw_sr_liberate_man = yes }
+ else_if = { limit = { nw_sr_states_chi = yes } nw_sr_liberate_chi = yes }
+ else_if = { limit = { nw_sr_states_pre = yes } nw_sr_liberate_pre = yes }
+ else_if = { limit = { nw_sr_states_bay = yes } nw_sr_liberate_bay = yes }
+ else_if = { limit = { nw_sr_states_sax = yes } nw_sr_liberate_sax = yes }
+ else_if = { limit = { nw_sr_states_han = yes } nw_sr_liberate_han = yes }
+ else_if = { limit = { nw_sr_states_mek = yes } nw_sr_liberate_mek = yes }
+ else_if = { limit = { nw_sr_states_wur = yes } nw_sr_liberate_wur = yes }
+ else_if = { limit = { owner = { has_war_with = SOV } } nw_sr_found_occupation_republic = yes }
+}
+
+nw_sr_regional_identity_SAX = { set_cosmetic_tag = NW_SR_REG_SAX set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+
+nw_sr_regional_identity_HAN = { set_cosmetic_tag = NW_SR_REG_HAN set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+
+nw_sr_regional_identity_MEK = { set_cosmetic_tag = NW_SR_REG_MEK set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+
+nw_sr_regional_identity_WUR = { set_cosmetic_tag = NW_SR_REG_WUR set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
+
+nw_sr_regional_identity_MOL = { set_cosmetic_tag = NW_RP_DREP_MOL }
+nw_sr_regional_identity_BYA = { set_cosmetic_tag = NW_RP_DREP_BYA nw_sr_install_rinchino = yes }

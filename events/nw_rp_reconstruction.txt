@@ -1,0 +1,342 @@
+add_namespace = nw_rpr
+
+country_event = {
+ id = nw_rpr.1
+ title = nw_rpr.1.t
+ desc = { trigger = { has_country_flag = nw_rpr_term_cadet_union } text = nw_rpr.1.union }
+ desc = { trigger = { has_country_flag = nw_rpr_term_protectorate } text = nw_rpr.1.protectorate }
+ desc = { trigger = { has_country_flag = nw_rpr_term_confederation } text = nw_rpr.1.confederation }
+ desc = { trigger = { has_country_flag = nw_rpr_term_eastern_japan } text = nw_rpr.1.eastern_japan }
+ desc = { trigger = { has_country_flag = nw_rpr_term_japanese_purchase } text = nw_rpr.1.japanese_purchase }
+ desc = { trigger = { has_country_flag = nw_rpr_term_liberation } text = nw_rpr.1.liberation }
+ desc = { trigger = { has_country_flag = nw_rpr_term_trade } text = nw_rpr.1.trade }
+ desc = { trigger = { has_country_flag = nw_rpr_term_berlin_west } text = nw_rpr.1.berlin_west }
+ desc = { trigger = { has_country_flag = nw_rpr_term_halt_pressure } text = nw_rpr.1.halt_pressure }
+ desc = { trigger = { has_country_flag = nw_rpr_term_access } text = nw_rpr.1.access }
+ is_triggered_only = yes
+ trigger = { has_country_flag = nw_rpr_pending }
+
+ option = {
+  name = nw_rpr.accept
+  trigger = { nw_rpr_can_accept_note = yes }
+  ai_chance = { factor = 45 }
+  if = {
+   limit = { nw_rpr_can_accept_note = yes }
+   SOV = { country_event = { id = nw_rpr.3 } }
+   nw_rpr_apply_note = yes
+  }
+  else = { nw_rpr_refuse_note = yes }
+  nw_rpr_clear_note = yes
+ }
+ option = {
+  name = nw_rpr.reject
+  ai_chance = { factor = 55 modifier = { factor = 2 is_major = yes } }
+  nw_rpr_refuse_note = yes
+  nw_rpr_clear_note = yes
+ }
+}
+
+country_event = {
+ id = nw_rpr.2
+ title = nw_rpr.2.t
+ desc = nw_rpr.2.d
+ is_triggered_only = yes
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.3
+ title = nw_rpr.3.t
+ desc = nw_rpr.3.d
+ is_triggered_only = yes
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.5
+ title = nw_rpr.5.t
+ desc = nw_rpr.5.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.accept
+  trigger = { nw_rpr_can_join_confederation = yes }
+  ai_chance = {
+   factor = 50
+   modifier = { factor = 3 OR = { is_subject_of = SOV has_country_flag = nw_rpr_confederate_nominee } }
+  }
+  nw_rpr_sign_confederation = yes
+  SOV = { country_event = { id = nw_rpr.3 } }
+ }
+ option = {
+  name = nw_rpr.reject
+  ai_chance = { factor = 50 }
+  clr_country_flag = nw_rpr_confederate_nominee
+  SOV = { country_event = { id = nw_rpr.2 } }
+ }
+}
+
+country_event = {
+ id = nw_rpr.6
+ title = nw_rpr.6.t
+ desc = nw_rpr.6.d
+ is_triggered_only = yes
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.8
+ title = nw_rpr.8.t
+ desc = nw_rpr.8.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.8.a
+  trigger = { is_subject_of = AUS has_war = no AUS = { has_capitulated = no } }
+  ai_chance = { factor = 65 }
+  if = {
+   limit = { is_subject_of = AUS has_war = no AUS = { has_capitulated = no } }
+   AUS = { end_puppet = SER }
+   if = { limit = { is_in_faction = yes } leave_faction = yes }
+   set_rule = { can_not_declare_war = no }
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1200 producer = SOV }
+   add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = SOV }
+   declare_war_on = { target = AUS type = independence_wargoal }
+   SOV = { country_event = { id = nw_rpr.3 } }
+  }
+  SOV = { set_country_flag = nw_rpr_serbia_answered }
+ }
+ option = {
+  name = nw_rpr.8.b
+  ai_chance = { factor = 35 }
+  SOV = { set_country_flag = nw_rpr_serbia_answered country_event = { id = nw_rpr.2 } }
+ }
+}
+
+country_event = {
+ id = nw_rpr.10
+ title = nw_rpr.10.t
+ desc = nw_rpr.10.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.accept
+  trigger = { nw_rpr_can_join_entente = yes }
+  ai_chance = { factor = 75 }
+  nw_rpr_ratify_entente = yes
+  if = {
+   limit = { is_in_faction_with = SOV }
+   give_guarantee = SOV
+   SOV = { give_guarantee = ENG country_event = { id = nw_rpr.3 } }
+  }
+  else = { SOV = { country_event = { id = nw_rpr.2 } } }
+ }
+ option = { name = nw_rpr.reject ai_chance = { factor = 25 } SOV = { country_event = { id = nw_rpr.2 } } }
+}
+
+country_event = {
+ id = nw_rpr.11
+ title = nw_rpr.11.t
+ desc = nw_rpr.11.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.accept
+  trigger = { nw_rpr_can_join_entente = yes }
+  ai_chance = { factor = 65 }
+  nw_rpr_ratify_entente = yes
+  if = { limit = { is_in_faction_with = SOV } SOV = { country_event = { id = nw_rpr.3 } } }
+  else = { SOV = { country_event = { id = nw_rpr.2 } } }
+ }
+ option = { name = nw_rpr.reject ai_chance = { factor = 35 } SOV = { country_event = { id = nw_rpr.2 } } }
+}
+
+country_event = {
+ id = nw_rpr.12
+ title = nw_rpr.12.t
+ desc = nw_rpr.12.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.12.a
+  trigger = { nw_rpr_can_start_levant_proxy = yes }
+  ai_chance = { factor = 70 }
+  if = {
+   limit = { nw_rpr_can_start_levant_proxy = yes }
+   FRA = { end_puppet = PREV }
+   if = { limit = { is_in_faction = yes } leave_faction = yes }
+   set_rule = { can_not_declare_war = no }
+   set_country_flag = nw_rpr_levant_revolt
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = SOV }
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = SOV }
+   declare_war_on = { target = FRA type = independence_wargoal }
+   SOV = { country_event = { id = nw_rpr.3 } }
+  }
+ }
+ option = { name = nw_rpr.reject ai_chance = { factor = 30 } SOV = { country_event = { id = nw_rpr.2 } } }
+}
+
+country_event = {
+ id = nw_rpr.13
+ title = nw_rpr.13.t
+ desc = nw_rpr.13.d
+ is_triggered_only = yes
+ option = {
+  name = nw_rpr.accept
+  trigger = { nw_rpr_can_trade = yes }
+  ai_chance = { factor = 80 }
+  if = {
+   limit = { nw_rpr_can_trade = yes }
+   set_country_flag = nw_rpr_commercial_contract
+   give_market_access = SOV
+   add_opinion_modifier = { target = SOV modifier = nw_rp_relations }
+   SOV = { add_opinion_modifier = { target = PREV modifier = nw_rp_relations } country_event = { id = nw_rpr.3 } }
+  }
+ }
+ option = { name = nw_rpr.reject ai_chance = { factor = 20 } SOV = { country_event = { id = nw_rpr.2 } } }
+}
+
+country_event = {
+ id = nw_rpr.20
+ title = nw_rpr.20.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_20 } text = nw_rpr.20.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_20 } } text = nw_rpr.20.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_20 add_political_power = 35 add_stability = 0.015 }
+   40 = { add_political_power = -35 add_stability = -0.015 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.21
+ title = nw_rpr.21.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_21 } text = nw_rpr.21.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_21 } } text = nw_rpr.21.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_21 nw_rp_build_program_civilian_factory = yes }
+   40 = { add_stability = -0.025 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.22
+ title = nw_rpr.22.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_22 } text = nw_rpr.22.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_22 } } text = nw_rpr.22.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_22 nw_rp_build_program_civilian_factory = yes add_political_power = 15 }
+   40 = { add_political_power = -45 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.23
+ title = nw_rpr.23.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_23 } text = nw_rpr.23.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_23 } } text = nw_rpr.23.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_23 nw_rp_build_program_railway = yes add_equipment_to_stockpile = { type = train_equipment_1 amount = 20 producer = SOV } }
+   40 = { add_political_power = -25 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.24
+ title = nw_rpr.24.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_24 } text = nw_rpr.24.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_24 } } text = nw_rpr.24.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_24 add_equipment_to_stockpile = { type = convoy_1 amount = 35 producer = SOV } nw_rp_build_program_infrastructure = yes }
+   40 = { add_stability = -0.02 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.25
+ title = nw_rpr.25.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_25 } text = nw_rpr.25.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_25 } } text = nw_rpr.25.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_25 add_political_power = 30 add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = SOV } }
+   40 = { add_political_power = -25 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.26
+ title = nw_rpr.26.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_26 } text = nw_rpr.26.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_26 } } text = nw_rpr.26.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_26 nw_rp_build_program_civilian_factory = yes add_political_power = 15 }
+   40 = { add_political_power = -20 add_stability = -0.02 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.27
+ title = nw_rpr.27.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_27 } text = nw_rpr.27.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_27 } } text = nw_rpr.27.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_27 nw_rp_build_program_arms_factory = yes add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = SOV } }
+   40 = { add_command_power = -15 add_political_power = -15 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.28
+ title = nw_rpr.28.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_28 } text = nw_rpr.28.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_28 } } text = nw_rpr.28.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_28 add_manpower = 3500 add_stability = 0.025 }
+   40 = { add_stability = -0.035 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}
+
+country_event = {
+ id = nw_rpr.29
+ title = nw_rpr.29.t
+ desc = { trigger = { has_country_flag = nw_rpr_market_success_29 } text = nw_rpr.29.good }
+ desc = { trigger = { NOT = { has_country_flag = nw_rpr_market_success_29 } } text = nw_rpr.29.bad }
+ is_triggered_only = yes
+ immediate = {
+  random_list = {
+   60 = { set_country_flag = nw_rpr_market_success_29 nw_rp_build_program_civilian_factory = yes add_political_power = 30 }
+   40 = { add_political_power = -45 add_stability = -0.015 }
+  }
+ }
+ option = { name = nw_rpr.ack }
+}

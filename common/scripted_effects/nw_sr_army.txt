@@ -1,0 +1,294 @@
+nw_sr_raise_land_militia = {
+ set_technology = { militia_tech = 1 popup = no }
+ division_template = {
+  name = "Земельное ополчение"
+  priority = 1
+  regiments = {
+   militia = { x = 0 y = 0 }
+   militia = { x = 0 y = 1 }
+   militia = { x = 1 y = 0 }
+   militia = { x = 1 y = 1 }
+  }
+ }
+ capital_scope = {
+  create_unit = {
+   division = "name = \"Земельное ополчение\" division_template = \"Земельное ополчение\" start_experience_factor = 0.0 start_equipment_factor = 1 start_manpower_factor = 1"
+   owner = PREV
+   allow_spawning_on_enemy_provs = no
+   count = 50
+  }
+ }
+}
+
+nw_sr_apply_military_programmes = {
+ nw_sr_equip_member_for_programme = yes
+ every_subject_country = { limit = { nw_sr_union_member = yes } nw_sr_equip_member_for_programme = yes }
+}
+
+nw_sr_equip_member_for_programme = {
+ if = {
+  limit = { SOV = { OR = { has_completed_focus = NW_RP_rad_agr_field_reserve has_country_flag = nw_sr_mobilisation_authorised } } NOT = { has_idea = nw_sr_offseason_mobilisation } }
+  add_ideas = nw_sr_offseason_mobilisation
+ }
+ if = {
+  limit = {
+   SOV = { OR = { has_completed_focus = NW_RP_rad_agr_home_militias has_country_flag = nw_sr_elected_defence_authorised } }
+   NOT = { has_idea = nw_sr_revolutionary_army_elected }
+  }
+  if = { limit = { has_idea = nw_sr_revolutionary_army } remove_ideas = nw_sr_revolutionary_army }
+  add_ideas = nw_sr_revolutionary_army_elected
+ }
+ else_if = {
+  limit = {
+   SOV = { OR = { has_completed_focus = NW_RP_rad_agr_joint_command has_country_flag = nw_sr_joint_command_authorised } }
+   NOT = { has_idea = nw_sr_revolutionary_army has_idea = nw_sr_revolutionary_army_elected }
+  }
+  add_ideas = nw_sr_revolutionary_army
+ }
+}
+
+nw_sr_add_reserve_rifles = {
+ add_to_variable = { nw_sr_reserve_rifles = 6000 }
+ custom_effect_tooltip = nw_sr_reserve_rifles_tt
+}
+
+nw_sr_distribute_arms_factories = {
+ every_subject_country = {
+  limit = {
+   nw_sr_union_member = yes
+   NOT = { has_country_flag = nw_sr_distributed_factory }
+   SOV = { check_variable = { nw_sr_factories_distributed < 12 } }
+   any_owned_state = { nw_sr_arms_factory_development_site = yes }
+  }
+  nw_sr_build_arms_factory = yes
+  set_country_flag = nw_sr_distributed_factory
+  SOV = { add_to_variable = { nw_sr_factories_distributed = 1 } }
+ }
+}
+
+nw_sr_revolutionary_railways = {
+ set_country_flag = nw_sr_rail_programme_built
+ if = {
+  limit = { 219 = { nw_sr_rail_endpoint = yes } 206 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 219 target_state = 206 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 219 target_state = 206 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 206 = { nw_sr_rail_endpoint = yes } 10 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 206 target_state = 10 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 206 target_state = 10 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 206 = { nw_sr_rail_endpoint = yes } 202 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 206 target_state = 202 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 206 target_state = 202 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 202 = { nw_sr_rail_endpoint = yes } 221 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 202 target_state = 221 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 202 target_state = 221 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 221 = { nw_sr_rail_endpoint = yes } 218 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 221 target_state = 218 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 221 target_state = 218 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 218 = { nw_sr_rail_endpoint = yes } 234 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 218 target_state = 234 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 218 target_state = 234 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 218 = { nw_sr_rail_endpoint = yes } 251 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 218 target_state = 251 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 218 target_state = 251 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 251 = { nw_sr_rail_endpoint = yes } 651 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 251 target_state = 651 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 251 target_state = 651 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 651 = { nw_sr_rail_endpoint = yes } 573 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 651 target_state = 573 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 651 target_state = 573 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 573 = { nw_sr_rail_endpoint = yes } 653 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 573 target_state = 653 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 573 target_state = 653 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 653 = { nw_sr_rail_endpoint = yes } 403 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 653 target_state = 403 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 653 target_state = 403 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 403 = { nw_sr_rail_endpoint = yes } 571 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 403 target_state = 571 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 403 target_state = 571 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 571 = { nw_sr_rail_endpoint = yes } 570 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 571 target_state = 570 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 571 target_state = 570 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 570 = { nw_sr_rail_endpoint = yes } 40 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 570 target_state = 40 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 570 target_state = 40 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 570 = { nw_sr_rail_endpoint = yes } 568 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 570 target_state = 568 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 570 target_state = 568 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 568 = { nw_sr_rail_endpoint = yes } 566 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 568 target_state = 566 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 568 target_state = 566 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 566 = { nw_sr_rail_endpoint = yes } 563 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 566 target_state = 563 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 566 target_state = 563 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 563 = { nw_sr_rail_endpoint = yes } 561 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 563 target_state = 561 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 563 target_state = 561 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 561 = { nw_sr_rail_endpoint = yes } 409 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 561 target_state = 409 build_only_on_allied = yes } }
+  build_railway = { level = 3 start_state = 561 target_state = 409 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 249 = { nw_sr_rail_endpoint = yes } 256 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 249 target_state = 256 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 249 target_state = 256 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 256 = { nw_sr_rail_endpoint = yes } 833 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 256 target_state = 833 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 256 target_state = 833 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 236 = { nw_sr_rail_endpoint = yes } 237 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 236 target_state = 237 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 236 target_state = 237 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 397 = { nw_sr_rail_endpoint = yes } 214 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 397 target_state = 214 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 397 target_state = 214 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 215 = { nw_sr_rail_endpoint = yes } 213 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 215 target_state = 213 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 215 target_state = 213 build_only_on_allied = yes }
+ }
+ if = {
+  limit = { 229 = { nw_sr_rail_endpoint = yes } 231 = { nw_sr_rail_endpoint = yes } can_build_railway = { start_state = 229 target_state = 231 build_only_on_allied = yes } }
+  build_railway = { level = 2 start_state = 229 target_state = 231 build_only_on_allied = yes }
+ }
+ 40 = {
+  if = {
+   limit = { nw_sr_rail_endpoint = yes }
+   add_building_construction = { type = supply_node level = 1 province = 1794 instant_build = yes }
+  }
+ }
+ 874 = {
+  if = {
+   limit = { nw_sr_rail_endpoint = yes }
+   add_building_construction = { type = supply_node level = 1 province = 12683 instant_build = yes }
+  }
+ }
+ 833 = {
+  if = {
+   limit = { nw_sr_rail_endpoint = yes }
+   add_building_construction = { type = supply_node level = 1 province = 9402 instant_build = yes }
+  }
+ }
+}
+
+# Set the party from the adopted charter, including dynamically created countries.
+nw_sr_sync_republic_party = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_sr_new_party_labels } }
+  if = {
+   limit = { has_country_flag = nw_sr_chartered_XMU }
+   set_party_name = { ideology = communism name = nw_sr_party_xmu long_name = nw_sr_party_xmu_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XAR }
+   set_party_name = { ideology = communism name = nw_sr_party_xar long_name = nw_sr_party_xar_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XVO }
+   set_party_name = { ideology = communism name = nw_sr_party_xvo long_name = nw_sr_party_xvo_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XSB }
+   set_party_name = { ideology = communism name = nw_sr_party_xsb long_name = nw_sr_party_xsb_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_FER }
+   set_party_name = { ideology = communism name = nw_sr_party_fer long_name = nw_sr_party_fer_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XMG }
+   set_party_name = { ideology = communism name = nw_sr_party_xmg long_name = nw_sr_party_xmg_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_CKK }
+   set_party_name = { ideology = communism name = nw_sr_party_ckk long_name = nw_sr_party_ckk_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XSK }
+   set_party_name = { ideology = communism name = nw_sr_party_xsk long_name = nw_sr_party_xsk_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_SIK }
+   set_party_name = { ideology = communism name = nw_sr_party_sik long_name = nw_sr_party_sik_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XUR }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XVY }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XCH }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XAM }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_XAS }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_PRE }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_BAY }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_SAX }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_HAN }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_MEK }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_sr_chartered_WUR }
+   set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  }
+  set_country_flag = nw_sr_new_party_labels
+ }
+}
+
+nw_sr_build_arms_factory = {
+ if = {
+  limit = { any_owned_state = { nw_sr_arms_factory_site = yes } }
+  random_owned_controlled_state = {
+   limit = { nw_sr_arms_factory_site = yes }
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = {
+  random_owned_controlled_state = {
+   limit = { nw_sr_arms_factory_development_site = yes }
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+}

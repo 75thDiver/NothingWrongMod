@@ -1,0 +1,77 @@
+nw_sr_union_active = {
+ exists = yes
+ tag = SOV
+ has_country_flag = nw_rp_mandate_agrarian
+ has_country_flag = nw_rp_left_sr_devolution
+ has_government = communism
+ has_capitulated = no
+}
+
+nw_sr_union_member = {
+ exists = yes
+ has_capitulated = no
+ SOV = { nw_sr_union_active = yes }
+ OR = {
+  tag = SOV
+  AND = {
+   is_subject_of = SOV
+   has_country_flag = nw_rp_radical_joined
+   NOT = { has_country_flag = nw_sr_left_union has_country_flag = nw_sr_local_autonomy }
+  }
+ }
+}
+
+nw_sr_has_request = {
+ nw_sr_union_member = yes
+ NOT = { tag = SOV }
+ check_variable = { nw_sr_request_quantity > 0 }
+}
+nw_sr_eligible_donor = {
+ nw_sr_union_member = yes
+ NOT = { event_target:nw_sr_applicant = { tag = PREV } }
+ set_temp_variable = { nw_sr_required_donor_stock = event_target:nw_sr_applicant.nw_sr_request_quantity }
+ OR = {
+  AND = {
+   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 1 } }
+   add_to_temp_variable = { nw_sr_required_donor_stock = 1800 }
+   check_variable = { var = num_equipment@infantry_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+  }
+  AND = {
+   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 2 } }
+   add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
+   check_variable = { var = num_equipment@artillery_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+  }
+  AND = {
+   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 3 } }
+   add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
+   check_variable = { var = num_equipment@motorized_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+  }
+  AND = {
+   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 4 } }
+   add_to_temp_variable = { nw_sr_required_donor_stock = 30 }
+   check_variable = { var = num_equipment@train_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+  }
+ }
+}
+nw_sr_partial_available = {
+ OR = {
+  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 1 } } check_variable = { nw_sr_reserve_rifles > 0 } }
+  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 2 } } check_variable = { nw_sr_reserve_artillery > 0 } }
+  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 3 } } check_variable = { nw_sr_reserve_trucks > 0 } }
+  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 4 } } check_variable = { nw_sr_reserve_trains > 0 } }
+ }
+}
+
+nw_sr_can_contribute = {
+ OR = { is_ai = yes has_country_flag = nw_sr_supply_charter }
+}
+
+
+nw_sr_request_resolved_locally = {
+ OR = {
+  AND = { check_variable = { nw_sr_request_kind = 1 } has_equipment = { infantry_equipment > 599 } }
+  AND = { check_variable = { nw_sr_request_kind = 2 } has_equipment = { artillery_equipment > 49 } }
+  AND = { check_variable = { nw_sr_request_kind = 3 } has_equipment = { motorized_equipment > 49 } }
+  AND = { check_variable = { nw_sr_request_kind = 4 } has_equipment = { train_equipment > 9 } }
+ }
+}

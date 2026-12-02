@@ -1,0 +1,127 @@
+nw_rpr_can_receive_note = {
+ nw_rp_can_send_foreign_note = yes
+ nw_rp_can_challenge_country = yes
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_note_pending_not NOT = { has_country_flag = nw_rpr_pending } }
+}
+
+nw_rpr_can_enforce = {
+ nw_rp_can_challenge_country = yes
+ is_subject = no
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_terms_refused has_country_flag = nw_rpr_refused }
+ NOT = { has_non_aggression_pact_with = SOV }
+}
+
+nw_rpr_can_join_confederation = {
+ exists = yes
+ has_capitulated = no
+ has_war = no
+ NOT = { tag = SOV custom_trigger_tooltip = { tooltip = nw_tt_russian_confederate_member has_country_flag = nw_rpr_confederate_member } }
+ OR = {
+  is_subject = no
+  is_subject_of = SOV
+  AND = { custom_trigger_tooltip = { tooltip = nw_tt_russian_confederate_nominee has_country_flag = nw_rpr_confederate_nominee } is_subject = yes }
+ }
+ SOV = { exists = yes has_capitulated = no custom_trigger_tooltip = { tooltip = nw_tt_russian_socialist_mandate has_country_flag = nw_rp_mandate_socialist } }
+}
+
+nw_rpr_can_join_germany = {
+ is_subject = no
+ has_war = no
+ GER = {
+  exists = yes
+  has_government = democratic
+  has_capitulated = no
+  is_subject = no
+  NOT = { has_war_with = SOV }
+  OR = { is_faction_leader = yes is_in_faction = no is_in_faction_with = SOV }
+ }
+ OR = { is_in_faction = no is_in_faction_with = GER }
+}
+
+nw_rpr_can_join_entente = {
+ exists = yes
+ is_subject = no
+ has_capitulated = no
+ NOT = { tag = SOV has_war_with = SOV }
+ OR = { NOT = { tag = ENG tag = FRA } has_government = democratic }
+ OR = { is_in_faction_with = SOV nw_rp_can_negotiate_alliance = yes }
+}
+
+nw_rpr_has_entente = {
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_entente_ratified has_country_flag = nw_rpr_entente_ratified }
+ ENG = { exists = yes has_government = democratic has_capitulated = no is_in_faction_with = SOV }
+}
+
+nw_rpr_can_receive_cadet_union = {
+ exists = yes
+ has_capitulated = no
+ NOT = { tag = SOV custom_trigger_tooltip = { tooltip = nw_tt_russian_note_pending has_country_flag = nw_rpr_pending } }
+ OR = { is_subject_of = SOV nw_rpr_can_receive_note = yes }
+}
+
+nw_rpr_can_trade = {
+ exists = yes
+ has_capitulated = no
+ NOT = { tag = SOV has_war_with = SOV custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } }
+}
+
+nw_rpr_can_start_levant_proxy = {
+ exists = yes is_subject_of = FRA has_capitulated = no has_war = no
+ FRA = { exists = yes has_capitulated = no }
+ SOV = { NOT = { has_war_with = FRA is_in_faction_with = FRA } }
+}
+
+nw_rpr_levant_concession_ready = {
+ exists = yes
+ custom_trigger_tooltip = { tooltip = nw_tt_levant_revolt_begun has_country_flag = nw_rpr_levant_revolt }
+ is_subject = no
+ has_capitulated = no
+ NOT = { has_war_with = FRA has_war_with = SOV custom_trigger_tooltip = { tooltip = nw_tt_levant_concession_granted has_country_flag = nw_rpr_levant_concession } }
+}
+
+nw_rpr_has_cadet_island_dispute = {
+ tag = JAP
+ OR = {
+  655 = { is_owned_by = JAP is_controlled_by = JAP }
+  555 = { is_owned_by = JAP is_controlled_by = JAP }
+ }
+}
+
+nw_rpr_has_japanese_eastern_dispute = {
+ tag = JAP
+ OR = {
+  nw_rpr_has_cadet_island_dispute = yes
+  537 = { is_owned_by = JAP is_controlled_by = JAP }
+  745 = { is_owned_by = JAP is_controlled_by = JAP }
+  MAN = { exists = yes is_subject_of = JAP }
+ }
+}
+
+nw_rpr_can_accept_note = {
+ nw_rp_can_send_foreign_note = yes
+ if = {
+  limit = { OR = { has_country_flag = nw_rpr_term_protectorate has_country_flag = nw_rpr_term_cadet_union has_country_flag = nw_rpr_term_confederation } }
+  has_war = no
+ }
+ if = {
+  limit = { has_country_flag = nw_rpr_term_liberation }
+  nw_rp_can_free_protectorates = yes
+ }
+ if = {
+  limit = { has_country_flag = nw_rpr_term_japanese_purchase }
+  nw_rpr_has_cadet_island_dispute = yes
+  SOV = { has_political_power > 99 }
+ }
+ if = {
+  limit = { has_country_flag = nw_rpr_term_eastern_japan }
+  nw_rpr_has_japanese_eastern_dispute = yes
+ }
+ if = {
+  limit = { has_country_flag = nw_rpr_term_cadet_union }
+  SOV = { has_country_flag = nw_rpr_cadet_federation }
+ }
+ if = {
+  limit = { has_country_flag = nw_rpr_term_confederation }
+  nw_rpr_can_join_confederation = yes
+ }
+}

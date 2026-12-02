@@ -1,0 +1,20 @@
+add_namespace = nw_sr_arms
+country_event = {
+ id = nw_sr_arms.1
+ title = nw_sr_arms.1.t
+ desc = nw_sr_arms.1.d
+ is_triggered_only = yes
+ option = {
+  name = nw_sr_arms.1.a
+  for_loop_effect = { start = 1 end = 6 compare = less_than_or_equals add = 1 value = nw_sr_arms_index nw_sr_build_arms_factory = yes }
+  ai_chance = { factor = 45 }
+ }
+ option = {
+  name = nw_sr_arms.1.b
+  set_country_flag = nw_sr_distributed_factories
+  set_variable = { nw_sr_factories_distributed = 0 }
+  nw_sr_distribute_arms_factories = yes
+  custom_effect_tooltip = nw_sr_distributed_factories_tt
+  ai_chance = { factor = 55 }
+ }
+}

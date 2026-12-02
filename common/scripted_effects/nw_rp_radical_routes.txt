@@ -1,0 +1,1380 @@
+# Russia fires this once when an ultraleft mandate is elected.
+nw_rp_release_radical_subjects = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_rp_radical_subject_break_applied } }
+  set_country_flag = nw_rp_radical_subject_break_applied
+  nw14_cw_collect_subject_tree = yes
+  set_temp_variable = { nw_rp_radical_subject_last = nw14_subject_tree^num }
+  subtract_from_temp_variable = { nw_rp_radical_subject_last = 1 }
+  for_loop_effect = {
+   start = nw_rp_radical_subject_last
+   end = 1
+   compare = greater_than_or_equals
+   add = -1
+   value = nw_rp_radical_subject_index
+   var:nw14_subject_tree^nw_rp_radical_subject_index = {
+    if = {
+     limit = { exists = yes is_subject = yes }
+     set_country_flag = nw_rp_radical_departed
+     OVERLORD = { end_puppet = PREV }
+     if = { limit = { is_in_faction_with = SOV } leave_faction = yes }
+    }
+   }
+  }
+  custom_effect_tooltip = nw_rp_radical_subject_break_tt
+ }
+}
+
+nw_rp_form_soviet_republic = { set_cosmetic_tag = NW_RP_RUSSIAN_SOVIET_REPUBLIC }
+
+nw_rp_form_ussr = {
+ set_cosmetic_tag = NW_RP_USSR
+ set_country_flag = nw_rp_ussr_proclaimed
+ nw_rp_consolidate_soviet_union = yes
+ add_political_power = 80
+ add_stability = 0.05
+}
+
+nw_rp_proclaim_communes = {
+ set_cosmetic_tag = NW_RP_RUSSIAN_COMMUNES
+ set_country_flag = nw_rp_commune_charter
+}
+
+nw_rp_proclaim_left_sr_republic = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_rp_mandate_agrarian } }
+  set_country_flag = nw_rp_mandate_agrarian
+  set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long }
+  nw_appoint_rp_maria_spiridonova = yes
+ }
+ if = {
+  limit = { NOT = { has_government = communism } }
+  set_politics = { ruling_party = communism elections_allowed = no }
+  set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 }
+ }
+ set_cosmetic_tag = NW_RP_RUSSIAN_DEMOCRATIC_REPUBLIC
+ set_country_flag = nw_rp_left_sr_devolution
+ nw_rp_radical_restore_republics = yes
+ nw_sr_ensure_union = yes
+ custom_effect_tooltip = nw_rp_left_sr_devolution_tt
+}
+
+# SOV scope. Release only a dormant tag with a controlled Russian-held seat.
+nw_rp_radical_equip_new_polity = {
+ set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+ add_manpower = 7000
+ add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 }
+}
+
+# State scope. Leave foreign-held or occupied land and the Russian seat alone.
+nw_rp_radical_transfer_state = {
+ if = {
+  limit = {
+   OR = {
+    AND = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+    AND = {
+     has_event_target = nw_rp_left_sr_baltic_parent
+     is_owned_by = event_target:nw_rp_left_sr_baltic_parent
+     is_fully_controlled_by = event_target:nw_rp_left_sr_baltic_parent
+    }
+   }
+  }
+  add_core_of = event_target:nw_rp_radical_land_recipient
+  transfer_state_to = event_target:nw_rp_radical_land_recipient
+ }
+}
+
+# Scope: the state or government agreeing to the treaty.
+nw_rp_radical_admit_partner = {
+ if = {
+  limit = { NOT = { is_subject_of = SOV } }
+  if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } } leave_faction = yes }
+  SOV = { puppet = { target = PREV end_wars = no end_civil_wars = no } }
+ }
+ if = {
+  limit = { is_subject_of = SOV }
+  set_country_flag = nw_rp_radical_joined
+  nw_rp_radical_adopt_regime = yes
+ }
+}
+
+nw_rp_radical_adopt_regime = {
+ if = {
+  limit = { SOV = { has_country_flag = nw_rp_mandate_agrarian } }
+  if = {
+   limit = { OR = { tag = BLF tag = BLW } is_subject_of = SOV has_war = no }
+   save_global_event_target_as = nw_rp_left_sr_baltic_parent
+   SOV = {
+    nw_rp_radical_republic_est = yes
+    nw_rp_radical_republic_lat = yes
+    nw_rp_radical_republic_lit = yes
+   }
+   clear_global_event_target = nw_rp_left_sr_baltic_parent
+  }
+  if = {
+   limit = { exists = yes }
+   if = { limit = { NOT = { has_country_flag = nw_sr_charter_identity } } nw_rp_radical_name_left_sr_republic = yes }
+   if = {
+    limit = { NOT = { has_country_flag = nw_rp_regional_sr_party_appointed } }
+    nw_rp_set_regional_sr_party = yes
+   }
+  }
+  if = {
+   limit = { exists = yes NOT = { AND = { has_country_flag = nw_rp_radical_republic_government has_government = communism } } }
+   set_country_flag = nw_rp_radical_republic_government
+   set_politics = { ruling_party = communism elections_allowed = no }
+   set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 }
+   nw_rp_set_regional_sr_party = yes
+   if = {
+    limit = { NOT = { tag = UKR tag = RMR } }
+    create_country_leader = { name = nw_rp_radical_sr_council ideology = leninism expire = "2000.1.1" traits = { } }
+    random_character = {
+     limit = { is_country_leader = yes }
+     set_character_name = nw_rp_radical_sr_council
+    }
+   }
+  }
+  if = {
+   limit = { exists = yes has_government = communism NOT = { has_country_flag = nw_rp_regional_sr_leader_appointed } OR = { tag = UKR tag = RMR } }
+   nw_rp_appoint_regional_sr_leader = yes
+  }
+ }
+ else_if = {
+  limit = { NOT = { has_country_flag = nw_rp_radical_republic_government } }
+  set_country_flag = nw_rp_radical_republic_government
+  set_politics = { ruling_party = communism elections_allowed = no }
+  set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 }
+  if = {
+   limit = { SOV = { has_country_flag = nw_rp_mandate_anarchist } }
+   nw_rp_radical_name_foreign_commune = yes
+   set_party_name = { ideology = communism name = nw_rp_radical_commune_party long_name = nw_rp_radical_commune_party_long }
+   create_country_leader = { name = nw_rp_radical_commune_council ideology = anarchist_communism expire = "2000.1.1" traits = { } }
+   random_character = {
+    limit = { is_country_leader = yes }
+    set_character_name = nw_rp_radical_commune_council
+   }
+  }
+  else = {
+   set_party_name = { ideology = communism name = nw_rp_radical_soviet_party long_name = nw_rp_radical_soviet_party_long }
+   create_country_leader = { name = nw_rp_radical_soviet_council ideology = leninism expire = "2000.1.1" traits = { } }
+   random_character = {
+    limit = { is_country_leader = yes }
+    set_character_name = nw_rp_radical_soviet_council
+   }
+  }
+ }
+}
+
+# Scope: an intended participant. Countries already dependent on Russia are chartered directly.
+nw_rp_radical_offer_subject = {
+ if = {
+  limit = { exists = yes is_subject_of = SOV }
+  nw_rp_radical_admit_partner = yes
+ }
+ else_if = {
+  limit = {
+   nw_rp_can_send_foreign_note = yes
+   has_war = no
+   NOT = { has_country_flag = nw_rp_radical_offer_sent }
+   SOV = { is_subject = no }
+  }
+  set_country_flag = nw_rp_radical_offer_sent
+  country_event = { id = nw_rp_radical.1 days = 1 }
+ }
+}
+
+# Scope: a government in a specific regional invitation.
+nw_rp_radical_war_after_refusal = {
+ if = {
+  limit = {
+   is_subject = no
+   nw_rp_can_challenge_country = yes
+   has_country_flag = nw_rp_radical_refused
+   NOT = { has_non_aggression_pact_with = SOV }
+  }
+  SOV = { create_wargoal = { type = puppet_wargoal_focus target = PREV expire = 730 } }
+ }
+}
+
+nw_rp_radical_name_left_sr_republic = {
+ if = { limit = { original_tag = FIN } set_cosmetic_tag = NW_RP_DREP_FIN }
+ else_if = { limit = { original_tag = POL } set_cosmetic_tag = NW_RP_DREP_POL }
+ else_if = { limit = { original_tag = EST } set_cosmetic_tag = NW_RP_DREP_EST }
+ else_if = { limit = { original_tag = LAT } set_cosmetic_tag = NW_RP_DREP_LAT }
+ else_if = { limit = { original_tag = LIT } set_cosmetic_tag = NW_RP_DREP_LIT }
+ else_if = { limit = { original_tag = BLR } set_cosmetic_tag = NW_RP_DREP_BLR }
+ else_if = { limit = { original_tag = UKR } set_cosmetic_tag = NW_RP_DREP_UKR }
+ else_if = { limit = { original_tag = ARM } set_cosmetic_tag = NW_RP_DREP_ARM }
+ else_if = { limit = { original_tag = GEO } set_cosmetic_tag = NW_RP_DREP_GEO }
+ else_if = { limit = { original_tag = AZR } set_cosmetic_tag = NW_RP_DREP_AZR }
+ else_if = { limit = { original_tag = KAZ } set_cosmetic_tag = NW_RP_DREP_KAZ }
+ else_if = { limit = { original_tag = KYR } set_cosmetic_tag = NW_RP_DREP_KYR }
+ else_if = { limit = { original_tag = UZB } set_cosmetic_tag = NW_RP_DREP_UZB }
+ else_if = { limit = { original_tag = TMS } set_cosmetic_tag = NW_RP_DREP_TMS }
+ else_if = { limit = { original_tag = KAR } set_cosmetic_tag = NW_RP_DREP_KAR }
+ else_if = { limit = { original_tag = KOM } set_cosmetic_tag = NW_RP_DREP_KOM }
+ else_if = { limit = { original_tag = TAT } set_cosmetic_tag = NW_RP_DREP_TAT }
+ else_if = { limit = { original_tag = BSK } set_cosmetic_tag = NW_RP_DREP_BSK }
+ else_if = { limit = { original_tag = KAL } set_cosmetic_tag = NW_RP_DREP_KAL }
+ else_if = { limit = { original_tag = DAG } set_cosmetic_tag = NW_RP_DREP_DAG }
+ else_if = { limit = { original_tag = BYA } set_cosmetic_tag = NW_RP_DREP_BYA }
+ else_if = { limit = { original_tag = YAK } set_cosmetic_tag = NW_RP_DREP_YAK }
+ else_if = { limit = { original_tag = BLF } set_cosmetic_tag = NW_RP_DREP_BLF }
+ else_if = { limit = { original_tag = BLW } set_cosmetic_tag = NW_RP_DREP_BLW }
+ else_if = { limit = { original_tag = TCF } set_cosmetic_tag = NW_RP_DREP_TCF }
+ else_if = { limit = { original_tag = NCR } set_cosmetic_tag = NW_RP_DREP_NCR }
+ else_if = { limit = { original_tag = ABK } set_cosmetic_tag = NW_RP_DREP_ABK }
+ else_if = { limit = { original_tag = KIR } set_cosmetic_tag = NW_RP_DREP_KIR }
+ else_if = { limit = { original_tag = TRK } set_cosmetic_tag = NW_RP_DREP_TRK }
+ else_if = { limit = { original_tag = DNR } set_cosmetic_tag = NW_RP_DREP_DNR }
+ else_if = { limit = { original_tag = DON } set_cosmetic_tag = NW_RP_DREP_DON }
+ else_if = { limit = { original_tag = KUB } set_cosmetic_tag = NW_RP_DREP_KUB }
+ else_if = { limit = { original_tag = RSB } set_cosmetic_tag = NW_RP_DREP_RSB }
+ else_if = { limit = { original_tag = FER } set_cosmetic_tag = NW_RP_DREP_FER }
+ else_if = { limit = { original_tag = CRI } set_cosmetic_tag = NW_RP_DREP_CRI }
+ else_if = { limit = { original_tag = MOL } set_cosmetic_tag = NW_RP_DREP_MOL }
+ else_if = { limit = { original_tag = BTR } set_cosmetic_tag = NW_RP_DREP_BTR }
+ else_if = { limit = { original_tag = RMR } set_cosmetic_tag = NW_RP_DREP_RMR }
+}
+
+nw_rp_radical_republic_fin = {
+ if = {
+  limit = {
+   NOT = { FIN = { exists = yes } }
+   111 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  FIN = {
+   transfer_state = 111
+   set_capital = { state = 111 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = FIN end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   FIN = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  FIN = { save_event_target_as = nw_rp_radical_land_recipient }
+  111 = { nw_rp_radical_transfer_state = yes }
+  145 = { nw_rp_radical_transfer_state = yes }
+  148 = { nw_rp_radical_transfer_state = yes }
+  149 = { nw_rp_radical_transfer_state = yes }
+  150 = { nw_rp_radical_transfer_state = yes }
+  722 = { nw_rp_radical_transfer_state = yes }
+  926 = { nw_rp_radical_transfer_state = yes }
+  927 = { nw_rp_radical_transfer_state = yes }
+  928 = { nw_rp_radical_transfer_state = yes }
+  929 = { nw_rp_radical_transfer_state = yes }
+  930 = { nw_rp_radical_transfer_state = yes }
+  FIN = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_pol = {
+ if = {
+  limit = {
+   NOT = { POL = { exists = yes } }
+   10 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  POL = {
+   transfer_state = 10
+   set_capital = { state = 10 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = POL end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   POL = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  POL = { save_event_target_as = nw_rp_radical_land_recipient }
+  10 = { nw_rp_radical_transfer_state = yes }
+  85 = { nw_rp_radical_transfer_state = yes }
+  86 = { nw_rp_radical_transfer_state = yes }
+  87 = { nw_rp_radical_transfer_state = yes }
+  90 = { nw_rp_radical_transfer_state = yes }
+  92 = { nw_rp_radical_transfer_state = yes }
+  762 = { nw_rp_radical_transfer_state = yes }
+  807 = { nw_rp_radical_transfer_state = yes }
+  POL = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_est = {
+ if = {
+  limit = {
+   NOT = { EST = { exists = yes } }
+   13 = {
+    OR = {
+     AND = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+     AND = {
+      has_event_target = nw_rp_left_sr_baltic_parent
+      is_owned_by = event_target:nw_rp_left_sr_baltic_parent
+      is_fully_controlled_by = event_target:nw_rp_left_sr_baltic_parent
+     }
+    }
+   }
+  }
+  EST = {
+   transfer_state = 13
+   set_capital = { state = 13 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = EST end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   EST = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  EST = { save_event_target_as = nw_rp_radical_land_recipient }
+  13 = { nw_rp_radical_transfer_state = yes }
+  191 = { nw_rp_radical_transfer_state = yes }
+  811 = { nw_rp_radical_transfer_state = yes }
+  812 = { nw_rp_radical_transfer_state = yes }
+  813 = { nw_rp_radical_transfer_state = yes }
+  EST = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_lat = {
+ if = {
+  limit = {
+   NOT = { LAT = { exists = yes } }
+   12 = {
+    OR = {
+     AND = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+     AND = {
+      has_event_target = nw_rp_left_sr_baltic_parent
+      is_owned_by = event_target:nw_rp_left_sr_baltic_parent
+      is_fully_controlled_by = event_target:nw_rp_left_sr_baltic_parent
+     }
+    }
+   }
+  }
+  LAT = {
+   transfer_state = 12
+   set_capital = { state = 12 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = LAT end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   LAT = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  LAT = { save_event_target_as = nw_rp_radical_land_recipient }
+  12 = { nw_rp_radical_transfer_state = yes }
+  190 = { nw_rp_radical_transfer_state = yes }
+  808 = { nw_rp_radical_transfer_state = yes }
+  809 = { nw_rp_radical_transfer_state = yes }
+  810 = { nw_rp_radical_transfer_state = yes }
+  LAT = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_lit = {
+ if = {
+  limit = {
+   NOT = { LIT = { exists = yes } }
+   11 = {
+    OR = {
+     AND = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+     AND = {
+      has_event_target = nw_rp_left_sr_baltic_parent
+      is_owned_by = event_target:nw_rp_left_sr_baltic_parent
+      is_fully_controlled_by = event_target:nw_rp_left_sr_baltic_parent
+     }
+    }
+   }
+  }
+  LIT = {
+   transfer_state = 11
+   set_capital = { state = 11 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = LIT end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   LIT = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  LIT = { save_event_target_as = nw_rp_radical_land_recipient }
+  11 = { nw_rp_radical_transfer_state = yes }
+  188 = { nw_rp_radical_transfer_state = yes }
+  189 = { nw_rp_radical_transfer_state = yes }
+  784 = { nw_rp_radical_transfer_state = yes }
+  814 = { nw_rp_radical_transfer_state = yes }
+  815 = { nw_rp_radical_transfer_state = yes }
+  LIT = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_blr = {
+ if = {
+  limit = {
+   NOT = { BLR = { exists = yes } }
+   206 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  BLR = {
+   transfer_state = 206
+   set_capital = { state = 206 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = BLR end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   BLR = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  BLR = { save_event_target_as = nw_rp_radical_land_recipient }
+  206 = { nw_rp_radical_transfer_state = yes }
+  94 = { nw_rp_radical_transfer_state = yes }
+  95 = { nw_rp_radical_transfer_state = yes }
+  96 = { nw_rp_radical_transfer_state = yes }
+  97 = { nw_rp_radical_transfer_state = yes }
+  194 = { nw_rp_radical_transfer_state = yes }
+  204 = { nw_rp_radical_transfer_state = yes }
+  207 = { nw_rp_radical_transfer_state = yes }
+  241 = { nw_rp_radical_transfer_state = yes }
+  BLR = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_ukr = {
+ if = {
+  limit = {
+   NOT = { UKR = { exists = yes } }
+   202 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  UKR = {
+   transfer_state = 202
+   set_capital = { state = 202 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = UKR end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   UKR = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  UKR = { save_event_target_as = nw_rp_radical_land_recipient }
+  202 = { nw_rp_radical_transfer_state = yes }
+  193 = { nw_rp_radical_transfer_state = yes }
+  80 = { nw_rp_radical_transfer_state = yes }
+  192 = { nw_rp_radical_transfer_state = yes }
+  196 = { nw_rp_radical_transfer_state = yes }
+  197 = { nw_rp_radical_transfer_state = yes }
+  198 = { nw_rp_radical_transfer_state = yes }
+  199 = { nw_rp_radical_transfer_state = yes }
+  200 = { nw_rp_radical_transfer_state = yes }
+  201 = { nw_rp_radical_transfer_state = yes }
+  203 = { nw_rp_radical_transfer_state = yes }
+  221 = { nw_rp_radical_transfer_state = yes }
+  225 = { nw_rp_radical_transfer_state = yes }
+  226 = { nw_rp_radical_transfer_state = yes }
+  227 = { nw_rp_radical_transfer_state = yes }
+  228 = { nw_rp_radical_transfer_state = yes }
+  259 = { nw_rp_radical_transfer_state = yes }
+  834 = { nw_rp_radical_transfer_state = yes }
+  UKR = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_arm = {
+ if = {
+  limit = {
+   NOT = { ARM = { exists = yes } }
+   230 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  ARM = {
+   transfer_state = 230
+   set_capital = { state = 230 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = ARM end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   ARM = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  ARM = { save_event_target_as = nw_rp_radical_land_recipient }
+  230 = { nw_rp_radical_transfer_state = yes }
+  ARM = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_geo = {
+ if = {
+  limit = {
+   NOT = { GEO = { exists = yes } }
+   231 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  GEO = {
+   transfer_state = 231
+   set_capital = { state = 231 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = GEO end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   GEO = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  GEO = { save_event_target_as = nw_rp_radical_land_recipient }
+  231 = { nw_rp_radical_transfer_state = yes }
+  826 = { nw_rp_radical_transfer_state = yes }
+  GEO = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_azr = {
+ if = {
+  limit = {
+   NOT = { AZR = { exists = yes } }
+   229 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  AZR = {
+   transfer_state = 229
+   set_capital = { state = 229 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = AZR end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   AZR = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  AZR = { save_event_target_as = nw_rp_radical_land_recipient }
+  229 = { nw_rp_radical_transfer_state = yes }
+  AZR = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_kaz = {
+ if = {
+  limit = {
+   NOT = { KAZ = { exists = yes } }
+   590 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KAZ = {
+   transfer_state = 590
+   set_capital = { state = 590 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KAZ end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   KAZ = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  KAZ = { save_event_target_as = nw_rp_radical_land_recipient }
+  590 = { nw_rp_radical_transfer_state = yes }
+  402 = { nw_rp_radical_transfer_state = yes }
+  404 = { nw_rp_radical_transfer_state = yes }
+  406 = { nw_rp_radical_transfer_state = yes }
+  407 = { nw_rp_radical_transfer_state = yes }
+  583 = { nw_rp_radical_transfer_state = yes }
+  587 = { nw_rp_radical_transfer_state = yes }
+  588 = { nw_rp_radical_transfer_state = yes }
+  589 = { nw_rp_radical_transfer_state = yes }
+  881 = { nw_rp_radical_transfer_state = yes }
+  882 = { nw_rp_radical_transfer_state = yes }
+  KAZ = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_kyr = {
+ if = {
+  limit = {
+   NOT = { KYR = { exists = yes } }
+   732 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KYR = {
+   transfer_state = 732
+   set_capital = { state = 732 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KYR end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   KYR = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  KYR = { save_event_target_as = nw_rp_radical_land_recipient }
+  732 = { nw_rp_radical_transfer_state = yes }
+  KYR = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_uzb = {
+ if = {
+  limit = {
+   NOT = { UZB = { exists = yes } }
+   585 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  UZB = {
+   transfer_state = 585
+   set_capital = { state = 585 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = UZB end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   UZB = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  UZB = { save_event_target_as = nw_rp_radical_land_recipient }
+  585 = { nw_rp_radical_transfer_state = yes }
+  405 = { nw_rp_radical_transfer_state = yes }
+  823 = { nw_rp_radical_transfer_state = yes }
+  830 = { nw_rp_radical_transfer_state = yes }
+  831 = { nw_rp_radical_transfer_state = yes }
+  UZB = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_tms = {
+ if = {
+  limit = {
+   NOT = { TMS = { exists = yes } }
+   584 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  TMS = {
+   transfer_state = 584
+   set_capital = { state = 584 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = TMS end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   TMS = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  TMS = { save_event_target_as = nw_rp_radical_land_recipient }
+  584 = { nw_rp_radical_transfer_state = yes }
+  832 = { nw_rp_radical_transfer_state = yes }
+  1007 = { nw_rp_radical_transfer_state = yes }
+  TMS = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_kar = {
+ if = {
+  limit = {
+   NOT = { KAR = { exists = yes } }
+   215 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KAR = {
+   transfer_state = 215
+   set_capital = { state = 215 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KAR end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   KAR = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  KAR = { save_event_target_as = nw_rp_radical_land_recipient }
+  215 = { nw_rp_radical_transfer_state = yes }
+  146 = { nw_rp_radical_transfer_state = yes }
+  KAR = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_kom = {
+ if = {
+  limit = {
+   NOT = { KOM = { exists = yes } }
+   397 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KOM = {
+   transfer_state = 397
+   set_capital = { state = 397 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KOM end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   KOM = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  KOM = { save_event_target_as = nw_rp_radical_land_recipient }
+  397 = { nw_rp_radical_transfer_state = yes }
+  262 = { nw_rp_radical_transfer_state = yes }
+  581 = { nw_rp_radical_transfer_state = yes }
+  KOM = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_tat = {
+ if = {
+  limit = {
+   NOT = { TAT = { exists = yes } }
+   249 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  TAT = {
+   transfer_state = 249
+   set_capital = { state = 249 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = TAT end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   TAT = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  TAT = { save_event_target_as = nw_rp_radical_land_recipient }
+  249 = { nw_rp_radical_transfer_state = yes }
+  TAT = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_bsk = {
+ if = {
+  limit = {
+   NOT = { BSK = { exists = yes } }
+   651 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  BSK = {
+   transfer_state = 651
+   set_capital = { state = 651 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = BSK end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   BSK = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  BSK = { save_event_target_as = nw_rp_radical_land_recipient }
+  651 = { nw_rp_radical_transfer_state = yes }
+  BSK = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_kal = {
+ if = {
+  limit = {
+   NOT = { KAL = { exists = yes } }
+   237 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KAL = {
+   transfer_state = 237
+   set_capital = { state = 237 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KAL end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   KAL = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  KAL = { save_event_target_as = nw_rp_radical_land_recipient }
+  237 = { nw_rp_radical_transfer_state = yes }
+  KAL = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_dag = {
+ if = {
+  limit = {
+   NOT = { DAG = { exists = yes } }
+   232 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  DAG = {
+   transfer_state = 232
+   set_capital = { state = 232 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = DAG end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   DAG = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  DAG = { save_event_target_as = nw_rp_radical_land_recipient }
+  232 = { nw_rp_radical_transfer_state = yes }
+  DAG = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_bya = {
+ if = {
+  limit = {
+   NOT = { BYA = { exists = yes } }
+   564 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  BYA = {
+   transfer_state = 564
+   set_capital = { state = 564 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = BYA end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   BYA = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  BYA = { save_event_target_as = nw_rp_radical_land_recipient }
+  564 = { nw_rp_radical_transfer_state = yes }
+  BYA = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_republic_yak = {
+ if = {
+  limit = {
+   NOT = { YAK = { exists = yes } }
+   574 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  YAK = {
+   transfer_state = 574
+   set_capital = { state = 574 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = YAK end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = {
+   YAK = {
+    exists = yes has_capitulated = no
+    NOT = { has_war_with = SOV }
+    OR = { is_subject_of = SOV is_subject = no }
+   }
+  }
+  YAK = { save_event_target_as = nw_rp_radical_land_recipient }
+  574 = { nw_rp_radical_transfer_state = yes }
+  644 = { nw_rp_radical_transfer_state = yes }
+  876 = { nw_rp_radical_transfer_state = yes }
+  877 = { nw_rp_radical_transfer_state = yes }
+  YAK = { if = { limit = { is_subject_of = SOV } nw_rp_radical_admit_partner = yes } }
+ }
+}
+
+nw_rp_radical_commune_kom = {
+ if = {
+  limit = {
+   NOT = { KOM = { exists = yes } }
+   397 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  KOM = {
+   transfer_state = 397
+   set_capital = { state = 397 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = KOM end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { KOM = { exists = yes is_subject_of = SOV } }
+  KOM = { save_event_target_as = nw_rp_radical_land_recipient }
+  397 = { nw_rp_radical_transfer_state = yes }
+  262 = { nw_rp_radical_transfer_state = yes }
+  581 = { nw_rp_radical_transfer_state = yes }
+  825 = { nw_rp_radical_transfer_state = yes }
+  KOM = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_KOM
+  }
+ }
+}
+
+nw_rp_radical_commune_tat = {
+ if = {
+  limit = {
+   NOT = { TAT = { exists = yes } }
+   249 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  TAT = {
+   transfer_state = 249
+   set_capital = { state = 249 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = TAT end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { TAT = { exists = yes is_subject_of = SOV } }
+  TAT = { save_event_target_as = nw_rp_radical_land_recipient }
+  249 = { nw_rp_radical_transfer_state = yes }
+  239 = { nw_rp_radical_transfer_state = yes }
+  250 = { nw_rp_radical_transfer_state = yes }
+  251 = { nw_rp_radical_transfer_state = yes }
+  252 = { nw_rp_radical_transfer_state = yes }
+  255 = { nw_rp_radical_transfer_state = yes }
+  256 = { nw_rp_radical_transfer_state = yes }
+  398 = { nw_rp_radical_transfer_state = yes }
+  399 = { nw_rp_radical_transfer_state = yes }
+  400 = { nw_rp_radical_transfer_state = yes }
+  829 = { nw_rp_radical_transfer_state = yes }
+  833 = { nw_rp_radical_transfer_state = yes }
+  TAT = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_TAT
+  }
+ }
+}
+
+nw_rp_radical_commune_bsk = {
+ if = {
+  limit = {
+   NOT = { BSK = { exists = yes } }
+   651 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  BSK = {
+   transfer_state = 651
+   set_capital = { state = 651 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = BSK end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { BSK = { exists = yes is_subject_of = SOV } }
+  BSK = { save_event_target_as = nw_rp_radical_land_recipient }
+  651 = { nw_rp_radical_transfer_state = yes }
+  582 = { nw_rp_radical_transfer_state = yes }
+  573 = { nw_rp_radical_transfer_state = yes }
+  653 = { nw_rp_radical_transfer_state = yes }
+  BSK = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_BSK
+  }
+ }
+}
+
+nw_rp_radical_commune_rsb = {
+ if = {
+  limit = {
+   NOT = { RSB = { exists = yes } }
+   570 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  RSB = {
+   transfer_state = 570
+   set_capital = { state = 570 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = RSB end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { RSB = { exists = yes is_subject_of = SOV } }
+  RSB = { save_event_target_as = nw_rp_radical_land_recipient }
+  570 = { nw_rp_radical_transfer_state = yes }
+  571 = { nw_rp_radical_transfer_state = yes }
+  572 = { nw_rp_radical_transfer_state = yes }
+  577 = { nw_rp_radical_transfer_state = yes }
+  578 = { nw_rp_radical_transfer_state = yes }
+  580 = { nw_rp_radical_transfer_state = yes }
+  654 = { nw_rp_radical_transfer_state = yes }
+  RSB = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_RSB
+  }
+ }
+}
+
+nw_rp_radical_commune_bya = {
+ if = {
+  limit = {
+   NOT = { BYA = { exists = yes } }
+   564 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  BYA = {
+   transfer_state = 564
+   set_capital = { state = 564 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = BYA end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { BYA = { exists = yes is_subject_of = SOV } }
+  BYA = { save_event_target_as = nw_rp_radical_land_recipient }
+  564 = { nw_rp_radical_transfer_state = yes }
+  565 = { nw_rp_radical_transfer_state = yes }
+  566 = { nw_rp_radical_transfer_state = yes }
+  568 = { nw_rp_radical_transfer_state = yes }
+  BYA = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_BYA
+  }
+ }
+}
+
+nw_rp_radical_commune_yak = {
+ if = {
+  limit = {
+   NOT = { YAK = { exists = yes } }
+   574 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  YAK = {
+   transfer_state = 574
+   set_capital = { state = 574 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = YAK end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { YAK = { exists = yes is_subject_of = SOV } }
+  YAK = { save_event_target_as = nw_rp_radical_land_recipient }
+  574 = { nw_rp_radical_transfer_state = yes }
+  644 = { nw_rp_radical_transfer_state = yes }
+  876 = { nw_rp_radical_transfer_state = yes }
+  877 = { nw_rp_radical_transfer_state = yes }
+  YAK = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_YAK
+  }
+ }
+}
+
+nw_rp_radical_commune_fer = {
+ if = {
+  limit = {
+   NOT = { FER = { exists = yes } }
+   409 = { is_owned_by = SOV is_fully_controlled_by = SOV is_capital = no }
+  }
+  FER = {
+   transfer_state = 409
+   set_capital = { state = 409 remember_old_capital = no }
+   nw_rp_radical_equip_new_polity = yes
+  }
+  puppet = { target = FER end_wars = no end_civil_wars = no }
+ }
+ if = {
+  limit = { FER = { exists = yes is_subject_of = SOV } }
+  FER = { save_event_target_as = nw_rp_radical_land_recipient }
+  409 = { nw_rp_radical_transfer_state = yes }
+  408 = { nw_rp_radical_transfer_state = yes }
+  560 = { nw_rp_radical_transfer_state = yes }
+  561 = { nw_rp_radical_transfer_state = yes }
+  562 = { nw_rp_radical_transfer_state = yes }
+  563 = { nw_rp_radical_transfer_state = yes }
+  637 = { nw_rp_radical_transfer_state = yes }
+  655 = { nw_rp_radical_transfer_state = yes }
+  657 = { nw_rp_radical_transfer_state = yes }
+  822 = { nw_rp_radical_transfer_state = yes }
+  874 = { nw_rp_radical_transfer_state = yes }
+  875 = { nw_rp_radical_transfer_state = yes }
+  FER = {
+   nw_rp_radical_admit_partner = yes
+   set_cosmetic_tag = NW_RP_COMMUNE_FER
+  }
+ }
+}
+
+nw_rp_radical_name_foreign_commune = {
+ if = { limit = { tag = SPR } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_SPR }
+ else_if = { limit = { tag = POR } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_POR }
+ else_if = { limit = { tag = FRA } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_FRA }
+ else_if = { limit = { tag = ITA } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_ITA }
+ else_if = { limit = { tag = ARM } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_ARM }
+ else_if = { limit = { tag = NCR } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_NCR }
+ else_if = { limit = { tag = GEO } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_GEO }
+ else_if = { limit = { tag = TUR } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_TUR }
+ else_if = { limit = { tag = CHI } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_CHI }
+ else_if = { limit = { tag = MON } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_MON }
+ else_if = { limit = { tag = SIK } set_cosmetic_tag = NW_RP_FOREIGN_COMMUNE_SIK }
+}
+
+nw_rp_radical_partition_communes = {
+ nw_rp_radical_commune_kom = yes
+ nw_rp_radical_commune_tat = yes
+ nw_rp_radical_commune_bsk = yes
+ nw_rp_radical_commune_rsb = yes
+ nw_rp_radical_commune_bya = yes
+ nw_rp_radical_commune_yak = yes
+ nw_rp_radical_commune_fer = yes
+}
+
+nw_rp_consolidate_soviet_union = {
+ if = { limit = { UKR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = UKR transfer_troops = yes } }
+ if = { limit = { BLR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = BLR transfer_troops = yes } }
+ if = { limit = { TCF = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = TCF transfer_troops = yes } }
+ if = { limit = { ARM = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = ARM transfer_troops = yes } }
+ if = { limit = { GEO = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = GEO transfer_troops = yes } }
+ if = { limit = { AZR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = AZR transfer_troops = yes } }
+}
+
+nw_rp_radical_restore_republics = { nw_sr_repartition_republics = yes }
+
+nw_rp_radical_offer_west = {
+ FIN = { nw_rp_radical_offer_subject = yes }
+ POL = { nw_rp_radical_offer_subject = yes }
+ EST = { nw_rp_radical_offer_subject = yes }
+ LAT = { nw_rp_radical_offer_subject = yes }
+ LIT = { nw_rp_radical_offer_subject = yes }
+ BLR = { nw_rp_radical_offer_subject = yes }
+ UKR = { nw_rp_radical_offer_subject = yes }
+ BLF = { nw_rp_radical_offer_subject = yes }
+ BLW = { nw_rp_radical_offer_subject = yes }
+}
+
+nw_rp_radical_offer_south = {
+ ARM = { nw_rp_radical_offer_subject = yes }
+ GEO = { nw_rp_radical_offer_subject = yes }
+ AZR = { nw_rp_radical_offer_subject = yes }
+ DAG = { nw_rp_radical_offer_subject = yes }
+ KAL = { nw_rp_radical_offer_subject = yes }
+ NCR = { nw_rp_radical_offer_subject = yes }
+ TCF = { nw_rp_radical_offer_subject = yes }
+ ABK = { nw_rp_radical_offer_subject = yes }
+ DON = { nw_rp_radical_offer_subject = yes }
+ DNR = { nw_rp_radical_offer_subject = yes }
+ KUB = { nw_rp_radical_offer_subject = yes }
+ CRI = { nw_rp_radical_offer_subject = yes }
+}
+
+nw_rp_radical_offer_steppe = {
+ KAZ = { nw_rp_radical_offer_subject = yes }
+ KYR = { nw_rp_radical_offer_subject = yes }
+ UZB = { nw_rp_radical_offer_subject = yes }
+ TMS = { nw_rp_radical_offer_subject = yes }
+ KIR = { nw_rp_radical_offer_subject = yes }
+ TRK = { nw_rp_radical_offer_subject = yes }
+}
+
+nw_rp_radical_offer_east = {
+ KAR = { nw_rp_radical_offer_subject = yes }
+ KOM = { nw_rp_radical_offer_subject = yes }
+ TAT = { nw_rp_radical_offer_subject = yes }
+ BSK = { nw_rp_radical_offer_subject = yes }
+ BYA = { nw_rp_radical_offer_subject = yes }
+ YAK = { nw_rp_radical_offer_subject = yes }
+ RSB = { nw_rp_radical_offer_subject = yes }
+ FER = { nw_rp_radical_offer_subject = yes }
+}
+
+nw_rp_radical_war_west = {
+ FIN = { nw_rp_radical_war_after_refusal = yes }
+ POL = { nw_rp_radical_war_after_refusal = yes }
+ EST = { nw_rp_radical_war_after_refusal = yes }
+ LAT = { nw_rp_radical_war_after_refusal = yes }
+ LIT = { nw_rp_radical_war_after_refusal = yes }
+ BLR = { nw_rp_radical_war_after_refusal = yes }
+ UKR = { nw_rp_radical_war_after_refusal = yes }
+ BLF = { nw_rp_radical_war_after_refusal = yes }
+ BLW = { nw_rp_radical_war_after_refusal = yes }
+}
+
+nw_rp_radical_war_south = {
+ ARM = { nw_rp_radical_war_after_refusal = yes }
+ GEO = { nw_rp_radical_war_after_refusal = yes }
+ AZR = { nw_rp_radical_war_after_refusal = yes }
+ DAG = { nw_rp_radical_war_after_refusal = yes }
+ KAL = { nw_rp_radical_war_after_refusal = yes }
+ NCR = { nw_rp_radical_war_after_refusal = yes }
+ TCF = { nw_rp_radical_war_after_refusal = yes }
+ ABK = { nw_rp_radical_war_after_refusal = yes }
+ DON = { nw_rp_radical_war_after_refusal = yes }
+ DNR = { nw_rp_radical_war_after_refusal = yes }
+ KUB = { nw_rp_radical_war_after_refusal = yes }
+ CRI = { nw_rp_radical_war_after_refusal = yes }
+}
+
+nw_rp_radical_war_steppe = {
+ KAZ = { nw_rp_radical_war_after_refusal = yes }
+ KYR = { nw_rp_radical_war_after_refusal = yes }
+ UZB = { nw_rp_radical_war_after_refusal = yes }
+ TMS = { nw_rp_radical_war_after_refusal = yes }
+ KIR = { nw_rp_radical_war_after_refusal = yes }
+ TRK = { nw_rp_radical_war_after_refusal = yes }
+}
+
+nw_rp_radical_war_east = {
+ KAR = { nw_rp_radical_war_after_refusal = yes }
+ KOM = { nw_rp_radical_war_after_refusal = yes }
+ TAT = { nw_rp_radical_war_after_refusal = yes }
+ BSK = { nw_rp_radical_war_after_refusal = yes }
+ BYA = { nw_rp_radical_war_after_refusal = yes }
+ YAK = { nw_rp_radical_war_after_refusal = yes }
+ RSB = { nw_rp_radical_war_after_refusal = yes }
+ FER = { nw_rp_radical_war_after_refusal = yes }
+}
+
+# One-time support following a change of governing bloc. Parties within each bloc share
+# the ideology's popularity; their individual mandates remain represented in the assembly.
+nw_rp_apply_regime_support = {
+ if = {
+  limit = { has_government = communism }
+  if = { limit = { communism < 0.60 } set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 } }
+  set_country_flag = nw_rp_regime_support_applied
+ }
+ else_if = {
+  limit = { has_government = democratic }
+  if = { limit = { democratic < 0.60 } set_popularities = { democratic = 70 communism = 15 neutrality = 10 fascism = 5 } }
+  set_country_flag = nw_rp_regime_support_applied
+ }
+}
+
+# Preserve the elected governing party in saves that have already chosen a mandate.
+nw_rp_install_republic_parties = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_rp_republic_parties_installed } }
+  set_country_flag = nw_rp_republic_parties_installed
+  if = {
+   limit = {
+    NOT = { has_country_flag = nw_rp_mandate_socialist has_country_flag = nw_rp_mandate_center has_country_flag = nw_rp_mandate_liberal }
+   }
+   set_party_name = { ideology = democratic name = nw_rp_party_provisional long_name = nw_rp_party_provisional_long }
+  }
+  if = {
+   limit = {
+    NOT = { has_country_flag = nw_rp_mandate_bolshevik has_country_flag = nw_rp_mandate_anarchist has_country_flag = nw_rp_mandate_agrarian }
+   }
+   set_party_name = { ideology = communism name = nw_rp_party_soviet_opposition long_name = nw_rp_party_soviet_opposition_long }
+  }
+  set_party_name = { ideology = neutrality name = nw_rp_party_monarchists long_name = nw_rp_party_monarchists_long }
+  set_party_name = { ideology = fascism name = nw_rp_party_throne long_name = nw_rp_party_throne_long }
+ }
+}
+
+nw_rp_roll_trotsky_return = {
+ if = {
+  limit = { has_country_flag = nw_rus_war_started NOT = { has_country_flag = nw_rp_trotsky_return_rolled } }
+  set_country_flag = nw_rp_trotsky_return_rolled
+  random = {
+   chance = 25
+   set_country_flag = nw_rp_trotsky_returned
+   country_event = { id = nw_rp.4 days = 3 }
+  }
+ }
+}
+
+nw_rp_set_regional_sr_party = {
+ set_country_flag = nw_rp_regional_sr_party_appointed
+ if = { limit = { tag = FIN } set_party_name = { ideology = communism name = nw_rp_sr_party_fin long_name = nw_rp_sr_party_fin_long } }
+ else_if = { limit = { tag = POL } set_party_name = { ideology = communism name = nw_rp_sr_party_pol long_name = nw_rp_sr_party_pol_long } }
+ else_if = { limit = { tag = EST } set_party_name = { ideology = communism name = nw_rp_sr_party_est long_name = nw_rp_sr_party_est_long } }
+ else_if = { limit = { tag = LAT } set_party_name = { ideology = communism name = nw_rp_sr_party_lat long_name = nw_rp_sr_party_lat_long } }
+ else_if = { limit = { tag = LIT } set_party_name = { ideology = communism name = nw_rp_sr_party_lit long_name = nw_rp_sr_party_lit_long } }
+ else_if = { limit = { tag = BLR } set_party_name = { ideology = communism name = nw_rp_sr_party_blr long_name = nw_rp_sr_party_blr_long } }
+ else_if = { limit = { tag = UKR } set_party_name = { ideology = communism name = nw_rp_sr_party_ukr long_name = nw_rp_sr_party_ukr_long } }
+ else_if = { limit = { tag = ARM } set_party_name = { ideology = communism name = nw_rp_sr_party_arm long_name = nw_rp_sr_party_arm_long } }
+ else_if = { limit = { tag = GEO } set_party_name = { ideology = communism name = nw_rp_sr_party_geo long_name = nw_rp_sr_party_geo_long } }
+ else_if = { limit = { tag = AZR } set_party_name = { ideology = communism name = nw_rp_sr_party_azr long_name = nw_rp_sr_party_azr_long } }
+ else_if = { limit = { tag = KAZ } set_party_name = { ideology = communism name = nw_rp_sr_party_kaz long_name = nw_rp_sr_party_kaz_long } }
+ else_if = { limit = { tag = KIR } set_party_name = { ideology = communism name = nw_rp_sr_party_kir long_name = nw_rp_sr_party_kir_long } }
+ else_if = { limit = { tag = KYR } set_party_name = { ideology = communism name = nw_rp_sr_party_kyr long_name = nw_rp_sr_party_kyr_long } }
+ else_if = { limit = { tag = UZB } set_party_name = { ideology = communism name = nw_rp_sr_party_uzb long_name = nw_rp_sr_party_uzb_long } }
+ else_if = { limit = { tag = TMS } set_party_name = { ideology = communism name = nw_rp_sr_party_tms long_name = nw_rp_sr_party_tms_long } }
+ else_if = { limit = { tag = TRK } set_party_name = { ideology = communism name = nw_rp_sr_party_trk long_name = nw_rp_sr_party_trk_long } }
+ else_if = { limit = { tag = KAR } set_party_name = { ideology = communism name = nw_rp_sr_party_kar long_name = nw_rp_sr_party_kar_long } }
+ else_if = { limit = { tag = KOM } set_party_name = { ideology = communism name = nw_rp_sr_party_kom long_name = nw_rp_sr_party_kom_long } }
+ else_if = { limit = { tag = TAT } set_party_name = { ideology = communism name = nw_rp_sr_party_tat long_name = nw_rp_sr_party_tat_long } }
+ else_if = { limit = { tag = BSK } set_party_name = { ideology = communism name = nw_rp_sr_party_bsk long_name = nw_rp_sr_party_bsk_long } }
+ else_if = { limit = { tag = KAL } set_party_name = { ideology = communism name = nw_rp_sr_party_kal long_name = nw_rp_sr_party_kal_long } }
+ else_if = { limit = { tag = DAG } set_party_name = { ideology = communism name = nw_rp_sr_party_dag long_name = nw_rp_sr_party_dag_long } }
+ else_if = { limit = { tag = BYA } set_party_name = { ideology = communism name = nw_rp_sr_party_bya long_name = nw_rp_sr_party_bya_long } }
+ else_if = { limit = { tag = YAK } set_party_name = { ideology = communism name = nw_rp_sr_party_yak long_name = nw_rp_sr_party_yak_long } }
+ else_if = { limit = { tag = BLF } set_party_name = { ideology = communism name = nw_rp_sr_party_blf long_name = nw_rp_sr_party_blf_long } }
+ else_if = { limit = { tag = BLW } set_party_name = { ideology = communism name = nw_rp_sr_party_blw long_name = nw_rp_sr_party_blw_long } }
+ else_if = { limit = { tag = TCF } set_party_name = { ideology = communism name = nw_rp_sr_party_tcf long_name = nw_rp_sr_party_tcf_long } }
+ else_if = { limit = { tag = NCR } set_party_name = { ideology = communism name = nw_rp_sr_party_ncr long_name = nw_rp_sr_party_ncr_long } }
+ else_if = { limit = { tag = ABK } set_party_name = { ideology = communism name = nw_rp_sr_party_abk long_name = nw_rp_sr_party_abk_long } }
+ else_if = { limit = { tag = DNR } set_party_name = { ideology = communism name = nw_rp_sr_party_dnr long_name = nw_rp_sr_party_dnr_long } }
+ else_if = { limit = { tag = DON } set_party_name = { ideology = communism name = nw_rp_sr_party_don long_name = nw_rp_sr_party_don_long } }
+ else_if = { limit = { tag = KUB } set_party_name = { ideology = communism name = nw_rp_sr_party_kub long_name = nw_rp_sr_party_kub_long } }
+ else_if = { limit = { tag = RSB } set_party_name = { ideology = communism name = nw_rp_sr_party_rsb long_name = nw_rp_sr_party_rsb_long } }
+ else_if = { limit = { tag = FER } set_party_name = { ideology = communism name = nw_rp_sr_party_fer long_name = nw_rp_sr_party_fer_long } }
+ else_if = { limit = { tag = CRI } set_party_name = { ideology = communism name = nw_rp_sr_party_cri long_name = nw_rp_sr_party_cri_long } }
+ else_if = { limit = { tag = MOL } set_party_name = { ideology = communism name = nw_rp_sr_party_mol long_name = nw_rp_sr_party_mol_long } }
+ else_if = { limit = { tag = BTR } set_party_name = { ideology = communism name = nw_rp_sr_party_btr long_name = nw_rp_sr_party_btr_long } }
+ else_if = { limit = { tag = RMR } set_party_name = { ideology = communism name = nw_rp_sr_party_rmr long_name = nw_rp_sr_party_rmr_long } }
+ else = { set_party_name = { ideology = communism name = nw_rp_sr_party_fallback long_name = nw_rp_sr_party_fallback_long } }
+}
+
+nw_rp_appoint_regional_sr_leader = {
+ set_country_flag = nw_rp_regional_sr_leader_appointed
+  if = {
+   limit = { tag = UKR }
+   if = { limit = { NOT = { has_character = nw_rp_oleksandr_shumskyi } } recruit_character = nw_rp_oleksandr_shumskyi }
+   promote_character = nw_rp_oleksandr_shumskyi
+  }
+  else_if = {
+   limit = { tag = RMR }
+   if = { limit = { NOT = { has_character = nw_rp_lucretiu_patrascanu } } recruit_character = nw_rp_lucretiu_patrascanu }
+   promote_character = nw_rp_lucretiu_patrascanu
+  }
+}

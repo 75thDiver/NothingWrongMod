@@ -1,0 +1,144 @@
+# Nothing Wrong disables the national decisions and missions from the vanilla FIN file.
+# Retain IDs for focuses, scripted calls and saves. The general MIO debug tools remain available.
+
+debug_decisions = {
+	DEBUG_MIO_SHOW_DEBUG_MIO_ARCHETYPES = {
+		priority = 100
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			is_debug = yes
+			NOT = { has_country_flag = mio_show_all_archetypes_flag }
+		}
+		complete_effect = {
+			set_country_flag = mio_show_all_archetypes_flag
+		}
+	}
+
+	DEBUG_MIO_HIDE_DEBGU_MIO_ARCHETYPES = {
+		priority = 100
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			is_debug = yes
+			has_country_flag = mio_show_all_archetypes_flag
+		}
+		complete_effect = {
+			clr_country_flag = mio_show_all_archetypes_flag
+		}
+	}
+}
+
+FIN_balance_of_power_category = {
+ DEBUG_FIN_deactivate_BOP = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_make_decisions_faster_and_free = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_make_decisions_go_back_to_normal = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_absurdly_high_increase_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_high_increase_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_medium_increase_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_low_increase_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_very_low_increase_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_absurdly_high_decrease_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_high_decrease_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_medium_decrease_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_low_decrease_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_bop_very_low_decrease_value = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_set_max_bop = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ DEBUG_FIN_set_min_bop = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_motion_of_no_confidence_against_leader = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_resignation_of_kallio = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_form_a_military_government = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_resignation_of_mannerheim = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_appeal_to_the_finnish_spirit = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_entice_the_masses = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_organize_the_opposition = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_appoint_yrjo_leino_as_president = { allowed = { always = no } visible = { always = no } available = { always = no } }
+}
+
+FIN_motti_tactics_category = {
+ FIN_prepare_motti_tactics_in_state = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes target_array = ROOT.core_states cancel_trigger = { always = yes } }
+ FIN_cancel_motti_tactics_in_state = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes target_array = ROOT.core_states }
+}
+
+FIN_national_defense_category = {
+ FIN_set_up_weapon_caches_in_state = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes target_array = ROOT.core_states cancel_trigger = { always = yes } }
+ FIN_surrender_to_the_soviet_union = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_demand_peace_negotiations = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_hold_leningrad_mission = { allowed = { always = no } visible = { always = no } available = { always = no } activation = { always = no } days_mission_timeout = 1 cancel_trigger = { always = yes } }
+ FIN_coastal_garrisons = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_mining_the_sea = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+}
+
+FIN_finnish_resistance_category = {
+ FIN_search_for_weapon_caches_in_state = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes target_array = FIN.core_states cancel_trigger = { always = yes } }
+}
+
+war_measures = {
+ FIN_retake_leningrad_mission = { allowed = { always = no } visible = { always = no } available = { always = no } activation = { always = no } days_mission_timeout = 1 cancel_trigger = { always = yes } }
+}
+
+FIN_the_path_to_socialism = {
+ FIN_gather_popular_support = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_crack_down_on_fascists = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_crack_down_on_the_military = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_prepare_construction_workers_actions = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_align_the_trade_unions = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_purchase_soviet_equipment = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_infiltrate_soviet_commandos = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_call_to_union_activism = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_push_for_cabinet_participation = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_gather_funds_for_womens_shelters = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+}
+
+political_actions = {
+ FIN_request_extradition_of_kullervo_manner = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+}
+
+economy_decisions = {
+ FIN_prioritize_light_industry = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_prioritize_heavy_industry = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_rebalance_industrial_focus = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+}
+
+FIN_foreign_politics_decision_category = {
+ FIN_request_an_armistice_with_moscow = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_request_to_switch_sides_in_the_war = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_pressure_country_government_baltic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { EST LAT LIT POL } cancel_trigger = { always = yes } }
+ FIN_promote_ideology_rallies_baltic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { EST LAT LIT POL } cancel_trigger = { always = yes } }
+ FIN_fight_alongside_country_comrades_baltic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { EST LAT LIT POL } }
+ FIN_pressure_country_government_nordic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { SWE NOR DEN ICE SMI } cancel_trigger = { always = yes } }
+ FIN_promote_ideology_rallies_nordic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { SWE NOR DEN ICE SMI } cancel_trigger = { always = yes } }
+ FIN_fight_alongside_country_comrades_nordic = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { SWE NOR DEN ICE SMI } }
+}
+
+FIN_coup_preparations = {
+ FIN_secure_the_military = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_purchase_german_equipment = { allowed = { always = no } visible = { always = no } available = { always = no } }
+ FIN_appeal_to_the_middle_class = { allowed = { always = no } visible = { always = no } available = { always = no } }
+}
+
+FIN_the_last_kinship_war = {
+ FIN_stir_anti_soviet_sentiment_in_karelia = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+ FIN_instigate_a_new_karelian_uprising = { allowed = { always = no } visible = { always = no } available = { always = no } cancel_trigger = { always = yes } }
+}
+
+FIN_finno_soviet_kinship_war = {
+ FIN_crush_the_karelian_insurrection = { allowed = { always = no } visible = { always = no } available = { always = no } }
+}
+
+FIN_confederated_finno_russian_republics_category = {
+ FIN_integrate_karelia_puppet = { allowed = { always = no } visible = { always = no } available = { always = no } targets = { KAR } cancel_trigger = { always = yes } }
+ FIN_integrate_karelia_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes target_array = KAR.core_states cancel_trigger = { always = yes } }
+ FIN_integrate_karelia_additional_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 879 } cancel_trigger = { always = yes } }
+ FIN_integrate_veps_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 264 } cancel_trigger = { always = yes } }
+ FIN_integrate_veps_additional_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 244 351 } cancel_trigger = { always = yes } }
+ FIN_integrate_ingria_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 208 } cancel_trigger = { always = yes } }
+ FIN_integrate_ingria_additional_states = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 263 209 } cancel_trigger = { always = yes } }
+ FIN_integrate_leningrad = { allowed = { always = no } visible = { always = no } available = { always = no } state_target = yes targets = { 195 } cancel_trigger = { always = yes } }
+}

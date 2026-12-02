@@ -1,0 +1,199 @@
+# SOV stores the pending request independently of its recipient and of the UI popup.
+nw14_cw_update_territorial_offers = {
+ if = {
+  limit = { has_completed_focus = NW14_SOV_central_union NOT = { has_country_flag = nw14_cw_kir_offer_sent } }
+  set_country_flag = nw14_cw_kir_offer_sent
+  if = {
+   limit = { has_country_flag = nw14_cw_unite_central KIR = { is_subject_of = SOV } }
+   set_country_flag = nw14_cw_kir_offer_closed
+   country_event = { id = nw_theatres.16 hours = 1 }
+  }
+  else_if = {
+   limit = { KIR = { exists = yes has_country_flag = nw14_cw_dominion_offer_refused } }
+   country_event = { id = nw_theatres.13 hours = 1 }
+  }
+  else_if = {
+   limit = { KIR = { nw14_cw_border_partner = yes } }
+   log = "[NW14 CW] Territorial proposal sent to KIR"
+   set_country_flag = nw14_cw_kir_offer_waiting
+   KIR = { clr_country_flag = nw14_cw_central_union_pending country_event = { id = nw_theatres.9 hours = 1 } }
+  }
+  else = { country_event = { id = nw_theatres.13 hours = 1 } }
+ }
+ else_if = {
+  limit = {
+   has_country_flag = nw14_cw_kir_offer_waiting
+   OR = { has_country_flag = { flag = nw14_cw_kir_offer_waiting days > 15 } NOT = { country_exists = KIR } }
+  }
+  clr_country_flag = nw14_cw_kir_offer_waiting
+  country_event = { id = nw_theatres.13 hours = 1 }
+ }
+
+ if = {
+  limit = { has_completed_focus = NW14_SOV_united_baltics NOT = { has_country_flag = nw14_cw_baltic_offer_sent } }
+  set_country_flag = nw14_cw_baltic_offer_sent
+  if = {
+   limit = { BLW = { is_subject_of = SOV has_country_flag = nw14_cw_republican_dominion } }
+   set_country_flag = nw14_cw_baltic_offer_closed
+   country_event = { id = nw_theatres.17 hours = 1 }
+  }
+  else_if = {
+   limit = { BLW = { exists = yes has_country_flag = nw14_cw_dominion_offer_refused } }
+   country_event = { id = nw_theatres.12 hours = 1 }
+  }
+  else_if = {
+   limit = { BLW = { nw14_cw_border_partner = yes is_subject = no } }
+   log = "[NW14 CW] Territorial proposal sent to BLW"
+   set_country_flag = nw14_cw_baltic_offer_waiting
+   BLW = { clr_country_flag = nw14_cw_united_baltics_pending country_event = { id = nw_theatres.10 hours = 1 } }
+  }
+  else = { country_event = { id = nw_theatres.12 hours = 1 } }
+ }
+ else_if = {
+  limit = {
+   has_country_flag = nw14_cw_baltic_offer_waiting
+   OR = { has_country_flag = { flag = nw14_cw_baltic_offer_waiting days > 15 } NOT = { country_exists = BLW } }
+  }
+  clr_country_flag = nw14_cw_baltic_offer_waiting
+  country_event = { id = nw_theatres.12 hours = 1 }
+ }
+}
+
+# Apply the same territorial recognition to the dominion and independent treaty.
+nw14_cw_recognize_united_baltics = {
+ BLF = { every_owned_state = { add_core_of = BLW } }
+ SOV = {
+  every_owned_state = {
+   limit = {
+    is_fully_controlled_by = SOV
+    OR = { is_core_of = BLF is_core_of = BLW is_core_of = LIT is_core_of = EST is_core_of = LAT }
+   }
+   transfer_state_to = BLW
+   add_core_of = BLW
+  }
+ }
+}
+
+# The Lithuanian government may be established on liberated land later.
+nw14_cw_support_independent_lithuania = {
+ clr_country_flag = nw14_cw_baltic_union_policy
+ set_country_flag = nw14_cw_baltic_partition_policy
+ set_country_flag = nw14_cw_lithuania_independent
+ set_country_flag = nw14_cw_lithuanian_uprising
+ LIT = { set_country_flag = nw14_cw_dominion_offer_refused }
+ if = {
+  limit = { LIT = { exists = yes is_subject_of = SOV } }
+  end_puppet = LIT
+  LIT = { clr_country_flag = nw14_cw_republican_dominion }
+ }
+ if = {
+  limit = { BLW = { nw14_cw_border_partner = yes } NOT = { has_country_flag = nw14_cw_baltic_settlement } }
+  BLW = { nw14_cw_reform_estonian_confederation = yes }
+ }
+ nw14_cw_lithuanian_settlement = yes
+}
+
+
+nw14_cw_reform_estonian_confederation = {
+  SOV = { set_country_flag = nw14_cw_baltic_settlement }
+  set_cosmetic_tag = NW14_ESTONIAN_CONFEDERATION
+  set_party_name = { ideology = democratic name = nw14_est_confed_dem long_name = nw14_est_confed_dem_long }
+  set_party_name = { ideology = communism name = nw14_est_confed_com long_name = nw14_est_confed_com_long }
+  set_party_name = { ideology = neutrality name = nw14_est_confed_neu long_name = nw14_est_confed_neu_long }
+  set_party_name = { ideology = fascism name = nw14_est_confed_fas long_name = nw14_est_confed_fas_long }
+  create_country_leader = { name = nw14_est_confed_council picture = GFX_nw_est_confed_council ideology = liberalism expire = "2000.1.1" traits = { } }
+  random_character = {
+   limit = { is_country_leader = yes }
+   set_character_name = nw14_est_confed_council
+  }
+}
+
+
+nw14_cw_keep_kazakhstan_independent = {
+ if = {
+  limit = { KIR = { exists = yes } }
+  if = { limit = { KIR = { is_subject_of = SOV } } end_puppet = KIR }
+  KIR = {
+   clr_country_flag = nw14_cw_republican_dominion
+   set_country_flag = nw14_cw_dominion_offer_refused
+   nw14_cw_name_kazakh_republic = yes
+  }
+ }
+}
+
+
+# Scope owns the former khanate's portion of the agreed partition.
+nw14_cw_distribute_central_partition = {
+ every_owned_state = {
+  limit = { OR = { state = 405 state = 585 state = 823 state = 830 state = 831 } }
+  transfer_state_to = UZB
+ }
+ 742 = { if = { limit = { is_owned_by = PREV } transfer_state_to = TAJ } }
+ 732 = { if = { limit = { is_owned_by = PREV } transfer_state_to = KYR } }
+ 584 = {
+  if = {
+   limit = { is_owned_by = PREV }
+   transfer_state_to = TRK
+   TRK = { set_cosmetic_tag = NW14_TURKESTAN_PEOPLES_REPUBLIC }
+  }
+ }
+ 832 = { if = { limit = { is_owned_by = PREV } transfer_state_to = TRK } }
+}
+
+# Scope: the restored Turkestan People's Republic, after it has received territory.
+nw14_cw_restore_turkestan_republic = {
+ set_cosmetic_tag = NW14_TURKESTAN_PEOPLES_REPUBLIC
+ if = {
+  limit = { NOT = { has_global_flag = nw14_russian_cw_ended } }
+  nw14_cw_join_new_republic = yes
+ }
+ else = {
+  set_country_flag = nw14_cw_former_new_russia_member
+  set_politics = { ruling_party = democratic elections_allowed = no }
+  set_popularities = { democratic = 70 communism = 30 }
+ }
+ nw14_cw_make_republican_dominion = yes
+ clr_country_flag = nw14_cw_capitulation_annexed
+ set_country_flag = nw14_cw_eastern_uprising
+}
+
+# Repair land already annexed by SOV in games saved before the settlement branched correctly.
+nw14_cw_recover_central_settlements = {
+ if = {
+  limit = {
+   has_country_flag = nw_rus_war_started
+   NOT = { has_country_flag = nw14_cw_alash_settlement_checked }
+   KAZ = { exists = no }
+   KIR = { exists = yes has_capitulated = no NOT = { has_war_with = SOV } }
+  }
+  set_country_flag = nw14_cw_alash_settlement_checked
+  every_owned_state = {
+   limit = {
+    is_fully_controlled_by = SOV
+    OR = { state = 402 state = 404 state = 406 state = 407 state = 586 state = 587 state = 589 state = 881 }
+   }
+   transfer_state_to = KIR
+  }
+ }
+ if = {
+  limit = {
+   has_completed_focus = NW14_SOV_turkestan_uprising
+   NOT = { has_country_flag = nw14_cw_turkestan_settlement_checked }
+   TMS = { exists = no }
+   OR = { TRK = { exists = yes NOT = { has_war_with = SOV } } 584 = { is_owned_by = SOV is_fully_controlled_by = SOV } }
+  }
+  set_country_flag = nw14_cw_turkestan_settlement_checked
+  if = {
+   limit = { TRK = { exists = no } }
+   TRK = { transfer_state = 584 set_capital = { state = 584 } nw14_cw_restore_turkestan_republic = yes }
+  }
+  every_owned_state = {
+   limit = {
+    is_fully_controlled_by = SOV
+    OR = { state = 405 state = 584 state = 585 state = 732 state = 742 state = 823 state = 830 state = 831 state = 832 }
+   }
+   add_core_of = TRK
+   transfer_state_to = TRK
+  }
+ }
+}

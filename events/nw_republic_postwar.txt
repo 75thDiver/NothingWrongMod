@@ -1,0 +1,375 @@
+add_namespace = nw_rp
+
+country_event = {
+ id = nw_rp.1
+ title = nw_rp.1.t
+ desc = nw_rp.1.d
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = nw_rp.1.socialist
+  ai_chance = { factor = 38 }
+  set_country_flag = nw_rp_mandate_socialist
+  set_country_flag = nw_rp_show_assembly
+  set_variable = { nw_rp_seats_1 = 54 }
+  set_variable = { nw_rp_seats_2 = 28 }
+  set_variable = { nw_rp_seats_3 = 18 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_socialists
+ }
+ option = {
+  name = nw_rp.1.center
+  ai_chance = { factor = 46 }
+  set_country_flag = nw_rp_mandate_center
+  set_country_flag = nw_rp_show_assembly
+  set_variable = { nw_rp_seats_1 = 27 }
+  set_variable = { nw_rp_seats_2 = 55 }
+  set_variable = { nw_rp_seats_3 = 18 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_center
+ }
+ option = {
+  name = nw_rp.1.liberal
+  ai_chance = { factor = 16 }
+  set_country_flag = nw_rp_mandate_liberal
+  set_country_flag = nw_rp_show_assembly
+  set_variable = { nw_rp_seats_1 = 23 }
+  set_variable = { nw_rp_seats_2 = 25 }
+  set_variable = { nw_rp_seats_3 = 52 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_right
+ }
+}
+
+country_event = {
+ id = nw_rp.2
+ title = nw_rp.2.t
+ desc = nw_rp.2.d
+ is_triggered_only = yes
+ fire_only_once = yes
+
+ option = {
+  name = nw_rp.2.bolshevik
+  ai_chance = { factor = 48 }
+  set_country_flag = nw_rp_mandate_bolshevik
+  set_country_flag = nw_rp_show_soviet
+  set_variable = { nw_rp_seats_1 = 57 }
+  set_variable = { nw_rp_seats_2 = 19 }
+  set_variable = { nw_rp_seats_3 = 24 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_bolsheviks
+ }
+ option = {
+  name = nw_rp.2.anarchist
+  ai_chance = { factor = 20 }
+  set_country_flag = nw_rp_mandate_anarchist
+  set_country_flag = nw_rp_show_soviet
+  set_variable = { nw_rp_seats_1 = 25 }
+  set_variable = { nw_rp_seats_2 = 53 }
+  set_variable = { nw_rp_seats_3 = 22 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_anarchists
+ }
+ option = {
+  name = nw_rp.2.agrarian
+  ai_chance = { factor = 32 }
+  set_country_flag = nw_rp_mandate_agrarian
+  set_country_flag = nw_rp_show_soviet
+  set_variable = { nw_rp_seats_1 = 26 }
+  set_variable = { nw_rp_seats_2 = 20 }
+  set_variable = { nw_rp_seats_3 = 54 }
+  nw_rp_update_seats = yes
+  complete_national_focus = NW_RP_agrarians
+ }
+}
+
+country_event = {
+ id = nw_rp.3
+ title = nw_rp.3.t
+ desc = nw_rp.3.d
+ is_triggered_only = yes
+
+ option = { name = nw_rp.3.a ai_chance = { factor = 45 } add_political_power = 35 add_stability = -0.025 set_country_flag = nw_rp_trial_resolved }
+ option = { name = nw_rp.3.b ai_chance = { factor = 55 } add_political_power = -20 add_stability = 0.025 set_country_flag = nw_rp_trial_resolved }
+}
+
+country_event = {
+ id = nw_rp.4
+ title = nw_rp.4.t
+ desc = nw_rp.4.d
+ picture = GFX_report_event_NOR_trotsky_speech
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { tag = SOV has_country_flag = nw_rus_war_started has_country_flag = nw_rp_trotsky_returned }
+ immediate = { news_event = { id = nw_rp.6 hours = 6 } }
+
+ option = {
+  name = nw_rp.4.a
+  add_political_power = 75
+  add_command_power = 25
+  add_war_support = 0.05
+ }
+}
+
+country_event = {
+ id = nw_rp.5
+ title = nw_rp.5.t
+ desc = nw_rp.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+
+ immediate = {
+  clr_country_flag = nw_rp_trotsky_returned
+  nw_appoint_rp_lev_kamenev = yes
+ }
+
+ option = { name = nw_rp.5.a }
+}
+
+country_event = {
+ id = nw_rp.10
+ title = nw_rp.10.t
+ desc = nw_rp.10.d
+ is_triggered_only = yes
+
+ trigger = { nw_rp_can_accept_federation = yes }
+ option = {
+  name = nw_rp.10.a
+  trigger = { nw_rp_can_accept_federation = yes }
+  ai_chance = {
+   factor = 15
+   modifier = { factor = 2 is_subject_of = SOV }
+   modifier = { factor = 2 has_opinion = { target = SOV value > 50 } }
+  }
+  if = {
+   limit = { SOV = { has_country_flag = nw_rp_mandate_socialist } }
+   nw_rpr_sign_confederation = yes
+   SOV = { country_event = { id = nw_theatres.20 } }
+  }
+  else_if = {
+   limit = { SOV = { has_country_flag = nw_rp_mandate_center } }
+   if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } } leave_faction = yes }
+   SOV = {
+    country_event = { id = nw_theatres.20 }
+    annex_country = { target = ROOT transfer_troops = yes }
+   }
+  }
+ }
+ option = {
+  name = nw_rp.10.b
+  ai_chance = { factor = 85 }
+  SOV = { country_event = { id = nw_rp.11 } }
+ }
+}
+
+country_event = {
+ id = nw_rp.11
+ title = nw_rp.11.t
+ desc = nw_rp.11.d
+ is_triggered_only = yes
+
+ option = { name = nw_rp.11.a }
+}
+
+country_event = {
+ id = nw_rp.20
+ title = nw_rp.20.t
+ desc = nw_rp.20.d
+ is_triggered_only = yes
+
+ trigger = { tag = ENG has_government = democratic is_subject = no NOT = { has_war_with = SOV } }
+ option = {
+  name = nw_rp.20.a
+  ai_chance = { factor = 75 }
+  if = {
+   limit = { has_government = democratic is_subject = no NOT = { has_war_with = SOV } }
+   SOV = { country_event = { id = nw_theatres.20 } }
+   give_guarantee = SOV
+   SOV = { give_guarantee = ENG set_country_flag = nw_rp_british_pact }
+  }
+  else = {
+   SOV = { set_country_flag = nw_rp_british_refused country_event = { id = nw_rp.21 } }
+  }
+ }
+ option = {
+  name = nw_rp.20.b
+  ai_chance = { factor = 25 }
+  SOV = { set_country_flag = nw_rp_british_refused country_event = { id = nw_rp.21 } }
+ }
+}
+
+country_event = {
+ id = nw_rp.21
+ title = nw_rp.21.t
+ desc = nw_rp.21.d
+ is_triggered_only = yes
+
+ option = { name = nw_rp.21.a }
+}
+
+country_event = {
+ id = nw_rp.30
+ title = nw_rp.30.t
+ desc = nw_rp.30.d
+ is_triggered_only = yes
+
+ trigger = { OR = { is_subject_of = JAP is_subject_of = AUS is_subject_of = FRA } }
+ option = {
+  name = nw_rp.30.a
+  ai_chance = { factor = 65 }
+  SOV = { country_event = { id = nw_theatres.20 } }
+  add_political_power = 30
+  add_autonomy_score = { value = 75 localization = nw_rp_autonomy }
+  add_opinion_modifier = { target = SOV modifier = nw_rp_relations }
+ }
+ option = { name = nw_rp.30.b ai_chance = { factor = 35 } SOV = { country_event = { id = nw_theatres.21 } } }
+}
+
+country_event = {
+ id = nw_rp.40
+ title = nw_rp.40.t
+ desc = nw_rp.40.d
+ is_triggered_only = yes
+
+ trigger = { nw_rp_can_negotiate_alliance = yes }
+ option = {
+  name = nw_rp.40.a
+  ai_chance = { factor = 75 }
+  if = {
+   limit = { nw_rp_can_negotiate_alliance = yes }
+   nw_rp_ratify_alliance = yes
+   SOV = { country_event = { id = nw_theatres.20 } }
+  }
+  else = {
+   SOV = { country_event = { id = nw_rp.41 } }
+  }
+ }
+ option = {
+  name = nw_rp.40.b
+  ai_chance = { factor = 25 }
+  SOV = { country_event = { id = nw_rp.41 } }
+ }
+}
+
+country_event = {
+ id = nw_rp.41
+ title = nw_rp.41.t
+ desc = nw_rp.41.d
+ is_triggered_only = yes
+
+ option = { name = nw_rp.41.a }
+}
+
+country_event = {
+ id = nw_rp.50
+ title = nw_rp.50.t
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_korea }
+  text = nw_rp.50.korea
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_liberation }
+  text = nw_rp.50.liberation
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_protectorate }
+  text = nw_rp.50.protectorate
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_kwantung }
+  text = nw_rp.50.kwantung
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_mosul }
+  text = nw_rp.50.mosul
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_market }
+  text = nw_rp.50.market
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_councils }
+  text = nw_rp.50.councils
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_land }
+  text = nw_rp.50.land
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_passage }
+  text = nw_rp.50.passage
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_nonaggression }
+  text = nw_rp.50.nonaggression
+ }
+ desc = {
+  trigger = { has_country_flag = nw_rp_foreign_note_autonomy }
+  text = nw_rp.50.autonomy
+ }
+ desc = {
+  trigger = { NOT = { OR = { has_country_flag = nw_rp_foreign_note_korea has_country_flag = nw_rp_foreign_note_liberation has_country_flag = nw_rp_foreign_note_protectorate has_country_flag = nw_rp_foreign_note_kwantung has_country_flag = nw_rp_foreign_note_mosul has_country_flag = nw_rp_foreign_note_market has_country_flag = nw_rp_foreign_note_councils has_country_flag = nw_rp_foreign_note_land has_country_flag = nw_rp_foreign_note_passage has_country_flag = nw_rp_foreign_note_nonaggression has_country_flag = nw_rp_foreign_note_autonomy } } }
+  text = nw_rp.50.access
+ }
+ is_triggered_only = yes
+
+ trigger = { has_country_flag = nw_rp_foreign_note_pending }
+
+ option = {
+  name = nw_rp.50.reject
+  ai_chance = {
+   factor = 45
+   modifier = { factor = 2 is_major = yes }
+   modifier = { factor = 2 has_country_flag = nw_rp_foreign_note_protectorate }
+  }
+  clr_country_flag = nw_rp_foreign_note_pending
+  set_country_flag = nw_rp_foreign_note_refused
+  SOV = { country_event = { id = nw_rp.51 } }
+ }
+ option = {
+  name = nw_rp.50.accept
+  trigger = { nw_rp_can_accept_campaign_terms = yes }
+  ai_chance = { factor = 55 }
+  clr_country_flag = nw_rp_foreign_note_pending
+  if = {
+   limit = { nw_rp_can_accept_campaign_terms = yes }
+   set_country_flag = nw_rp_foreign_note_accepted
+   nw_rp_apply_campaign_terms = yes
+   SOV = { country_event = { id = nw_rp.52 } }
+  }
+  else = {
+   set_country_flag = nw_rp_foreign_note_refused
+   SOV = { country_event = { id = nw_rp.51 } }
+  }
+ }
+}
+
+country_event = {
+ id = nw_rp.51
+ title = nw_rp.51.t
+ desc = nw_rp.51.d
+ is_triggered_only = yes
+ option = { name = nw_rp.51.a }
+}
+
+country_event = {
+ id = nw_rp.52
+ title = nw_rp.52.t
+ desc = nw_rp.52.d
+ is_triggered_only = yes
+ option = { name = nw_rp.52.a }
+}
+
+# Adapted from the vanilla report news.221 for Nothing Wrong's civil war.
+news_event = {
+ id = nw_rp.6
+ title = nw_rp.6.t
+ desc = nw_rp.6.d
+ picture = GFX_news_event_journalists_speech
+ major = yes
+ fire_for_sender = no
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = { name = nw_rp.6.a }
+}

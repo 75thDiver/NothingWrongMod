@@ -1,0 +1,391 @@
+# Country scope is a newly established republic. The recipient already owns a state.
+nw14_cw_join_new_republic = {
+ set_country_flag = nw14_cw_participant
+ set_country_flag = nw14_cw_active
+ set_politics = { ruling_party = democratic elections_allowed = no }
+ set_popularities = { democratic = 70 communism = 30 }
+ set_rule = { can_join_factions = yes }
+ SOV = {
+  if = { limit = { is_faction_leader = yes NOT = { PREV = { is_in_faction_with = SOV } } } add_to_faction = PREV }
+ }
+ every_owned_state = { add_core_of = PREV }
+}
+
+# Apply after the uprising has declared its opening war.
+nw14_cw_make_republican_dominion = {
+ set_country_flag = nw14_cw_republican_dominion
+ set_country_flag = nw14_cw_independence_disabled
+ SOV = { set_autonomy = { target = PREV autonomy_state = autonomy_nw_republican_dominion freedom_level = 0.85 end_wars = no end_civil_wars = no keep_subjects = yes } }
+}
+
+nw14_cw_name_kazakh_republic = {
+ if = {
+  limit = { exists = yes NOT = { has_country_flag = nw14_cw_kazakh_renamed } }
+  set_country_flag = nw14_cw_kazakh_renamed
+  set_cosmetic_tag = NW14_KAZAKH_PEOPLES_REPUBLIC
+  set_party_name = { ideology = democratic name = nw14_cw_kazakh_party long_name = nw14_cw_kazakh_party_long }
+  create_country_leader = { name = nw14_cw_kazakh_council picture = GFX_NW14_CW_Collective_KAZAKH ideology = liberalism expire = "2000.1.1" traits = { } }
+  random_character = {
+   limit = { is_country_leader = yes }
+   set_character_name = nw14_cw_kazakh_council
+  }
+ }
+}
+
+nw14_cw_central_partition = {
+ set_country_flag = nw14_cw_partition_central
+ KIR = { nw14_cw_name_kazakh_republic = yes }
+ if = { limit = { TMS = { exists = yes has_war_with = SOV } } nw14_cw_partition_uprisings = yes }
+}
+
+nw14_cw_partition_uprisings = {
+ if = {
+  limit = { UZB = { exists = no } 585 = { is_fully_controlled_by = TMS is_owned_by = TMS is_capital = no } }
+  random = {
+   chance = 50
+   UZB = {
+    transfer_state = 585
+    set_capital = { state = 585 }
+    nw14_cw_prepare_eastern_uprising = yes
+    if = { limit = { NOT = { has_war_with = TMS } } declare_war_on = { target = TMS type = annex_everything } }
+    nw14_cw_make_republican_dominion = yes
+   }
+  }
+ }
+ if = {
+  limit = { TAJ = { exists = no } 742 = { is_fully_controlled_by = TMS is_owned_by = TMS is_capital = no } }
+  random = {
+   chance = 50
+   TAJ = {
+    transfer_state = 742
+    set_capital = { state = 742 }
+    nw14_cw_prepare_eastern_uprising = yes
+    if = { limit = { NOT = { has_war_with = TMS } } declare_war_on = { target = TMS type = annex_everything } }
+    nw14_cw_make_republican_dominion = yes
+   }
+  }
+ }
+ if = {
+  limit = { KYR = { exists = no } 732 = { is_fully_controlled_by = TMS is_owned_by = TMS is_capital = no } }
+  random = {
+   chance = 50
+   KYR = {
+    transfer_state = 732
+    set_capital = { state = 732 }
+    nw14_cw_prepare_eastern_uprising = yes
+    if = { limit = { NOT = { has_war_with = TMS } } declare_war_on = { target = TMS type = annex_everything } }
+    nw14_cw_make_republican_dominion = yes
+   }
+  }
+ }
+}
+
+nw14_cw_kir_accept_union = {
+ nw14_cw_make_republican_dominion = yes
+ SOV = { set_country_flag = nw14_cw_unite_central
+  every_owned_state = {
+   limit = { OR = { is_core_of = KAZ is_core_of = TMS is_core_of = UZB is_core_of = TAJ is_core_of = KYR } is_fully_controlled_by = SOV }
+   transfer_state_to = KIR
+   add_core_of = KIR
+  }
+ }
+ add_ideas = nw14_cw_kir_regional_command
+ add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6500 producer = SOV }
+ add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = SOV }
+ if = {
+  limit = { capital_scope = { is_controlled_by = PREV } }
+  set_variable = { nw_nr_reinforcement_count = 6 }
+  nw_nr_spawn_light_brigades = yes
+  clear_variable = nw_nr_reinforcement_count
+ }
+}
+
+nw14_cw_setup_steppe_republic = {
+ nw14_cw_join_new_republic = yes
+ set_politics = { ruling_party = democratic elections_allowed = yes }
+ set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+ if = {
+  limit = { tag = DNR }
+  set_popularities = { democratic = 34 communism = 12 neutrality = 32 fascism = 22 }
+  add_ideas = nw14_dnr_cossack_will
+  set_party_name = { ideology = democratic name = nw14_cw_dnr_party long_name = nw14_cw_dnr_party_long }
+  create_country_leader = { name = "Донской народный совет" picture = GFX_NW14_CW_Collective_DNR ideology = liberalism expire = "2000.1.1" traits = { } }
+  if = {
+   limit = { DON = { exists = yes has_war_with = SOV } }
+   add_ideas = nw14_don_divided_dnr
+   DON = {
+    add_ideas = nw14_don_divided_don
+    every_owned_state = { add_core_of = DNR }
+   }
+   every_owned_state = { add_core_of = DON }
+   if = { limit = { DON = { owns_state = 265 } } set_country_flag = nw14_don_started_with_265 }
+  }
+ }
+ else = {
+  set_popularities = { democratic = 38 communism = 16 neutrality = 36 fascism = 10 }
+  set_party_name = { ideology = democratic name = nw14_cw_kal_party long_name = nw14_cw_kal_party_long }
+ }
+}
+
+# Join Russia's open civil-war fronts. Settled wars stay closed.
+nw14_cw_join_current_republican_fronts = {
+ save_event_target_as = nw14_cw_steppe_reinforcement
+ SOV = {
+  every_enemy_country = {
+   limit = {
+    has_country_flag = nw14_cw_participant
+    has_capitulated = no
+    event_target:nw14_cw_steppe_reinforcement = { NOT = { has_war_with = PREV } }
+   }
+   event_target:nw14_cw_steppe_reinforcement = {
+    add_to_war = { targeted_alliance = SOV enemy = PREV hostility_reason = asked_to_join }
+   }
+  }
+ }
+}
+
+# Recipient scopes may be dormant. Moving their first state brings them onto the map.
+nw14_cw_steppe_republics = {
+ if = {
+  limit = {
+   DNR = { exists = no }
+   218 = { OR = { is_owned_by = SOV OWNER = { has_country_flag = nw14_cw_participant has_war_with = SOV } } }
+  }
+  DNR = {
+   transfer_state = 218
+   set_capital = { state = 218 }
+   nw14_cw_setup_steppe_republic = yes
+   nw14_cw_join_current_republican_fronts = yes
+   nw14_cw_make_republican_dominion = yes
+   set_variable = { nw_nr_reinforcement_count = 3 }
+   nw_nr_spawn_militia = yes
+   clear_variable = nw_nr_reinforcement_count
+  }
+ }
+ if = {
+  limit = {
+   KAL = { exists = no }
+   237 = { OR = { is_owned_by = SOV OWNER = { has_country_flag = nw14_cw_participant has_war_with = SOV } } }
+  }
+  KAL = {
+   transfer_state = 237
+   set_capital = { state = 237 }
+   nw14_cw_setup_steppe_republic = yes
+   nw14_cw_join_current_republican_fronts = yes
+   nw14_cw_make_republican_dominion = yes
+   set_variable = { nw_nr_reinforcement_count = 3 }
+   nw_nr_spawn_militia = yes
+   clear_variable = nw_nr_reinforcement_count
+  }
+ }
+ if = { limit = { has_war_with = AFS } nw14_rus_civil_war_join_white_subjects = yes }
+ nw14_cw_distribute_reclaimed_steppe = yes
+}
+
+# Recover the proper recipients if SOV received the land before the rising.
+nw14_cw_distribute_reclaimed_steppe = {
+ if = {
+  limit = { DNR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes } }
+  every_owned_state = {
+   limit = {
+    is_fully_controlled_by = SOV
+    OR = { state = 217 state = 218 state = 227 state = 228 state = 233 state = 234 state = 235 state = 238 state = 245 state = 265 }
+   }
+   transfer_state_to = DNR
+   add_core_of = DNR
+  }
+ }
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_don_kuban
+   DNR = { exists = yes nw14_cw_aligned_with_republic = yes }
+  }
+  every_owned_state = {
+   limit = { is_fully_controlled_by = SOV OR = { state = 236 state = 237 } }
+   transfer_state_to = DNR
+   add_core_of = DNR
+  }
+ }
+ else_if = {
+  limit = { KAL = { exists = yes nw14_cw_aligned_with_republic = yes } }
+  every_owned_state = {
+   limit = { is_fully_controlled_by = SOV OR = { state = 236 state = 237 } }
+   transfer_state_to = KAL
+   add_core_of = KAL
+  }
+ }
+}
+
+nw14_cw_don_policy = {
+ set_country_flag = nw14_cw_don_kuban
+ nw14_cw_distribute_reclaimed_steppe = yes
+ 218 = { add_claim_by = DNR }
+ 227 = { add_claim_by = DNR }
+ 228 = { add_claim_by = DNR }
+ 238 = { add_claim_by = DNR }
+ 245 = { add_claim_by = DNR }
+ 233 = { add_claim_by = DNR }
+ 234 = { add_claim_by = DNR }
+ 235 = { add_claim_by = DNR }
+ 236 = { add_claim_by = DNR }
+ 237 = { add_claim_by = DNR }
+ if = {
+  limit = { KAL = { exists = yes } }
+  set_country_flag = { flag = nw14_cw_don_offer_pending days = 16 }
+  KAL = { country_event = { id = nw_theatres.2 days = 1 } }
+ }
+}
+
+nw14_cw_southern_peoples = {
+ set_country_flag = nw14_cw_two_southern_peoples
+ nw14_cw_revive_southern_peoples = yes
+ nw14_cw_distribute_reclaimed_steppe = yes
+ if = { limit = { DNR = { exists = yes } } DNR = { add_ideas = nw14_cw_steppe_defence } }
+ if = { limit = { KAL = { exists = yes } } KAL = { add_ideas = nw14_cw_steppe_defence } }
+}
+
+# Scope is SOV. A released government becomes a dominion if its homeland is recovered.
+nw14_cw_revive_southern_peoples = {
+ if = {
+  limit = {
+   DNR = { exists = no has_country_flag = nw14_cw_participant NOT = { has_country_flag = nw14_cw_restored_as_dominion } }
+   218 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+  }
+  DNR = { transfer_state = 218 set_capital = { state = 218 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes add_ideas = nw14_cw_steppe_defence }
+  DNR = { nw14_cw_make_republican_dominion = yes }
+ }
+ if = {
+  limit = {
+   KAL = { exists = no has_country_flag = nw14_cw_participant NOT = { has_country_flag = nw14_cw_restored_as_dominion } }
+   237 = { is_owned_by = SOV is_fully_controlled_by = SOV }
+  }
+  KAL = { transfer_state = 237 set_capital = { state = 237 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes add_ideas = nw14_cw_steppe_defence }
+  KAL = { nw14_cw_make_republican_dominion = yes }
+ }
+}
+
+nw14_cw_karelian_republic = {
+ set_country_flag = nw14_cw_karelian_route
+ FIN = { set_country_flag = nw14_cw_independence_disabled }
+ KAR = { transfer_state = 215 }
+ every_state = {
+  limit = {
+   OR = { is_core_of = KAR state = 213 state = 722 }
+   OR = { is_owned_by = SOV is_owned_by = FIN }
+  }
+  transfer_state_to = KAR
+  add_core_of = KAR
+ }
+ KAR = {
+  set_capital = { state = 215 }
+  set_cosmetic_tag = NW14_KARELO_FINNISH_REPUBLIC
+  nw14_cw_join_new_republic = yes
+  add_ideas = nw14_cw_karelian_front
+  set_variable = { nw_nr_reinforcement_count = 20 }
+  nw_nr_spawn_light_brigades = yes
+  clear_variable = nw_nr_reinforcement_count
+  if = { limit = { FIN = { exists = yes } NOT = { has_war_with = FIN } } declare_war_on = { target = FIN type = annex_everything } }
+  nw14_cw_make_republican_dominion = yes
+ }
+}
+
+# Scope is the defeated southern country, which may own only a single state.
+nw14_cw_settle_for_dnr = {
+ save_event_target_as = nw14_cw_southern_loser
+ if = {
+  limit = { DNR = { exists = no } }
+  if = {
+   limit = { 218 = { is_owned_by = SOV } }
+   DNR = { transfer_state = 218 set_capital = { state = 218 } }
+  }
+  else = {
+   transfer_units_fraction = { target = DNR size = 0 army_ratio = 1 navy_ratio = 1 air_ratio = 1 stockpile_ratio = 1 }
+   capital_scope = { transfer_state_to = DNR }
+  }
+  DNR = { nw14_cw_setup_steppe_republic = yes nw14_cw_make_republican_dominion = yes }
+ }
+ if = {
+  limit = { event_target:nw14_cw_southern_loser = { exists = yes } }
+  event_target:nw14_cw_southern_loser = { every_owned_state = { add_core_of = DNR } }
+  DNR = { annex_country = { target = event_target:nw14_cw_southern_loser transfer_troops = yes } }
+ }
+}
+
+# An agreed Lithuanian rising can be delayed by occupation. Reapply on settlement.
+nw14_cw_lithuanian_settlement = {
+ every_state = {
+  limit = {
+   is_core_of = LIT
+   OR = {
+    AND = {
+     is_owned_by = BLW
+     is_fully_controlled_by = BLW
+     BLW = { nw14_cw_border_partner = yes }
+     SOV = { OR = { has_country_flag = nw14_cw_baltic_partition_agreed has_country_flag = nw14_cw_lithuania_independent } }
+    }
+    AND = { is_owned_by = SOV is_fully_controlled_by = SOV }
+   }
+  }
+  transfer_state_to = LIT
+ }
+ LIT = {
+  if = {
+   limit = { exists = yes NOT = { has_country_flag = nw14_cw_participant } }
+   if = {
+    limit = { NOT = { has_global_flag = nw14_russian_cw_ended } }
+    nw14_cw_join_new_republic = yes
+   }
+   else = {
+    set_country_flag = nw14_cw_participant
+    set_politics = { ruling_party = democratic elections_allowed = no }
+   }
+   if = { limit = { BLF = { exists = yes has_war_with = SOV } NOT = { has_war_with = BLF } } declare_war_on = { target = BLF type = annex_everything } }
+   if = {
+    limit = { SOV = { has_country_flag = nw14_cw_lithuania_independent } }
+    set_country_flag = nw14_cw_dominion_offer_refused
+   }
+   else = { nw14_cw_make_republican_dominion = yes }
+  }
+ }
+}
+
+# Reconcile pre-update playthroughs once, without rerolling any uprisings.
+nw14_cw_reconcile_territorial_routes = {
+ set_country_flag = nw14_cw_territorial_routes_upgraded
+ if = {
+  limit = { has_country_flag = nw14_cw_partition_central }
+  KIR = { nw14_cw_name_kazakh_republic = yes }
+  823 = { if = { limit = { is_owned_by = KKP } transfer_state_to = UZB } }
+  831 = { if = { limit = { is_owned_by = KHI } transfer_state_to = UZB } }
+ }
+ if = {
+  limit = { has_completed_focus = NW14_SOV_steppe_republics }
+  every_other_country = {
+   limit = {
+    OR = { tag = DNR tag = KAL }
+    is_in_faction_with = SOV
+    NOT = { has_country_flag = nw14_fragment has_country_flag = nw14_cw_republican_dominion }
+   }
+   nw14_cw_setup_steppe_republic = yes
+   nw14_cw_join_current_republican_fronts = yes
+   nw14_cw_make_republican_dominion = yes
+  }
+  nw14_cw_distribute_reclaimed_steppe = yes
+ }
+ every_other_country = {
+  limit = {
+   is_in_faction_with = SOV
+   NOT = { has_country_flag = nw14_cw_republican_dominion }
+   OR = {
+    has_country_flag = nw14_cw_eastern_uprising
+    AND = { tag = LIT SOV = { has_country_flag = nw14_cw_lithuanian_uprising NOT = { has_country_flag = nw14_cw_lithuania_independent } } }
+    AND = { tag = KAR SOV = { has_country_flag = nw14_cw_karelian_route } }
+   }
+  }
+  nw14_cw_make_republican_dominion = yes
+ }
+ if = {
+  limit = { has_country_flag = nw14_cw_karelian_route KAR = { exists = yes nw14_cw_aligned_with_republic = yes } }
+  722 = { if = { limit = { is_owned_by = SOV } transfer_state_to = KAR add_core_of = KAR } }
+ }
+}

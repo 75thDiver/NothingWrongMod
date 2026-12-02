@@ -1,0 +1,2030 @@
+# Static regional bindings. Lists of eligible states are defined in nw_sr_regional_charters.txt under scripted_triggers.
+
+nw_sr_partition_pol = {
+ if = {
+  limit = {
+   POL = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_pol = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = POL }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { POL = { exists = no } }
+   if = {
+    limit = { 10 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    10 = { add_core_of = POL transfer_state_to = POL }
+    POL = { set_capital = { state = 10 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_pol = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = POL
+     transfer_state_to = POL
+    }
+   }
+   POL = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_pol = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = POL }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = POL
+   if = { limit = { NOT = { is_owned_by = POL } } transfer_state_to = POL }
+  }
+  POL = { nw_sr_charter_pol = yes }
+ }
+}
+
+nw_sr_partition_blr = {
+ if = {
+  limit = {
+   BLR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_blr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BLR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { BLR = { exists = no } }
+   if = {
+    limit = { 206 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    206 = { add_core_of = BLR transfer_state_to = BLR }
+    BLR = { set_capital = { state = 206 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_blr = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = BLR
+     transfer_state_to = BLR
+    }
+   }
+   BLR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_blr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BLR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = BLR
+   if = { limit = { NOT = { is_owned_by = BLR } } transfer_state_to = BLR }
+  }
+  BLR = { nw_sr_charter_blr = yes }
+ }
+}
+
+nw_sr_partition_ukr = {
+ if = {
+  limit = {
+   UKR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_ukr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UKR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { UKR = { exists = no } }
+   if = {
+    limit = { 202 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    202 = { add_core_of = UKR transfer_state_to = UKR }
+    UKR = { set_capital = { state = 202 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_ukr = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = UKR
+     transfer_state_to = UKR
+    }
+   }
+   UKR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_ukr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UKR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = UKR
+   if = { limit = { NOT = { is_owned_by = UKR } } transfer_state_to = UKR }
+  }
+  UKR = { nw_sr_charter_ukr = yes }
+ }
+}
+
+nw_sr_partition_est = {
+ if = {
+  limit = {
+   EST = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_est = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = EST }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { EST = { exists = no } }
+   if = {
+    limit = { 13 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    13 = { add_core_of = EST transfer_state_to = EST }
+    EST = { set_capital = { state = 13 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_est = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = EST
+     transfer_state_to = EST
+    }
+   }
+   EST = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_est = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = EST }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = EST
+   if = { limit = { NOT = { is_owned_by = EST } } transfer_state_to = EST }
+  }
+  EST = { nw_sr_charter_est = yes }
+ }
+}
+
+nw_sr_partition_lat = {
+ if = {
+  limit = {
+   LAT = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_lat = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = LAT }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { LAT = { exists = no } }
+   if = {
+    limit = { 12 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    12 = { add_core_of = LAT transfer_state_to = LAT }
+    LAT = { set_capital = { state = 12 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_lat = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = LAT
+     transfer_state_to = LAT
+    }
+   }
+   LAT = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_lat = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = LAT }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = LAT
+   if = { limit = { NOT = { is_owned_by = LAT } } transfer_state_to = LAT }
+  }
+  LAT = { nw_sr_charter_lat = yes }
+ }
+}
+
+nw_sr_partition_lit = {
+ if = {
+  limit = {
+   LIT = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_lit = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = LIT }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { LIT = { exists = no } }
+   if = {
+    limit = { 11 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    11 = { add_core_of = LIT transfer_state_to = LIT }
+    LIT = { set_capital = { state = 11 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_lit = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = LIT
+     transfer_state_to = LIT
+    }
+   }
+   LIT = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_lit = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = LIT }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = LIT
+   if = { limit = { NOT = { is_owned_by = LIT } } transfer_state_to = LIT }
+  }
+  LIT = { nw_sr_charter_lit = yes }
+ }
+}
+
+nw_sr_partition_kaf = {
+ if = {
+  limit = {
+   KAR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kaf = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KAR = { exists = no } }
+   if = {
+    limit = { 215 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    215 = { add_core_of = KAR transfer_state_to = KAR }
+    KAR = { set_capital = { state = 215 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kaf = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KAR
+     transfer_state_to = KAR
+    }
+   }
+   KAR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kaf = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KAR
+   if = { limit = { NOT = { is_owned_by = KAR } } transfer_state_to = KAR }
+  }
+  KAR = { nw_sr_charter_kaf = yes }
+ }
+}
+
+nw_sr_partition_fin = {
+ if = {
+  limit = {
+   FIN = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_fin = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = FIN }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { FIN = { exists = no } }
+   if = {
+    limit = { 111 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    111 = { add_core_of = FIN transfer_state_to = FIN }
+    FIN = { set_capital = { state = 111 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_fin = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = FIN
+     transfer_state_to = FIN
+    }
+   }
+   FIN = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_fin = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = FIN }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = FIN
+   if = { limit = { NOT = { is_owned_by = FIN } } transfer_state_to = FIN }
+  }
+  FIN = { nw_sr_charter_fin = yes }
+ }
+}
+
+nw_sr_partition_kar = {
+ if = {
+  limit = {
+   KAR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kar = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KAR = { exists = no } }
+   if = {
+    limit = { 215 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    215 = { add_core_of = KAR transfer_state_to = KAR }
+    KAR = { set_capital = { state = 215 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kar = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KAR
+     transfer_state_to = KAR
+    }
+   }
+   KAR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kar = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KAR
+   if = { limit = { NOT = { is_owned_by = KAR } } transfer_state_to = KAR }
+  }
+  KAR = { nw_sr_charter_kar = yes }
+ }
+}
+
+nw_sr_partition_xmu = {
+ if = {
+  limit = {
+   XMU = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xmu = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XMU }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XMU = { exists = no } }
+   if = {
+    limit = { 213 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    213 = { add_core_of = XMU transfer_state_to = XMU }
+    XMU = { set_capital = { state = 213 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xmu = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XMU
+     transfer_state_to = XMU
+    }
+   }
+   XMU = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xmu = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XMU }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XMU
+   if = { limit = { NOT = { is_owned_by = XMU } } transfer_state_to = XMU }
+  }
+  XMU = { nw_sr_charter_xmu = yes }
+ }
+}
+
+nw_sr_partition_cri = {
+ if = {
+  limit = {
+   CRI = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_cri = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CRI }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { CRI = { exists = no } }
+   if = {
+    limit = { 137 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    137 = { add_core_of = CRI transfer_state_to = CRI }
+    CRI = { set_capital = { state = 137 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_cri = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = CRI
+     transfer_state_to = CRI
+    }
+   }
+   CRI = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_cri = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CRI }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = CRI
+   if = { limit = { NOT = { is_owned_by = CRI } } transfer_state_to = CRI }
+  }
+  CRI = { nw_sr_charter_cri = yes }
+ }
+}
+
+nw_sr_partition_dnr = {
+ if = {
+  limit = {
+   DNR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_dnr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = DNR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { DNR = { exists = no } }
+   if = {
+    limit = { 218 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    218 = { add_core_of = DNR transfer_state_to = DNR }
+    DNR = { set_capital = { state = 218 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_dnr = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = DNR
+     transfer_state_to = DNR
+    }
+   }
+   DNR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_dnr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = DNR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = DNR
+   if = { limit = { NOT = { is_owned_by = DNR } } transfer_state_to = DNR }
+  }
+  DNR = { nw_sr_charter_dnr = yes }
+ }
+}
+
+nw_sr_partition_kub = {
+ if = {
+  limit = {
+   KUB = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kub = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KUB }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KUB = { exists = no } }
+   if = {
+    limit = { 234 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    234 = { add_core_of = KUB transfer_state_to = KUB }
+    KUB = { set_capital = { state = 234 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kub = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KUB
+     transfer_state_to = KUB
+    }
+   }
+   KUB = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kub = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KUB }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KUB
+   if = { limit = { NOT = { is_owned_by = KUB } } transfer_state_to = KUB }
+  }
+  KUB = { nw_sr_charter_kub = yes }
+ }
+}
+
+nw_sr_partition_kal = {
+ if = {
+  limit = {
+   KAL = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kal = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAL }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KAL = { exists = no } }
+   if = {
+    limit = { 237 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    237 = { add_core_of = KAL transfer_state_to = KAL }
+    KAL = { set_capital = { state = 237 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kal = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KAL
+     transfer_state_to = KAL
+    }
+   }
+   KAL = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kal = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAL }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KAL
+   if = { limit = { NOT = { is_owned_by = KAL } } transfer_state_to = KAL }
+  }
+  KAL = { nw_sr_charter_kal = yes }
+ }
+}
+
+nw_sr_partition_xas = {
+ if = {
+  limit = {
+   XAS = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xas = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAS }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XAS = { exists = no } }
+   if = {
+    limit = { 236 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    236 = { add_core_of = XAS transfer_state_to = XAS }
+    XAS = { set_capital = { state = 236 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xas = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XAS
+     transfer_state_to = XAS
+    }
+   }
+   XAS = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xas = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAS }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XAS
+   if = { limit = { NOT = { is_owned_by = XAS } } transfer_state_to = XAS }
+  }
+  XAS = { nw_sr_charter_xas = yes }
+ }
+}
+
+nw_sr_partition_cin = {
+ if = {
+  limit = {
+   CIN = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_cin = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CIN }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { CIN = { exists = no } }
+   if = {
+    limit = { 821 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    821 = { add_core_of = CIN transfer_state_to = CIN }
+    CIN = { set_capital = { state = 821 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_cin = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = CIN
+     transfer_state_to = CIN
+    }
+   }
+   CIN = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_cin = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CIN }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = CIN
+   if = { limit = { NOT = { is_owned_by = CIN } } transfer_state_to = CIN }
+  }
+  CIN = { nw_sr_charter_cin = yes }
+ }
+}
+
+nw_sr_partition_kbk = {
+ if = {
+  limit = {
+   KBK = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kbk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KBK }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KBK = { exists = no } }
+   if = {
+    limit = { 827 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    827 = { add_core_of = KBK transfer_state_to = KBK }
+    KBK = { set_capital = { state = 827 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kbk = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KBK
+     transfer_state_to = KBK
+    }
+   }
+   KBK = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kbk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KBK }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KBK
+   if = { limit = { NOT = { is_owned_by = KBK } } transfer_state_to = KBK }
+  }
+  KBK = { nw_sr_charter_kbk = yes }
+ }
+}
+
+nw_sr_partition_noa = {
+ if = {
+  limit = {
+   NOA = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_noa = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = NOA }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { NOA = { exists = no } }
+   if = {
+    limit = { 828 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    828 = { add_core_of = NOA transfer_state_to = NOA }
+    NOA = { set_capital = { state = 828 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_noa = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = NOA
+     transfer_state_to = NOA
+    }
+   }
+   NOA = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_noa = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = NOA }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = NOA
+   if = { limit = { NOT = { is_owned_by = NOA } } transfer_state_to = NOA }
+  }
+  NOA = { nw_sr_charter_noa = yes }
+ }
+}
+
+nw_sr_partition_dag = {
+ if = {
+  limit = {
+   DAG = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_dag = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = DAG }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { DAG = { exists = no } }
+   if = {
+    limit = { 232 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    232 = { add_core_of = DAG transfer_state_to = DAG }
+    DAG = { set_capital = { state = 232 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_dag = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = DAG
+     transfer_state_to = DAG
+    }
+   }
+   DAG = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_dag = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = DAG }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = DAG
+   if = { limit = { NOT = { is_owned_by = DAG } } transfer_state_to = DAG }
+  }
+  DAG = { nw_sr_charter_dag = yes }
+ }
+}
+
+nw_sr_partition_abk = {
+ if = {
+  limit = {
+   ABK = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_abk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = ABK }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { ABK = { exists = no } }
+   if = {
+    limit = { 826 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    826 = { add_core_of = ABK transfer_state_to = ABK }
+    ABK = { set_capital = { state = 826 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_abk = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = ABK
+     transfer_state_to = ABK
+    }
+   }
+   ABK = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_abk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = ABK }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = ABK
+   if = { limit = { NOT = { is_owned_by = ABK } } transfer_state_to = ABK }
+  }
+  ABK = { nw_sr_charter_abk = yes }
+ }
+}
+
+nw_sr_partition_geo = {
+ if = {
+  limit = {
+   GEO = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_geo = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = GEO }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { GEO = { exists = no } }
+   if = {
+    limit = { 231 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    231 = { add_core_of = GEO transfer_state_to = GEO }
+    GEO = { set_capital = { state = 231 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_geo = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = GEO
+     transfer_state_to = GEO
+    }
+   }
+   GEO = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_geo = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = GEO }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = GEO
+   if = { limit = { NOT = { is_owned_by = GEO } } transfer_state_to = GEO }
+  }
+  GEO = { nw_sr_charter_geo = yes }
+ }
+}
+
+nw_sr_partition_azr = {
+ if = {
+  limit = {
+   AZR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_azr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = AZR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { AZR = { exists = no } }
+   if = {
+    limit = { 229 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    229 = { add_core_of = AZR transfer_state_to = AZR }
+    AZR = { set_capital = { state = 229 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_azr = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = AZR
+     transfer_state_to = AZR
+    }
+   }
+   AZR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_azr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = AZR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = AZR
+   if = { limit = { NOT = { is_owned_by = AZR } } transfer_state_to = AZR }
+  }
+  AZR = { nw_sr_charter_azr = yes }
+ }
+}
+
+nw_sr_partition_arm = {
+ if = {
+  limit = {
+   ARM = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_arm = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = ARM }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { ARM = { exists = no } }
+   if = {
+    limit = { 230 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    230 = { add_core_of = ARM transfer_state_to = ARM }
+    ARM = { set_capital = { state = 230 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_arm = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = ARM
+     transfer_state_to = ARM
+    }
+   }
+   ARM = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_arm = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = ARM }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = ARM
+   if = { limit = { NOT = { is_owned_by = ARM } } transfer_state_to = ARM }
+  }
+  ARM = { nw_sr_charter_arm = yes }
+ }
+}
+
+nw_sr_partition_xyc = {
+ if = {
+  limit = {
+   XYC = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xyc = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XYC }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XYC = { exists = no } }
+   if = {
+    limit = { 397 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    397 = { add_core_of = XYC transfer_state_to = XYC }
+    XYC = { set_capital = { state = 397 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xyc = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XYC
+     transfer_state_to = XYC
+    }
+   }
+   XYC = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xyc = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XYC }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XYC
+   if = { limit = { NOT = { is_owned_by = XYC } } transfer_state_to = XYC }
+  }
+  XYC = { nw_sr_charter_xyc = yes }
+ }
+}
+
+nw_sr_partition_vge = {
+ if = {
+  limit = {
+   VGE = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_vge = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = VGE }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { VGE = { exists = no } }
+   if = {
+    limit = { 829 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    829 = { add_core_of = VGE transfer_state_to = VGE }
+    VGE = { set_capital = { state = 829 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_vge = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = VGE
+     transfer_state_to = VGE
+    }
+   }
+   VGE = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_vge = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = VGE }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = VGE
+   if = { limit = { NOT = { is_owned_by = VGE } } transfer_state_to = VGE }
+  }
+  VGE = { nw_sr_charter_vge = yes }
+ }
+}
+
+nw_sr_partition_xur = {
+ if = {
+  limit = {
+   XUR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xur = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XUR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XUR = { exists = no } }
+   if = {
+    limit = { 398 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    398 = { add_core_of = XUR transfer_state_to = XUR }
+    XUR = { set_capital = { state = 398 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xur = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XUR
+     transfer_state_to = XUR
+    }
+   }
+   XUR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xur = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XUR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XUR
+   if = { limit = { NOT = { is_owned_by = XUR } } transfer_state_to = XUR }
+  }
+  XUR = { nw_sr_charter_xur = yes }
+ }
+}
+
+nw_sr_partition_bsk = {
+ if = {
+  limit = {
+   BSK = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_bsk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BSK }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { BSK = { exists = no } }
+   if = {
+    limit = { 651 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    651 = { add_core_of = BSK transfer_state_to = BSK }
+    BSK = { set_capital = { state = 651 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_bsk = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = BSK
+     transfer_state_to = BSK
+    }
+   }
+   BSK = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_bsk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BSK }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = BSK
+   if = { limit = { NOT = { is_owned_by = BSK } } transfer_state_to = BSK }
+  }
+  BSK = { nw_sr_charter_bsk = yes }
+ }
+}
+
+nw_sr_partition_tat = {
+ if = {
+  limit = {
+   TAT = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_tat = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TAT }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { TAT = { exists = no } }
+   if = {
+    limit = { 249 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    249 = { add_core_of = TAT transfer_state_to = TAT }
+    TAT = { set_capital = { state = 249 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_tat = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = TAT
+     transfer_state_to = TAT
+    }
+   }
+   TAT = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_tat = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TAT }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = TAT
+   if = { limit = { NOT = { is_owned_by = TAT } } transfer_state_to = TAT }
+  }
+  TAT = { nw_sr_charter_tat = yes }
+ }
+}
+
+nw_sr_partition_chu = {
+ if = {
+  limit = {
+   CHU = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_chu = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CHU }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { CHU = { exists = no } }
+   if = {
+    limit = { 256 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    256 = { add_core_of = CHU transfer_state_to = CHU }
+    CHU = { set_capital = { state = 256 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_chu = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = CHU
+     transfer_state_to = CHU
+    }
+   }
+   CHU = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_chu = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CHU }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = CHU
+   if = { limit = { NOT = { is_owned_by = CHU } } transfer_state_to = CHU }
+  }
+  CHU = { nw_sr_charter_chu = yes }
+ }
+}
+
+nw_sr_partition_mel = {
+ if = {
+  limit = {
+   MEL = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_mel = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = MEL }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { MEL = { exists = no } }
+   if = {
+    limit = { 833 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    833 = { add_core_of = MEL transfer_state_to = MEL }
+    MEL = { set_capital = { state = 833 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_mel = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = MEL
+     transfer_state_to = MEL
+    }
+   }
+   MEL = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_mel = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = MEL }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = MEL
+   if = { limit = { NOT = { is_owned_by = MEL } } transfer_state_to = MEL }
+  }
+  MEL = { nw_sr_charter_mel = yes }
+ }
+}
+
+nw_sr_partition_udm = {
+ if = {
+  limit = {
+   UDM = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_udm = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UDM }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { UDM = { exists = no } }
+   if = {
+    limit = { 399 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    399 = { add_core_of = UDM transfer_state_to = UDM }
+    UDM = { set_capital = { state = 399 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_udm = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = UDM
+     transfer_state_to = UDM
+    }
+   }
+   UDM = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_udm = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UDM }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = UDM
+   if = { limit = { NOT = { is_owned_by = UDM } } transfer_state_to = UDM }
+  }
+  UDM = { nw_sr_charter_udm = yes }
+ }
+}
+
+nw_sr_partition_xvy = {
+ if = {
+  limit = {
+   XVY = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xvy = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XVY }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XVY = { exists = no } }
+   if = {
+    limit = { 400 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    400 = { add_core_of = XVY transfer_state_to = XVY }
+    XVY = { set_capital = { state = 400 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xvy = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XVY
+     transfer_state_to = XVY
+    }
+   }
+   XVY = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xvy = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XVY }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XVY
+   if = { limit = { NOT = { is_owned_by = XVY } } transfer_state_to = XVY }
+  }
+  XVY = { nw_sr_charter_xvy = yes }
+ }
+}
+
+nw_sr_partition_xar = {
+ if = {
+  limit = {
+   XAR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xar = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XAR = { exists = no } }
+   if = {
+    limit = { 214 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    214 = { add_core_of = XAR transfer_state_to = XAR }
+    XAR = { set_capital = { state = 214 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xar = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XAR
+     transfer_state_to = XAR
+    }
+   }
+   XAR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xar = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XAR
+   if = { limit = { NOT = { is_owned_by = XAR } } transfer_state_to = XAR }
+  }
+  XAR = { nw_sr_charter_xar = yes }
+ }
+}
+
+nw_sr_partition_xvo = {
+ if = {
+  limit = {
+   XVO = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xvo = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XVO }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XVO = { exists = no } }
+   if = {
+    limit = { 251 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    251 = { add_core_of = XVO transfer_state_to = XVO }
+    XVO = { set_capital = { state = 251 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xvo = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XVO
+     transfer_state_to = XVO
+    }
+   }
+   XVO = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xvo = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XVO }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XVO
+   if = { limit = { NOT = { is_owned_by = XVO } } transfer_state_to = XVO }
+  }
+  XVO = { nw_sr_charter_xvo = yes }
+ }
+}
+
+nw_sr_partition_xsb = {
+ if = {
+  limit = {
+   XSB = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xsb = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XSB }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XSB = { exists = no } }
+   if = {
+    limit = { 571 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    571 = { add_core_of = XSB transfer_state_to = XSB }
+    XSB = { set_capital = { state = 571 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xsb = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XSB
+     transfer_state_to = XSB
+    }
+   }
+   XSB = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xsb = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XSB }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XSB
+   if = { limit = { NOT = { is_owned_by = XSB } } transfer_state_to = XSB }
+  }
+  XSB = { nw_sr_charter_xsb = yes }
+ }
+}
+
+nw_sr_partition_yak = {
+ if = {
+  limit = {
+   YAK = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_yak = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = YAK }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { YAK = { exists = no } }
+   if = {
+    limit = { 574 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    574 = { add_core_of = YAK transfer_state_to = YAK }
+    YAK = { set_capital = { state = 574 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_yak = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = YAK
+     transfer_state_to = YAK
+    }
+   }
+   YAK = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_yak = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = YAK }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = YAK
+   if = { limit = { NOT = { is_owned_by = YAK } } transfer_state_to = YAK }
+  }
+  YAK = { nw_sr_charter_yak = yes }
+ }
+}
+
+nw_sr_partition_eve = {
+ if = {
+  limit = {
+   EVE = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_eve = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = EVE }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { EVE = { exists = no } }
+   if = {
+    limit = { 565 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    565 = { add_core_of = EVE transfer_state_to = EVE }
+    EVE = { set_capital = { state = 565 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_eve = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = EVE
+     transfer_state_to = EVE
+    }
+   }
+   EVE = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_eve = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = EVE }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = EVE
+   if = { limit = { NOT = { is_owned_by = EVE } } transfer_state_to = EVE }
+  }
+  EVE = { nw_sr_charter_eve = yes }
+ }
+}
+
+nw_sr_partition_xch = {
+ if = {
+  limit = {
+   XCH = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xch = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XCH }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XCH = { exists = no } }
+   if = {
+    limit = { 563 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    563 = { add_core_of = XCH transfer_state_to = XCH }
+    XCH = { set_capital = { state = 563 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xch = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XCH
+     transfer_state_to = XCH
+    }
+   }
+   XCH = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xch = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XCH }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XCH
+   if = { limit = { NOT = { is_owned_by = XCH } } transfer_state_to = XCH }
+  }
+  XCH = { nw_sr_charter_xch = yes }
+ }
+}
+
+nw_sr_partition_xam = {
+ if = {
+  limit = {
+   XAM = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xam = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAM }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XAM = { exists = no } }
+   if = {
+    limit = { 561 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    561 = { add_core_of = XAM transfer_state_to = XAM }
+    XAM = { set_capital = { state = 561 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xam = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XAM
+     transfer_state_to = XAM
+    }
+   }
+   XAM = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xam = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XAM }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XAM
+   if = { limit = { NOT = { is_owned_by = XAM } } transfer_state_to = XAM }
+  }
+  XAM = { nw_sr_charter_xam = yes }
+ }
+}
+
+nw_sr_partition_fer = {
+ if = {
+  limit = {
+   FER = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_fer = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = FER }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { FER = { exists = no } }
+   if = {
+    limit = { 409 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    409 = { add_core_of = FER transfer_state_to = FER }
+    FER = { set_capital = { state = 409 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_fer = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = FER
+     transfer_state_to = FER
+    }
+   }
+   FER = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_fer = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = FER }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = FER
+   if = { limit = { NOT = { is_owned_by = FER } } transfer_state_to = FER }
+  }
+  FER = { nw_sr_charter_fer = yes }
+ }
+}
+
+nw_sr_partition_xje = {
+ if = {
+  limit = {
+   XJE = { nw_sr_charter_recipient_allowed = yes }
+   FER = { any_owned_state = { NOT = { nw_sr_states_xje = yes } } }
+   any_state = {
+    nw_sr_states_xje = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XJE }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XJE = { exists = no } }
+   if = {
+    limit = { 657 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    657 = { add_core_of = XJE transfer_state_to = XJE }
+    XJE = { set_capital = { state = 657 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xje = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XJE
+     transfer_state_to = XJE
+    }
+   }
+   XJE = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xje = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XJE }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XJE
+   if = { limit = { NOT = { is_owned_by = XJE } } transfer_state_to = XJE }
+  }
+  XJE = { nw_sr_charter_xje = yes }
+ }
+}
+
+nw_sr_partition_xmg = {
+ if = {
+  limit = {
+   XMG = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_xmg = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XMG }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { XMG = { exists = no } }
+   if = {
+    limit = { 874 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    874 = { add_core_of = XMG transfer_state_to = XMG }
+    XMG = { set_capital = { state = 874 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_xmg = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = XMG
+     transfer_state_to = XMG
+    }
+   }
+   XMG = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_xmg = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = XMG }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = XMG
+   if = { limit = { NOT = { is_owned_by = XMG } } transfer_state_to = XMG }
+  }
+  XMG = { nw_sr_charter_xmg = yes }
+ }
+}
+
+nw_sr_partition_ckk = {
+ if = {
+  limit = {
+   CKK = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_ckk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CKK }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { CKK = { exists = no } }
+   if = {
+    limit = { 822 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    822 = { add_core_of = CKK transfer_state_to = CKK }
+    CKK = { set_capital = { state = 822 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_ckk = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = CKK
+     transfer_state_to = CKK
+    }
+   }
+   CKK = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_ckk = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = CKK }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = CKK
+   if = { limit = { NOT = { is_owned_by = CKK } } transfer_state_to = CKK }
+  }
+  CKK = { nw_sr_charter_ckk = yes }
+ }
+}
+
+nw_sr_partition_kaz = {
+ if = {
+  limit = {
+   KAZ = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kaz = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAZ }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KAZ = { exists = no } }
+   if = {
+    limit = { 590 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    590 = { add_core_of = KAZ transfer_state_to = KAZ }
+    KAZ = { set_capital = { state = 590 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kaz = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KAZ
+     transfer_state_to = KAZ
+    }
+   }
+   KAZ = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kaz = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KAZ }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KAZ
+   if = { limit = { NOT = { is_owned_by = KAZ } } transfer_state_to = KAZ }
+  }
+  KAZ = { nw_sr_charter_kaz = yes }
+ }
+}
+
+nw_sr_partition_kyr = {
+ if = {
+  limit = {
+   KYR = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kyr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KYR }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KYR = { exists = no } }
+   if = {
+    limit = { 732 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    732 = { add_core_of = KYR transfer_state_to = KYR }
+    KYR = { set_capital = { state = 732 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kyr = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KYR
+     transfer_state_to = KYR
+    }
+   }
+   KYR = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kyr = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KYR }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KYR
+   if = { limit = { NOT = { is_owned_by = KYR } } transfer_state_to = KYR }
+  }
+  KYR = { nw_sr_charter_kyr = yes }
+ }
+}
+
+nw_sr_partition_taj = {
+ if = {
+  limit = {
+   TAJ = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_taj = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TAJ }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { TAJ = { exists = no } }
+   if = {
+    limit = { 742 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    742 = { add_core_of = TAJ transfer_state_to = TAJ }
+    TAJ = { set_capital = { state = 742 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_taj = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = TAJ
+     transfer_state_to = TAJ
+    }
+   }
+   TAJ = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_taj = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TAJ }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = TAJ
+   if = { limit = { NOT = { is_owned_by = TAJ } } transfer_state_to = TAJ }
+  }
+  TAJ = { nw_sr_charter_taj = yes }
+ }
+}
+
+nw_sr_partition_tms = {
+ if = {
+  limit = {
+   TMS = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_tms = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TMS }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { TMS = { exists = no } }
+   if = {
+    limit = { 584 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    584 = { add_core_of = TMS transfer_state_to = TMS }
+    TMS = { set_capital = { state = 584 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_tms = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = TMS
+     transfer_state_to = TMS
+    }
+   }
+   TMS = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_tms = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = TMS }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = TMS
+   if = { limit = { NOT = { is_owned_by = TMS } } transfer_state_to = TMS }
+  }
+  TMS = { nw_sr_charter_tms = yes }
+ }
+}
+
+nw_sr_partition_uzb = {
+ if = {
+  limit = {
+   UZB = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_uzb = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UZB }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { UZB = { exists = no } }
+   if = {
+    limit = { 585 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    585 = { add_core_of = UZB transfer_state_to = UZB }
+    UZB = { set_capital = { state = 585 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_uzb = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = UZB
+     transfer_state_to = UZB
+    }
+   }
+   UZB = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_uzb = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = UZB }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = UZB
+   if = { limit = { NOT = { is_owned_by = UZB } } transfer_state_to = UZB }
+  }
+  UZB = { nw_sr_charter_uzb = yes }
+ }
+}
+
+nw_sr_partition_khi = {
+ if = {
+  limit = {
+   KHI = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_khi = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KHI }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KHI = { exists = no } }
+   if = {
+    limit = { 831 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    831 = { add_core_of = KHI transfer_state_to = KHI }
+    KHI = { set_capital = { state = 831 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_khi = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KHI
+     transfer_state_to = KHI
+    }
+   }
+   KHI = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_khi = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KHI }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KHI
+   if = { limit = { NOT = { is_owned_by = KHI } } transfer_state_to = KHI }
+  }
+  KHI = { nw_sr_charter_khi = yes }
+ }
+}
+
+nw_sr_partition_kkp = {
+ if = {
+  limit = {
+   KKP = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_kkp = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KKP }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { KKP = { exists = no } }
+   if = {
+    limit = { 823 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    823 = { add_core_of = KKP transfer_state_to = KKP }
+    KKP = { set_capital = { state = 823 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_kkp = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = KKP
+     transfer_state_to = KKP
+    }
+   }
+   KKP = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_kkp = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = KKP }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = KKP
+   if = { limit = { NOT = { is_owned_by = KKP } } transfer_state_to = KKP }
+  }
+  KKP = { nw_sr_charter_kkp = yes }
+ }
+}
+
+nw_sr_partition_bya = {
+ if = {
+  limit = {
+   BYA = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_bya = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BYA }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { BYA = { exists = no } }
+   if = {
+    limit = { 564 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    564 = { add_core_of = BYA transfer_state_to = BYA }
+    BYA = { set_capital = { state = 564 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_bya = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = BYA
+     transfer_state_to = BYA
+    }
+   }
+   BYA = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_bya = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = BYA }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = BYA
+   if = { limit = { NOT = { is_owned_by = BYA } } transfer_state_to = BYA }
+  }
+  BYA = { nw_sr_charter_bya = yes }
+ }
+}
+
+nw_sr_partition_mol = {
+ if = {
+  limit = {
+   MOL = { nw_sr_charter_recipient_allowed = yes }
+   any_state = {
+    nw_sr_states_mol = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = MOL }
+    nw_sr_regional_autonomy_protected = no
+   }
+  }
+  if = {
+   limit = { MOL = { exists = no } }
+   if = {
+    limit = { 78 = { nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no } }
+    78 = { add_core_of = MOL transfer_state_to = MOL }
+    MOL = { set_capital = { state = 78 remember_old_capital = no } }
+   }
+   else = {
+    random_state = {
+     limit = { nw_sr_states_mol = yes nw_sr_can_repartition_state = yes nw_sr_regional_autonomy_protected = no }
+     add_core_of = MOL
+     transfer_state_to = MOL
+    }
+   }
+   MOL = { nw_rp_radical_equip_new_polity = yes }
+  }
+  every_state = {
+   limit = {
+    nw_sr_states_mol = yes
+    OR = { nw_sr_can_repartition_state = yes is_owned_by = MOL }
+    nw_sr_regional_autonomy_protected = no
+   }
+   add_core_of = MOL
+   if = { limit = { NOT = { is_owned_by = MOL } } transfer_state_to = MOL }
+  }
+  MOL = { nw_sr_charter_mol = yes }
+ }
+}

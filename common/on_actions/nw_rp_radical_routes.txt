@@ -1,0 +1,58 @@
+on_actions = {
+ on_daily_SOV = {
+  effect = {
+   if = {
+    limit = { has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nw_rp_republic_parties_installed } }
+    nw_rp_install_republic_parties = yes
+   }
+   if = {
+    limit = {
+     has_country_flag = nw_rus_war_started
+     NOT = { has_country_flag = nw_rp_trotsky_return_rolled has_completed_focus = NW_RP_bolsheviks }
+    }
+    nw_rp_roll_trotsky_return = yes
+   }
+   if = {
+    limit = {
+     OR = { has_completed_focus = NW_RP_assembly has_completed_focus = NW_RP_coup }
+     NOT = { has_country_flag = nw_rp_regime_support_applied }
+    }
+    nw_rp_apply_regime_support = yes
+   }
+   if = {
+    limit = {
+     has_country_flag = nw_rp_mandate_agrarian
+     NOT = { has_country_flag = nw_rp_left_sr_subject_party_upgrade }
+    }
+    set_country_flag = nw_rp_left_sr_subject_party_upgrade
+    every_subject_country = {
+     limit = { exists = yes has_country_flag = nw_rp_radical_joined NOT = { has_country_flag = nw_sr_charter_identity } }
+     nw_rp_radical_adopt_regime = yes
+    }
+   }
+  }
+ }
+ on_peaceconference_ended = {
+  effect = {
+   if = {
+    limit = {
+     tag = SOV
+     FROM = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_refused }
+    }
+    FROM = { nw_rp_radical_admit_partner = yes }
+   }
+   if = {
+    limit = { tag = SOV has_country_flag = nw_rp_ussr_proclaimed FROM = { has_country_flag = nw_rp_radical_joined } }
+    nw_rp_consolidate_soviet_union = yes
+   }
+   if = {
+    limit = { tag = SOV has_country_flag = nw_rp_commune_charter }
+    nw_rp_radical_partition_communes = yes
+   }
+   if = {
+    limit = { tag = SOV has_country_flag = nw_rp_left_sr_devolution }
+    nw_rp_radical_restore_republics = yes
+   }
+  }
+ }
+}

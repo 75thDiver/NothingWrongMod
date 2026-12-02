@@ -7,7 +7,13 @@ nw14_agrarian = { picture = generic_agrarian_reform allowed = { always = yes } r
 nw14_succession = { picture = generic_king_handled allowed = { always = yes } removal_cost = -1 modifier = { political_power_factor = 0.05 } }
 nw14_crown_admin = { picture = generic_king_handled allowed = { always = yes } removal_cost = -1 modifier = { political_power_factor = 0.08 consumer_goods_factor = 0.01 } }
 nw14_democratic_admin = { picture = generic_constitutional_guarantees allowed = { always = yes } removal_cost = -1 modifier = { stability_factor = 0.06 political_power_factor = 0.04 } }
-nw14_war_supply = { picture = generic_goods_red_bonus allowed = { always = yes } removal_cost = -1 modifier = { supply_consumption_factor = -0.05 consumer_goods_factor = 0.02 } }
+nw14_war_supply = {
+ picture = generic_goods_red_bonus
+ allowed = { always = yes }
+ removal_cost = -1
+ cancel = { tag = SOV has_country_flag = nw_rus_war_started has_global_flag = nw14_russian_cw_ended }
+ modifier = { supply_consumption_factor = -0.05 consumer_goods_factor = 0.02 }
+}
 nw14_expansion = { picture = generic_war_preparation allowed = { always = yes } removal_cost = -1 modifier = { war_support_factor = 0.08 industrial_capacity_factory = 0.04 consumer_goods_factor = 0.02 } }
 nw14_planned = { picture = generic_production_bonus allowed = { always = yes } removal_cost = -1 modifier = { production_speed_arms_factory_factor = 0.08 consumer_goods_factor = 0.015 } }
 nw14_propaganda = { picture = generic_morale_bonus allowed = { always = yes } removal_cost = -1 modifier = { war_support_factor = 0.08 stability_factor = -0.03 } }

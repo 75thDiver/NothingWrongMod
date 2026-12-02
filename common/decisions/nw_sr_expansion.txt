@@ -1,0 +1,100 @@
+nw_sr_expansion_category = {
+ nw_sr_propaganda = {
+  target_array = SOV.nw_sr_campaign_targets
+  target_trigger = { FROM = { exists = yes nw_sr_campaign_allowed = yes } }
+  available = {
+   FROM = {
+    nw_sr_campaign_allowed = yes
+    NOT = { has_country_flag = nw_sr_propaganda_cooldown }
+    communism < 0.45
+   }
+  }
+  cost = 25
+  complete_effect = {
+   FROM = {
+    nw_sr_raise_communist_support = yes
+    set_country_flag = { flag = nw_sr_propaganda_cooldown days = 35 }
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_sr_rise_and_intervene = {
+  target_array = SOV.nw_sr_campaign_targets
+  target_trigger = { FROM = { exists = yes nw_sr_campaign_allowed = yes has_country_flag = nw_sr_rising_join } }
+  available = { FROM = { nw_sr_can_launch_rising = yes has_country_flag = nw_sr_rising_join } }
+  cost = 35
+  complete_effect = { FROM = { nw_sr_start_revolution = yes } }
+  ai_will_do = { factor = 6 }
+ }
+ nw_sr_independent_rising = {
+  target_array = SOV.nw_sr_campaign_targets
+  target_trigger = { FROM = { exists = yes nw_sr_campaign_allowed = yes NOT = { has_country_flag = nw_sr_rising_join has_country_flag = nw_sr_bessarabia_special } } }
+  available = { FROM = { nw_sr_can_launch_rising = yes } }
+  cost = 25
+  complete_effect = { FROM = { nw_sr_start_revolution = yes } }
+  ai_will_do = { factor = 6 }
+ }
+ nw_sr_admit_rebels = {
+  target_array = SOV.nw_sr_autonomous_rebels
+  target_trigger = { FROM = { exists = yes has_country_flag = nw_sr_autonomous_rising } }
+  available = { FROM = { exists = yes has_war = no NOT = { is_subject = yes is_in_faction = yes } } }
+  cost = 20
+  complete_effect = { FROM = { country_event = { id = nw_sr_expansion.1 } } }
+  days_re_enable = 90
+  ai_will_do = { factor = 4 }
+ }
+
+ nw_sr_propaganda_cze = {
+  visible = { CZE = { exists = no nw_sr_campaign_allowed = yes } }
+  available = {
+   CZE = {
+    exists = no
+    nw_sr_campaign_allowed = yes
+    check_variable = { nw_sr_local_communism < 0.45 }
+    NOT = { has_country_flag = nw_sr_propaganda_cooldown }
+   }
+  }
+  cost = 25
+  complete_effect = {
+   CZE = {
+    nw_sr_raise_communist_support = yes
+    set_country_flag = { flag = nw_sr_propaganda_cooldown days = 35 }
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_sr_independent_rising_cze = {
+  visible = { CZE = { exists = no nw_sr_campaign_allowed = yes } }
+  available = { CZE = { exists = no nw_sr_can_launch_rising = yes } }
+  cost = 25
+  complete_effect = { CZE = { nw_sr_start_revolution = yes } }
+  ai_will_do = { factor = 6 }
+ }
+
+ nw_sr_propaganda_slo = {
+  visible = { SLO = { exists = no nw_sr_campaign_allowed = yes } }
+  available = {
+   SLO = {
+    exists = no
+    nw_sr_campaign_allowed = yes
+    check_variable = { nw_sr_local_communism < 0.45 }
+    NOT = { has_country_flag = nw_sr_propaganda_cooldown }
+   }
+  }
+  cost = 25
+  complete_effect = {
+   SLO = {
+    nw_sr_raise_communist_support = yes
+    set_country_flag = { flag = nw_sr_propaganda_cooldown days = 35 }
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_sr_independent_rising_slo = {
+  visible = { SLO = { exists = no nw_sr_campaign_allowed = yes } }
+  available = { SLO = { exists = no nw_sr_can_launch_rising = yes } }
+  cost = 25
+  complete_effect = { SLO = { nw_sr_start_revolution = yes } }
+  ai_will_do = { factor = 6 }
+ }
+}

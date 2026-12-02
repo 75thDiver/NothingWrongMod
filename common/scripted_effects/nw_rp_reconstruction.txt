@@ -1,0 +1,346 @@
+# Diplomatic notes are scoped to their addressee; the flag fixes the terms until it answers.
+nw_rpr_send_note = {
+ clr_country_flag = nw_rpr_refused
+ set_country_flag = nw_rpr_pending
+ country_event = { id = nw_rpr.1 }
+}
+
+nw_rpr_send_note_access = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_access
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_berlin_west = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_berlin_west
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_cadet_union = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_cadet_union
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_confederation = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_confederation
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_eastern_japan = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_eastern_japan
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_halt_pressure = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_halt_pressure
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_japanese_purchase = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_japanese_purchase
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_liberation = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_liberation
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_protectorate = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_protectorate
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_send_note_trade = {
+ if = {
+  limit = { nw_rpr_can_receive_note = yes }
+  set_country_flag = nw_rpr_term_trade
+  nw_rpr_send_note = yes
+ }
+}
+
+nw_rpr_refuse_note = {
+ set_country_flag = nw_rpr_refused
+ if = {
+  limit = { has_country_flag = nw_rpr_term_confederation nw_rpr_can_enforce = yes }
+  SOV = { create_wargoal = { target = PREV type = puppet_wargoal_focus expire = 730 } }
+  set_country_flag = { flag = nw_rpr_confederation_enforced days = 730 }
+ }
+ SOV = { country_event = { id = nw_rpr.2 } }
+}
+
+nw_rpr_sign_confederation = {
+ if = {
+  limit = { nw_rpr_can_join_confederation = yes }
+  set_country_flag = nw_rpr_confederate_member
+  if = {
+   limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+   leave_faction = yes
+  }
+  if = {
+   limit = { is_subject = yes NOT = { is_subject_of = SOV } }
+   overlord = { end_puppet = PREV }
+  }
+  SOV = {
+   set_autonomy = { target = PREV autonomy_state = autonomy_nw_confederate_republic freedom_level = 0.95 end_wars = no end_civil_wars = no keep_subjects = yes }
+  }
+  clr_country_flag = nw_rpr_confederate_nominee
+  if = {
+   limit = { is_subject_of = SOV has_autonomy_state = autonomy_nw_confederate_republic }
+   SOV = {
+    if = {
+     limit = { NOT = { has_country_flag = nw_rpr_confederation_founded } }
+     set_country_flag = nw_rpr_confederation_founded
+     set_cosmetic_tag = NW_RP_SOCIAL_UNION
+     country_event = { id = nw_rpr.6 }
+    }
+   }
+  }
+  else = { clr_country_flag = nw_rpr_confederate_member }
+ }
+}
+
+nw_rpr_send_confederation_invitation = {
+ if = {
+  limit = { nw_rpr_can_join_confederation = yes NOT = { has_country_flag = nw_rpr_confederation_invited } }
+  set_country_flag = nw_rpr_confederation_invited
+  country_event = { id = nw_rpr.5 }
+ }
+}
+
+nw_rpr_invite_core_confederates = {
+ set_country_flag = nw_rp_subject_policy_applied
+ nw14_cw_collect_subject_tree = yes
+ set_temp_variable = { nw_rpr_nominee_last = nw14_subject_tree^num }
+ subtract_from_temp_variable = { nw_rpr_nominee_last = 1 }
+ for_loop_effect = {
+  start = 1
+  end = nw_rpr_nominee_last
+  compare = less_than_or_equals
+  add = 1
+  value = nw_rpr_nominee_index
+  var:nw14_subject_tree^nw_rpr_nominee_index = {
+   set_country_flag = nw_rpr_confederate_nominee
+   nw_rpr_send_confederation_invitation = yes
+  }
+ }
+ every_country = {
+  limit = {
+   is_subject = no
+   OR = {
+    tag = FIN tag = POL tag = BLF tag = BLW tag = EST tag = LAT tag = LIT tag = BLR tag = UKR
+    tag = DNR tag = KAL tag = NCR tag = TCF tag = ARM tag = GEO tag = AZR
+    tag = KAZ tag = KIR tag = KYR tag = UZB tag = TMS tag = TAJ tag = BYA tag = YAK tag = FER
+   }
+  }
+  nw_rpr_send_confederation_invitation = yes
+ }
+}
+
+nw_rpr_cadet_union_demand = {
+ if = {
+  limit = { nw_rpr_can_receive_cadet_union = yes }
+  if = {
+   limit = { is_subject_of = SOV }
+   SOV = { annex_country = { target = PREV transfer_troops = yes } }
+  }
+  else = { nw_rpr_send_note_cadet_union = yes }
+ }
+}
+
+nw_rpr_join_germany = {
+ if = {
+  limit = { nw_rpr_can_join_germany = yes NOT = { is_in_faction_with = GER } }
+  set_rule = { can_join_factions = yes }
+  GER = {
+   if = {
+    limit = { is_in_faction = no }
+    set_rule = { can_create_factions = yes }
+    create_faction = nw_rpr_berlin_agreement
+   }
+   add_to_faction = SOV
+  }
+ }
+}
+
+nw_rpr_ratify_entente = {
+ if = {
+  limit = { nw_rpr_can_join_entente = yes }
+  if = {
+   limit = { NOT = { is_in_faction_with = SOV } }
+   if = {
+    limit = { tag = ENG is_in_faction = no SOV = { is_in_faction = no } }
+    SOV = { set_rule = { can_create_factions = yes } create_faction = nw_rpr_entente }
+   }
+   nw_rp_ratify_alliance = yes
+  }
+  if = {
+   limit = { tag = ENG is_in_faction_with = SOV }
+   if = {
+    limit = { is_faction_leader = yes }
+    set_faction_name = nw_rpr_entente
+   }
+   else_if = {
+    limit = { SOV = { is_faction_leader = yes } }
+    SOV = { set_faction_name = nw_rpr_entente }
+   }
+   SOV = { set_country_flag = nw_rpr_entente_ratified }
+  }
+ }
+}
+
+nw_rpr_invite_entente = {
+ if = {
+  limit = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } }
+  country_event = { id = nw_rpr.11 }
+ }
+}
+
+nw_rpr_offer_commercial = {
+ if = { limit = { nw_rpr_can_trade = yes } country_event = { id = nw_rpr.13 } }
+}
+
+nw_rpr_market_turn = {
+ add_ideas = free_trade
+ add_political_power = -10
+}
+
+nw_rpr_supply_levant = {
+ every_country = {
+  limit = { has_country_flag = nw_rpr_levant_revolt exists = yes NOT = { is_subject_of = FRA } }
+  add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 550 producer = SOV }
+  add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = SOV }
+ }
+}
+
+nw_rpr_claim_levant_concessions = {
+ SYR = {
+  if = {
+   limit = { nw_rpr_levant_concession_ready = yes owns_state = 680 controls_state = 680 }
+   680 = { add_resource = { type = oil amount = 6 } }
+   give_resource_rights = { receiver = SOV state = 680 resources = { oil } }
+   set_country_flag = nw_rpr_levant_concession
+  }
+ }
+ LEB = {
+  if = {
+   limit = { nw_rpr_levant_concession_ready = yes owns_state = 553 controls_state = 553 }
+   give_military_access = SOV
+   give_market_access = SOV
+   553 = { add_resource = { type = steel amount = 4 } }
+   give_resource_rights = { receiver = SOV state = 553 resources = { steel } }
+   set_country_flag = nw_rpr_levant_concession
+  }
+ }
+}
+
+nw_rpr_cede_cadet_islands = {
+ if = { limit = { 655 = { is_owned_by = JAP is_controlled_by = JAP } } 655 = { transfer_state_to = SOV } }
+ if = { limit = { 555 = { is_owned_by = JAP is_controlled_by = JAP } } 555 = { transfer_state_to = SOV } }
+}
+
+nw_rpr_cadet_island_war = {
+ if = {
+  limit = { nw_rp_can_challenge_country = yes nw_rpr_has_cadet_island_dispute = yes }
+  SOV = { create_wargoal = { target = JAP type = take_state_focus generator = { 655 555 } expire = 730 } }
+ }
+}
+
+nw_rpr_collect_japanese_war = {
+ if = {
+  limit = { nw_rpr_can_enforce = yes nw_rpr_has_japanese_eastern_dispute = yes }
+  SOV = {
+   create_wargoal = { target = JAP type = take_state_focus generator = { 655 537 555 745 } expire = 730 }
+   create_wargoal = { target = JAP type = liberate_wargoal expire = 730 }
+  }
+ }
+}
+
+nw_rpr_apply_note = {
+ if = {
+  limit = { has_country_flag = nw_rpr_term_eastern_japan }
+  nw_rpr_cede_cadet_islands = yes
+  if = { limit = { 537 = { is_owned_by = JAP is_controlled_by = JAP } } 537 = { transfer_state_to = SOV } }
+  if = { limit = { MAN = { exists = yes is_subject_of = JAP } } end_puppet = MAN }
+  if = {
+   limit = { MAN = { exists = yes NOT = { has_war_with = JAP } } 745 = { is_owned_by = JAP is_controlled_by = JAP } }
+   745 = { transfer_state_to = MAN }
+  }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rpr_term_japanese_purchase }
+  SOV = { add_political_power = -100 }
+  nw_rpr_cede_cadet_islands = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rpr_term_cadet_union }
+  SOV = { annex_country = { target = PREV transfer_troops = yes } }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rpr_term_confederation }
+  nw_rpr_sign_confederation = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rpr_term_protectorate }
+  SOV = { puppet = PREV }
+ }
+ else_if = {
+  limit = { OR = { has_country_flag = nw_rpr_term_liberation has_country_flag = nw_rpr_term_berlin_west } }
+  every_subject_country = {
+   limit = { is_subject_of = PREV has_war = no has_capitulated = no }
+   overlord = { end_puppet = PREV }
+  }
+  if = {
+   limit = { has_country_flag = nw_rpr_term_berlin_west }
+   diplomatic_relation = { country = SOV relation = non_aggression_pact active = yes }
+  }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rpr_term_halt_pressure }
+  diplomatic_relation = { country = SOV relation = non_aggression_pact active = yes }
+ }
+ else = {
+  give_military_access = SOV
+  if = { limit = { has_country_flag = nw_rpr_term_trade } give_market_access = SOV }
+ }
+}
+
+nw_rpr_clear_note = {
+ clr_country_flag = nw_rpr_pending
+ clr_country_flag = nw_rpr_term_access
+ clr_country_flag = nw_rpr_term_trade
+ clr_country_flag = nw_rpr_term_protectorate
+ clr_country_flag = nw_rpr_term_confederation
+ clr_country_flag = nw_rpr_term_liberation
+ clr_country_flag = nw_rpr_term_halt_pressure
+ clr_country_flag = nw_rpr_term_berlin_west
+ clr_country_flag = nw_rpr_term_cadet_union
+ clr_country_flag = nw_rpr_term_eastern_japan
+ clr_country_flag = nw_rpr_term_japanese_purchase
+}

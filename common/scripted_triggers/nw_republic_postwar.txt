@@ -1,0 +1,164 @@
+nw_rp_can_accept_federation = {
+ exists = yes
+ NOT = { tag = SOV }
+ has_capitulated = no
+ has_war = no
+ OR = { is_subject = no is_subject_of = SOV }
+ SOV = { exists = yes has_capitulated = no is_subject = no }
+}
+
+# Scope: the state whose government Russia is prepared to challenge.
+nw_rp_can_challenge_country = {
+ exists = yes
+ has_capitulated = no
+ NOT = {
+  tag = SOV
+  is_subject_of = SOV
+  is_in_faction_with = SOV
+  has_war_with = SOV
+ }
+ SOV = { exists = yes is_subject = no has_capitulated = no }
+}
+
+# Scope: the prospective partner. An existing faction can only act through its leader.
+nw_rp_can_negotiate_alliance = {
+ exists = yes
+ is_subject = no
+ has_capitulated = no
+ NOT = { tag = SOV has_war_with = SOV is_in_faction_with = SOV }
+ SOV = {
+  exists = yes
+  is_subject = no
+  has_capitulated = no
+  OR = { is_in_faction = no is_faction_leader = yes }
+ }
+ OR = {
+  is_in_faction = no
+  AND = { is_faction_leader = yes SOV = { is_in_faction = no } }
+ }
+}
+
+# Scope: Britain. The PSR mandate excludes France from the proposed bloc.
+nw_rp_can_form_british_alliance = {
+ tag = ENG
+ has_government = democratic
+ nw_rp_can_negotiate_alliance = yes
+ NOT = { FRA = { exists = yes is_in_faction_with = ENG } }
+ NOT = { FRA = { exists = yes is_in_faction_with = SOV } }
+}
+
+# Scope: Russia. Both mutual guarantees and a common bloc can fulfill the treaty.
+nw_rp_has_british_defence = {
+ custom_trigger_tooltip = { tooltip = nw_tt_british_pact_signed has_country_flag = nw_rp_british_pact }
+ ENG = { exists = yes has_government = democratic }
+ NOT = { FRA = { exists = yes is_in_faction_with = ENG } }
+ OR = {
+  is_in_faction_with = ENG
+  AND = { ENG = { is_guaranteed_by = SOV } is_guaranteed_by = ENG }
+ }
+ NOT = { FRA = { exists = yes is_in_faction_with = SOV } }
+}
+
+# Scope: the foreign government receiving a postwar note.
+nw_rp_can_send_foreign_note = {
+ exists = yes
+ is_subject = no
+ has_capitulated = no
+ NOT = { tag = SOV has_war_with = SOV }
+ SOV = { exists = yes has_capitulated = no is_subject = no }
+}
+
+nw_rp_can_enforce_foreign_note = {
+ nw_rp_can_challenge_country = yes
+ is_subject = no
+ custom_trigger_tooltip = { tooltip = nw_tt_russian_note_refused has_country_flag = nw_rp_foreign_note_refused }
+ NOT = { has_non_aggression_pact_with = SOV }
+}
+
+# Includes an undivided Baltic government as well as the states resulting from a split.
+nw_rp_is_baltic_state = {
+ exists = yes
+ OR = { tag = BLF tag = BLW tag = LIT tag = EST tag = LAT }
+}
+
+nw_rp_is_baltic_partner = {
+ nw_rp_is_baltic_state = yes
+ is_subject = no
+}
+
+# Scope: Japan. A reunited Korea can be released only from Japanese-held land.
+nw_rp_can_end_korean_rule = {
+ tag = JAP
+ OR = {
+  KOR = { exists = yes is_subject_of = JAP has_war = no has_capitulated = no }
+  AND = {
+   NOT = { KOR = { exists = yes } }
+   525 = { is_owned_by = JAP is_controlled_by = JAP }
+   527 = { is_owned_by = JAP is_controlled_by = JAP }
+  }
+ }
+}
+
+nw_rp_can_free_protectorates = {
+ has_war = no
+ any_subject_country = { is_subject_of = PREV has_war = no has_capitulated = no }
+}
+
+nw_rp_can_cede_kwantung = {
+ tag = JAP
+ MAN = {
+  exists = yes
+  has_capitulated = no
+  NOT = { is_subject_of = JAP has_war_with = JAP }
+ }
+ 745 = { is_owned_by = JAP is_controlled_by = JAP }
+}
+
+nw_rp_can_grant_mosul_oil = {
+ tag = IRQ
+ 676 = { is_owned_by = IRQ is_controlled_by = IRQ }
+}
+
+nw_rp_can_accept_campaign_terms = {
+ nw_rp_can_send_foreign_note = yes
+ if = {
+  limit = { has_country_flag = nw_rp_foreign_note_korea }
+  nw_rp_can_end_korean_rule = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_liberation }
+  nw_rp_can_free_protectorates = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_kwantung }
+  nw_rp_can_cede_kwantung = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_mosul }
+  nw_rp_can_grant_mosul_oil = yes
+ }
+ else_if = {
+  limit = { has_country_flag = nw_rp_foreign_note_protectorate }
+  has_war = no
+  nw_rp_can_challenge_country = yes
+ }
+ else_if = {
+  # Queued notes from saves made before the revised campaigns.
+  limit = { has_country_flag = nw_rp_foreign_note_autonomy }
+  any_subject_country = { has_capitulated = no }
+ }
+}
+
+nw_rp_has_accepted_revolutionary_treaty = {
+ custom_trigger_tooltip = {
+  tooltip = nw_tt_rp_has_accepted_revolutionary_treaty
+  has_country_flag = nw_rp_radical_joined
+ }
+}
+
+nw_rp_has_refused_revolutionary_treaty = {
+ custom_trigger_tooltip = {
+  tooltip = nw_tt_rp_has_refused_revolutionary_treaty
+  has_country_flag = nw_rp_radical_refused
+ }
+}
