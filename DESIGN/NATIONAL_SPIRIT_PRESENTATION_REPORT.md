@@ -14,7 +14,7 @@
 
 ## Флаг CZE
 
-Автор выбрал [второй вариант с Reddit](https://www.reddit.com/r/vexillology/comments/1thzmwe/what_if_the_czech_republic_became_a_kingdom/). Выбор записан в `DESIGN/source_assets/bohemia_moravia/SELECTION.md`. Скачивание исходника заблокировано Reddit, браузерный host недоступен. Автор согласился прислать картинку отдельным сообщением. До её получения текущие файлы CZE не заменялись. Это оставшийся пункт задачи.
+Автор прислал выбранное изображение. Оно установлено во всех трёх размерах `CZE` и `CZE_neutrality`; исходник удалён из `DESIGN` по его просьбе. Подробности: `DESIGN/source_assets/bohemia_moravia/SELECTION.md`.
 
 ## Проверки
 

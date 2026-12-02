@@ -15,19 +15,19 @@ $titles = @{
     moldova = 'Одесса, Бессарабия и Приднестровье — State ID по автору'
 }
 $labels = @{
-    overview = @('SOV','CROWN','RSB','UKR','BLR','FER','POL','FIN','KIR','ALA','TRK','TUR','JAP','BLF','BLW','ROM')
+    overview = @('SOV','CROWN','RSB','UKR','BLR','FER','POL','FIN','KIR','KAZ','TMS','TUR','JAP','BLF','BLW','ROM')
     europe = @('SOV','CROWN','DON','DNR','AKV','KUB','AFSR','UKR','BLR','KAL','BLF','BLW','POL','FIN','ROM')
     caucasus = @('DON','KUB','AFSR','ABK','MNT','TCF','ARM','KAL','TRP','TUR','ROM')
-    central_asia = @('SOV','KIR','ALA','TRK','RSB','SIK')
+    central_asia = @('SOV','KIR','KAZ','TMS','RSB','SIK')
     east = @('SOV','RSB','FER','JAP','MON','SIK')
     moldova = @('ROM','UKR','SOV')
 }
 $legend = @{
-    overview = @('SOV','CROWN','DON','DNR','AKV','KUB','AFSR','RSB','UKR','BLR','FER','ABK','MNT','TCF','ARM','KAL','TRP','BLF','BLW','KIR','ALA','TRK','POL','FIN','TUR','JAP','ROM')
+    overview = @('SOV','CROWN','DON','DNR','AKV','KUB','AFSR','RSB','UKR','BLR','FER','ABK','MNT','TCF','ARM','KAL','TRP','BLF','BLW','KIR','KAZ','TMS','POL','FIN','TUR','JAP','ROM')
     europe = @('SOV','CROWN','DON','DNR','AKV','KUB','AFSR','UKR','BLR','KAL','BLF','BLW','POL','FIN','ABK','MNT','TCF','ARM','TRP','ROM')
     caucasus = @('SOV','CROWN','DON','DNR','AKV','KUB','AFSR','UKR','ABK','MNT','TCF','ARM','KAL','TRP','TUR','ROM')
-    central_asia = @('SOV','RSB','KIR','ALA','TRK','SIK','KAL','TUR')
-    east = @('SOV','RSB','FER','JAP','MON','SIK','KIR','ALA')
+    central_asia = @('SOV','RSB','KIR','KAZ','TMS','SIK','KAL','TUR')
+    east = @('SOV','RSB','FER','JAP','MON','SIK','KIR','KAZ')
     moldova = @('SOV','UKR','ROM')
 }
 $confirmedCapitals = @('SOV','CROWN','RSB','UKR','BLR')

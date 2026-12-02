@@ -5,7 +5,6 @@ import os
 import re
 import struct
 import unittest
-import wave
 from pathlib import Path
 
 
@@ -16,9 +15,10 @@ LEGACY_EFFECTS = ROOT / "common" / "scripted_effects" / "nw_mechanics.txt"
 EVENTS = ROOT / "events" / "14_nw_politics.txt"
 SUPEREVENT = ROOT / "events" / "14_nw_russian_civil_war_super_event.txt"
 SUPEREVENT_GFX = ROOT / "interface" / "nw14_russian_civil_war.gfx"
-SUPEREVENT_ASSET = ROOT / "sound" / "nw14_super_events.asset"
+SUPEREVENT_ASSET = ROOT / "music" / "nw_civil_war_music.asset"
+SUPEREVENT_PLAYLIST = ROOT / "music" / "nw_civil_war_songs.txt"
 SUPEREVENT_IMAGE = ROOT / "gfx" / "interface" / "nw14_super_events" / "russia_on_fire.png"
-SUPEREVENT_MUSIC = ROOT / "sound" / "super_events" / "nw14_russia_on_fire.wav"
+SUPEREVENT_TRACKS = ("nw_workers_marseillaise", "nw_hymn_of_free_russia")
 SUPEREVENT_GUI = ROOT / "interface" / "nw14_super_events.gui"
 SUPEREVENT_SGUI = ROOT / "common" / "scripted_guis" / "nw_super_events.txt"
 LOCALISATION_ROOT = ROOT / "localisation" / "russian"
@@ -369,10 +369,10 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         visit(val(parse(self.effect), "nw14_rus_civil_war_start"))
         self.assertEqual(found["nw14_cw_annex_victor"], {"SOV", "AFS", "RSB", "event_target:nw14_rus_royal"})
         self.assertEqual(found["nw14_cw_active"], found["nw14_cw_participant"])
-        self.assertEqual(found["nw14_cw_participant"], {"SOV", "AFS", "RSB", "event_target:nw14_rus_royal", "DON", "KUB", "AKV", "UKR", "FER", "ABK", "NCR", "TCF", "ARM", "TRP", "BLF", "BLW", "BLR", "KIR", "ALA", "TRK", "DNR", "KAL", "FIN", "POL"})
+        self.assertEqual(found["nw14_cw_participant"], {"SOV", "AFS", "RSB", "event_target:nw14_rus_royal", "DON", "KUB", "AKV", "UKR", "FER", "ABK", "NCR", "TCF", "ARM", "TRP", "BLF", "BLW", "BLR", "KIR", "KAZ", "TMS", "DNR", "KAL", "FIN", "POL"})
 
     def test_cw_flags_exist_at_all_three_sizes(self) -> None:
-        for tag in ("ALA", "TRK", "NCR", "TCF", "DNR", "KIR", "BLF", "BLW", "TRP"):
+        for tag in ("KAZ", "TMS", "NCR", "TCF", "DNR", "KIR", "BLF", "BLW", "TRP"):
             for folder, size in (("", (82, 52)), ("medium", (41, 26)), ("small", (10, 7))):
                 raw = (ROOT / "gfx/flags" / folder / f"{tag}.tga").read_bytes()
                 self.assertEqual(raw[2], 2, tag)
@@ -502,7 +502,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         separatists = self.effect.split("nw14_rus_civil_war_declare_separatist_wars = {", 1)[1].split(
             "\nnw14_rus_civil_war_declare_new_russia_wars = {", 1
         )[0]
-        for enemy in ("FIN", "POL", "ARM", "BLF", "TRP", "ALA", "TRK"):
+        for enemy in ("FIN", "POL", "ARM", "BLF", "TRP", "KAZ", "TMS"):
             with self.subTest(declared_enemy=enemy):
                 self.assertIn(f"target = {enemy} type = annex_everything", separatists)
 
@@ -546,7 +546,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
 
     def test_fixed_country_names_and_fer_democratic_setup_are_present(self) -> None:
         effect = self.effect
-        for key in ("KIR", "ALA", "TRK"):
+        for key in ("KIR", "KAZ", "TMS"):
             with self.subTest(tag=key):
                 self.assertIn(f"{key} = {{", effect)
         self.assertRegex(effect, r"(?s)FER\s*=\s*\{\s*set_capital\s*=\s*\{\s*state\s*=\s*408\s*\}\s*set_politics\s*=\s*\{\s*ruling_party\s*=\s*democratic")
@@ -642,7 +642,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             ("AFS", 164000, 14800, "NW14_AFS"), ("RSB", 229000, 18480, "NW14_RSB"),
             ("UKR", 130000, 8250, "NW14_UKR_CW"), ("BLR", 132000, 9240, "NW14_BLR_CW"),
             ("BLF", 97000, 9240, "NW14_BLF_CW"), ("FER", 132000, 9240, "NW14_FER_CW"),
-            ("ALA", 132000, 9240, "NW14_ALA_CW"), ("TRK", 132000, 9240, "NW14_TRK_CW"),
+            ("KAZ", 132000, 9240, "NW14_ALA_CW"), ("TMS", 132000, 9240, "NW14_TRK_CW"),
         ):
             with self.subTest(stockpile_tag=tag):
                 line = next((line for line in self.effect.splitlines() if f"{tag} = {{" in line and f"load_oob = {oob}" in line), "")
@@ -663,13 +663,14 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         asset = SUPEREVENT_ASSET.read_text(encoding="utf-8-sig")
         loc = russian_localisation_text()
         self.assertTrue(SUPEREVENT_IMAGE.is_file())
-        self.assertTrue(SUPEREVENT_MUSIC.is_file())
         self.assertIn("hidden = yes", event)
         self.assertIn("fire_only_once = yes", event)
         self.assertNotIn("news_event =", event)
         self.assertNotIn("play_song = nw14_russia_on_fire", self.effect)
         self.assertIn("gfx/interface/nw14_super_events/russia_on_fire.png", gfx)
-        self.assertIn('file = "super_events/nw14_russia_on_fire.wav"', asset)
+        for track in SUPEREVENT_TRACKS:
+            self.assertIn(f'file = "{track}.ogg"', asset)
+            self.assertTrue((ROOT / "music" / f"{track}.ogg").is_file())
         for key in ("nw14cw.1.t", "nw14cw.1.d", "nw14cw.1.a"):
             self.assertRegex(loc, rf"(?m)^\s{{1,2}}{re.escape(key)}:")
 
@@ -693,30 +694,28 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertIn("nw14_super_event_close_click =", sgui)
         self.assertIn("clr_country_flag = nw14_cw_super_event_visible", sgui)
         self.assertNotIn("clr_global_flag", sgui)
-        self.assertNotIn("scoped_sound_effect", sgui)  # No playback on visibility ticks.
-        self.assertEqual(event.count("scoped_sound_effect = nw14_cw_super_event_sound"), 1)
+        self.assertNotIn("scoped_play_song", sgui)  # No playback on visibility ticks.
+        self.assertNotIn("scoped_sound_effect", event)
+        for track in SUPEREVENT_TRACKS:
+            self.assertEqual(event.count(f'scoped_play_song = "{track}"'), 1)
         loc = ROOT / "localisation/russian/nw_civil_war_l_russian.yml"
         self.assertTrue(loc.read_bytes().startswith(b"\xef\xbb\xbf"))
         self.assertIn("nw14cw.close:", loc.read_text(encoding="utf-8-sig"))
 
-    def test_super_event_png_and_wav_are_real_engine_resources(self) -> None:
+    def test_super_event_png_and_ogg_are_real_engine_resources(self) -> None:
         image = SUPEREVENT_IMAGE.read_bytes()
         self.assertEqual(image[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", image[16:24]), (899, 592))
-        with wave.open(str(SUPEREVENT_MUSIC)) as recording:
-            self.assertEqual(recording.getframerate(), 44100)
-            self.assertEqual(recording.getnchannels(), 2)
-            self.assertEqual(recording.getsampwidth(), 2)
-            self.assertEqual(recording.getcomptype(), "NONE")
-            self.assertAlmostEqual(recording.getnframes() / 44100, 126.329, delta=0.1)
-            frames = recording.readframes(recording.getnframes())
-            self.assertTrue(any(frames), "recording must not be silent")
         asset = SUPEREVENT_ASSET.read_text()
-        self.assertIn('name = "nw14_cw_super_event_sound"', asset)
-        self.assertIn('sound = "nw14_cw_super_event_recording"', asset)
-        self.assertIn('name = "nw14_cw_super_event_recording"', asset)
-        self.assertIn("soundeffects = { nw14_cw_super_event_sound }", asset)
-        self.assertFalse((ROOT / "music/nw14_russian_civil_war.asset").exists())
+        playlist = SUPEREVENT_PLAYLIST.read_text()
+        self.assertIn('music_station = "base_music"', playlist)
+        for track in SUPEREVENT_TRACKS:
+            with (ROOT / "music" / f"{track}.ogg").open("rb") as recording:
+                header = recording.read(64)
+            self.assertTrue(header.startswith(b"OggS"))
+            self.assertIn(b"\x01vorbis", header)
+            self.assertIn(f'name = "{track}"', asset)
+            self.assertRegex(playlist, rf'song = "{track}"\s+chance = \{{ factor = 0 \}}')
 
     def test_super_event_registered_fonts_cover_russian_and_fit_text(self) -> None:
         # Inspect the actual language-selected atlas chain, not filenames as names.
@@ -733,7 +732,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertLessEqual(record["text_height"], record["max_height"])
 
     def test_all_new_actor_tags_have_definitions_history_and_names(self) -> None:
-        tags = ("AFS", "DNR", "AKV", "NCR", "TCF", "TRP", "BLF", "BLW", "KIR", "ALA", "TRK")
+        tags = ("AFS", "DNR", "AKV", "NCR", "TCF", "TRP", "BLF", "BLW", "KIR", "TRK")
         tag_file = (ROOT / "common" / "country_tags" / "nw_civil_war.txt").read_text(encoding="utf-8-sig")
         loc = russian_localisation_text()
         for tag in tags:
@@ -742,6 +741,17 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertTrue((ROOT / "common" / "countries" / f"nw_{tag.lower()}.txt").is_file())
                 self.assertTrue((ROOT / "history" / "countries" / f"{tag} - NW14.txt").is_file())
                 self.assertRegex(loc, rf"(?m)^\s{{1,2}}{tag}:")
+        for tag, country in (("KAZ", "Kazakhstan"), ("TMS", "Turkmenistan")):
+            with self.subTest(tag=tag):
+                self.assertNotRegex(tag_file, rf"(?m)^{tag}\s*=")
+                self.assertTrue((ROOT / "history" / "countries" / f"{tag} - {country}.txt").is_file())
+                self.assertRegex(loc, rf"(?m)^\s{{1,2}}{tag}:")
+        game = Path(os.environ.get("HOI4_GAME_PATH", ""))
+        vanilla_tags = game / "common/country_tags/00_countries.txt"
+        if vanilla_tags.is_file():
+            text = vanilla_tags.read_text(encoding="utf-8-sig")
+            for tag in ("KAZ", "TMS"):
+                self.assertRegex(text, rf"(?m)^{tag}\s*=")
 
 
 if __name__ == "__main__":

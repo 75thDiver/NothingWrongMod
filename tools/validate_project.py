@@ -108,9 +108,16 @@ protected = {
 protected.update(
     {
         "NW14_SOV_" + branch + "_long_final": "NW14_SOV_" + branch + "_long_17"
-        for branch in ("kirill", "sr", "menshevik", "bolshevik", "black")
+        for branch in ("kirill", "black")
     }
 )
+# The owner's postwar redesign replaced the old SR, Menshevik and Bolshevik chains.
+for branch in ("sr", "menshevik", "bolshevik"):
+    check("obsolete republican political chain removed: " + branch,
+          not any(focus_id.startswith("NW14_SOV_" + branch + "_long_") for focus_id in focuses))
+for obsolete in ("NW14_SOV_constituent_rolls", "NW14_SOV_republican_congress"):
+    check("obsolete republican focus removed: " + obsolete, obsolete not in focuses)
+
 for focus_id, expected in protected.items():
     actual = [vals(block, "focus") for block in vals(focuses[focus_id], "prerequisite")]
     check(focus_id + ": approved prerequisite retained", actual == [[expected]])

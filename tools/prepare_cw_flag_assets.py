@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'DESIGN/source_assets/cw_flags'
 CHOICES = {
-    'ALA': ('neutrality', 'Alash-Orda', 'regional historical design'),
-    'TRK': ('neutrality', 'Bukhara / Said Alim Khan', 'regional historical design'),
+    'KAZ': ('neutrality', 'Alash-Orda', 'regional historical design'),
+    'TMS': ('neutrality', 'Bukhara / Said Alim Khan', 'regional historical design'),
     'NCR': ('democratic', 'Mountain Republic', 'historical reconstruction'),
     'TCF': ('democratic', 'Transcaucasian Federation', 'disputed historical attribution'),
     'DNR': ('democratic', 'Don Soviet Republic', 'plain red banner; author option'),
