@@ -1,21 +1,37 @@
-# Run in the customer's country scope. Charge only for a shipment from the Russian stockpile.
-nw_cadet_trade_ship = {
+# Call in the buyer's scope with the cargo and payment set by the focus or decision.
+nw_cadet_trade_ship_standard = {
  if = {
   limit = {
-   nw_cadet_trade_partner = yes
-   NOT = { has_country_flag = $FLAG$ }
-   SOV = {
-    nw_cadet_trade_active = yes
-    NOT = { has_equipment = { motorized_equipment < $TRUCKS$ } }
-   }
+   nw_cadet_trade_standard_partner = yes
+   nw_cadet_trade_shipment_ready = yes
   }
-  set_country_flag = $FLAG$
-  add_opinion_modifier = { target = SOV modifier = nw_rp_relations }
-  SOV = {
-   send_equipment = { target = PREV type = motorized_equipment amount = $TRUCKS$ old_prioritised = yes }
-   add_political_power = $POWER$
-   add_opinion_modifier = { target = PREV modifier = nw_rp_relations }
-  }
-  give_market_access = SOV
+  set_country_flag = nw_cadet_trade_standard_signed
+  nw_cadet_trade_transfer = yes
  }
+}
+
+nw_cadet_trade_ship_wartime = {
+ if = {
+  limit = {
+   nw_cadet_trade_wartime_partner = yes
+   nw_cadet_trade_shipment_ready = yes
+  }
+  set_country_flag = nw_cadet_trade_wartime_signed
+  nw_cadet_trade_transfer = yes
+ }
+}
+
+nw_cadet_trade_transfer = {
+ add_opinion_modifier = { target = SOV modifier = nw_rp_relations }
+ SOV = {
+  send_equipment = {
+   target = PREV
+   type = motorized_equipment
+   amount = nw_cadet_trade_trucks
+   old_prioritised = yes
+  }
+  add_political_power = nw_cadet_trade_payment
+  add_opinion_modifier = { target = PREV modifier = nw_rp_relations }
+ }
+ give_market_access = SOV
 }
