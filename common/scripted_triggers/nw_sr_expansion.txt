@@ -6,7 +6,11 @@ nw_sr_campaign_allowed = {
   AND = {
    exists = yes
    has_capitulated = no
-   NOT = { has_government = communism is_subject_of = SOV is_in_faction_with = SOV }
+   NOT = { has_government = communism }
+   OR = {
+    NOT = { is_subject_of = SOV is_in_faction_with = SOV }
+    AND = { tag = SIK is_subject_of = SOV }
+   }
   }
   AND = { exists = no nw_sr_can_raise_dormant = yes }
  }
@@ -31,19 +35,57 @@ nw_sr_danubian_seed = {
 
 nw_sr_can_launch_rising = {
  nw_sr_campaign_allowed = yes
- NOT = { has_country_flag = nw_sr_bessarabia_special }
  OR = {
   AND = {
    exists = yes
-   communism > 0.449999
+   custom_trigger_tooltip = {
+    tooltip = nw_sr_rising_support_tt
+    check_variable = { var = party_popularity_100@communism value = 45 compare = greater_than_or_equals }
+   }
    has_civil_war = no
-   num_of_controlled_states > 1
-   NOT = { has_war_with = SOV }
+   OR = {
+    AND = {
+     has_country_flag = nw_sr_bessarabia_special
+     nw_sr_bessarabian_rising_ready = yes
+    }
+    AND = {
+     NOT = { has_country_flag = nw_sr_bessarabia_special has_war_with = SOV }
+     nw_sr_greek_campaign_open = yes
+     OR = {
+      num_of_controlled_states > 1
+      nw_sr_local_coup_target = yes
+      AND = { nw_sr_chinese_campaign_target = yes nw_sr_chinese_rising_has_seat = yes }
+     }
+     OR = {
+      NOT = { nw_sr_chinese_campaign_target = yes }
+      nw_sr_chinese_rising_has_seat = yes
+     }
+    }
+   }
   }
   AND = {
    exists = no
-   check_variable = { var = nw_sr_local_communism value = 0.45 compare = greater_than_or_equals }
+   custom_trigger_tooltip = {
+    tooltip = nw_sr_rising_support_tt
+    check_variable = { var = nw_sr_local_communism value = 0.45 compare = greater_than_or_equals }
+   }
   }
+ }
+}
+
+nw_sr_kurdish_route_open = {
+ OR = { has_government = communism exists = no is_in_faction_with = SOV }
+}
+
+# ROM scope. Require either an existing Moldavian government or a region the uprising can occupy.
+nw_sr_bessarabian_rising_ready = {
+ NOT = { SOV = { has_country_flag = nw_rp_bessarabian_revolution } }
+ MOL = { NOT = { has_war_with = SOV } OR = { is_subject = no is_subject_of = SOV } }
+ OR = {
+  AND = { MOL = { exists = yes } 78 = { OR = { is_owned_by = ROM is_owned_by = SOV is_owned_by = MOL } } }
+  AND = { MOL = { exists = yes } 766 = { OR = { is_owned_by = ROM is_owned_by = SOV is_owned_by = MOL } } }
+  78 = { OR = { AND = { is_owned_by = ROM is_fully_controlled_by = ROM } AND = { is_owned_by = SOV is_fully_controlled_by = SOV } } }
+  766 = { OR = { AND = { is_owned_by = ROM is_fully_controlled_by = ROM } AND = { is_owned_by = SOV is_fully_controlled_by = SOV } } }
  }
 }
 

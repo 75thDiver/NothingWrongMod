@@ -1,5 +1,31 @@
 # SOV stores the pending request independently of its recipient and of the UI popup.
 nw14_cw_update_territorial_offers = {
+ # An older save can have Baltic consent but no record beyond a failed or skipped roll.
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_baltic_partition_agreed
+   NOR = {
+    has_country_flag = nw14_cw_lithuanian_roll_attempted
+    has_country_flag = nw14_cw_lithuanian_uprising
+    has_global_flag = nw14_russian_cw_ended
+   }
+   LIT = { exists = no }
+   BLW = { nw14_cw_border_partner = yes }
+  }
+  set_country_flag = nw14_cw_lithuanian_roll_attempted
+  country_event = { id = nw_theatres.44 hours = 1 }
+ }
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_baltic_partition_waiting
+   OR = {
+    has_country_flag = { flag = nw14_cw_baltic_partition_waiting days > 16 }
+    BLW = { OR = { exists = no NOT = { is_ally_with = SOV } } }
+   }
+  }
+  clr_country_flag = nw14_cw_baltic_partition_waiting
+  country_event = { id = nw_theatres.47 hours = 1 }
+ }
  if = {
   limit = { has_completed_focus = NW14_SOV_central_union NOT = { has_country_flag = nw14_cw_kir_offer_sent } }
   set_country_flag = nw14_cw_kir_offer_sent
@@ -86,11 +112,8 @@ nw14_cw_support_independent_lithuania = {
   end_puppet = LIT
   LIT = { clr_country_flag = nw14_cw_republican_dominion }
  }
- if = {
-  limit = { BLW = { nw14_cw_border_partner = yes } NOT = { has_country_flag = nw14_cw_baltic_settlement } }
-  BLW = { nw14_cw_reform_estonian_confederation = yes }
- }
  nw14_cw_lithuanian_settlement = yes
+ if = { limit = { LIT = { exists = no } } country_event = { id = nw_theatres.46 hours = 2 } }
 }
 
 

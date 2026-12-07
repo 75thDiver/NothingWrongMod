@@ -51,6 +51,7 @@ nw14_cw_partition_uprisings = {
     nw14_cw_make_republican_dominion = yes
    }
   }
+  country_event = { id = nw_theatres.53 }
  }
  if = {
   limit = { TAJ = { exists = no } 742 = { is_fully_controlled_by = TMS is_owned_by = TMS is_capital = no } }
@@ -64,6 +65,7 @@ nw14_cw_partition_uprisings = {
     nw14_cw_make_republican_dominion = yes
    }
   }
+  country_event = { id = nw_theatres.54 }
  }
  if = {
   limit = { KYR = { exists = no } 732 = { is_fully_controlled_by = TMS is_owned_by = TMS is_capital = no } }
@@ -77,6 +79,7 @@ nw14_cw_partition_uprisings = {
     nw14_cw_make_republican_dominion = yes
    }
   }
+  country_event = { id = nw_theatres.55 }
  }
 }
 
@@ -89,7 +92,7 @@ nw14_cw_kir_accept_union = {
    add_core_of = KIR
   }
  }
- add_ideas = nw14_cw_kir_regional_command
+ SOV = { nw14_cw_kir_regional_command_grant = yes }
  add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6500 producer = SOV }
  add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = SOV }
  if = {
@@ -178,6 +181,7 @@ nw14_cw_steppe_republics = {
    clear_variable = nw_nr_reinforcement_count
   }
  }
+ country_event = { id = nw_theatres.56 }
  if = { limit = { has_war_with = AFS } nw14_rus_civil_war_join_white_subjects = yes }
  nw14_cw_distribute_reclaimed_steppe = yes
 }
@@ -218,6 +222,10 @@ nw14_cw_distribute_reclaimed_steppe = {
 
 nw14_cw_don_policy = {
  set_country_flag = nw14_cw_don_kuban
+ if = {
+  limit = { DNR = { exists = yes nw14_cw_aligned_with_republic = yes } }
+  DNR = { nw_nr_upgrade_command_roster = yes nw_nr_strengthen_don_command = yes }
+ }
  nw14_cw_distribute_reclaimed_steppe = yes
  218 = { add_claim_by = DNR }
  227 = { add_claim_by = DNR }
@@ -240,8 +248,7 @@ nw14_cw_southern_peoples = {
  set_country_flag = nw14_cw_two_southern_peoples
  nw14_cw_revive_southern_peoples = yes
  nw14_cw_distribute_reclaimed_steppe = yes
- if = { limit = { DNR = { exists = yes } } DNR = { add_ideas = nw14_cw_steppe_defence } }
- if = { limit = { KAL = { exists = yes } } KAL = { add_ideas = nw14_cw_steppe_defence } }
+ nw14_cw_steppe_defence_grant = yes
 }
 
 # Scope is SOV. A released government becomes a dominion if its homeland is recovered.
@@ -251,7 +258,7 @@ nw14_cw_revive_southern_peoples = {
    DNR = { exists = no has_country_flag = nw14_cw_participant NOT = { has_country_flag = nw14_cw_restored_as_dominion } }
    218 = { is_owned_by = SOV is_fully_controlled_by = SOV }
   }
-  DNR = { transfer_state = 218 set_capital = { state = 218 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes add_ideas = nw14_cw_steppe_defence }
+  DNR = { transfer_state = 218 set_capital = { state = 218 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes }
   DNR = { nw14_cw_make_republican_dominion = yes }
  }
  if = {
@@ -259,7 +266,7 @@ nw14_cw_revive_southern_peoples = {
    KAL = { exists = no has_country_flag = nw14_cw_participant NOT = { has_country_flag = nw14_cw_restored_as_dominion } }
    237 = { is_owned_by = SOV is_fully_controlled_by = SOV }
   }
-  KAL = { transfer_state = 237 set_capital = { state = 237 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes add_ideas = nw14_cw_steppe_defence }
+  KAL = { transfer_state = 237 set_capital = { state = 237 } set_country_flag = nw14_cw_restored_as_dominion clr_country_flag = nw14_cw_capitulation_annexed nw14_cw_join_new_republic = yes }
   KAL = { nw14_cw_make_republican_dominion = yes }
  }
 }
@@ -280,13 +287,13 @@ nw14_cw_karelian_republic = {
   set_capital = { state = 215 }
   set_cosmetic_tag = NW14_KARELO_FINNISH_REPUBLIC
   nw14_cw_join_new_republic = yes
-  add_ideas = nw14_cw_karelian_front
   set_variable = { nw_nr_reinforcement_count = 20 }
   nw_nr_spawn_light_brigades = yes
   clear_variable = nw_nr_reinforcement_count
   if = { limit = { FIN = { exists = yes } NOT = { has_war_with = FIN } } declare_war_on = { target = FIN type = annex_everything } }
   nw14_cw_make_republican_dominion = yes
  }
+ nw14_cw_karelian_front_grant = yes
 }
 
 # Scope is the defeated southern country, which may own only a single state.
@@ -308,6 +315,25 @@ nw14_cw_settle_for_dnr = {
   limit = { event_target:nw14_cw_southern_loser = { exists = yes } }
   event_target:nw14_cw_southern_loser = { every_owned_state = { add_core_of = DNR } }
   DNR = { annex_country = { target = event_target:nw14_cw_southern_loser transfer_troops = yes } }
+ }
+}
+
+# Scope is SOV. An agreement permits an attempt; only a successful attempt permits a territorial settlement.
+nw14_cw_attempt_lithuanian_uprising = {
+ set_country_flag = nw14_cw_lithuanian_roll_attempted
+ if = {
+  limit = { LIT = { exists = yes } }
+  country_event = { id = nw_theatres.48 hours = 2 }
+ }
+ else = {
+  random_list = {
+   75 = {
+    set_country_flag = nw14_cw_lithuanian_uprising
+    nw14_cw_lithuanian_settlement = yes
+    if = { limit = { LIT = { exists = no } } country_event = { id = nw_theatres.46 hours = 2 } }
+   }
+   25 = { country_event = { id = nw_theatres.44 hours = 2 } }
+  }
  }
 }
 
@@ -346,6 +372,22 @@ nw14_cw_lithuanian_settlement = {
    }
    else = { nw14_cw_make_republican_dominion = yes }
   }
+ }
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_lithuanian_uprising
+   NOT = { has_country_flag = nw14_cw_lithuanian_formation_reported }
+   LIT = { exists = yes has_country_flag = nw14_cw_participant }
+  }
+  set_country_flag = nw14_cw_lithuanian_formation_reported
+  if = {
+   limit = {
+    NOT = { has_country_flag = nw14_cw_baltic_settlement }
+    BLW = { nw14_cw_border_partner = yes }
+   }
+   BLW = { nw14_cw_reform_estonian_confederation = yes }
+  }
+  country_event = { id = nw_theatres.45 hours = 2 }
  }
 }
 

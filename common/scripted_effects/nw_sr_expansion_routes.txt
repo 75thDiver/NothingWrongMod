@@ -1,0 +1,159 @@
+nw_sr_prepare_greek_campaign = {
+ set_country_flag = nw_sr_greek_proxy_route
+ nw_sr_prepare_autonomous_revolution = yes
+}
+
+nw_sr_launch_foreign_rising = {
+ if = {
+  limit = { nw_sr_chinese_campaign_target = yes SOV = { has_completed_focus = NW_RP_rad_agr_sr_china } }
+  nw_sr_start_chinese_rising = yes
+ }
+ else = { nw_sr_start_revolution = yes }
+}
+
+nw_sr_install_local_committee = {
+ set_country_flag = nw_sr_rising_done
+ if = {
+  limit = { is_subject = yes NOT = { is_subject_of = SOV } }
+  overlord = { end_puppet = PREV }
+ }
+ if = {
+  limit = { is_in_faction = yes is_faction_leader = no NOT = { is_in_faction_with = SOV } }
+  leave_faction = yes
+ }
+ nw_sr_set_republic_government = yes
+ if = {
+  limit = { is_subject_of = SOV }
+  nw_sr_admit_republic = yes
+ }
+ else = {
+  set_country_flag = nw_sr_autonomous_rising
+  SOV = { add_to_array = { array = nw_sr_autonomous_rebels value = PREV } }
+ }
+}
+
+# All Chinese committees raise the same permanent tag. Each revolt opens a front there.
+nw_sr_start_chinese_rising = {
+ if = {
+  limit = { nw_sr_chinese_rising_has_seat = yes }
+  save_event_target_as = nw_sr_chinese_old_government
+  random_owned_controlled_state = {
+   limit = {
+    is_fully_controlled_by = event_target:nw_sr_chinese_old_government
+    OR = { is_capital = no event_target:nw_sr_chinese_old_government = { NOT = { num_of_controlled_states > 1 } } }
+   }
+   save_event_target_as = nw_sr_chinese_seat
+  }
+  if = {
+   limit = { has_event_target = nw_sr_chinese_seat }
+   set_country_flag = nw_sr_rising_done
+   if = { limit = { has_idea = nw_sr_revolutionary_mood } remove_ideas = nw_sr_revolutionary_mood }
+   set_country_flag = nw_sr_chinese_revolution_front
+   event_target:nw_sr_chinese_seat = { add_core_of = PRC transfer_state_to = PRC }
+   PRC = {
+    nw_sr_proclaim_chinese_councils = yes
+    if = {
+     limit = { NOT = { has_country_flag = nw_sr_autonomous_rising is_subject_of = SOV } }
+     set_country_flag = nw_sr_autonomous_rising
+     SOV = { add_to_array = { array = nw_sr_autonomous_rebels value = PREV } }
+    }
+    add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 600 }
+    set_variable = { nw_nr_reinforcement_count = 2 }
+    nw_nr_spawn_militia = yes
+    clear_variable = nw_nr_reinforcement_count
+    if = {
+     limit = { event_target:nw_sr_chinese_old_government = { exists = yes } NOT = { has_war_with = event_target:nw_sr_chinese_old_government } }
+     declare_war_on = { target = event_target:nw_sr_chinese_old_government type = annex_everything }
+    }
+   }
+  }
+ }
+}
+
+# PRC scope. The first successful front establishes the national government.
+nw_sr_proclaim_chinese_councils = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_sr_unified_chinese_republic } }
+  set_country_flag = nw_sr_unified_chinese_republic
+  set_capital = { state = event_target:nw_sr_chinese_seat remember_old_capital = no }
+  nw_rp_radical_equip_new_polity = yes
+  nw_sr_set_republic_government = yes
+  set_cosmetic_tag = NW_SR_CHINA_COUNCILS
+ }
+}
+
+# State scope. Apply the same republic to fronts liberated by Union armies.
+nw_sr_award_china_to_councils = {
+ save_event_target_as = nw_sr_chinese_seat
+ owner = { save_event_target_as = nw_sr_chinese_old_government }
+ controller = { save_event_target_as = nw_sr_chinese_liberator }
+ add_core_of = PRC
+ transfer_state_to = PRC
+ PRC = {
+  if = {
+   limit = { NOT = { has_country_flag = nw_sr_unified_chinese_republic } }
+   nw_sr_proclaim_chinese_councils = yes
+   nw_sr_admit_republic = yes
+  }
+  if = {
+   limit = {
+    NOT = { has_war_with = event_target:nw_sr_chinese_old_government }
+    event_target:nw_sr_chinese_old_government = { exists = yes has_war_with = event_target:nw_sr_chinese_liberator }
+   }
+   add_to_war = { targeted_alliance = event_target:nw_sr_chinese_liberator enemy = event_target:nw_sr_chinese_old_government hostility_reason = asked_to_join single_target_only = yes }
+  }
+ }
+}
+
+# Fully controlled regions from the Chinese fronts join the common republic.
+nw_sr_expand_chinese_republic = {
+ PRC = {
+  if = {
+   limit = { exists = yes has_country_flag = nw_sr_unified_chinese_republic has_war = yes }
+   every_controlled_state = {
+    limit = {
+     NOT = { is_owned_by = PRC }
+     is_fully_controlled_by = PRC
+     owner = { has_country_flag = nw_sr_chinese_revolution_front has_war_with = PRC }
+    }
+    add_core_of = PRC
+    transfer_state_to = PRC
+   }
+  }
+ }
+}
+
+nw_sr_invite_italian_republic = {
+ if = {
+  limit = { ITA = { exists = yes has_government = communism } }
+  ITA = { country_event = { id = nw_sr_expansion.4 } }
+ }
+ else_if = {
+  limit = { SRI = { exists = yes has_government = communism } }
+  SRI = { country_event = { id = nw_sr_expansion.4 } }
+ }
+ else = {
+  set_country_flag = nw_sr_italy_refused
+  country_event = { id = nw_sr_expansion.5 }
+ }
+}
+
+nw_sr_start_italian_unification = {
+ var:nw_sr_italian_republic = {
+  save_event_target_as = nw_sr_italian_belligerent
+  every_country = {
+   limit = {
+    nw_sr_italian_unification_target = yes
+    NOT = { is_ally_with = event_target:nw_sr_italian_belligerent }
+   }
+   set_variable = { nw_sr_republic_successor = event_target:nw_sr_italian_belligerent }
+   if = {
+    limit = { NOT = { has_war_with = event_target:nw_sr_italian_belligerent } }
+    save_event_target_as = nw_sr_italian_opponent
+    event_target:nw_sr_italian_belligerent = {
+     declare_war_on = { target = event_target:nw_sr_italian_opponent type = annex_everything }
+    }
+   }
+  }
+ }
+}

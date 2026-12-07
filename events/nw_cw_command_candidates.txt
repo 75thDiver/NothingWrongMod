@@ -1,0 +1,79 @@
+add_namespace = nw_nr_command
+
+country_event = {
+ id = nw_nr_command.1
+ title = nw_nr_command.1.t
+ desc = nw_nr_command.1.d
+ is_triggered_only = yes
+
+ option = {
+  name = nw_nr_command.1.a
+  trigger = { is_in_faction_with = SOV NOT = { has_global_flag = nw14_russian_cw_ended } }
+  SOV = { set_country_flag = nw_nr_anarchist_pact_signed country_event = { id = nw_nr_command.2 } }
+  add_manpower = 2500
+  set_variable = { nw_nr_reinforcement_count = 2 }
+  nw_nr_spawn_militia = yes
+  clear_variable = nw_nr_reinforcement_count
+  ai_chance = { factor = 70 }
+ }
+ option = {
+  name = nw_nr_command.1.b
+  SOV = { set_country_flag = nw_nr_anarchist_pact_refused country_event = { id = nw_nr_command.3 } }
+  ai_chance = { factor = 30 }
+ }
+}
+
+country_event = {
+ id = nw_nr_command.2
+ title = nw_nr_command.2.t
+ desc = nw_nr_command.2.d
+ is_triggered_only = yes
+ option = { name = nw_nr_command.2.a }
+}
+
+country_event = {
+ id = nw_nr_command.3
+ title = nw_nr_command.3.t
+ desc = nw_nr_command.3.d
+ is_triggered_only = yes
+ option = { name = nw_nr_command.3.a }
+}
+
+country_event = {
+ id = nw_nr_command.4
+ title = nw_nr_command.4.t
+ desc = nw_nr_command.4.d
+ is_triggered_only = yes
+ trigger = { nw_nr_can_delegate_dominion_officer = yes }
+
+ option = {
+  name = nw_nr_command.4.a
+  trigger = { nw_nr_can_delegate_dominion_officer = yes }
+  nw_nr_delegate_congress_officer = yes
+  SOV = { country_event = { id = nw_nr_command.5 } }
+  ai_chance = { factor = 70 }
+ }
+ option = {
+  name = nw_nr_command.4.b
+  nw_nr_congress_officer_refusal = yes
+  SOV = { country_event = { id = nw_nr_command.6 } }
+  ai_chance = { factor = 30 }
+ }
+}
+
+country_event = {
+ id = nw_nr_command.5
+ title = nw_nr_command.5.t
+ desc = nw_nr_command.5.d
+ is_triggered_only = yes
+ option = { name = nw_nr_command.5.a }
+}
+
+country_event = {
+ id = nw_nr_command.6
+ title = nw_nr_command.6.t
+ desc = { trigger = { FROM = { has_country_flag = nw_nr_congress_officers_defected } } text = nw_nr_command.6.officers }
+ desc = { trigger = { FROM = { NOT = { has_country_flag = nw_nr_congress_officers_defected } } } text = nw_nr_command.6.d }
+ is_triggered_only = yes
+ option = { name = nw_nr_command.6.a }
+}

@@ -1,0 +1,40 @@
+on_actions = {
+ on_daily_SOV = {
+  effect = {
+   if = {
+    limit = { has_completed_focus = NW_RP_bolsheviks NOT = { has_country_flag = nw_rp_ussr_proclaimed } }
+    nw_bol_refresh_union_subjects = yes
+   }
+   if = {
+    limit = { has_completed_focus = NW_RP_rad_bol_supported_abroad NOT = { has_country_flag = nw_bol_workers_campaign_open } }
+    nw_bol_arm_workers = yes
+   }
+   if = {
+    limit = { has_country_flag = nw_bol_europe_challenged NOT = { has_country_flag = nw_bol_monarchs_settled } }
+    nw_bol_update_berlin_operation = yes
+   }
+  }
+ }
+ on_civil_war_end = {
+  effect = {
+   if = {
+    limit = {
+     ROOT = { has_government = communism }
+     OR = {
+      ROOT = { has_country_flag = nw_bol_sponsored_rebels }
+      FROM = { has_country_flag = nw_bol_rising_started }
+     }
+     SOV = { has_completed_focus = NW_RP_rad_bol_supported_abroad has_government = communism }
+    }
+    ROOT = { country_event = { id = nw_bolshevik.8 hours = 24 } }
+   }
+   else_if = {
+    limit = {
+     ROOT = { has_country_flag = nw_bol_rising_started NOT = { has_government = communism } }
+     FROM = { has_country_flag = nw_bol_sponsored_rebels }
+    }
+    ROOT = { SOV = { country_event = { id = nw_bolshevik.12 hours = 12 } } }
+   }
+  }
+ }
+}

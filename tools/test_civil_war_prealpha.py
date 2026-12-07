@@ -315,23 +315,44 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertTrue(any("ruling_party = democratic" in block for block in political_blocks), tag)
                 self.assertTrue(any(expected in block for block in political_blocks), tag)
 
-    def test_finland_and_poland_become_separate_democratic_republics(self) -> None:
-        for tag in ("FIN", "POL"):
-            with self.subTest(tag=tag):
-                blocks = blocks_for_scope(self.effect, tag)
-                setup = next((block for block in blocks if "drop_cosmetic_tag = yes" in block), "")
-                self.assertIn("ruling_party = democratic", setup)
-                self.assertIn("elections_allowed = yes", setup)
-                self.assertIn("set_popularities = { democratic = 100 }", setup)
-                self.assertIn(f"NW_{tag}_democratic_party", setup)
-        party_loc = russian_localisation_text()
-        self.assertNotRegex(party_loc, r"(?s)NW_FIN_neutrality_party:0\s+\"Династия Романовых\"|NW_FIN_neutrality_party_long:0\s+\"Династия Романовых\"")
-        self.assertNotRegex(party_loc, r"(?s)NW_POL_neutrality_party:0\s+\"Династия Романовых\"|NW_POL_neutrality_party_long:0\s+\"Династия Романовых\"")
-        self.assertIn('NW_FIN_democratic_party:0 "Республиканский союз Финляндии"', party_loc)
-        self.assertIn('NW_POL_democratic_party:0 "Республиканский союз Польши"', party_loc)
-        country_loc = russian_localisation_text()
-        self.assertIn('FIN_democratic:0 "Республика Финляндия"', country_loc)
-        self.assertIn('POL_democratic:0 "Польская Республика"', country_loc)
+    def test_poland_becomes_a_separate_democratic_republic(self) -> None:
+        blocks = blocks_for_scope(self.effect, "POL")
+        setup = next(block for block in blocks if "drop_cosmetic_tag = yes" in block)
+        self.assertIn("ruling_party = democratic", setup)
+        self.assertIn("elections_allowed = yes", setup)
+        self.assertIn("set_popularities = { democratic = 100 }", setup)
+        self.assertIn("NW_POL_democratic_party", setup)
+        self.assertIn("nw_pol_muster_regular_command = yes", setup)
+
+        loc = russian_localisation_text()
+        self.assertNotRegex(loc, r'NW_POL_neutrality_party(?:_long)?:0\s+"Династия Романовых"')
+        self.assertIn('NW_POL_democratic_party:0 "Республиканский союз Польши"', loc)
+        self.assertIn('POL_democratic:0 "Польская Республика"', loc)
+
+    def test_finland_appoints_mannerheim_as_president_and_commander_during_the_war(self) -> None:
+        from pdx_source import parse, val, vals
+
+        blocks = blocks_for_scope(self.effect, "FIN")
+        setup = next(block for block in blocks if "drop_cosmetic_tag = yes" in block)
+        self.assertIn("nw_fin_install_mannerheim = yes", setup)
+        self.assertIn("NW_FIN_democratic_party", setup)
+        self.assertIn("nw_fin_mannerheim_wartime_command = yes", setup)
+
+        effects = parse((ROOT / "common/scripted_effects/nw_fin_mannerheim.txt").read_text(encoding="utf-8-sig"))
+        install = vals(val(effects, "nw_fin_install_mannerheim"), "if")
+        self.assertTrue(any(val(val(branch, "set_politics", []), "ruling_party") == "democratic"
+                            for branch in install))
+        commission = val(val(effects, "nw_fin_mannerheim_wartime_command"), "if")
+        conditions = val(commission, "limit")
+        self.assertEqual(val(val(conditions, "NOT"), "has_global_flag"), "nw14_russian_cw_ended")
+        self.assertEqual(val(val(conditions, "has_country_leader"), "character"), "nw_nr_officer_carl_mannerheim")
+        role = val(val(commission, "if"), "add_advisor_role")
+        self.assertEqual(val(role, "activate"), "yes")
+        self.assertEqual(val(val(role, "advisor"), "slot"), "army_chief")
+
+        loc = russian_localisation_text()
+        self.assertNotRegex(loc, r'NW_FIN_neutrality_party(?:_long)?:0\s+"Династия Романовых"')
+        self.assertIn('FIN_democratic:0 "Республика Финляндия"', loc)
 
     def test_capitulation_hook_is_registered_inside_on_actions(self) -> None:
         from pdx_source import parse, vals

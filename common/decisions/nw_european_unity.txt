@@ -1,0 +1,46 @@
+nw_eu_diplomacy_category = {
+ nw_eu_seek_accession = {
+  icon = GFX_decision_generic_political_discourse
+  target_root_trigger = { has_completed_focus = NW_RP_soc_moscow_pact }
+  target_trigger = {
+   FROM = {
+    nw_eu_open_landholder = yes
+    nw_rpr_can_join_confederation = yes
+    NOT = { has_country_flag = nw_rpr_confederation_invited has_country_flag = nw_rpr_pending }
+   }
+  }
+  cost = 15
+  fire_only_once = yes
+  complete_effect = { FROM = { nw_rpr_send_confederation_invitation = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ nw_eu_issue_ultimatum = {
+  icon = GFX_decision_generic_political_discourse
+  target_root_trigger = { has_completed_focus = NW_RP_soc_moscow_pact }
+  target_trigger = {
+   FROM = { nw_eu_open_landholder = yes nw_rpr_can_receive_note = yes }
+  }
+  available = { NOT = { has_wargoal_against = FROM has_non_aggression_pact_with = FROM } }
+  cost = 25
+  fire_only_once = no
+  complete_effect = { FROM = { nw_rpr_send_note_confederation = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ nw_eu_subject_dispute = {
+  icon = GFX_decision_generic_political_discourse
+  target_root_trigger = { has_completed_focus = NW_RP_soc_moscow_pact }
+  target_trigger = {
+   FROM = {
+    nw_eu_open_landholder = yes
+    is_subject = yes
+    nw_rp_can_challenge_country = yes
+    overlord = { NOT = { is_in_faction_with = SOV has_non_aggression_pact_with = SOV } }
+   }
+  }
+  available = { NOT = { has_wargoal_against = FROM has_non_aggression_pact_with = FROM } }
+  cost = 50
+  fire_only_once = no
+  complete_effect = { create_wargoal = { target = FROM type = puppet_wargoal_focus expire = 730 } }
+  ai_will_do = { factor = 0 }
+ }
+}

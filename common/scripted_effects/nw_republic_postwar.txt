@@ -12,7 +12,10 @@ nw_rp_integrate_subjects = {
   value = nw_rp_subject_index
   if = {
    limit = { var:nw14_subject_tree^nw_rp_subject_index = { exists = yes } }
-   var:nw14_subject_tree^nw_rp_subject_index = { save_event_target_as = nw_rp_annex_subject }
+   var:nw14_subject_tree^nw_rp_subject_index = {
+    nw_nr_transfer_federal_command = yes
+    save_event_target_as = nw_rp_annex_subject
+   }
    annex_country = { target = event_target:nw_rp_annex_subject transfer_troops = yes }
   }
  }

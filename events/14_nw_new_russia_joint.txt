@@ -134,6 +134,10 @@ country_event = {
    limit = { nw14_cw_can_attend_russian_congress = yes }
    country_event = { id = nw_nr.5 days = 1 }
   }
+  every_other_country = {
+   limit = { nw_nr_can_delegate_dominion_officer = yes }
+   country_event = { id = nw_nr_command.4 days = 1 }
+  }
  }
  option = {
   name = nw_nr.4.b
@@ -158,6 +162,8 @@ country_event = {
   if = {
    limit = { nw14_cw_can_attend_russian_congress = yes }
    SOV = { country_event = { id = nw_theatres.20 } }
+   nw_nr_upgrade_command_roster = yes
+   nw_nr_delegate_congress_officer = yes
    transfer_units_fraction = { target = SOV size = 0 army_ratio = 1 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0 }
    SOV = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion end_wars = no end_civil_wars = no } }
   }
@@ -165,13 +171,15 @@ country_event = {
  option = {
   name = nw_nr.5.b
   ai_chance = { factor = 30 }
+  nw_nr_congress_officer_refusal = yes
   SOV = { country_event = { id = nw_nr.6 days = 1 } }
  }
 }
 country_event = {
  id = nw_nr.6
  title = nw_nr.6.t
- desc = nw_nr.6.d
+ desc = { trigger = { FROM = { has_country_flag = nw_nr_congress_officers_defected } } text = nw_nr.6.officers }
+ desc = { trigger = { FROM = { NOT = { has_country_flag = nw_nr_congress_officers_defected } } } text = nw_nr.6.d }
  is_triggered_only = yes
  trigger = { FROM = { exists = yes } }
  option = {

@@ -1,0 +1,190 @@
+add_namespace = nw_bolshevik
+
+country_event = {
+ id = nw_bolshevik.1
+ title = nw_bolshevik.1.t
+ desc = nw_bolshevik.1.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ trigger = { is_in_faction_with = SOV NOT = { is_subject = yes } nw_bol_has_union_land = yes }
+ option = {
+  name = nw_bolshevik.1.a
+  ai_chance = { base = 70 modifier = { factor = 2 has_government = communism } }
+  clr_country_flag = nw_bol_union_accession_open
+  every_owned_state = { limit = { nw_bol_union_region = yes } add_core_of = SOV }
+  SOV = { country_event = { id = nw_bolshevik.13 } }
+  SOV = { annex_country = { target = ROOT transfer_troops = yes } }
+ }
+ option = {
+  name = nw_bolshevik.1.b
+  ai_chance = { base = 30 }
+  clr_country_flag = nw_bol_union_accession_open
+  set_country_flag = nw_bol_union_accession_refused
+  SOV = { country_event = { id = nw_bolshevik.2 hours = 12 } }
+ }
+}
+
+country_event = {
+ id = nw_bolshevik.2
+ title = nw_bolshevik.2.t
+ desc = nw_bolshevik.2.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = {
+  name = nw_bolshevik.2.a
+  ai_chance = { base = 0 modifier = { add = 30 has_war = no } }
+  trigger = { FROM = { exists = yes NOT = { is_subject_of = SOV has_war_with = SOV } } }
+  if = {
+   limit = { FROM = { is_in_faction_with = ROOT } }
+   if = { limit = { is_faction_leader = yes } remove_from_faction = FROM }
+   else = { leave_faction = yes }
+  }
+  if = {
+   limit = { FROM = { NOT = { is_in_faction_with = ROOT } } }
+   declare_war_on = { target = FROM type = annex_everything }
+  }
+ }
+ option = { name = nw_bolshevik.2.b ai_chance = { base = 70 } }
+}
+
+country_event = {
+ id = nw_bolshevik.4
+ title = nw_bolshevik.4.t
+ desc = nw_bolshevik.4.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ trigger = { nw_bol_diplomatic_target = yes SOV = { is_faction_leader = yes } }
+ option = {
+  name = nw_bolshevik.4.a
+  ai_chance = { base = 75 }
+  nw_bol_join_international = yes
+  SOV = { country_event = { id = nw_bolshevik.9 hours = 6 } }
+ }
+ option = {
+  name = nw_bolshevik.4.b
+  ai_chance = { base = 25 }
+  set_country_flag = nw_bol_bloc_refused
+  SOV = { country_event = { id = nw_bolshevik.5 hours = 12 } }
+ }
+}
+
+country_event = {
+ id = nw_bolshevik.5
+ title = nw_bolshevik.5.t
+ desc = nw_bolshevik.5.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = {
+  name = nw_bolshevik.5.a
+  ai_chance = { base = 20 }
+  trigger = { FROM = { nw_bol_military_target = yes NOT = { has_war_with = SOV } } }
+  FROM = { nw_bol_queue_ultimatum = yes }
+ }
+ option = { name = nw_bolshevik.5.b ai_chance = { base = 80 } }
+}
+
+country_event = {
+ id = nw_bolshevik.6
+ title = nw_bolshevik.6.t
+ desc = nw_bolshevik.6.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ trigger = { nw_bol_military_target = yes NOT = { has_war_with = SOV } }
+ option = {
+  name = nw_bolshevik.6.a
+  ai_chance = { base = 5 modifier = { add = 12 has_war = yes } }
+  if = {
+   limit = { is_in_faction = yes }
+   if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+   else = { leave_faction = yes }
+  }
+  if = { limit = { nw_bol_european_camp = yes } set_country_flag = nw_bol_european_opponent }
+  SOV = {
+   puppet = { target = ROOT end_wars = no end_civil_wars = no }
+   country_event = { id = nw_bolshevik.10 hours = 6 }
+  }
+  nw_bol_join_international = yes
+ }
+ option = {
+  name = nw_bolshevik.6.b
+  ai_chance = { base = 95 }
+  SOV = { country_event = { id = nw_bolshevik.7 hours = 12 } }
+ }
+}
+
+country_event = {
+ id = nw_bolshevik.7
+ title = nw_bolshevik.7.t
+ desc = nw_bolshevik.7.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = {
+  name = nw_bolshevik.7.a
+  ai_chance = { base = 85 }
+  trigger = { FROM = { nw_bol_military_target = yes NOT = { has_war_with = SOV } } }
+  FROM = {
+   if = { limit = { nw_bol_european_camp = yes } set_country_flag = nw_bol_european_opponent }
+  }
+  declare_war_on = { target = FROM type = annex_everything }
+ }
+ option = { name = nw_bolshevik.7.b ai_chance = { base = 15 } }
+}
+
+country_event = {
+ id = nw_bolshevik.8
+ is_triggered_only = yes
+ hidden = yes
+ trigger = {
+  exists = yes has_government = communism has_civil_war = no
+  NOT = { has_country_flag = nw_bol_foreign_victor }
+ }
+ immediate = {
+  nw_bol_accept_workers_victory = yes
+  SOV = { country_event = { id = nw_bolshevik.11 hours = 12 } }
+ }
+}
+
+country_event = {
+ id = nw_bolshevik.9
+ title = nw_bolshevik.9.t
+ desc = nw_bolshevik.9.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = { name = nw_bolshevik.acknowledge }
+}
+
+country_event = {
+ id = nw_bolshevik.10
+ title = nw_bolshevik.10.t
+ desc = nw_bolshevik.10.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = { name = nw_bolshevik.acknowledge }
+}
+
+country_event = {
+ id = nw_bolshevik.11
+ title = nw_bolshevik.11.t
+ desc = nw_bolshevik.11.d
+ picture = GFX_report_event_worker_protests
+ is_triggered_only = yes
+ option = { name = nw_bolshevik.acknowledge }
+}
+
+country_event = {
+ id = nw_bolshevik.12
+ title = nw_bolshevik.12.t
+ desc = nw_bolshevik.12.d
+ picture = GFX_report_event_worker_protests
+ is_triggered_only = yes
+ option = { name = nw_bolshevik.acknowledge }
+}
+
+country_event = {
+ id = nw_bolshevik.13
+ title = nw_bolshevik.13.t
+ desc = nw_bolshevik.13.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = { name = nw_bolshevik.acknowledge }
+}

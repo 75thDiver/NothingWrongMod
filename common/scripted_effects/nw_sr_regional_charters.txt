@@ -12,12 +12,27 @@ nw_sr_repartition_republics = {
  }
  nw_sr_partition_blr = yes
  nw_sr_partition_ukr = yes
- # The same charter works when a former Moldavian or Balta puppet still owns the land.
+ # Bessarabia requires eligible land in both parts of the charter.
  if = {
   limit = {
-   834 = { nw_sr_can_repartition_state = yes }
-   OR = { 78 = { nw_sr_can_repartition_state = yes } 766 = { nw_sr_can_repartition_state = yes } }
    MOL = { nw_sr_charter_recipient_allowed = yes }
+   OR = {
+    AND = {
+     834 = { nw_sr_can_repartition_state = yes }
+     OR = { 78 = { nw_sr_can_repartition_state = yes } 766 = { nw_sr_can_repartition_state = yes } }
+    }
+    AND = {
+     has_country_flag = nw_sr_partition_after_peace
+     OR = {
+      78 = { nw_sr_can_repartition_state = yes }
+      766 = { nw_sr_can_repartition_state = yes }
+      AND = {
+       834 = { nw_sr_can_repartition_state = yes }
+       MOL = { nw_sr_union_member = yes OR = { owns_state = 78 owns_state = 766 } }
+      }
+     }
+    }
+   }
   }
   nw_sr_partition_mol = yes
  }
@@ -160,13 +175,29 @@ nw_sr_regional_identity_CHI = { set_cosmetic_tag = NW_SR_REG_CHI }
 nw_sr_regional_identity_PRE = { set_cosmetic_tag = NW_SR_REG_PRE set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
 nw_sr_regional_identity_BAY = { set_cosmetic_tag = NW_SR_REG_BAY set_party_name = { ideology = communism name = nw_rp_party_agrarian long_name = nw_rp_party_agrarian_long } }
 
-# State scope. Regional charters take precedence over the owner-based wartime fallback.
+# State scope. Domestic borders are confirmed at peace. Foreign charters may apply during the war.
 nw_sr_dispatch_regional_occupation = {
- if = { limit = { nw_sr_states_xsk = yes } nw_sr_liberate_xsk = yes }
+ if = { limit = { nw_sr_domestic_charter_state = yes } set_state_flag = nw_sr_domestic_charter_pending }
+ else_if = { limit = { nw_sr_states_xsk = yes } nw_sr_liberate_xsk = yes }
  else_if = { limit = { nw_sr_states_kor = yes } nw_sr_liberate_kor = yes }
  else_if = { limit = { nw_sr_states_mon = yes } nw_sr_liberate_mon = yes }
  else_if = { limit = { nw_sr_states_sik = yes } nw_sr_liberate_sik = yes }
  else_if = { limit = { nw_sr_states_man = yes } nw_sr_liberate_man = yes }
+ else_if = {
+  limit = {
+   nw_sr_states_chi = yes
+   owner = { NOT = { tag = PRC } }
+   SOV = { has_completed_focus = NW_RP_rad_agr_sr_china }
+   PRC = {
+    OR = {
+     exists = no
+     is_subject_of = SOV
+     AND = { has_country_flag = nw_sr_unified_chinese_republic NOT = { has_war_with = SOV } }
+    }
+   }
+  }
+  nw_sr_award_china_to_councils = yes
+ }
  else_if = { limit = { nw_sr_states_chi = yes } nw_sr_liberate_chi = yes }
  else_if = { limit = { nw_sr_states_pre = yes } nw_sr_liberate_pre = yes }
  else_if = { limit = { nw_sr_states_bay = yes } nw_sr_liberate_bay = yes }

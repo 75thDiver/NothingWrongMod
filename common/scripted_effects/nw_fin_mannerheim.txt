@@ -1,0 +1,54 @@
+# Finland enters the civil war as a republic under its field marshal.
+nw_fin_install_mannerheim = {
+ if = {
+  limit = { NOT = { has_character = nw_nr_officer_carl_mannerheim } }
+  recruit_character = nw_nr_officer_carl_mannerheim
+ }
+ if = {
+  limit = { has_character = nw_nr_officer_carl_mannerheim }
+  if = {
+   limit = { nw_nr_officer_carl_mannerheim = { NOT = { has_ideology = conservatism } } }
+   add_country_leader_role = {
+    character = nw_nr_officer_carl_mannerheim
+    country_leader = { ideology = conservatism expire = "2000.1.1" }
+   }
+  }
+  promote_character = { character = nw_nr_officer_carl_mannerheim ideology = conservatism }
+  set_politics = { ruling_party = democratic elections_allowed = yes }
+  set_country_flag = nw_fin_mannerheim_presidency_installed
+ }
+}
+
+nw_fin_mannerheim_wartime_command = {
+ if = {
+  limit = {
+   has_country_flag = nw14_cw_participant
+   NOT = { has_global_flag = nw14_russian_cw_ended }
+   has_country_leader = { character = nw_nr_officer_carl_mannerheim ruling_only = yes }
+   NOT = { has_country_flag = nw_fin_mannerheim_wartime_commission }
+  }
+  if = {
+   limit = { nw_nr_officer_carl_mannerheim = { NOT = { has_advisor_role = army_chief } } }
+   add_advisor_role = {
+    character = nw_nr_officer_carl_mannerheim
+    advisor = {
+     slot = army_chief
+     idea_token = nw_fin_mannerheim_army_chief
+     ledger = army
+     allowed = { original_tag = FIN }
+     available = {
+      has_country_leader = { character = nw_nr_officer_carl_mannerheim ruling_only = yes }
+     }
+     traits = { army_chief_defensive_3 }
+     cost = 200
+    }
+    activate = yes
+   }
+  }
+  else = { activate_advisor = nw_fin_mannerheim_army_chief }
+  if = {
+   limit = { has_idea = nw_fin_mannerheim_army_chief }
+   set_country_flag = nw_fin_mannerheim_wartime_commission
+  }
+ }
+}

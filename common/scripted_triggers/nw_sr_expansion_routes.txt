@@ -1,0 +1,68 @@
+nw_sr_war_target = {
+ exists = yes
+ has_capitulated = no
+ NOT = { has_government = communism is_ally_with = SOV is_subject_of = SOV has_war_with = SOV }
+}
+
+# A war focus is already settled if it has no eligible opponent.
+nw_sr_war_target_resolved = {
+ OR = {
+  exists = no
+  has_capitulated = yes
+  has_government = communism
+  is_ally_with = SOV
+  is_subject_of = SOV
+  has_war_with = SOV
+ }
+}
+
+nw_sr_chinese_campaign_target = {
+ OR = {
+  original_tag = CHI
+  original_tag = GXC
+  original_tag = SHX
+  original_tag = XSM
+  original_tag = YUN
+  original_tag = GSM
+  original_tag = GDC
+  original_tag = NXM
+  original_tag = SND
+  original_tag = SIC
+  original_tag = XIC
+  original_tag = RNG
+  original_tag = HBC
+ }
+}
+
+# Target country scope. Allow a capital only for a one-region government.
+nw_sr_chinese_rising_has_seat = {
+ any_owned_state = {
+  is_fully_controlled_by = PREV
+  OR = { is_capital = no PREV = { NOT = { num_of_controlled_states > 1 } } }
+ }
+}
+
+nw_sr_local_coup_target = {
+ OR = {
+  tag = MAC
+  tag = ION
+  tag = LUX
+  AND = { tag = SIK is_subject_of = SOV }
+ }
+}
+
+nw_sr_greek_campaign_open = {
+ OR = {
+  NOT = { has_country_flag = nw_sr_greek_proxy_route }
+  ION = { OR = { has_country_flag = nw_sr_rising_done has_government = communism } }
+  STR = { OR = { has_country_flag = nw_sr_rising_done has_government = communism } }
+  AND = { ION = { exists = no } STR = { exists = no } }
+ }
+}
+
+nw_sr_italian_unification_target = {
+ has_capitulated = no
+ OR = { original_tag = ITA original_tag = SRI original_tag = SPM original_tag = PAP original_tag = LBV original_tag = TOS original_tag = TTS }
+ exists = yes
+ NOT = { is_ally_with = SOV is_subject_of = SOV }
+}

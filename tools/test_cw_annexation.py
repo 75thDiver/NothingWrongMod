@@ -460,7 +460,7 @@ class SettlementRegressionTests(unittest.TestCase):
         self.assertFalse(has_term(accept, 'white_peace', 'TUR'))
         self.assertTrue(has_term(options['nw_theatres.11.b'], 'id', 'nw_theatres.21'))
         for request, accepted, declined in (
-            (1, 20, 21), (2, 20, 21), (5, 20, 14), (6, 20, 21),
+            (1, 20, 21), (2, 20, 21), (5, 20, 14), (6, 42, 43),
             (8, 20, 21), (9, 16, 13), (10, 17, 12), (15, 18, 12),
         ):
             with self.subTest(request=request):

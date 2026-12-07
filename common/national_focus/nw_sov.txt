@@ -532,7 +532,7 @@ focus = {
 			set_country_flag = nw_rus_kirill
 			create_country_leader = {
 				name = "Кирилл Владимирович"
-				ideology = despotism
+				ideology = nw_absolutism
 				expire = "2000.1.1"
 				traits = {
 				}
@@ -1009,7 +1009,11 @@ focus = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			if = { limit = { custom_trigger_tooltip = { tooltip = nw_tt_russian_cw_ended_not NOT = { has_global_flag = nw14_russian_cw_ended } } } add_ideas = nw14_war_supply }
+			if = {
+				limit = { NOT = { has_global_flag = nw14_russian_cw_ended } }
+				custom_effect_tooltip = nw14_cw_republic_rations_tt
+				hidden_effect = { add_ideas = nw14_cw_republic_rations nw14_cw_show_republic_spirit = yes }
+			}
 			add_command_power = 10
 		}
 
@@ -1029,7 +1033,8 @@ focus = {
 		available = { nw14_cw_eastern_program_active = yes }
 		bypass = { has_global_flag = nw14_russian_cw_ended }
 		completion_reward = {
-			add_ideas = nw14_cw_eastern_staff
+			custom_effect_tooltip = nw14_cw_eastern_staff_tt
+			hidden_effect = { add_ideas = nw14_cw_eastern_staff nw14_cw_show_republic_spirit = yes }
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 4500 producer = SOV }
 			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = SOV }
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = SOV }
@@ -1052,6 +1057,13 @@ focus = {
 		bypass = { has_global_flag = nw14_russian_cw_ended }
 		completion_reward = {
 			custom_effect_tooltip = nw14_cw_eastern_reserves_tt
+			custom_effect_tooltip = nw14_cw_guard_allies_tt
+			hidden_effect = { nw14_cw_share_revolutionary_guard = yes }
+			if = {
+				limit = { UKR = { exists = yes nw14_cw_aligned_with_republic = yes } }
+				custom_effect_tooltip = nw_nr_ukrainian_cavalry_tt
+				hidden_effect = { UKR = { nw_nr_appoint_ukrainian_cavalry = yes } }
+			}
 			hidden_effect = {
 				set_variable = { nw_nr_reinforcement_count = 5 }
 				nw_nr_spawn_light_brigades = yes
@@ -1093,6 +1105,7 @@ focus = {
 					}
 				}
 			}
+			country_event = { id = nw_theatres.50 }
 		}
 		ai_will_do = { factor = 11 }
 	}
@@ -1257,7 +1270,7 @@ focus = {
 			set_cosmetic_tag = NW_RUS_BLACK
 			create_country_leader = {
 				name = "Кабинет Союза русского народа"
-				ideology = fascism_ideology
+				ideology = nw_national_monarchism
 				expire = "2000.1.1"
 				traits = {
 				}
@@ -5791,6 +5804,7 @@ focus = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			nw_rp_apply_regime_support = yes
 			nw_appoint_rp_petrograd_soviet_presidium = yes
+			nw_rp_release_radical_subjects = yes
 			remove_dynamic_modifier = { modifier = nw_rp_assembly }
 			add_stability = -0.05
 			set_variable = { nw_rp_pp = -0.05 }
@@ -5900,6 +5914,7 @@ focus = {
 		completion_reward = {
 			nw_rp_release_radical_subjects = yes
 			set_party_name = { ideology = communism name = nw_rp_party_bolshevik long_name = nw_rp_party_bolshevik_long }
+			nw_rp_recruit_mironov = yes
 			hidden_effect = { nw_rp_roll_trotsky_return = yes }
 			if = {
 				limit = { has_country_flag = nw_rp_trotsky_returned }
@@ -6308,7 +6323,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_german_axis
-		icon = GFX_goal_nw_exp_soc_german_axis
+		icon = GFX_goal_nw_route_exp_soc_german_axis
 		x = -23
 		y = 7
 		relative_position_id = NW_RP_socialists
@@ -6344,13 +6359,255 @@ focus = {
 	}
 
 	focus = {
-		id = NW_RP_soc_east_staff
-		icon = GFX_goal_generic_position_armies
-		x = -23
+		id = NW_RP_soc_reunion_berlin_dialogue
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -25
 		y = 8
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_german_axis }
+		mutually_exclusive = { focus = NW_RP_soc_reunion_berlin_coup }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_berlin_coup
+		icon = GFX_focus_generic_secret_service_agency
+		x = -21
+		y = 8
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_german_axis }
+		mutually_exclusive = { focus = NW_RP_soc_reunion_berlin_dialogue }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_moscow_west
+		icon = GFX_goal_nw_soc_reunion_west
+		x = 0
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_eastern_delegations }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_west = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_berlin_west
+		icon = GFX_goal_nw_soc_reunion_west
+		x = -29
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_dialogue focus = NW_RP_soc_reunion_berlin_coup }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_west = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_moscow_south
+		icon = GFX_goal_nw_soc_reunion_south
+		x = 4
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_eastern_delegations }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_south = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_berlin_south
+		icon = GFX_goal_nw_soc_reunion_south
+		x = -25
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_dialogue focus = NW_RP_soc_reunion_berlin_coup }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_south = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_moscow_steppe
+		icon = GFX_goal_nw_soc_reunion_steppe
+		x = 8
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_eastern_delegations }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_steppe = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_berlin_steppe
+		icon = GFX_goal_nw_soc_reunion_steppe
+		x = -21
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_dialogue focus = NW_RP_soc_reunion_berlin_coup }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_steppe = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_moscow_east
+		icon = GFX_goal_nw_soc_reunion_east
+		x = 12
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_eastern_delegations }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_east = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_berlin_east
+		icon = GFX_goal_nw_soc_reunion_east
+		x = -17
+		y = 9
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_dialogue focus = NW_RP_soc_reunion_berlin_coup }
+		available = { nw_soc_berlin_agreement_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_soc_reunion_open_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_soc_reunion_eligible = yes
+						nw_soc_reunion_east = yes
+					}
+					nw_soc_reunion_contact = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_reunion_pact_conference
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 6
+		y = 10
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_moscow_west }
+		prerequisite = { focus = NW_RP_soc_reunion_moscow_south }
+		prerequisite = { focus = NW_RP_soc_reunion_moscow_steppe }
+		prerequisite = { focus = NW_RP_soc_reunion_moscow_east }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_east_staff
+		icon = GFX_goal_nw_soc_eastern_directive
+		x = -23
+		y = 11
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_bessarabia_vote }
 		available = {
 			is_in_faction_with = GER GER = { has_government = democratic }
 		}
@@ -6363,9 +6620,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_afg
-		icon = GFX_goal_nw_exp_soc_east_afg
+		icon = GFX_goal_nw_route_exp_soc_east_afg
 		x = -33
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6380,9 +6637,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_afg_war
-		icon = GFX_goal_nw_exp_soc_east_afg_war
+		icon = GFX_goal_nw_route_exp_soc_east_afg_war
 		x = -33
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_afg }
@@ -6397,9 +6654,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_sik
-		icon = GFX_goal_nw_exp_soc_east_sik
+		icon = GFX_goal_nw_route_exp_soc_east_sik
 		x = -29
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6414,9 +6671,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_sik_war
-		icon = GFX_goal_nw_exp_soc_east_sik_war
+		icon = GFX_goal_nw_route_exp_soc_east_sik_war
 		x = -29
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_sik }
@@ -6431,9 +6688,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_mon
-		icon = GFX_goal_nw_exp_soc_east_mon
+		icon = GFX_goal_nw_route_exp_soc_east_mon
 		x = -25
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6448,9 +6705,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_mon_war
-		icon = GFX_goal_nw_exp_soc_east_mon_war
+		icon = GFX_goal_nw_route_exp_soc_east_mon_war
 		x = -25
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_mon }
@@ -6465,9 +6722,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_per
-		icon = GFX_goal_nw_exp_soc_east_per
+		icon = GFX_goal_nw_route_exp_soc_east_per
 		x = -21
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6482,9 +6739,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_per_war
-		icon = GFX_goal_nw_exp_soc_east_per_war
+		icon = GFX_goal_nw_route_exp_soc_east_per_war
 		x = -21
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_per }
@@ -6499,9 +6756,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_tur
-		icon = GFX_goal_nw_exp_soc_east_tur
+		icon = GFX_goal_nw_route_exp_soc_east_tur
 		x = -17
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6516,9 +6773,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_tur_war
-		icon = GFX_goal_nw_exp_soc_east_tur_war
+		icon = GFX_goal_nw_route_exp_soc_east_tur_war
 		x = -17
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_tur }
@@ -6533,9 +6790,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_chi
-		icon = GFX_goal_nw_exp_soc_east_chi
+		icon = GFX_goal_nw_route_exp_soc_east_chi
 		x = -13
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_staff }
@@ -6550,9 +6807,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_east_chi_war
-		icon = GFX_goal_nw_exp_soc_east_chi_war
+		icon = GFX_goal_nw_route_exp_soc_east_chi_war
 		x = -13
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_chi }
@@ -6569,7 +6826,7 @@ focus = {
 		id = NW_RP_soc_east_fleet
 		icon = GFX_focus_generic_western_pacific
 		x = -23
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_afg focus = NW_RP_soc_east_sik focus = NW_RP_soc_east_mon focus = NW_RP_soc_east_per focus = NW_RP_soc_east_tur focus = NW_RP_soc_east_chi }
@@ -6584,7 +6841,7 @@ focus = {
 		id = NW_RP_soc_japanese_terms
 		icon = GFX_nw_rp_manchuria
 		x = -23
-		y = 12
+		y = 15
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_east_fleet }
@@ -6601,7 +6858,7 @@ focus = {
 		id = NW_RP_soc_jap_answer
 		icon = GFX_nw_rp_japanese_campaign
 		x = -25
-		y = 13
+		y = 16
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_japanese_terms }
@@ -6618,10 +6875,10 @@ focus = {
 		id = NW_RP_soc_serb_rising
 		icon = GFX_nw_rp_serbian_resistance
 		x = -6
-		y = 8
+		y = 11
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
 		available = {
 			OR = { NOT = { SER = { exists = yes is_subject_of = AUS } } AND = { AUS = { has_war = no } SER = { has_war = no } } }
 		}
@@ -6636,10 +6893,11 @@ focus = {
 		id = NW_RP_soc_aus_answer
 		icon = GFX_nw_rp_austrian_front
 		x = -6
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_serb_rising }
+		bypass = { AUS = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			custom_trigger_tooltip = { tooltip = nw_tt_serbia_offer_resolved has_country_flag = nw_rpr_serbia_answered } can_declare_war_on = AUS AUS = { nw_rp_can_challenge_country = yes }
 		}
@@ -6651,17 +6909,21 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_fra_directive
-		icon = GFX_goal_nw_exp_soc_fra_directive
+		icon = GFX_goal_nw_route_exp_soc_fra_directive
 		x = -1
-		y = 8
+		y = 11
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
+		bypass = { FRA = { OR = { exists = no is_subject_of = SOV is_in_faction_with = SOV } } }
 		available = {
-			FRA = { nw_rpr_can_receive_note = yes nw_rp_can_free_protectorates = yes }
+			FRA = { nw_rpr_can_receive_note = yes }
 		}
 		completion_reward = {
-			FRA = { nw_rpr_send_note_liberation = yes }
+			FRA = {
+				if = { limit = { nw_rp_can_free_protectorates = yes } nw_rpr_send_note_liberation = yes }
+				else = { nw_rpr_send_note_confederation = yes }
+			}
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -6670,10 +6932,11 @@ focus = {
 		id = NW_RP_soc_fra_war
 		icon = GFX_goal_nw_exp_soc_fra_war
 		x = -1
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_fra_directive }
+		bypass = { FRA = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			OR = { FRA = { nw_rpr_can_enforce = yes } }
 		}
@@ -6685,12 +6948,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_ger_directive
-		icon = GFX_goal_nw_exp_soc_ger_directive
+		icon = GFX_goal_nw_route_exp_soc_ger_directive
 		x = 4
-		y = 8
+		y = 11
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
+		bypass = { GER = { OR = { exists = no is_subject_of = SOV is_in_faction_with = SOV } } }
 		available = {
 			GER = { nw_rpr_can_receive_note = yes }
 		}
@@ -6702,12 +6966,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_ger_war
-		icon = GFX_goal_nw_exp_soc_ger_war
+		icon = GFX_goal_nw_route_exp_soc_ger_war
 		x = 4
-		y = 9
+		y = 12
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_ger_directive }
+		bypass = { GER = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			OR = { GER = { nw_rpr_can_enforce = yes } }
 		}
@@ -6720,11 +6985,11 @@ focus = {
 	focus = {
 		id = NW_RP_soc_area_north
 		icon = GFX_focus_generic_scandinavia_flags
-		x = -8
-		y = 10
+		x = -6
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
 		completion_reward = {
 			add_political_power = 15
 		}
@@ -6733,13 +6998,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_fin_consent
-		icon = GFX_goal_nw_exp_soc_fin_consent
-		x = -11
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_fin_consent
+		x = -9
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_north }
 		mutually_exclusive = { focus = NW_RP_soc_fin_pressure }
+		bypass = { FIN = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			FIN = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6751,9 +7017,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_fin_pressure
-		icon = GFX_goal_nw_exp_soc_fin_pressure
-		x = -9
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_fin_pressure
+		x = -7
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_north }
@@ -6769,13 +7035,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_swe_consent
-		icon = GFX_goal_nw_exp_soc_swe_consent
-		x = -7
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_swe_consent
+		x = -5
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_north }
 		mutually_exclusive = { focus = NW_RP_soc_swe_pressure }
+		bypass = { SWE = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			SWE = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6787,9 +7054,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_swe_pressure
-		icon = GFX_goal_nw_exp_soc_swe_pressure
-		x = -5
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_swe_pressure
+		x = -3
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_north }
@@ -6807,10 +7074,10 @@ focus = {
 		id = NW_RP_soc_area_west
 		icon = GFX_focus_generic_democratic_europe
 		x = 2
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
 		completion_reward = {
 			add_political_power = 15
 		}
@@ -6819,13 +7086,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_bel_consent
-		icon = GFX_goal_nw_exp_soc_bel_consent
-		x = -1
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_bel_consent
+		x = 37
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_area_west }
+		prerequisite = { focus = NW_RP_soc_area_benelux }
 		mutually_exclusive = { focus = NW_RP_soc_bel_pressure }
+		bypass = { BEL = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			BEL = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6837,12 +7105,12 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_bel_pressure
-		icon = GFX_goal_nw_exp_soc_bel_pressure
-		x = 1
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_bel_pressure
+		x = 39
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_area_west }
+		prerequisite = { focus = NW_RP_soc_area_benelux }
 		mutually_exclusive = { focus = NW_RP_soc_bel_consent }
 		available = {
 			OR = { BEL = { nw_rpr_can_receive_note = yes } }
@@ -6855,13 +7123,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_hol_consent
-		icon = GFX_goal_nw_exp_soc_hol_consent
-		x = 3
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_hol_consent
+		x = 41
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_area_west }
+		prerequisite = { focus = NW_RP_soc_area_benelux }
 		mutually_exclusive = { focus = NW_RP_soc_hol_pressure }
+		bypass = { HOL = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			HOL = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6873,12 +7142,12 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_hol_pressure
-		icon = GFX_goal_nw_exp_soc_hol_pressure
-		x = 5
-		y = 11
+		icon = GFX_goal_nw_route_exp_soc_hol_pressure
+		x = 43
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_area_west }
+		prerequisite = { focus = NW_RP_soc_area_benelux }
 		mutually_exclusive = { focus = NW_RP_soc_hol_consent }
 		available = {
 			OR = { HOL = { nw_rpr_can_receive_note = yes } }
@@ -6893,10 +7162,10 @@ focus = {
 		id = NW_RP_soc_area_balkan
 		icon = GFX_focus_generic_balkans_focus
 		x = 12
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
 		completion_reward = {
 			add_political_power = 15
 		}
@@ -6905,13 +7174,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_ser_consent
-		icon = GFX_goal_nw_exp_soc_ser_consent
+		icon = GFX_goal_nw_route_exp_soc_ser_consent
 		x = 9
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_balkan }
 		mutually_exclusive = { focus = NW_RP_soc_ser_pressure }
+		bypass = { SER = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			SER = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6923,9 +7193,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_ser_pressure
-		icon = GFX_goal_nw_exp_soc_ser_pressure
+		icon = GFX_goal_nw_route_exp_soc_ser_pressure
 		x = 11
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_balkan }
@@ -6941,13 +7211,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_gre_consent
-		icon = GFX_goal_nw_exp_soc_gre_consent
+		icon = GFX_goal_nw_route_exp_soc_gre_consent
 		x = 13
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_balkan }
 		mutually_exclusive = { focus = NW_RP_soc_gre_pressure }
+		bypass = { GRE = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			GRE = { nw_rpr_can_join_confederation = yes }
 		}
@@ -6959,9 +7230,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_gre_pressure
-		icon = GFX_goal_nw_exp_soc_gre_pressure
+		icon = GFX_goal_nw_route_exp_soc_gre_pressure
 		x = 15
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_balkan }
@@ -6979,10 +7250,10 @@ focus = {
 		id = NW_RP_soc_area_central
 		icon = GFX_focus_generic_the_council_of_europe
 		x = 22
-		y = 10
+		y = 13
 		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
 		completion_reward = {
 			add_political_power = 15
 		}
@@ -6991,13 +7262,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_pol_consent
-		icon = GFX_goal_nw_exp_soc_pol_consent
+		icon = GFX_goal_nw_route_exp_soc_pol_consent
 		x = 19
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_central }
 		mutually_exclusive = { focus = NW_RP_soc_pol_pressure }
+		bypass = { POL = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			POL = { nw_rpr_can_join_confederation = yes }
 		}
@@ -7009,9 +7281,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_pol_pressure
-		icon = GFX_goal_nw_exp_soc_pol_pressure
+		icon = GFX_goal_nw_route_exp_soc_pol_pressure
 		x = 21
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_central }
@@ -7027,13 +7299,14 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_cze_consent
-		icon = GFX_goal_nw_exp_soc_cze_consent
+		icon = GFX_goal_nw_route_exp_soc_cze_consent
 		x = 23
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_central }
 		mutually_exclusive = { focus = NW_RP_soc_cze_pressure }
+		bypass = { CZE = { OR = { exists = no is_subject_of = SOV } } }
 		available = {
 			CZE = { nw_rpr_can_join_confederation = yes }
 		}
@@ -7045,9 +7318,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_cze_pressure
-		icon = GFX_goal_nw_exp_soc_cze_pressure
+		icon = GFX_goal_nw_route_exp_soc_cze_pressure
 		x = 25
-		y = 11
+		y = 14
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_area_central }
@@ -7062,10 +7335,321 @@ focus = {
 	}
 
 	focus = {
-		id = NW_RP_soc_manchurian_settlement
-		icon = GFX_goal_nw_exp_soc_manchurian_settlement
-		x = -21
+		id = NW_RP_soc_area_italy
+		icon = GFX_goal_nw_eu_area_italy
+		x = 32
 		y = 13
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
+		completion_reward = { add_political_power = 15 }
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_area_benelux
+		icon = GFX_goal_nw_eu_area_benelux
+		x = 43
+		y = 13
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
+		completion_reward = { add_political_power = 15 }
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_north_delegations
+		icon = GFX_goal_nw_eu_north_delegations
+		x = -4
+		y = 15
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_fin_consent focus = NW_RP_soc_fin_pressure }
+		prerequisite = { focus = NW_RP_soc_swe_consent focus = NW_RP_soc_swe_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_north_diplomatic = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_balkan_cabinets
+		icon = GFX_goal_nw_eu_balkan_cabinets
+		x = 12
+		y = 15
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_ser_consent focus = NW_RP_soc_ser_pressure }
+		prerequisite = { focus = NW_RP_soc_gre_consent focus = NW_RP_soc_gre_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_balkans_diplomatic = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_danube_delegations
+		icon = GFX_goal_nw_eu_danube_delegations
+		x = 22
+		y = 15
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_pol_consent focus = NW_RP_soc_pol_pressure }
+		prerequisite = { focus = NW_RP_soc_cze_consent focus = NW_RP_soc_cze_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_central = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_eastern_delegations
+		icon = GFX_goal_nw_eu_eastern_delegations
+		x = 6
+		y = 8
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_atlantic_delegations
+		icon = GFX_goal_nw_eu_atlantic_delegations
+		x = -1
+		y = 16
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_north_delegations }
+		available = { nw_soc_moscow_pact_active = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_atlantic = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_iberia_invite
+		icon = GFX_goal_nw_eu_iberia_invite
+		x = 0
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_west }
+		mutually_exclusive = { focus = NW_RP_soc_iberia_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_iberia_diplomatic = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_iberia_pressure
+		icon = GFX_goal_nw_eu_iberia_pressure
+		x = 4
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_west }
+		mutually_exclusive = { focus = NW_RP_soc_iberia_invite }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_warn_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_rpr_can_receive_note = yes
+						any_owned_state = { nw_eu_area_iberia_diplomatic = yes }
+					}
+					nw_rpr_send_note_confederation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_italy_invite
+		icon = GFX_goal_nw_eu_italy_invite
+		x = 30
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_italy }
+		mutually_exclusive = { focus = NW_RP_soc_italy_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_italy_diplomatic = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_italy_pressure
+		icon = GFX_goal_nw_eu_italy_pressure
+		x = 34
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_italy }
+		mutually_exclusive = { focus = NW_RP_soc_italy_invite }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_warn_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_rpr_can_receive_note = yes
+						any_owned_state = { nw_eu_area_italy_diplomatic = yes }
+					}
+					nw_rpr_send_note_confederation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_lux_invite
+		icon = GFX_goal_nw_eu_lux_invite
+		x = 45
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_benelux }
+		mutually_exclusive = { focus = NW_RP_soc_lux_pressure }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_invite_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SOV is_subject_of = SOV has_country_flag = nw_rpr_pending }
+						nw_rpr_can_join_confederation = yes
+						any_owned_state = { nw_eu_area_lux = yes }
+					}
+					nw_rpr_send_confederation_invitation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_lux_pressure
+		icon = GFX_goal_nw_eu_lux_pressure
+		x = 49
+		y = 14
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_area_benelux }
+		mutually_exclusive = { focus = NW_RP_soc_lux_invite }
+		completion_reward = {
+			custom_effect_tooltip = nw_eu_warn_region_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						nw_rpr_can_receive_note = yes
+						any_owned_state = { nw_eu_area_lux = yes }
+					}
+					nw_rpr_send_note_confederation = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_european_unity
+		icon = GFX_goal_nw_eu_european_unity
+		x = 20
+		y = 18
+		relative_position_id = NW_RP_socialists
+		cost = 4
+		prerequisite = { focus = NW_RP_soc_north_delegations }
+		prerequisite = { focus = NW_RP_soc_iberia_invite focus = NW_RP_soc_iberia_pressure }
+		prerequisite = { focus = NW_RP_soc_balkan_cabinets }
+		prerequisite = { focus = NW_RP_soc_danube_delegations }
+		prerequisite = { focus = NW_RP_soc_italy_invite focus = NW_RP_soc_italy_pressure }
+		prerequisite = { focus = NW_RP_soc_lux_invite focus = NW_RP_soc_lux_pressure }
+		prerequisite = { focus = NW_RP_soc_atlantic_delegations }
+		prerequisite = { focus = NW_RP_soc_fra_war }
+		prerequisite = { focus = NW_RP_soc_ger_war }
+		prerequisite = { focus = NW_RP_soc_aus_answer }
+		prerequisite = { focus = NW_RP_soc_bel_consent focus = NW_RP_soc_bel_pressure }
+		prerequisite = { focus = NW_RP_soc_hol_consent focus = NW_RP_soc_hol_pressure }
+		prerequisite = { focus = NW_RP_soc_bessarabia_demand }
+		available = { nw_eu_continent_secured = yes }
+		completion_reward = { set_country_flag = nw_eu_proclaimed set_cosmetic_tag = NW_RP_EUROPEAN_UNION custom_effect_tooltip = nw_eu_formed_tt }
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_soc_manchurian_settlement
+		icon = GFX_goal_nw_route_exp_soc_manchurian_settlement
+		x = -21
+		y = 16
 		relative_position_id = NW_RP_socialists
 		cost = 4
 		prerequisite = { focus = NW_RP_soc_japanese_terms }
@@ -7449,7 +8033,7 @@ focus = {
 	focus = {
 		id = NW_RP_england
 		icon = GFX_focus_generic_approach_the_west
-		x = 15
+		x = 13
 		y = 1
 		relative_position_id = NW_RP_center
 		cost = 4
@@ -7466,7 +8050,7 @@ focus = {
 	focus = {
 		id = NW_RP_psr_staffs
 		icon = GFX_focus_generic_military_mission
-		x = 15
+		x = 13
 		y = 2
 		relative_position_id = NW_RP_center
 		cost = 4
@@ -7481,7 +8065,7 @@ focus = {
 	focus = {
 		id = NW_RP_british_pact
 		icon = GFX_focus_AUS_invite_the_entente
-		x = 15
+		x = 13
 		y = 3
 		relative_position_id = NW_RP_center
 		cost = 4
@@ -7497,12 +8081,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_france
-		icon = GFX_goal_nw_exp_psr_france
-		x = 11
+		icon = GFX_goal_nw_route_exp_psr_france
+		x = 9
 		y = 4
 		relative_position_id = NW_RP_center
 		cost = 4
 		prerequisite = { focus = NW_RP_british_pact }
+		bypass = { nw_rpr_has_entente = yes NOT = { OR = { FRA = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } } } }
 		available = {
 			custom_trigger_tooltip = { tooltip = nw_tt_russian_entente_ratified has_country_flag = nw_rpr_entente_ratified } OR = { FRA = { nw_rpr_can_join_entente = yes } }
 		}
@@ -7514,12 +8099,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_benelux
-		icon = GFX_goal_nw_exp_psr_benelux
-		x = 15
+		icon = GFX_goal_nw_route_exp_psr_benelux
+		x = 13
 		y = 4
 		relative_position_id = NW_RP_center
 		cost = 4
 		prerequisite = { focus = NW_RP_british_pact }
+		bypass = { nw_rpr_has_entente = yes NOT = { OR = { BEL = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } HOL = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } LUX = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } } } }
 		available = {
 			custom_trigger_tooltip = { tooltip = nw_tt_russian_entente_ratified has_country_flag = nw_rpr_entente_ratified } OR = { BEL = { nw_rpr_can_join_entente = yes } HOL = { nw_rpr_can_join_entente = yes } LUX = { nw_rpr_can_join_entente = yes } }
 		}
@@ -7533,12 +8119,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_balkans
-		icon = GFX_goal_nw_exp_psr_balkans
-		x = 19
+		icon = GFX_goal_nw_route_exp_psr_balkans
+		x = 17
 		y = 4
 		relative_position_id = NW_RP_center
 		cost = 4
 		prerequisite = { focus = NW_RP_british_pact }
+		bypass = { nw_rpr_has_entente = yes NOT = { OR = { GRE = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } ROM = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } BUL = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } YUG = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } SER = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } ALB = { nw_rpr_can_join_entente = yes NOT = { is_in_faction_with = SOV } } } } }
 		available = {
 			custom_trigger_tooltip = { tooltip = nw_tt_russian_entente_ratified has_country_flag = nw_rpr_entente_ratified } OR = { GRE = { nw_rpr_can_join_entente = yes } ROM = { nw_rpr_can_join_entente = yes } BUL = { nw_rpr_can_join_entente = yes } YUG = { nw_rpr_can_join_entente = yes } SER = { nw_rpr_can_join_entente = yes } ALB = { nw_rpr_can_join_entente = yes } }
 		}
@@ -7556,11 +8143,11 @@ focus = {
 	focus = {
 		id = NW_RP_psr_allied_plans
 		icon = GFX_goal_nw_exp_psr_allied_plans
-		x = 15
+		x = 13
 		y = 6
 		relative_position_id = NW_RP_center
 		cost = 4
-		prerequisite = { focus = NW_RP_british_pact }
+		prerequisite = { focus = NW_RP_psr_bessarabia }
 		available = {
 			nw_rpr_has_entente = yes
 		}
@@ -7573,7 +8160,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_ultimata
-		icon = GFX_goal_nw_exp_psr_ultimata
+		icon = GFX_goal_nw_route_exp_psr_ultimata
 		x = 13
 		y = 8
 		relative_position_id = NW_RP_center
@@ -7592,7 +8179,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_german_question
-		icon = GFX_focus_attack_germany
+		icon = GFX_goal_nw_route_exp_german_question
 		x = 11
 		y = 9
 		relative_position_id = NW_RP_center
@@ -7609,7 +8196,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_aus_war
-		icon = GFX_goal_nw_exp_psr_aus_war
+		icon = GFX_goal_nw_route_exp_psr_aus_war
 		x = 15
 		y = 9
 		relative_position_id = NW_RP_center
@@ -7736,10 +8323,10 @@ focus = {
 		id = NW_RP_credit
 		icon = GFX_focus_generic_currency_reforms
 		x = -17
-		y = 1
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
-		prerequisite = { focus = NW_RP_right }
+		prerequisite = { focus = NW_RP_lib_federal_charter }
 		completion_reward = {
 			nw_rpr_market_turn = yes
 			add_political_power = 25
@@ -7751,7 +8338,7 @@ focus = {
 		id = NW_RP_lib_risk_credit_market
 		icon = GFX_focus_generic_monetary_union
 		x = -23
-		y = 2
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_credit }
@@ -7765,7 +8352,7 @@ focus = {
 		id = NW_RP_lib_risk_exchange
 		icon = GFX_focus_generic_stockpile_currency
 		x = -23
-		y = 3
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_credit_market }
@@ -7779,7 +8366,7 @@ focus = {
 		id = NW_RP_lib_risk_foreign_loans
 		icon = GFX_goal_generic_dangerous_deal
 		x = -23
-		y = 4
+		y = 7
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_exchange }
@@ -7793,7 +8380,7 @@ focus = {
 		id = NW_RP_lib_risk_rail_auction
 		icon = GFX_focus_generic_railroad
 		x = -17
-		y = 2
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_credit }
@@ -7807,7 +8394,7 @@ focus = {
 		id = NW_RP_lib_risk_port_capital
 		icon = GFX_focus_generic_merchant_fleet
 		x = -17
-		y = 3
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_rail_auction }
@@ -7821,7 +8408,7 @@ focus = {
 		id = NW_RP_lib_risk_exports
 		icon = GFX_goal_generic_trade
 		x = -17
-		y = 4
+		y = 7
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_port_capital }
@@ -7835,7 +8422,7 @@ focus = {
 		id = NW_RP_lib_risk_privatise
 		icon = GFX_focus_generic_reorient_production
 		x = -11
-		y = 2
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_credit }
@@ -7849,7 +8436,7 @@ focus = {
 		id = NW_RP_lib_risk_combine
 		icon = GFX_focus_generic_industry_investment
 		x = -11
-		y = 3
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_privatise }
@@ -7863,7 +8450,7 @@ focus = {
 		id = NW_RP_lib_risk_labour_market
 		icon = GFX_focus_generic_full_employment
 		x = -11
-		y = 4
+		y = 7
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_combine }
@@ -7877,7 +8464,7 @@ focus = {
 		id = NW_RP_lib_companies
 		icon = GFX_focus_generic_industrialists
 		x = -17
-		y = 5
+		y = 8
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_risk_foreign_loans focus = NW_RP_lib_risk_exports focus = NW_RP_lib_risk_labour_market }
@@ -7889,31 +8476,30 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_rewrite
-		icon = GFX_focus_generic_sympathetic_judges
-		x = -4
+		icon = GFX_goal_generic_army_artillery2
+		x = 0
 		y = 1
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_right }
 		completion_reward = {
-			add_political_power = 20
-			add_stability = 0.02
+			remove_dynamic_modifier = { modifier = nw_rp_assembly }
+			clr_country_flag = nw_rp_show_assembly
+			news_event = { id = nw_kadet_constitution.1 }
 		}
 		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
 		id = NW_RP_duma
-		icon = GFX_focus_generic_improve_the_administration
-		x = -4
+		icon = GFX_focus_generic_election
+		x = 0
 		y = 2
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_rewrite }
 		completion_reward = {
-			remove_dynamic_modifier = { modifier = nw_rp_assembly }
-			add_ideas = nw_rp_duma_idea
-			set_country_flag = nw_rp_duma
+			country_event = { id = nw_kadet_constitution.2 }
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -7921,14 +8507,16 @@ focus = {
 	focus = {
 		id = NW_RP_lib_federal_charter
 		icon = GFX_focus_generic_treaty
-		x = -4
-		y = 4
+		x = 0
+		y = 3
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_duma }
+		available = { custom_trigger_tooltip = { tooltip = nw_kadet_duma_open_tt has_country_flag = nw_rp_duma } }
 		completion_reward = {
 			set_cosmetic_tag = NW_RPR_CADET_FEDERATION
 			set_country_flag = nw_rpr_cadet_federation
+			if = { limit = { NOT = { has_idea = nw_rp_duma_idea } } add_ideas = nw_rp_duma_idea }
 			add_stability = 0.03
 		}
 		ai_will_do = { factor = 6 }
@@ -7936,9 +8524,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_administration_north
-		icon = GFX_goal_nw_exp_lib_administration_north
-		x = -16
-		y = 7
+		icon = GFX_goal_nw_route_exp_lib_administration_north
+		x = -8
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_federal_charter }
@@ -7950,9 +8538,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_call_north
-		icon = GFX_goal_nw_exp_lib_call_north
-		x = -16
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_call_north
+		x = -8
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_administration_north }
@@ -7970,9 +8558,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_restore_north
-		icon = GFX_goal_nw_exp_lib_restore_north
-		x = -16
-		y = 9
+		icon = GFX_goal_nw_route_exp_lib_restore_north
+		x = -8
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_call_north }
@@ -7990,9 +8578,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_administration_west
-		icon = GFX_goal_nw_exp_lib_administration_west
-		x = -8
-		y = 7
+		icon = GFX_goal_nw_route_exp_lib_administration_west
+		x = -5
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_federal_charter }
@@ -8004,9 +8592,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_call_west
-		icon = GFX_goal_nw_exp_lib_call_west
-		x = -8
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_call_west
+		x = -5
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_administration_west }
@@ -8027,9 +8615,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_restore_west
-		icon = GFX_goal_nw_exp_lib_restore_west
-		x = -8
-		y = 9
+		icon = GFX_goal_nw_route_exp_lib_restore_west
+		x = -5
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_call_west }
@@ -8050,9 +8638,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_administration_south
-		icon = GFX_goal_nw_exp_lib_administration_south
-		x = 0
-		y = 7
+		icon = GFX_goal_nw_route_exp_lib_administration_south
+		x = -2
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_federal_charter }
@@ -8064,9 +8652,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_call_south
-		icon = GFX_goal_nw_exp_lib_call_south
-		x = 0
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_call_south
+		x = -2
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_administration_south }
@@ -8094,9 +8682,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_restore_south
-		icon = GFX_goal_nw_exp_lib_restore_south
-		x = 0
-		y = 9
+		icon = GFX_goal_nw_route_exp_lib_restore_south
+		x = -2
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_call_south }
@@ -8124,9 +8712,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_administration_east
-		icon = GFX_goal_nw_exp_lib_administration_east
-		x = 8
-		y = 7
+		icon = GFX_goal_nw_route_exp_lib_administration_east
+		x = 1
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_federal_charter }
@@ -8138,9 +8726,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_call_east
-		icon = GFX_goal_nw_exp_lib_call_east
-		x = 8
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_call_east
+		x = 1
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_administration_east }
@@ -8166,9 +8754,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_restore_east
-		icon = GFX_goal_nw_exp_lib_restore_east
-		x = 8
-		y = 9
+		icon = GFX_goal_nw_route_exp_lib_restore_east
+		x = 1
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_call_east }
@@ -8196,10 +8784,10 @@ focus = {
 		id = NW_RP_lib_foreign_trade
 		icon = GFX_focus_generic_concessions
 		x = 16
-		y = 1
+		y = 4
 		relative_position_id = NW_RP_right
 		cost = 4
-		prerequisite = { focus = NW_RP_right }
+		prerequisite = { focus = NW_RP_lib_federal_charter }
 		completion_reward = {
 			add_political_power = 25
 			set_rule = { can_send_volunteers = yes }
@@ -8210,51 +8798,784 @@ focus = {
 	focus = {
 		id = NW_RP_lib_eu_trade
 		icon = GFX_goal_generic_positive_trade_relations
-		x = 1
-		y = 2
+		x = 12
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_foreign_trade }
-		available = {
-			OR = { ENG = { nw_rpr_can_trade = yes } GER = { nw_rpr_can_trade = yes } AUS = { nw_rpr_can_trade = yes } BEL = { nw_rpr_can_trade = yes } HOL = { nw_rpr_can_trade = yes } SWE = { nw_rpr_can_trade = yes } }
-		}
-		completion_reward = {
-			ENG = { nw_rpr_offer_commercial = yes }
-			GER = { nw_rpr_offer_commercial = yes }
-			AUS = { nw_rpr_offer_commercial = yes }
-			BEL = { nw_rpr_offer_commercial = yes }
-			HOL = { nw_rpr_offer_commercial = yes }
-			SWE = { nw_rpr_offer_commercial = yes }
-		}
+		completion_reward = { add_political_power = 15 }
 		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
 		id = NW_RP_lib_asia_trade
 		icon = GFX_goal_generic_trade
-		x = 8
-		y = 2
+		x = 23
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_foreign_trade }
-		available = {
-			OR = { CHI = { nw_rpr_can_trade = yes } SIA = { nw_rpr_can_trade = yes } AFG = { nw_rpr_can_trade = yes } PER = { nw_rpr_can_trade = yes } JAP = { nw_rpr_can_trade = yes } }
-		}
 		completion_reward = {
-			CHI = { nw_rpr_offer_commercial = yes }
 			SIA = { nw_rpr_offer_commercial = yes }
 			AFG = { nw_rpr_offer_commercial = yes }
 			PER = { nw_rpr_offer_commercial = yes }
-			JAP = { nw_rpr_offer_commercial = yes }
 		}
 		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
+		id = NW_RP_lib_trade_eng
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 3
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_eng_partner_tt
+				any_country = { tag = ENG nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = ENG nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_eng_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 3
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_eng }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_eng_wartime_partner_tt
+				any_country = { tag = ENG nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = ENG nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_fra
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 5
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_fra_partner_tt
+				any_country = { tag = FRA nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = FRA nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_fra_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 5
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_fra }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_fra_wartime_partner_tt
+				any_country = { tag = FRA nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = FRA nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_ger
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 7
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_ger_partner_tt
+				any_country = { tag = GER nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = GER nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_ger_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 7
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_ger }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_ger_wartime_partner_tt
+				any_country = { tag = GER nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = GER nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_aus
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 9
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_aus_partner_tt
+				any_country = { tag = AUS nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = AUS nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_aus_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 9
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_aus }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_aus_wartime_partner_tt
+				any_country = { tag = AUS nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = AUS nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_ita
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 11
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_ita_partner_tt
+				any_country = { nw_cadet_trade_ita_partner = yes nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { nw_cadet_trade_ita_partner = yes nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_ita_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 11
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_ita }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_ita_wartime_partner_tt
+				any_country = { nw_cadet_trade_ita_partner = yes nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { nw_cadet_trade_ita_partner = yes nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_gre
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 13
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_gre_partner_tt
+				any_country = { tag = GRE nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = GRE nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_gre_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 13
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_gre }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_gre_wartime_partner_tt
+				any_country = { tag = GRE nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = GRE nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_den
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 15
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_den_partner_tt
+				any_country = { tag = DEN nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = DEN nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_den_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 15
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_den }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_den_wartime_partner_tt
+				any_country = { tag = DEN nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = DEN nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_swe
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 17
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_swe_partner_tt
+				any_country = { tag = SWE nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = SWE nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_swe_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 17
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_swe }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_swe_wartime_partner_tt
+				any_country = { tag = SWE nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = SWE nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_spr
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 19
+		y = 6
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_spr_partner_tt
+				any_country = { nw_cadet_trade_spr_partner = yes nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { nw_cadet_trade_spr_partner = yes nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_spr_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 19
+		y = 7
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_spr }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_spr_wartime_partner_tt
+				any_country = { nw_cadet_trade_spr_partner = yes nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { nw_cadet_trade_spr_partner = yes nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_usa
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 10
+		y = 8
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_usa_partner_tt
+				any_country = { tag = USA nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = USA nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 200 POWER = 40 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_usa_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 10
+		y = 9
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_usa }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 599 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_usa_wartime_partner_tt
+				any_country = { tag = USA nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_eu_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = USA nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 600 POWER = 100 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_chi
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 23
+		y = 8
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_asia_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 119 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_chi_partner_tt
+				any_country = { tag = CHI nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_asia_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = CHI nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 120 POWER = 25 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_chi_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 23
+		y = 9
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_chi }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 359 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_chi_wartime_partner_tt
+				any_country = { tag = CHI nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_asia_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = CHI nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 360 POWER = 65 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_jap
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 25
+		y = 8
+		relative_position_id = NW_RP_right
+		cost = 2
+		prerequisite = { focus = NW_RP_lib_asia_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 119 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_jap_partner_tt
+				any_country = { tag = JAP nw_cadet_trade_standard_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_asia_standard_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = JAP nw_cadet_trade_standard_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 120 POWER = 25 FLAG = nw_cadet_trade_standard_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_lib_trade_jap_wartime
+		icon = GFX_focus_generic_merchant_fleet
+		x = 25
+		y = 9
+		relative_position_id = NW_RP_right
+		cost = 3
+		prerequisite = { focus = NW_RP_lib_trade_jap }
+		available = {
+			nw_cadet_trade_active = yes
+			has_equipment = { motorized_equipment > 359 }
+			custom_trigger_tooltip = {
+				tooltip = NW_RP_lib_trade_jap_wartime_partner_tt
+				any_country = { tag = JAP nw_cadet_trade_wartime_partner = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_trade_asia_wartime_tt
+			hidden_effect = {
+				random_country = {
+					limit = { tag = JAP nw_cadet_trade_wartime_partner = yes }
+					nw_cadet_trade_ship = { TRUCKS = 360 POWER = 65 FLAG = nw_cadet_trade_wartime_signed }
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NW_RP_lib_world_trade
+		icon = GFX_goal_generic_trade
+		x = 20
+		y = 10
+		relative_position_id = NW_RP_right
+		cost = 4
+		prerequisite = { focus = NW_RP_lib_eu_trade }
+		prerequisite = { focus = NW_RP_lib_asia_trade }
+		available = {
+			nw_cadet_trade_active = yes
+			custom_trigger_tooltip = {
+				tooltip = nw_cadet_trade_eu_route_tt
+				OR = {
+					has_completed_focus = NW_RP_lib_trade_eng
+					has_completed_focus = NW_RP_lib_trade_fra
+					has_completed_focus = NW_RP_lib_trade_ger
+					has_completed_focus = NW_RP_lib_trade_aus
+					has_completed_focus = NW_RP_lib_trade_ita
+					has_completed_focus = NW_RP_lib_trade_gre
+					has_completed_focus = NW_RP_lib_trade_den
+					has_completed_focus = NW_RP_lib_trade_swe
+					has_completed_focus = NW_RP_lib_trade_spr
+					has_completed_focus = NW_RP_lib_trade_usa
+					NOT = {
+						any_country = {
+							nw_cadet_trade_partner = yes
+							OR = { tag = ENG tag = FRA tag = GER tag = AUS nw_cadet_trade_ita_partner = yes tag = GRE tag = DEN tag = SWE nw_cadet_trade_spr_partner = yes tag = USA }
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = nw_cadet_trade_asia_route_tt
+				OR = {
+					has_completed_focus = NW_RP_lib_trade_chi
+					has_completed_focus = NW_RP_lib_trade_jap
+					NOT = {
+						any_country = {
+							nw_cadet_trade_partner = yes
+							OR = { tag = CHI tag = JAP }
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = nw_cadet_world_trade_unlock_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = NW_RP_lib_india
 		icon = GFX_focus_RAJ_trade_federation_of_india
-		x = 8
-		y = 3
+		x = 21
+		y = 11
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_asia_trade }
@@ -8270,12 +9591,12 @@ focus = {
 	focus = {
 		id = NW_RP_lib_india_shipping
 		icon = GFX_focus_generic_merchant_fleet
-		x = 8
-		y = 4
+		x = 21
+		y = 12
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_india }
-		available = { RAJ = { exists = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } NOT = { has_war_with = SOV } } }
+		available = { RAJ = { nw_cadet_trade_partner = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } } }
 		completion_reward = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 25 producer = SOV }
 			RAJ = { add_opinion_modifier = { target = SOV modifier = nw_rp_relations } }
@@ -8286,15 +9607,15 @@ focus = {
 	focus = {
 		id = NW_RP_lib_india_arms
 		icon = GFX_focus_generic_arms_trade
-		x = 8
-		y = 5
+		x = 21
+		y = 13
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_india_shipping }
-		available = { RAJ = { exists = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } NOT = { has_war_with = SOV } } }
+		available = { RAJ = { nw_cadet_trade_partner = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } } }
 		completion_reward = {
 			if = {
-				limit = { RAJ = { exists = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } NOT = { has_war_with = SOV } } }
+				limit = { RAJ = { nw_cadet_trade_partner = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } } }
 				RAJ = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = SOV } }
 				add_political_power = 25
 				add_command_power = 10
@@ -8305,9 +9626,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_per_note
-		icon = GFX_goal_nw_exp_lib_per_note
-		x = 4
-		y = 3
+		icon = GFX_goal_nw_route_exp_lib_per_note
+		x = 18
+		y = 11
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_asia_trade }
@@ -8322,9 +9643,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_per_answer
-		icon = GFX_goal_nw_exp_lib_per_answer
-		x = 4
-		y = 4
+		icon = GFX_goal_nw_route_exp_lib_per_answer
+		x = 18
+		y = 12
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_per_note }
@@ -8339,9 +9660,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_afg_note
-		icon = GFX_goal_nw_exp_lib_afg_note
-		x = 12
-		y = 3
+		icon = GFX_goal_nw_route_exp_lib_afg_note
+		x = 24
+		y = 11
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_asia_trade }
@@ -8357,8 +9678,8 @@ focus = {
 	focus = {
 		id = NW_RP_lib_afg_answer
 		icon = GFX_nw_rp_afghan_pass
-		x = 12
-		y = 4
+		x = 24
+		y = 12
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_afg_note }
@@ -8373,9 +9694,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_levant
-		icon = GFX_goal_nw_exp_lib_levant
-		x = 18
-		y = 2
+		icon = GFX_goal_nw_route_exp_lib_levant
+		x = 26
+		y = 5
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_foreign_trade }
@@ -8388,9 +9709,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_proxy_syria
-		icon = GFX_goal_nw_exp_lib_proxy_syria
-		x = 16
-		y = 3
+		icon = GFX_goal_nw_route_exp_lib_proxy_syria
+		x = 24
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_levant }
@@ -8405,9 +9726,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_proxy_lebanon
-		icon = GFX_goal_nw_exp_lib_proxy_lebanon
-		x = 20
-		y = 3
+		icon = GFX_goal_nw_route_exp_lib_proxy_lebanon
+		x = 26
+		y = 6
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_levant }
@@ -8423,11 +9744,10 @@ focus = {
 	focus = {
 		id = NW_RP_lib_proxy_staff
 		icon = GFX_nw_rp_levant_revolt
-		x = 18
-		y = 4
+		x = 24
+		y = 7
 		relative_position_id = NW_RP_right
 		cost = 4
-		prerequisite = { focus = NW_RP_right }
 		prerequisite = { focus = NW_RP_lib_proxy_syria focus = NW_RP_lib_proxy_lebanon }
 		available = {
 			OR = { SYR = { custom_trigger_tooltip = { tooltip = nw_tt_levant_revolt_begun has_country_flag = nw_rpr_levant_revolt } } LEB = { custom_trigger_tooltip = { tooltip = nw_tt_levant_revolt_begun has_country_flag = nw_rpr_levant_revolt } } }
@@ -8440,9 +9760,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_levant_rights
-		icon = GFX_goal_nw_exp_lib_levant_rights
-		x = 18
-		y = 5
+		icon = GFX_goal_nw_route_exp_lib_levant_rights
+		x = 27
+		y = 8
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_proxy_staff }
@@ -8457,9 +9777,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_japan_policy
-		icon = GFX_goal_nw_exp_lib_japan_policy
-		x = 18
-		y = 7
+		icon = GFX_goal_nw_route_exp_lib_japan_policy
+		x = 16
+		y = 15
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_foreign_trade }
@@ -8475,8 +9795,8 @@ focus = {
 	focus = {
 		id = NW_RP_lib_japan_force
 		icon = GFX_goal_nw_exp_lib_japan_force
-		x = 15
-		y = 8
+		x = 13
+		y = 16
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_japan_policy }
@@ -8492,9 +9812,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_japan_purchase
-		icon = GFX_goal_nw_exp_lib_japan_purchase
-		x = 18
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_japan_purchase
+		x = 16
+		y = 16
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_japan_policy }
@@ -8510,9 +9830,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_japan_recognise
-		icon = GFX_goal_nw_exp_lib_japan_recognise
-		x = 21
-		y = 8
+		icon = GFX_goal_nw_route_exp_lib_japan_recognise
+		x = 19
+		y = 16
 		relative_position_id = NW_RP_right
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_japan_policy }
@@ -8652,7 +9972,7 @@ focus = {
 		cost = 5
 		prerequisite = { focus = NW_RP_rad_bol_union_check }
 		available = {
-			any_subject_country = { is_subject_of = SOV nw_rp_has_accepted_revolutionary_treaty = yes }
+			nw_bol_union_territories_secured = yes
 		}
 		completion_reward = {
 			nw_rp_form_ussr = yes
@@ -8812,7 +10132,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_bol_north_rail
 		icon = GFX_focus_generic_railroad
-		x = -13
+		x = -15
 		y = 6
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
@@ -8983,6 +10303,10 @@ focus = {
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_bol_parties_abroad }
 		completion_reward = {
+			if = {
+				limit = { has_dlc = "La Resistance" has_intelligence_agency = no }
+				create_intelligence_agency = yes
+			}
 			add_command_power = 20
 			army_experience = 15
 		}
@@ -8991,14 +10315,19 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_neapol
-		icon = GFX_goal_nw_exp_rad_bol_neapol
+		icon = GFX_goal_nw_route_exp_rad_bol_neapol
 		x = 13
-		y = 4
+		y = 5
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_bol_intelligence }
+		prerequisite = { focus = NW_RP_bol_international }
+		available = {
+			nw_bol_italy_can_offer_bloc = yes
+		}
+		mutually_exclusive = { focus = NW_RP_bol_italy_pressure }
 		completion_reward = {
-			ITA = { nw_rp_offer_military_alliance = yes }
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_italy_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -9007,16 +10336,14 @@ focus = {
 		id = NW_RP_rad_bol_supported_abroad
 		icon = GFX_focus_generic_arms_trade
 		x = 17
-		y = 4
+		y = 5
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_bol_intelligence }
+		prerequisite = { focus = NW_RP_bol_international }
 		completion_reward = {
 			add_political_power = 30
-			if = { limit = { FRA = { nw_rp_can_send_foreign_note = yes } } FRA = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			if = { limit = { GER = { nw_rp_can_send_foreign_note = yes } } GER = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			if = { limit = { CHI = { nw_rp_can_send_foreign_note = yes } } CHI = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = SOV }
+			custom_effect_tooltip = nw_bol_rising_setup_tt
+			hidden_effect = { nw_bol_arm_workers = yes }
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -9025,10 +10352,10 @@ focus = {
 		id = NW_RP_rad_bol_intervention
 		icon = GFX_focus_generic_spur_communist_revolutions
 		x = 15
-		y = 5
+		y = 6
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_bol_neapol focus = NW_RP_rad_bol_supported_abroad }
+		prerequisite = { focus = NW_RP_rad_bol_neapol focus = NW_RP_rad_bol_supported_abroad focus = NW_RP_bol_italy_pressure }
 		completion_reward = {
 			add_manpower = 15000
 			add_war_support = 0.04
@@ -9038,7 +10365,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_western
-		icon = GFX_goal_nw_exp_rad_bol_western
+		icon = GFX_goal_nw_route_exp_rad_bol_western
 		x = -21
 		y = 3
 		relative_position_id = NW_RP_bolsheviks
@@ -9060,7 +10387,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_western_force
-		icon = GFX_goal_nw_exp_rad_bol_western_force
+		icon = GFX_goal_nw_route_exp_rad_bol_western_force
 		x = -23
 		y = 4
 		relative_position_id = NW_RP_bolsheviks
@@ -9104,7 +10431,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_black_sea
-		icon = GFX_goal_nw_exp_rad_bol_black_sea
+		icon = GFX_goal_nw_route_exp_rad_bol_black_sea
 		x = -20
 		y = 6
 		relative_position_id = NW_RP_bolsheviks
@@ -9129,7 +10456,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_southern_force
-		icon = GFX_goal_nw_exp_rad_bol_southern_force
+		icon = GFX_goal_nw_route_exp_rad_bol_southern_force
 		x = -22
 		y = 7
 		relative_position_id = NW_RP_bolsheviks
@@ -9177,7 +10504,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_steppe
-		icon = GFX_goal_nw_exp_rad_bol_steppe
+		icon = GFX_goal_nw_route_exp_rad_bol_steppe
 		x = -11
 		y = 7
 		relative_position_id = NW_RP_bolsheviks
@@ -9198,7 +10525,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_steppe_force
-		icon = GFX_goal_nw_exp_rad_bol_steppe_force
+		icon = GFX_goal_nw_route_exp_rad_bol_steppe_force
 		x = -13
 		y = 8
 		relative_position_id = NW_RP_bolsheviks
@@ -9242,12 +10569,13 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_siberia
-		icon = GFX_goal_nw_exp_rad_bol_siberia
+		icon = GFX_goal_nw_route_exp_rad_bol_siberia
 		x = 5
 		y = 7
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_bol_nationalities }
+		prerequisite = { focus = NW_RP_rad_bol_mil_supply }
 		completion_reward = {
 			KAR = { nw_rp_radical_offer_subject = yes }
 			KOM = { nw_rp_radical_offer_subject = yes }
@@ -9263,7 +10591,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_siberian_force
-		icon = GFX_goal_nw_exp_rad_bol_siberian_force
+		icon = GFX_goal_nw_route_exp_rad_bol_siberian_force
 		x = 3
 		y = 8
 		relative_position_id = NW_RP_bolsheviks
@@ -9305,24 +10633,29 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_manchuria
-		icon = GFX_goal_nw_exp_rad_bol_manchuria
+		icon = GFX_goal_nw_route_exp_rad_bol_manchuria
 		x = 13
 		y = 7
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_bol_intervention }
 		available = {
-			JAP = { nw_rp_can_send_foreign_note = yes nw_rp_can_cede_kwantung = yes }
+			nw_bol_japan_has_military_target = yes
 		}
+		mutually_exclusive = { focus = NW_RP_bol_japan_bloc }
 		completion_reward = {
-			if = { limit = { JAP = { nw_rp_can_send_foreign_note = yes nw_rp_can_cede_kwantung = yes } } JAP = { nw_rp_send_kwantung_note = yes } }
+			if = {
+				limit = { JAP = { nw_bol_military_target = yes nw_rp_can_send_foreign_note = yes nw_rp_can_cede_kwantung = yes } }
+				JAP = { nw_rp_send_kwantung_note = yes }
+			}
+			else = { JAP = { nw_bol_queue_ultimatum = yes } }
 		}
 		ai_will_do = { factor = 6 }
 	}
 
 	focus = {
 		id = NW_RP_rad_bol_kwantung
-		icon = GFX_goal_nw_exp_rad_bol_kwantung
+		icon = GFX_goal_nw_route_exp_rad_bol_kwantung
 		x = 13
 		y = 8
 		relative_position_id = NW_RP_bolsheviks
@@ -9406,13 +10739,305 @@ focus = {
 		y = 10
 		relative_position_id = NW_RP_bolsheviks
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_bol_intervention }
+		prerequisite = { focus = NW_RP_bol_fate_monarchs focus = NW_RP_bol_europe_bloc }
+		available = {
+			OR = { has_completed_focus = NW_RP_bol_fate_monarchs nw_bol_europe_peaceful = yes }
+		}
 		completion_reward = {
 			add_political_power = 30
-			if = { limit = { ITA = { nw_rp_can_send_foreign_note = yes } } ITA = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			if = { limit = { FRA = { nw_rp_can_send_foreign_note = yes } } FRA = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			if = { limit = { GER = { nw_rp_can_send_foreign_note = yes } } GER = { add_popularity = { ideology = communism popularity = 0.06 } } }
-			if = { limit = { CHI = { nw_rp_can_send_foreign_note = yes } } CHI = { add_popularity = { ideology = communism popularity = 0.06 } } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_international
+		icon = GFX_focus_generic_red_flags
+		x = 15
+		y = 4
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_intelligence }
+		completion_reward = {
+			nw_bol_install_international = yes
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_italy_pressure
+		icon = GFX_goal_nw_route_exp_bol_italy_pressure
+		x = 11
+		y = 5
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_bol_international }
+		mutually_exclusive = { focus = NW_RP_rad_bol_neapol }
+		available = { nw_bol_italy_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_italy_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_japan_bloc
+		icon = GFX_goal_nw_route_exp_bol_japan_bloc
+		x = 11
+		y = 7
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_intervention }
+		mutually_exclusive = { focus = NW_RP_rad_bol_manchuria }
+		available = { nw_bol_japan_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_japan_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_europe_bloc
+		icon = GFX_goal_nw_route_exp_bol_europe_bloc
+		x = 15
+		y = 7
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_intervention }
+		mutually_exclusive = { focus = NW_RP_bol_german_imperialism }
+		available = { nw_bol_europe_can_offer_bloc = yes }
+		completion_reward = {
+			set_country_flag = nw_bol_europe_challenged
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_europe_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_german_imperialism
+		icon = GFX_goal_nw_route_exp_bol_german_imperialism
+		x = 17
+		y = 7
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_intervention }
+		mutually_exclusive = { focus = NW_RP_bol_europe_bloc }
+		available = { nw_bol_europe_has_military_target = yes }
+		completion_reward = {
+			set_country_flag = nw_bol_europe_challenged
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = {
+				every_country = {
+					limit = { nw_bol_europe_member = yes nw_bol_foreign_target = yes }
+					if = { limit = { nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes }
+					else_if = { limit = { nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes }
+				}
+			}
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_berlin_vienna
+		icon = GFX_goal_nw_route_exp_bol_berlin_vienna
+		x = 17
+		y = 8
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_bol_german_imperialism focus = NW_RP_bol_europe_bloc }
+		available = { any_country = { nw_bol_european_camp = yes has_war_with = SOV } }
+		bypass = { nw_bol_europe_won = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_berlin_vienna_tt
+			hidden_effect = { set_country_flag = nw_bol_berlin_operation_active nw_bol_update_berlin_operation = yes }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_fate_monarchs
+		icon = GFX_goal_nw_route_exp_bol_fate_monarchs
+		x = 17
+		y = 9
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_bol_berlin_vienna }
+		available = { custom_trigger_tooltip = { tooltip = nw_bol_europe_victory_tt nw_bol_europe_won = yes } }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_partition_effect_tt
+			hidden_effect = { nw_bol_partition_europe = yes }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_benelux_war
+		icon = GFX_goal_nw_route_exp_bol_benelux_war
+		x = 5
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_benelux_bloc }
+		available = { nw_bol_benelux_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_benelux_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_benelux_bloc
+		icon = GFX_goal_nw_route_exp_bol_benelux_bloc
+		x = 7
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_benelux_war }
+		available = { nw_bol_benelux_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_benelux_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_britain_war
+		icon = GFX_goal_nw_route_exp_bol_britain_war
+		x = 9
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_britain_bloc }
+		available = { nw_bol_britain_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_britain_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_britain_bloc
+		icon = GFX_goal_nw_route_exp_bol_britain_bloc
+		x = 11
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_britain_war }
+		available = { nw_bol_britain_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_britain_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_france_war
+		icon = GFX_goal_nw_route_exp_bol_france_war
+		x = 13
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_france_bloc }
+		available = { nw_bol_france_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_france_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_france_bloc
+		icon = GFX_goal_nw_route_exp_bol_france_bloc
+		x = 15
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_france_war }
+		available = { nw_bol_france_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_france_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_america_war
+		icon = GFX_goal_nw_route_exp_bol_america_war
+		x = 17
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_america_bloc }
+		available = { nw_bol_america_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_america_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_america_bloc
+		icon = GFX_goal_nw_route_exp_bol_america_bloc
+		x = 19
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_america_war }
+		available = { nw_bol_america_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_america_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_iberia_war
+		icon = GFX_goal_nw_route_exp_bol_iberia_war
+		x = 21
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_iberia_bloc }
+		available = { nw_bol_iberia_has_military_target = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_ultimatum_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_iberia_member = yes nw_bol_military_target = yes } nw_bol_queue_ultimatum = yes } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = NW_RP_bol_iberia_bloc
+		icon = GFX_goal_nw_route_exp_bol_iberia_bloc
+		x = 23
+		y = 12
+		relative_position_id = NW_RP_bolsheviks
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_bol_world_links }
+		mutually_exclusive = { focus = NW_RP_bol_iberia_war }
+		available = { nw_bol_iberia_can_offer_bloc = yes }
+		completion_reward = {
+			custom_effect_tooltip = nw_bol_alliance_effect_tt
+			hidden_effect = { every_country = { limit = { nw_bol_iberia_member = yes nw_bol_diplomatic_target = yes } nw_bol_queue_invitation = yes } }
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -10092,7 +11717,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_iberia
-		icon = GFX_goal_nw_exp_rad_ana_iberia
+		icon = GFX_goal_nw_route_exp_rad_ana_iberia
 		x = -22
 		y = 6
 		relative_position_id = NW_RP_anarchists
@@ -10107,7 +11732,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_iberia_force
-		icon = GFX_goal_nw_exp_rad_ana_iberia_force
+		icon = GFX_goal_nw_route_exp_rad_ana_iberia_force
 		x = -22
 		y = 7
 		relative_position_id = NW_RP_anarchists
@@ -10126,7 +11751,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_med
-		icon = GFX_goal_nw_exp_rad_ana_med
+		icon = GFX_goal_nw_route_exp_rad_ana_med
 		x = -18
 		y = 6
 		relative_position_id = NW_RP_anarchists
@@ -10141,7 +11766,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_med_force
-		icon = GFX_goal_nw_exp_rad_ana_med_force
+		icon = GFX_goal_nw_route_exp_rad_ana_med_force
 		x = -18
 		y = 7
 		relative_position_id = NW_RP_anarchists
@@ -10160,7 +11785,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_coast
-		icon = GFX_goal_nw_exp_rad_ana_coast
+		icon = GFX_goal_nw_route_exp_rad_ana_coast
 		x = 17
 		y = 5
 		relative_position_id = NW_RP_anarchists
@@ -10178,7 +11803,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_caucasus
-		icon = GFX_goal_nw_exp_rad_ana_caucasus
+		icon = GFX_goal_nw_route_exp_rad_ana_caucasus
 		x = 17
 		y = 6
 		relative_position_id = NW_RP_anarchists
@@ -10195,7 +11820,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_caucasus_force
-		icon = GFX_goal_nw_exp_rad_ana_caucasus_force
+		icon = GFX_goal_nw_route_exp_rad_ana_caucasus_force
 		x = 17
 		y = 7
 		relative_position_id = NW_RP_anarchists
@@ -10232,7 +11857,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_asiatic_pact
-		icon = GFX_goal_nw_exp_rad_ana_asiatic_pact
+		icon = GFX_goal_nw_route_exp_rad_ana_asiatic_pact
 		x = 21
 		y = 6
 		relative_position_id = NW_RP_anarchists
@@ -10248,7 +11873,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_ana_asia_force
-		icon = GFX_goal_nw_exp_rad_ana_asia_force
+		icon = GFX_goal_nw_route_exp_rad_ana_asia_force
 		x = 21
 		y = 7
 		relative_position_id = NW_RP_anarchists
@@ -10301,7 +11926,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_land_register
 		icon = GFX_focus_generic_farmland
-		x = -9
+		x = -7
 		y = 1
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10317,7 +11942,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_village_registers
 		icon = GFX_focus_generic_commission
-		x = -9
+		x = -7
 		y = 2
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10426,7 +12051,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_rural_school
 		icon = GFX_focus_generic_university_2
-		x = -5
+		x = -3
 		y = 5
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10442,7 +12067,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_free_coops
 		icon = GFX_focus_generic_self_management
-		x = -12
+		x = -10
 		y = 3
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10460,7 +12085,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_grain_committee
 		icon = GFX_focus_SOV_breadbasket_of_the_union
-		x = -9
+		x = -7
 		y = 3
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10478,7 +12103,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_machines
 		icon = GFX_focus_generic_modernizing_agriculture
-		x = -11
+		x = -9
 		y = 4
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10486,6 +12111,12 @@ focus = {
 		completion_reward = {
 			nw_rp_build_program_infrastructure = yes
 			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = SOV }
+			add_tech_bonus = {
+				name = nw_rp_agr_truck_research
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
 			nw_rp_ensure_postwar_program = yes
 			add_to_variable = { nw_rp_program_eff = 0.038 }
 		}
@@ -10495,7 +12126,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_irrigation
 		icon = GFX_focus_generic_hydroelectric_energy
-		x = -13
+		x = -11
 		y = 5
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10512,13 +12143,16 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_seeds
 		icon = GFX_focus_generic_agricultural_subsidies
-		x = -9
+		x = -7
 		y = 5
 		relative_position_id = NW_RP_agrarians
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_machines }
 		completion_reward = {
 			add_stability = 0.04
+			nw_rp_build_program_civilian_factory = yes
+			nw_rp_build_program_civilian_factory = yes
+			nw_rp_build_program_arms_factory = yes
 			nw_rp_ensure_postwar_program = yes
 			add_to_variable = { nw_rp_program_civ = 0.05 }
 		}
@@ -10528,7 +12162,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_silos
 		icon = GFX_focus_generic_supply_line
-		x = -11
+		x = -9
 		y = 6
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10546,7 +12180,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_village_credit
 		icon = GFX_focus_generic_agricultural_subsidies
-		x = -7
+		x = -5
 		y = 6
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10563,7 +12197,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_town_supply
 		icon = GFX_goal_generic_consumer_goods
-		x = -9
+		x = -7
 		y = 7
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10580,7 +12214,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_farm_industries
 		icon = GFX_focus_generic_modernize_industry
-		x = -6
+		x = -4
 		y = 9
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10588,8 +12222,12 @@ focus = {
 		completion_reward = {
 			nw_rp_build_program_civilian_factory = yes
 			nw_rp_build_program_civilian_factory = yes
+			nw_rp_build_program_civilian_factory = yes
+			nw_rp_build_program_civilian_factory = yes
+			nw_rp_build_program_arms_factory = yes
 			nw_rp_ensure_postwar_program = yes
 			add_to_variable = { nw_rp_program_eff = 0.04 }
+			add_to_variable = { nw_rp_program_out = 0.30 }
 		}
 		ai_will_do = { factor = 6 }
 	}
@@ -10752,7 +12390,7 @@ focus = {
 	focus = {
 		id = NW_RP_rad_agr_regional_rail
 		icon = GFX_focus_generic_railroad
-		x = -8
+		x = -6
 		y = 10
 		relative_position_id = NW_RP_agrarians
 		cost = 4
@@ -10836,7 +12474,7 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_bol_bessarabia
-		icon = GFX_goal_generic_territory_or_war
+		icon = GFX_goal_nw_route_exp_rad_bol_bessarabia
 		x = 4
 		y = 1
 		relative_position_id = NW_RP_rad_bol_black_sea
@@ -10849,9 +12487,9 @@ focus = {
 
 	focus = {
 		id = NW_RP_lib_bessarabia
-		icon = GFX_goal_nw_exp_lib_call_south
-		x = 3
-		y = 1
+		icon = GFX_goal_nw_route_exp_lib_bessarabia
+		x = 2
+		y = 3
 		relative_position_id = NW_RP_lib_administration_south
 		cost = 4
 		prerequisite = { focus = NW_RP_lib_administration_south }
@@ -10862,12 +12500,15 @@ focus = {
 
 	focus = {
 		id = NW_RP_psr_bessarabia
-		icon = GFX_focus_AUS_invite_the_entente
-		x = 0
-		y = 1
-		relative_position_id = NW_RP_psr_balkans
+		icon = GFX_goal_nw_route_exp_psr_bessarabia
+		x = 13
+		y = 5
+		relative_position_id = NW_RP_center
 		cost = 4
+		prerequisite = { focus = NW_RP_psr_france }
+		prerequisite = { focus = NW_RP_psr_benelux }
 		prerequisite = { focus = NW_RP_psr_balkans }
+		bypass = { nw_rpr_has_entente = yes OR = { nw_rp_bessarabia_recoverable = no is_faction_leader = no NOT = { OR = { 78 = { is_owned_by = ROM } 766 = { is_owned_by = ROM } } } } }
 		available = { nw_rp_bessarabia_recoverable = yes nw_rpr_has_entente = yes is_faction_leader = yes }
 		completion_reward = { set_country_flag = nw_rp_bess_entente nw_rp_bessarabia_open_demands = yes }
 		ai_will_do = { factor = 5 }
@@ -10875,40 +12516,32 @@ focus = {
 
 	focus = {
 		id = NW_RP_soc_bessarabia_vote
-		icon = GFX_focus_generic_vote
-		x = 4
-		y = 2
-		relative_position_id = NW_RP_soc_german_axis
+		icon = GFX_goal_nw_route_exp_soc_bessarabia_vote
+		x = -23
+		y = 10
+		relative_position_id = NW_RP_socialists
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_german_axis }
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_west }
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_south }
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_steppe }
+		prerequisite = { focus = NW_RP_soc_reunion_berlin_east }
 		available = { nw_rp_bessarabia_recoverable = yes GER = { has_government = democratic } }
+		bypass = { has_completed_focus = NW_RP_soc_reunion_berlin_west has_completed_focus = NW_RP_soc_reunion_berlin_south has_completed_focus = NW_RP_soc_reunion_berlin_steppe has_completed_focus = NW_RP_soc_reunion_berlin_east NOT = { OR = { 78 = { is_owned_by = ROM } 766 = { is_owned_by = ROM } } } }
 		completion_reward = { set_country_flag = nw_rp_bess_plebiscite nw_rp_bessarabia_open_demands = yes }
 		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_soc_bessarabia_demand
-		icon = GFX_goal_generic_territory_or_war
+		icon = GFX_goal_nw_route_exp_soc_bessarabia_demand
 		x = 6
-		y = 2
+		y = 5
 		relative_position_id = NW_RP_soc_moscow_pact
 		cost = 4
-		prerequisite = { focus = NW_RP_soc_moscow_pact }
+		prerequisite = { focus = NW_RP_soc_reunion_pact_conference }
+		bypass = { OR = { nw_rp_bessarabia_recoverable = no AND = { 78 = { nw_eu_state_secured = yes } 766 = { nw_eu_state_secured = yes } } } }
 		available = { nw_rp_bessarabia_recoverable = yes  }
 		completion_reward = { nw_rp_bessarabia_open_demands = yes }
-		ai_will_do = { factor = 5 }
-	}
-
-	focus = {
-		id = NW_RP_rad_agr_bessarabian_revolution
-		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = 2
-		y = 2
-		relative_position_id = NW_RP_rad_agr_sr_south
-		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_south }
-		available = { ROM = { exists = yes communism > 0.449999 } MOL = { NOT = { has_war_with = SOV } OR = { is_subject = no is_subject_of = SOV } } OR = { 78 = { OR = { is_owned_by = ROM is_owned_by = SOV } } 766 = { OR = { is_owned_by = ROM is_owned_by = SOV } } }  }
-		completion_reward = { ROM = { clr_country_flag = nw_sr_organised } nw_rp_bessarabia_begin_uprising = yes }
 		ai_will_do = { factor = 5 }
 	}
 
@@ -10941,6 +12574,7 @@ focus = {
 					}
 				}
 			}
+			country_event = { id = nw_theatres.51 }
 		}
 		ai_will_do = { factor = 11 }
 	}
@@ -10983,6 +12617,7 @@ focus = {
 					}
 				}
 			}
+			country_event = { id = nw_theatres.52 }
 		}
 		ai_will_do = { factor = 11 }
 	}
@@ -11134,7 +12769,7 @@ focus = {
 		available = { nw14_cw_eastern_program_active = yes BLW = { exists = yes is_ally_with = SOV } LIT = { exists = no } }
 		bypass = { has_global_flag = nw14_russian_cw_ended }
 		completion_reward = {
-			set_country_flag = nw14_cw_baltic_partition_policy
+			set_country_flag = nw14_cw_baltic_partition_waiting
 			BLW = { country_event = { id = nw_theatres.6 days = 1 } }
 		}
 		ai_will_do = { factor = 10 }
@@ -11164,7 +12799,15 @@ focus = {
 		prerequisite = { focus = NW14_SOV_baltic_question focus = NW14_SOV_united_baltics }
 		mutually_exclusive = { focus = NW14_SOV_bialystok_nonrecognition }
 		available = { NOT = { has_completed_focus = NW_RP_eagle } BLR = { nw14_cw_border_partner = yes } }
-		completion_reward = { set_country_flag = nw14_cw_bialystok_belarus nw14_cw_apply_bialystok = yes }
+		completion_reward = {
+			set_country_flag = nw14_cw_bialystok_belarus
+			nw14_cw_apply_bialystok = yes
+			if = {
+				limit = { BLR = { exists = yes } }
+				custom_effect_tooltip = nw_nr_adamovich_appointment_tt
+				hidden_effect = { BLR = { nw_nr_appoint_belarusian_reserve = yes } }
+			}
+		}
 		ai_will_do = { factor = 8 }
 	}
 
@@ -11252,7 +12895,8 @@ focus = {
 		available = { nw14_cw_eastern_program_active = yes FIN = { exists = yes has_war_with = SOV } }
 		bypass = { has_global_flag = nw14_russian_cw_ended }
 		completion_reward = {
-			add_ideas = nw14_cw_finnish_front_offensive
+			custom_effect_tooltip = nw14_cw_finnish_front_offensive_tt
+			hidden_effect = { add_ideas = nw14_cw_finnish_front_offensive nw14_cw_show_republic_spirit = yes }
 			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 }
 			custom_effect_tooltip = nw14_cw_finnish_front_divisions_tt
 			hidden_effect = {
@@ -11328,163 +12972,572 @@ focus = {
 
 	focus = {
 		id = NW_RP_rad_agr_sr_international
-		icon = GFX_focus_generic_spur_communist_revolutions
-		x = 36
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 23
 		y = 1
 		relative_position_id = NW_RP_rad_agr_proclamation
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_proclamation }
-		completion_reward = { add_political_power = 25 }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_return_europe
+		icon = GFX_focus_generic_democratic_europe
+		x = -4
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_international
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_international }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_return_asia
+		icon = GFX_focus_generic_communist_asia
+		x = 4
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_international
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_international }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_west
-		icon = GFX_goal_nw_exp_rad_agr_west
-		x = -18
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_west
+		x = -2
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_return_europe
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { FIN = { nw_sr_prepare_allied_revolution = yes } POL = { nw_sr_prepare_allied_revolution = yes } EST = { nw_sr_prepare_allied_revolution = yes } LAT = { nw_sr_prepare_allied_revolution = yes } LIT = { nw_sr_prepare_allied_revolution = yes } BLR = { nw_sr_prepare_allied_revolution = yes } UKR = { nw_sr_prepare_allied_revolution = yes } BLF = { nw_sr_prepare_allied_revolution = yes } BLW = { nw_sr_prepare_allied_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_return_europe }
+		completion_reward = {
+			FIN = { nw_sr_prepare_allied_revolution = yes }
+			POL = { nw_sr_prepare_allied_revolution = yes }
+			EST = { nw_sr_prepare_allied_revolution = yes }
+			LAT = { nw_sr_prepare_allied_revolution = yes }
+			LIT = { nw_sr_prepare_allied_revolution = yes }
+			BLR = { nw_sr_prepare_allied_revolution = yes }
+			UKR = { nw_sr_prepare_allied_revolution = yes }
+			BLF = { nw_sr_prepare_allied_revolution = yes }
+			BLW = { nw_sr_prepare_allied_revolution = yes }
+			KAR = { nw_sr_prepare_allied_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_south
-		icon = GFX_goal_nw_exp_rad_agr_south
-		x = -12
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_south
+		x = 2
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_return_europe
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { MOL = { nw_sr_prepare_allied_revolution = yes } ARM = { nw_sr_prepare_allied_revolution = yes } DAG = { nw_sr_prepare_allied_revolution = yes } GEO = { nw_sr_prepare_allied_revolution = yes } AZR = { nw_sr_prepare_allied_revolution = yes } TCF = { nw_sr_prepare_allied_revolution = yes } NCR = { nw_sr_prepare_allied_revolution = yes } ABK = { nw_sr_prepare_allied_revolution = yes } DNR = { nw_sr_prepare_allied_revolution = yes } DON = { nw_sr_prepare_allied_revolution = yes } KUB = { nw_sr_prepare_allied_revolution = yes } KAL = { nw_sr_prepare_allied_revolution = yes } CRI = { nw_sr_prepare_allied_revolution = yes } ROM = { nw_sr_prepare_bessarabia = yes } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_return_europe }
+		completion_reward = {
+			MOL = { nw_sr_prepare_allied_revolution = yes }
+			ARM = { nw_sr_prepare_allied_revolution = yes }
+			DAG = { nw_sr_prepare_allied_revolution = yes }
+			GEO = { nw_sr_prepare_allied_revolution = yes }
+			AZR = { nw_sr_prepare_allied_revolution = yes }
+			TCF = { nw_sr_prepare_allied_revolution = yes }
+			NCR = { nw_sr_prepare_allied_revolution = yes }
+			ABK = { nw_sr_prepare_allied_revolution = yes }
+			DNR = { nw_sr_prepare_allied_revolution = yes }
+			DON = { nw_sr_prepare_allied_revolution = yes }
+			KUB = { nw_sr_prepare_allied_revolution = yes }
+			KAL = { nw_sr_prepare_allied_revolution = yes }
+			CRI = { nw_sr_prepare_allied_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_steppe
-		icon = GFX_goal_nw_exp_rad_agr_steppe
-		x = -6
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_steppe
+		x = -2
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_return_asia
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { KAZ = { nw_sr_prepare_allied_revolution = yes } KIR = { nw_sr_prepare_allied_revolution = yes } KYR = { nw_sr_prepare_allied_revolution = yes } UZB = { nw_sr_prepare_allied_revolution = yes } KHI = { nw_sr_prepare_allied_revolution = yes } KKP = { nw_sr_prepare_allied_revolution = yes } TMS = { nw_sr_prepare_allied_revolution = yes } TRK = { nw_sr_prepare_allied_revolution = yes } TAJ = { nw_sr_prepare_allied_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_return_asia }
+		completion_reward = {
+			KAZ = { nw_sr_prepare_allied_revolution = yes }
+			KIR = { nw_sr_prepare_allied_revolution = yes }
+			KYR = { nw_sr_prepare_allied_revolution = yes }
+			UZB = { nw_sr_prepare_allied_revolution = yes }
+			KHI = { nw_sr_prepare_allied_revolution = yes }
+			KKP = { nw_sr_prepare_allied_revolution = yes }
+			TMS = { nw_sr_prepare_allied_revolution = yes }
+			TRK = { nw_sr_prepare_allied_revolution = yes }
+			TAJ = { nw_sr_prepare_allied_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_east
-		icon = GFX_goal_nw_exp_rad_agr_east
-		x = 0
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_east
+		x = 2
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_return_asia
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { KAR = { nw_sr_prepare_allied_revolution = yes } KOM = { nw_sr_prepare_allied_revolution = yes } TAT = { nw_sr_prepare_allied_revolution = yes } BSK = { nw_sr_prepare_allied_revolution = yes } UDM = { nw_sr_prepare_allied_revolution = yes } CHU = { nw_sr_prepare_allied_revolution = yes } MEL = { nw_sr_prepare_allied_revolution = yes } VGE = { nw_sr_prepare_allied_revolution = yes } BYA = { nw_sr_prepare_allied_revolution = yes } YAK = { nw_sr_prepare_allied_revolution = yes } RSB = { nw_sr_prepare_allied_revolution = yes } FER = { nw_sr_prepare_allied_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_return_asia }
+		completion_reward = {
+			KOM = { nw_sr_prepare_allied_revolution = yes }
+			TAT = { nw_sr_prepare_allied_revolution = yes }
+			BSK = { nw_sr_prepare_allied_revolution = yes }
+			UDM = { nw_sr_prepare_allied_revolution = yes }
+			CHU = { nw_sr_prepare_allied_revolution = yes }
+			MEL = { nw_sr_prepare_allied_revolution = yes }
+			VGE = { nw_sr_prepare_allied_revolution = yes }
+			BYA = { nw_sr_prepare_allied_revolution = yes }
+			YAK = { nw_sr_prepare_allied_revolution = yes }
+			RSB = { nw_sr_prepare_allied_revolution = yes }
+			FER = { nw_sr_prepare_allied_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_foreign
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = 6
+		x = 55
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_proclamation
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { BUL = { nw_sr_prepare_autonomous_revolution = yes } GRE = { nw_sr_prepare_autonomous_revolution = yes } MON = { nw_sr_prepare_autonomous_revolution = yes } PER = { nw_sr_prepare_autonomous_revolution = yes } AFG = { nw_sr_prepare_autonomous_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_proclamation }
+		completion_reward = {
+			add_political_power = 200
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_southern_direction
+		icon = GFX_focus_generic_influence_middle_east
+		x = -21
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_foreign
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_foreign }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_ottoman
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_ottoman
+		x = -2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_southern_direction
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_southern_direction }
+		completion_reward = {
+			if = { limit = { TUR = { exists = yes } } TUR = { nw_sr_prepare_autonomous_revolution = yes } }
+			else = { TRP = { nw_sr_prepare_autonomous_revolution = yes } }
+			KUR = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_kurdistan
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_kurdistan
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_ottoman
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_ottoman }
+		completion_reward = {
+			KUR = {
+				nw_sr_prepare_autonomous_revolution = yes
+				if = { limit = { nw_sr_campaign_allowed = yes } nw_sr_raise_communist_support = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_syria
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_syria
+		x = -1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_kurdistan
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_kurdistan }
+		bypass = { NOT = { KUR = { nw_sr_kurdish_route_open = yes } } }
+		available = { KUR = { nw_sr_kurdish_route_open = yes } }
+		completion_reward = {
+			SYR = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_iraq
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_iraq
+		x = 1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_kurdistan
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_kurdistan }
+		bypass = { NOT = { KUR = { nw_sr_kurdish_route_open = yes } } }
+		available = { KUR = { nw_sr_kurdish_route_open = yes } }
+		completion_reward = {
+			IRQ = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_persia
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_persia
+		x = 2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_southern_direction
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_southern_direction }
+		completion_reward = {
+			PER = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_afghanistan
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_afghanistan
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_persia
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_persia }
+		completion_reward = {
+			AFG = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_india
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_india
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_afghanistan
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_afghanistan }
+		completion_reward = {
+			RAJ = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_balkans
+		icon = GFX_focus_generic_balkans_focus
+		x = -12
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_foreign
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_foreign }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_moldova
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_moldova
+		x = -3
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_balkans
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_balkans }
+		completion_reward = {
+			ROM = { nw_sr_prepare_bessarabia = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_bulgaria
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_bulgaria
+		x = -1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_balkans
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_balkans }
+		completion_reward = {
+			BUL = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_greece
+		icon = GFX_goal_nw_sr_greek_outskirts
+		x = 1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_balkans
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_balkans }
+		completion_reward = {
+			GRE = { nw_sr_prepare_greek_campaign = yes }
+			ION = { nw_sr_prepare_autonomous_revolution = yes }
+			STR = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_macedonia
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_macedonia
+		x = 3
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_balkans
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_balkans }
+		completion_reward = {
+			MAC = {
+				nw_sr_prepare_autonomous_revolution = yes
+				if = { limit = { nw_sr_campaign_allowed = yes } nw_sr_raise_communist_support = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_sunrise
+		icon = GFX_focus_SOV_old_eastern_empire
+		x = -2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_foreign
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_foreign }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_mongolia
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_mongolia
+		x = -4
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_sunrise
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sunrise }
+		completion_reward = {
+			MON = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_manchuria
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_manchuria
+		x = -2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_sunrise
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sunrise }
+		completion_reward = {
+			MAN = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_war_japan
+		icon = GFX_focus_generic_japanese_imperial_glory
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_manchuria
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_manchuria }
+		bypass = { NOT = { has_war_with = JAP } JAP = { nw_sr_war_target_resolved = yes } }
+		available = { OR = { has_war_with = JAP JAP = { nw_sr_war_target = yes } } }
+		completion_reward = {
+			if = { limit = { JAP = { nw_sr_war_target = yes } } declare_war_on = { target = JAP type = annex_everything } }
+			nw_sr_apply_japanese_campaign = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_east_turkestan
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_east_turkestan
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_sunrise
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sunrise }
+		completion_reward = {
+			SIK = { nw_sr_prepare_autonomous_revolution = yes }
+			KUM = { nw_sr_prepare_autonomous_revolution = yes }
+			KHM = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_tibet
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_tibet
+		x = 2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_sunrise
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sunrise }
+		completion_reward = {
+			TIB = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_china
+		icon = GFX_focus_prc_proclaim_the_peoples_republic
+		x = 4
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_sunrise
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sunrise }
+		completion_reward = {
+			every_country = {
+				limit = { nw_sr_chinese_campaign_target = yes }
+				nw_sr_prepare_autonomous_revolution = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_occident
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 14
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_foreign
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_foreign }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_danube
 		icon = GFX_focus_generic_spur_communist_revolutions
-		x = 17
+		x = -9
 		y = 1
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_occident
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		completion_reward = { add_political_power = 15 }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_occident }
+		completion_reward = {
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_illyria
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_illyria
 		x = -5
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { CRO = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			CRO = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_hungary
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_hungary
 		x = -3
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { HUN = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			HUN = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_serbia
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_serbia
 		x = -1
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { SER = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			SER = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_galicia
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_galicia
 		x = 1
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { GAL = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			GAL = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_bohemia
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_bohemia
 		x = 3
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { CZE = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			CZE = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_slovakia
-		icon = GFX_focus_generic_spur_communist_revolutions
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_slovakia
 		x = 5
 		y = 1
 		relative_position_id = NW_RP_rad_agr_sr_danube
 		cost = 4
 		prerequisite = { focus = NW_RP_rad_agr_sr_danube }
-		completion_reward = { SLO = { nw_sr_prepare_danubian_revolution = yes } }
-		ai_will_do = { factor = 6 }
+		completion_reward = {
+			SLO = { nw_sr_prepare_danubian_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_war_austria
-		icon = GFX_goal_generic_territory_or_war
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_war_austria
 		x = 0
 		y = 2
 		relative_position_id = NW_RP_rad_agr_sr_danube
@@ -11495,35 +13548,217 @@ focus = {
 		prerequisite = { focus = NW_RP_rad_agr_sr_galicia }
 		prerequisite = { focus = NW_RP_rad_agr_sr_bohemia }
 		prerequisite = { focus = NW_RP_rad_agr_sr_slovakia }
-		available = { AUS = { exists = yes has_capitulated = no NOT = { has_war_with = SOV is_ally_with = SOV is_subject_of = SOV } } }
-		completion_reward = { declare_war_on = { target = AUS type = annex_everything } }
-		ai_will_do = { factor = 6 }
+		bypass = { AUS = { nw_sr_war_target_resolved = yes } }
+		available = { AUS = { nw_sr_war_target = yes } }
+		completion_reward = {
+			if = { limit = { AUS = { nw_sr_war_target = yes } } declare_war_on = { target = AUS type = annex_everything } }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_war_germany
-		icon = GFX_goal_generic_territory_or_war
-		x = -3
-		y = 3
-		relative_position_id = NW_RP_rad_agr_sr_international
+		icon = GFX_goal_nw_sr_war_germany
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_war_austria
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		available = { GER = { exists = yes has_capitulated = no NOT = { has_war_with = SOV is_ally_with = SOV is_subject_of = SOV } } }
-		completion_reward = { declare_war_on = { target = GER type = annex_everything } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_war_austria }
+		bypass = { GER = { nw_sr_war_target_resolved = yes } }
+		available = { GER = { nw_sr_war_target = yes } }
+		completion_reward = {
+			if = { limit = { GER = { nw_sr_war_target = yes } } declare_war_on = { target = GER type = annex_everything } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_italy
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_italy
+		x = 3
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_occident
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_occident }
+		completion_reward = {
+			nw_sr_invite_italian_republic = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_italy_unite
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_italy_unite
+		x = -3
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_italy
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_italy }
+		bypass = { OR = { has_country_flag = nw_sr_italy_refused AND = { has_country_flag = nw_sr_italy_accepted NOT = { var:nw_sr_italian_republic = { nw_sr_union_member = yes } } } } }
+		available = { has_country_flag = nw_sr_italy_accepted var:nw_sr_italian_republic = { nw_sr_union_member = yes } }
+		completion_reward = {
+			nw_sr_start_italian_unification = yes
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_netherlands
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_netherlands
+		x = -1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_italy
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_italy }
+		completion_reward = {
+			HOL = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_belgium
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_belgium
+		x = 1
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_italy
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_italy }
+		completion_reward = {
+			BEL = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_luxembourg
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_luxembourg
+		x = 3
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_italy
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_italy }
+		completion_reward = {
+			LUX = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
 		id = NW_RP_rad_agr_sr_war_france
-		icon = GFX_goal_generic_territory_or_war
-		x = 3
+		icon = GFX_goal_nw_sr_war_france
+		x = 0
 		y = 3
-		relative_position_id = NW_RP_rad_agr_sr_international
+		relative_position_id = NW_RP_rad_agr_sr_italy
 		cost = 4
-		prerequisite = { focus = NW_RP_rad_agr_sr_international }
-		available = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = SOV is_ally_with = SOV is_subject_of = SOV } } }
-		completion_reward = { declare_war_on = { target = FRA type = annex_everything } }
-		ai_will_do = { factor = 6 }
+		prerequisite = { focus = NW_RP_rad_agr_sr_italy_unite }
+		prerequisite = { focus = NW_RP_rad_agr_sr_netherlands }
+		prerequisite = { focus = NW_RP_rad_agr_sr_belgium }
+		prerequisite = { focus = NW_RP_rad_agr_sr_luxembourg }
+		bypass = { FRA = { nw_sr_war_target_resolved = yes } }
+		available = { FRA = { nw_sr_war_target = yes } }
+		completion_reward = {
+			if = { limit = { FRA = { nw_sr_war_target = yes } } declare_war_on = { target = FRA type = annex_everything } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_nordic
+		icon = GFX_focus_generic_pan_scandinavism
+		x = 13
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_occident
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_occident }
+		completion_reward = {
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_sweden
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_sweden
+		x = -2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_nordic
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_nordic }
+		completion_reward = {
+			SWE = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_norway
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_norway
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_nordic
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_nordic }
+		completion_reward = {
+			NOR = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_denmark
+		icon = GFX_goal_nw_route_exp_rad_agr_sr_denmark
+		x = 2
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_nordic
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_nordic }
+		completion_reward = {
+			DEN = { nw_sr_prepare_autonomous_revolution = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_war_britain
+		icon = GFX_goal_nw_sr_war_britain
+		x = 0
+		y = 3
+		relative_position_id = NW_RP_rad_agr_sr_nordic
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_sweden }
+		prerequisite = { focus = NW_RP_rad_agr_sr_norway }
+		prerequisite = { focus = NW_RP_rad_agr_sr_denmark }
+		bypass = { ENG = { nw_sr_war_target_resolved = yes } }
+		available = { ENG = { nw_sr_war_target = yes } }
+		completion_reward = {
+			if = { limit = { ENG = { nw_sr_war_target = yes } } declare_war_on = { target = ENG type = annex_everything } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = NW_RP_rad_agr_sr_war_switzerland
+		icon = GFX_goal_nw_sr_war_switzerland
+		x = 0
+		y = 1
+		relative_position_id = NW_RP_rad_agr_sr_war_france
+		cost = 4
+		prerequisite = { focus = NW_RP_rad_agr_sr_war_germany }
+		prerequisite = { focus = NW_RP_rad_agr_sr_war_france }
+		prerequisite = { focus = NW_RP_rad_agr_sr_war_britain }
+		bypass = { SWI = { nw_sr_war_target_resolved = yes } }
+		available = {
+			SWI = { nw_sr_war_target = yes }
+			custom_trigger_tooltip = {
+				tooltip = nw_sr_western_wars_finished
+				NOT = { has_war_with = GER has_war_with = FRA has_war_with = ENG }
+			}
+		}
+		completion_reward = {
+			if = { limit = { SWI = { nw_sr_war_target = yes } } declare_war_on = { target = SWI type = annex_everything } }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 }

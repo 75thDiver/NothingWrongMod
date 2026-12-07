@@ -1,4 +1,4 @@
-# Russia fires this once when an ultraleft mandate is elected.
+# Russia breaks its old subject and alliance ties when the Petrograd Soviet takes power.
 nw_rp_release_radical_subjects = {
  if = {
   limit = { NOT = { has_country_flag = nw_rp_radical_subject_break_applied } }
@@ -21,6 +21,11 @@ nw_rp_release_radical_subjects = {
     }
    }
   }
+  if = {
+   limit = { is_in_faction = yes }
+   if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+   else = { leave_faction = yes }
+  }
   custom_effect_tooltip = nw_rp_radical_subject_break_tt
  }
 }
@@ -30,7 +35,13 @@ nw_rp_form_soviet_republic = { set_cosmetic_tag = NW_RP_RUSSIAN_SOVIET_REPUBLIC 
 nw_rp_form_ussr = {
  set_cosmetic_tag = NW_RP_USSR
  set_country_flag = nw_rp_ussr_proclaimed
- nw_rp_consolidate_soviet_union = yes
+ hidden_effect = {
+  set_country_flag = nw_bol_union_founding
+  nw_rp_consolidate_soviet_union = yes
+  clr_country_flag = nw_bol_union_founding
+  nw_bol_union_invite_landholders = yes
+ }
+ custom_effect_tooltip = nw_bol_union_effect_tt
  add_political_power = 80
  add_stability = 0.05
 }
@@ -53,9 +64,15 @@ nw_rp_proclaim_left_sr_republic = {
   set_popularities = { communism = 70 democratic = 15 neutrality = 10 fascism = 5 }
  }
  set_cosmetic_tag = NW_RP_RUSSIAN_DEMOCRATIC_REPUBLIC
+ # Vanilla soviet.63 otherwise treats the new republics as the breakup of the USSR.
+ set_global_flag = SOV_became_russia
  set_country_flag = nw_rp_left_sr_devolution
- nw_rp_radical_restore_republics = yes
- nw_sr_ensure_union = yes
+ hidden_effect = {
+  set_country_flag = nw_sr_proclamation_russian_land_only
+  nw_rp_radical_restore_republics = yes
+  clr_country_flag = nw_sr_proclamation_russian_land_only
+  nw_sr_ensure_union = yes
+ }
  custom_effect_tooltip = nw_rp_left_sr_devolution_tt
 }
 
@@ -127,10 +144,10 @@ nw_rp_radical_adopt_regime = {
    nw_rp_set_regional_sr_party = yes
    if = {
     limit = { NOT = { tag = UKR tag = RMR } }
-    create_country_leader = { name = nw_rp_radical_sr_council ideology = leninism expire = "2000.1.1" traits = { } }
-    random_character = {
-     limit = { is_country_leader = yes }
-     set_character_name = nw_rp_radical_sr_council
+    nw_sr_install_european_leader = yes
+    if = {
+     limit = { NOT = { has_country_flag = nw_sr_named_leader_installed } }
+     nw_sr_create_regional_council = yes
     }
    }
   }
@@ -1168,14 +1185,7 @@ nw_rp_radical_partition_communes = {
  nw_rp_radical_commune_fer = yes
 }
 
-nw_rp_consolidate_soviet_union = {
- if = { limit = { UKR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = UKR transfer_troops = yes } }
- if = { limit = { BLR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = BLR transfer_troops = yes } }
- if = { limit = { TCF = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = TCF transfer_troops = yes } }
- if = { limit = { ARM = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = ARM transfer_troops = yes } }
- if = { limit = { GEO = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = GEO transfer_troops = yes } }
- if = { limit = { AZR = { exists = yes is_subject_of = SOV has_country_flag = nw_rp_radical_joined } } annex_country = { target = AZR transfer_troops = yes } }
-}
+nw_rp_consolidate_soviet_union = { nw_bol_union_absorb_subjects = yes }
 
 nw_rp_radical_restore_republics = { nw_sr_repartition_republics = yes }
 

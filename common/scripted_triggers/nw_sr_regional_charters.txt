@@ -2,22 +2,25 @@
 nw_sr_can_repartition_state = {
  NOT = { AND = { is_capital = yes is_owned_by = SOV } }
  is_fully_controlled_by = OWNER
+ OR = {
+  SOV = { NOT = { has_country_flag = nw_sr_partition_after_peace } }
+  has_state_flag = nw_sr_domestic_charter_pending
+ }
  owner = {
   OR = {
    tag = SOV
    AND = {
-    tag = OVO
-    has_country_flag = nw_sr_chartered_OVO
-    NOT = { has_war_with = SOV }
-    OR = { is_in_faction = no is_in_faction_with = SOV }
-   }
-   is_subject_of = SOV
-   AND = { is_subject = yes overlord = { is_subject_of = SOV } }
-   AND = {
-    has_country_flag = nw_rp_radical_departed
-    is_subject = no
-    NOT = { has_country_flag = nw_sr_left_union has_war_with = SOV }
-    OR = { is_in_faction = no is_in_faction_with = SOV }
+    SOV = { NOT = { has_country_flag = nw_sr_proclamation_russian_land_only } }
+    OR = {
+     AND = {
+      tag = OVO
+      has_country_flag = nw_sr_chartered_OVO
+      NOT = { has_war_with = SOV }
+      OR = { is_in_faction = no is_in_faction_with = SOV }
+     }
+     is_subject_of = SOV
+     AND = { is_subject = yes overlord = { is_subject_of = SOV } }
+    }
    }
   }
  }
@@ -145,11 +148,6 @@ nw_sr_charter_recipient_allowed = {
   exists = no
   is_subject_of = SOV
   AND = { is_subject = yes overlord = { is_subject_of = SOV } }
-  AND = {
-   has_country_flag = nw_rp_radical_departed
-   is_subject = no
-   OR = { is_in_faction = no is_in_faction_with = SOV }
-  }
  }
 }
 
@@ -170,3 +168,22 @@ nw_sr_states_wur = { OR = { state = 50 state = 978 } }
 
 nw_sr_states_bya = { state = 564 }
 nw_sr_states_mol = { OR = { state = 78 state = 766 state = 834 } }
+
+# Domestic charters take effect when the peace settlement confirms ownership.
+nw_sr_domestic_charter_state = {
+ OR = {
+  nw_sr_states_pol = yes nw_sr_states_blr = yes nw_sr_states_ukr = yes nw_sr_states_mol = yes
+  nw_sr_states_est = yes nw_sr_states_lat = yes nw_sr_states_lit = yes nw_sr_states_kaf = yes
+  nw_sr_states_fin = yes nw_sr_states_kar = yes nw_sr_states_xmu = yes nw_sr_states_cri = yes
+  nw_sr_states_dnr = yes nw_sr_states_kub = yes nw_sr_states_kal = yes nw_sr_states_xas = yes
+  nw_sr_states_cin = yes nw_sr_states_kbk = yes nw_sr_states_noa = yes nw_sr_states_dag = yes
+  nw_sr_states_abk = yes nw_sr_states_geo = yes nw_sr_states_azr = yes nw_sr_states_arm = yes
+  nw_sr_states_xyc = yes nw_sr_states_vge = yes nw_sr_states_xur = yes nw_sr_states_bsk = yes
+  nw_sr_states_tat = yes nw_sr_states_chu = yes nw_sr_states_mel = yes nw_sr_states_udm = yes
+  nw_sr_states_xvy = yes nw_sr_states_xar = yes nw_sr_states_xvo = yes nw_sr_states_xsb = yes
+  nw_sr_states_yak = yes nw_sr_states_eve = yes nw_sr_states_bya = yes nw_sr_states_xch = yes
+  nw_sr_states_xam = yes nw_sr_states_fer = yes nw_sr_states_xje = yes nw_sr_states_xmg = yes
+  nw_sr_states_ckk = yes nw_sr_states_kaz = yes nw_sr_states_kyr = yes nw_sr_states_taj = yes
+  nw_sr_states_tms = yes nw_sr_states_uzb = yes nw_sr_states_khi = yes nw_sr_states_kkp = yes
+ }
+}

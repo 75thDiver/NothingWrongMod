@@ -1,0 +1,393 @@
+# Country scope: the Don. The original character also takes the civilian role after the war.
+nw_nr_assign_don_mironov = {
+ if = {
+  limit = {
+   NOR = {
+    has_character = nw_sr_mironov
+    SOV = {
+     OR = {
+      has_character = nw_sr_mironov
+      has_character = nw_rp_mironov_general
+      has_country_flag = nw_nr_mironov_reassigned
+     }
+    }
+   }
+  }
+  recruit_character = nw_sr_mironov
+ }
+}
+
+# Roster update for existing campaigns. Keep officers already trained or promoted by the player.
+nw_nr_upgrade_command_roster = {
+ if = {
+  limit = {
+   OR = {
+    NOT = { has_country_flag = nw_nr_command_roster_revised }
+    AND = {
+     NOT = { has_country_flag = nw_nr_command_roster_rechecked }
+     SOV = { NOR = { has_country_flag = nw_nr_event_4_resolved has_completed_focus = NW_RP_eagle } }
+    }
+   }
+  }
+  set_country_flag = nw_nr_command_roster_revised
+  set_country_flag = nw_nr_command_roster_rechecked
+  clr_country_flag = nw_nr_officers_registered
+  nw_nr_appoint_command = yes
+  if = {
+   limit = { tag = UKR has_character = nw_nr_officer_mykhailo_omelianovych_pavlenko has_character = UKR_mykhailo_omelianovych_pavlenko }
+   retire_character = nw_nr_officer_mykhailo_omelianovych_pavlenko
+  }
+  if = { limit = { tag = BYA has_character = nw_nr_officer_urzhin_garmaev } retire_character = nw_nr_officer_urzhin_garmaev }
+  if = { limit = { tag = UZB has_character = nw_nr_officer_abdul_qahhor } retire_character = nw_nr_officer_abdul_qahhor }
+  if = { limit = { tag = TAJ has_character = nw_nr_officer_ibrahim_bek } retire_character = nw_nr_officer_ibrahim_bek }
+ }
+}
+
+nw_nr_expand_sov_command = {
+ if = {
+  limit = {
+   OR = { has_completed_focus = NW14_SOV_eastern_reserves has_completed_focus = NW_RP_eagle }
+   NOT = { has_country_flag = nw_nr_operational_reserve_called }
+  }
+  set_country_flag = nw_nr_operational_reserve_called
+  if = {
+   limit = {
+    NOT = { has_character = nw_nr_officer_konstantin_rokossovsky }
+    NOT = { has_country_flag = nw_nr_rokossovsky_polish_service }
+   }
+   recruit_character = nw_nr_officer_konstantin_rokossovsky
+  }
+  if = { limit = { NOT = { has_character = nw_nr_officer_semyon_timoshenko } } recruit_character = nw_nr_officer_semyon_timoshenko }
+ }
+ if = {
+  limit = { has_completed_focus = NW_RP_recovery NOT = { has_country_flag = nw_nr_academy_reserve_called } }
+  set_country_flag = nw_nr_academy_reserve_called
+  if = { limit = { NOT = { has_character = nw_nr_officer_ivan_konev } } recruit_character = nw_nr_officer_ivan_konev }
+  if = { limit = { NOT = { has_character = nw_nr_officer_rodion_malinovsky } } recruit_character = nw_nr_officer_rodion_malinovsky }
+  if = { limit = { NOT = { has_character = nw_nr_officer_alexander_vasilevsky } } recruit_character = nw_nr_officer_alexander_vasilevsky }
+ }
+ if = {
+  limit = { has_completed_focus = NW_RP_bolsheviks NOT = { has_country_flag = nw_nr_frunze_appointed } }
+  nw_nr_appoint_frunze = yes
+ }
+ if = {
+  limit = { has_completed_focus = NW_RP_anarchists NOT = { has_country_flag = nw_nr_commune_officers_called } }
+  set_country_flag = nw_nr_commune_officers_called
+  if = { limit = { NOT = { has_character = nw_nr_officer_nestor_makhno } } recruit_character = nw_nr_officer_nestor_makhno }
+  if = { limit = { NOT = { has_character = nw_nr_officer_semen_karetnyk } } recruit_character = nw_nr_officer_semen_karetnyk }
+  if = {
+   limit = { DNR = { has_character = nw_nr_officer_grigory_maslakov } }
+   DNR = { nw_nr_officer_grigory_maslakov = { set_nationality = SOV } }
+  }
+ }
+}
+
+nw_nr_appoint_frunze = {
+ if = { limit = { NOT = { has_character = nw_nr_officer_mikhail_frunze } } recruit_character = nw_nr_officer_mikhail_frunze }
+ set_country_flag = nw_nr_frunze_appointed
+}
+
+# Scope is the Don. Apply once, including when restoring an older Don-Kuban save.
+nw_nr_strengthen_don_command = {
+ if = {
+  limit = {
+   SOV = { has_country_flag = nw14_cw_don_kuban }
+   NOT = { has_country_flag = nw_nr_kuban_command_strengthened }
+  }
+  set_country_flag = nw_nr_kuban_command_strengthened
+  custom_effect_tooltip = nw_nr_kuban_command_strengthened_tt
+  if = {
+   limit = { has_character = nw_nr_officer_alexander_avtonomov }
+   nw_nr_officer_alexander_avtonomov = { add_skill_level = 1 add_attack = 1 add_logistics = 1 }
+  }
+  else = { recruit_character = nw_nr_officer_alexander_avtonomov }
+  if = {
+   limit = { has_character = nw_nr_officer_ivan_kochubey }
+   nw_nr_officer_ivan_kochubey = { add_skill_level = 1 add_attack = 1 add_logistics = 1 }
+  }
+  else = { recruit_character = nw_nr_officer_ivan_kochubey }
+  if = { limit = { has_character = nw_sr_mironov } nw_sr_mironov = { add_attack = 1 add_logistics = 1 } }
+  if = { limit = { has_character = nw_nr_officer_boris_dumenko } nw_nr_officer_boris_dumenko = { add_attack = 1 add_logistics = 1 } }
+  if = { limit = { has_character = nw_nr_officer_semyon_budyonny } nw_nr_officer_semyon_budyonny = { add_attack = 1 add_logistics = 1 } }
+ }
+}
+
+# These appointments follow the Republic's territorial agreements and wartime choices.
+nw_nr_expand_regional_command = {
+ if = { limit = { tag = DNR } nw_nr_strengthen_don_command = yes }
+ if = {
+  limit = {
+   tag = DNR
+   SOV = { has_country_flag = nw_nr_anarchist_pact_signed }
+   NOT = { has_country_flag = nw_nr_don_anarchist_called }
+   has_war = yes
+  }
+  set_country_flag = nw_nr_don_anarchist_called
+  if = { limit = { NOT = { has_character = nw_nr_officer_grigory_maslakov } } recruit_character = nw_nr_officer_grigory_maslakov }
+ }
+ if = {
+  limit = {
+   OR = { tag = NCR AND = { tag = TCF NCR = { exists = no } owns_state = 232 } }
+   NOT = { has_country_flag = nw_nr_mountain_command_opened }
+  }
+  set_country_flag = nw_nr_mountain_command_opened
+  if = { limit = { NOR = { has_character = nw_nr_officer_mikhail_levandovsky SOV = { has_character = nw_nr_officer_mikhail_levandovsky } } } recruit_character = nw_nr_officer_mikhail_levandovsky }
+  if = { limit = { NOT = { has_character = nw_nr_officer_grigory_mironenko } } recruit_character = nw_nr_officer_grigory_mironenko }
+  if = { limit = { NOR = { has_character = nw_sr_sheripov CIN = { has_character = nw_sr_sheripov } } } recruit_character = nw_sr_sheripov }
+  if = { limit = { NOT = { has_character = nw_nr_officer_ivan_sorokin } } recruit_character = nw_nr_officer_ivan_sorokin }
+ }
+ if = {
+  limit = {
+   tag = ABK
+   OR = { has_government = communism communism > 0.3 }
+   NOT = { has_country_flag = nw_nr_abkhaz_advisor_called }
+  }
+  set_country_flag = nw_nr_abkhaz_advisor_called
+  if = { limit = { NOT = { has_character = nw_nr_officer_nestor_lakoba } } recruit_character = nw_nr_officer_nestor_lakoba }
+ }
+ if = {
+  limit = {
+   tag = BLR
+   SOV = { OR = { has_completed_focus = NW14_SOV_bialystok_belarus has_completed_focus = NW14_SOV_bialystok_nonrecognition } }
+   NOT = { has_country_flag = nw_nr_adamovich_appointment_recorded }
+  }
+  nw_nr_appoint_belarusian_reserve = yes
+ }
+ if = {
+  limit = { tag = UKR SOV = { has_completed_focus = NW14_SOV_eastern_reserves } }
+  nw_nr_appoint_ukrainian_cavalry = yes
+ }
+}
+
+# Country scope: Belarus. Also recover from a save where the old flag was set before the officer arrived.
+nw_nr_appoint_belarusian_reserve = {
+ if = {
+  limit = {
+   NOT = { has_character = nw_nr_officer_iosif_adamovich }
+   SOV = { NOT = { has_character = nw_nr_officer_iosif_adamovich } }
+  }
+  recruit_character = nw_nr_officer_iosif_adamovich
+ }
+ if = {
+  limit = { has_character = nw_nr_officer_iosif_adamovich }
+  set_country_flag = nw_nr_belarusian_reserve_called
+  set_country_flag = nw_nr_adamovich_appointment_recorded
+ }
+}
+
+# The focus calls this immediately in Ukraine. Old saves can use the same appointment.
+nw_nr_appoint_ukrainian_cavalry = {
+ if = {
+  limit = {
+   NOT = { has_character = nw_nr_officer_ivan_pavlenko }
+   SOV = { NOT = { has_character = nw_nr_officer_ivan_pavlenko } }
+  }
+  recruit_character = nw_nr_officer_ivan_pavlenko
+ }
+ if = {
+  limit = { has_character = nw_nr_officer_ivan_pavlenko NOT = { has_country_flag = nw_nr_ukrainian_cavalry_called } }
+  set_country_flag = nw_nr_ukrainian_cavalry_called
+ }
+}
+
+# Country scope: the republic answering the congress.
+nw_nr_delegate_congress_officer = {
+ nw_rp_apply_command_camp_badges = yes
+ custom_effect_tooltip = nw_nr_congress_republican_officers_tt
+ hidden_effect = {
+  every_army_leader = {
+   limit = { has_trait = nw_rp_camp_republican }
+   set_nationality = SOV
+  }
+ }
+}
+
+nw_nr_congress_officer_refusal = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_nr_congress_officer_refusal_resolved } }
+  set_country_flag = nw_nr_congress_officer_refusal_resolved
+  nw_rp_apply_command_camp_badges = yes
+  custom_effect_tooltip = nw_nr_congress_officer_refusal_tt
+  hidden_effect = {
+   if = {
+    limit = { any_army_leader = { has_trait = nw_rp_camp_republican } }
+    random = {
+     chance = 50
+     set_country_flag = nw_nr_congress_officers_defected
+     every_army_leader = {
+      limit = { has_trait = nw_rp_camp_republican }
+      nw_nr_transfer_federal_officer = yes
+     }
+    }
+   }
+   if = {
+    limit = { any_army_leader = { has_trait = nw_rp_camp_bolshevik } }
+    random = {
+     chance = 50
+     set_country_flag = nw_nr_congress_officers_defected
+     every_army_leader = {
+      limit = { has_trait = nw_rp_camp_bolshevik }
+      nw_nr_transfer_federal_officer = yes
+     }
+    }
+   }
+   if = {
+    limit = { any_army_leader = { has_trait = nw_rp_camp_federalist } }
+    random = {
+     chance = 50
+     set_country_flag = nw_nr_congress_officers_defected
+     every_army_leader = {
+      limit = { has_trait = nw_rp_camp_federalist }
+      nw_nr_transfer_federal_officer = yes
+     }
+    }
+   }
+  }
+ }
+}
+
+# These three camps enter federal service together after ratification.
+nw_nr_transfer_federal_command = {
+ nw_rp_apply_command_camp_badges = yes
+ every_army_leader = {
+  limit = { nw_nr_can_enter_federal_command = yes }
+  nw_nr_transfer_federal_officer = yes
+ }
+}
+
+# Mironov's later appointment uses the same character if he transferred.
+nw_nr_transfer_federal_officer = {
+ if = {
+  limit = { is_character = nw_sr_mironov }
+  SOV = { set_country_flag = nw_nr_mironov_reassigned }
+ }
+ set_nationality = SOV
+}
+
+# Poland in an existing campaign can be missing officers registered in the new country history.
+nw_pol_muster_regular_command = {
+ if = { limit = { NOT = { has_character = nw_nr_officer_wladyslaw_sikorski } } recruit_character = nw_nr_officer_wladyslaw_sikorski }
+ if = {
+  limit = { NOT = { has_character = nw_nr_officer_hasan_konopatsky } }
+  if = { limit = { BLR = { has_character = nw_nr_officer_hasan_konopatsky } } BLR = { nw_nr_officer_hasan_konopatsky = { set_nationality = POL } } }
+  else = { recruit_character = nw_nr_officer_hasan_konopatsky }
+ }
+ if = {
+  limit = { NOT = { has_character = nw_nr_officer_stanislau_bulak_balakhovich } }
+  if = { limit = { BLR = { has_character = nw_nr_officer_stanislau_bulak_balakhovich } } BLR = { nw_nr_officer_stanislau_bulak_balakhovich = { set_nationality = POL } } }
+  else = { recruit_character = nw_nr_officer_stanislau_bulak_balakhovich }
+ }
+ if = { limit = { NOT = { has_character = POL_edward_rydzsmigly } } recruit_character = POL_edward_rydzsmigly }
+ if = { limit = { NOT = { has_character = POL_kazimierz_sosnkowski } } recruit_character = POL_kazimierz_sosnkowski }
+ if = { limit = { NOT = { has_character = POL_jozef_haller } } recruit_character = POL_jozef_haller }
+ if = { limit = { NOT = { has_character = POL_tadeusz_kutrzeba } } recruit_character = POL_tadeusz_kutrzeba }
+ if = { limit = { NOT = { has_character = POL_wladyslaw_anders } } recruit_character = POL_wladyslaw_anders }
+ if = {
+  limit = {
+   has_character = nw_nr_officer_wladyslaw_sikorski
+   has_character = nw_nr_officer_hasan_konopatsky
+   has_character = nw_nr_officer_stanislau_bulak_balakhovich
+   has_character = POL_edward_rydzsmigly
+   has_character = POL_kazimierz_sosnkowski
+   has_character = POL_jozef_haller
+   has_character = POL_tadeusz_kutrzeba
+   has_character = POL_wladyslaw_anders
+  }
+  set_country_flag = nw_pol_regular_command_initialized
+ }
+}
+
+# Poland's revolutionary side can receive Rokossovsky without duplicating Russia's commander.
+nw_nr_appoint_polish_republican_command = {
+ if = { limit = { has_character = nw_nr_officer_wladyslaw_sikorski } retire_character = nw_nr_officer_wladyslaw_sikorski }
+ if = { limit = { has_character = nw_nr_officer_hasan_konopatsky } retire_character = nw_nr_officer_hasan_konopatsky }
+ if = { limit = { has_character = nw_nr_officer_stanislau_bulak_balakhovich } retire_character = nw_nr_officer_stanislau_bulak_balakhovich }
+ if = { limit = { has_character = POL_edward_rydzsmigly } retire_character = POL_edward_rydzsmigly }
+ if = { limit = { has_character = POL_kazimierz_sosnkowski } retire_character = POL_kazimierz_sosnkowski }
+ if = { limit = { has_character = POL_jozef_haller } retire_character = POL_jozef_haller }
+ if = { limit = { has_character = POL_tadeusz_kutrzeba } retire_character = POL_tadeusz_kutrzeba }
+ if = { limit = { has_character = POL_wladyslaw_anders } retire_character = POL_wladyslaw_anders }
+ if = { limit = { NOT = { has_character = nw_nr_officer_wladyslaw_korczyc } } recruit_character = nw_nr_officer_wladyslaw_korczyc }
+ if = {
+  limit = {
+   NOT = { has_character = nw_nr_officer_konstantin_rokossovsky }
+   SOV = { NOT = { has_country_flag = nw_nr_rokossovsky_polish_service } }
+  }
+  save_event_target_as = nw_nr_polish_command_recipient
+  if = {
+   limit = { SOV = { has_character = nw_nr_officer_konstantin_rokossovsky } }
+   SOV = { nw_nr_officer_konstantin_rokossovsky = { set_nationality = event_target:nw_nr_polish_command_recipient } }
+  }
+  else = { recruit_character = nw_nr_officer_konstantin_rokossovsky }
+ }
+ if = {
+  limit = { has_character = nw_nr_officer_konstantin_rokossovsky }
+  SOV = { set_country_flag = nw_nr_rokossovsky_polish_service }
+ }
+}
+
+# Assign separatist staffs when Russia breaks up. Move officers on saves with the former roster.
+nw_nr_realign_regional_officers = {
+ if = {
+  limit = { tag = LIT nw14_cw_aligned_with_republic = yes NOT = { has_character = nw_nr_officer_feliksas_baltusis } }
+  recruit_character = nw_nr_officer_feliksas_baltusis
+ }
+ if = {
+  limit = {
+   tag = POL
+   OR = { has_cosmetic_tag = NW_POLISH_PEOPLES_REPUBLIC has_character = nw_pol_provisional_committee has_country_flag = nw14_cw_peasant_union_actor }
+   NOT = { has_country_flag = nw_nr_polish_republican_roster_revised }
+  }
+  nw_nr_appoint_polish_republican_command = yes
+  set_country_flag = nw_nr_polish_republican_roster_revised
+ }
+ if = {
+  limit = { NOT = { has_country_flag = nw_nr_regional_alignment_revised } }
+  set_country_flag = nw_nr_regional_alignment_revised
+  if = {
+   limit = { tag = FIN }
+   if = { limit = { NOT = { has_character = nw_nr_officer_carl_mannerheim } } recruit_character = nw_nr_officer_carl_mannerheim }
+   if = { limit = { NOT = { has_character = nw_nr_officer_erik_heinrichs } } recruit_character = nw_nr_officer_erik_heinrichs }
+   if = { limit = { KAR = { has_character = KAR_jalmari_takkinen } } KAR = { KAR_jalmari_takkinen = { set_nationality = FIN } } }
+   else_if = { limit = { NOT = { has_character = KAR_jalmari_takkinen } } recruit_character = KAR_jalmari_takkinen }
+  }
+  else_if = {
+   limit = { tag = BLF }
+   if = { limit = { LIT = { has_character = nw_nr_officer_stasys_rastikis } } LIT = { nw_nr_officer_stasys_rastikis = { set_nationality = BLF } } }
+   else_if = { limit = { NOT = { has_character = nw_nr_officer_stasys_rastikis } } recruit_character = nw_nr_officer_stasys_rastikis }
+   if = { limit = { BLW = { has_character = nw_nr_officer_johan_laidoner } } BLW = { nw_nr_officer_johan_laidoner = { set_nationality = BLF } } }
+   else_if = { limit = { NOT = { has_character = nw_nr_officer_johan_laidoner } } recruit_character = nw_nr_officer_johan_laidoner }
+   if = { limit = { BLW = { has_character = nw_nr_officer_janis_kurelis } } BLW = { nw_nr_officer_janis_kurelis = { set_nationality = BLF } } }
+   else_if = { limit = { NOT = { has_character = nw_nr_officer_janis_kurelis } } recruit_character = nw_nr_officer_janis_kurelis }
+  }
+  else_if = {
+   limit = { tag = ARM }
+   if = { limit = { NOT = { has_character = nw_nr_officer_drastamat_kanayan } } recruit_character = nw_nr_officer_drastamat_kanayan }
+  }
+  else_if = {
+   limit = { tag = BLR }
+   if = { limit = { has_character = nw_nr_officer_stanislau_bulak_balakhovich } retire_character = nw_nr_officer_stanislau_bulak_balakhovich }
+   if = {
+    limit = { POL = { OR = { exists = no has_character = nw_pol_provisional_committee } } has_character = nw_nr_officer_hasan_konopatsky }
+    retire_character = nw_nr_officer_hasan_konopatsky
+   }
+  }
+  else_if = {
+   limit = { tag = KYR has_character = nw_nr_officer_torokul_dzhanuzakov }
+   retire_character = nw_nr_officer_torokul_dzhanuzakov
+  }
+  else_if = {
+   limit = { tag = KAR FIN = { exists = no } has_character = KAR_jalmari_takkinen }
+   retire_character = KAR_jalmari_takkinen
+  }
+  else_if = {
+   limit = { tag = LIT BLF = { exists = no } has_character = nw_nr_officer_stasys_rastikis }
+   retire_character = nw_nr_officer_stasys_rastikis
+  }
+  else_if = {
+   limit = { tag = BLW BLF = { exists = no } }
+   if = { limit = { has_character = nw_nr_officer_johan_laidoner } retire_character = nw_nr_officer_johan_laidoner }
+   if = { limit = { has_character = nw_nr_officer_janis_kurelis } retire_character = nw_nr_officer_janis_kurelis }
+  }
+ }
+}

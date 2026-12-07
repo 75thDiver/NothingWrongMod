@@ -1,0 +1,426 @@
+# Each character is recruited once per side. The general is moved by set_nationality.
+nw_nr_appoint_ukrainian_left_officers_once = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_nr_ukrainian_left_staff_registered } }
+  set_country_flag = nw_nr_ukrainian_left_staff_registered
+  nw_nr_appoint_ukrainian_left_officers = yes
+ }
+}
+
+nw_nr_appoint_ukrainian_left_officers = {
+ if = {
+  limit = { NOR = { has_character = nw_nr_officer_mykola_shchors SOV = { has_character = nw_nr_officer_mykola_shchors } } }
+  recruit_character = nw_nr_officer_mykola_shchors
+ }
+ if = {
+  limit = { NOR = { has_character = nw_nr_officer_vitaly_primakov SOV = { has_character = nw_nr_officer_vitaly_primakov } } }
+  recruit_character = nw_nr_officer_vitaly_primakov
+ }
+ if = {
+  limit = { NOR = { has_character = nw_nr_officer_vasyl_shakhrai SOV = { has_character = nw_nr_officer_vasyl_shakhrai } } }
+  recruit_character = nw_nr_officer_vasyl_shakhrai
+ }
+ if = {
+  limit = { NOR = { has_character = nw_nr_officer_viktor_bilash SOV = { has_character = nw_nr_officer_viktor_bilash } } }
+  recruit_character = nw_nr_officer_viktor_bilash
+ }
+}
+
+# Only independent Ukraine sends an officer on the change of Russian government.
+nw_rp_offer_ukrainian_staff = {
+ if = {
+  limit = {
+   nw_rp_staff_radical_government = yes
+   UKR = { exists = yes has_capitulated = no has_country_flag = nw14_cw_participant }
+   NOT = { has_country_flag = nw_rp_staff_ukraine_resolved }
+  }
+  set_country_flag = nw_rp_staff_ukraine_resolved
+  UKR = {
+   nw_nr_appoint_ukrainian_left_officers_once = yes
+   if = {
+    limit = { is_subject = no }
+    if = {
+     limit = { SOV = { has_completed_focus = NW_RP_bolsheviks } has_character = nw_nr_officer_vitaly_primakov }
+     nw_nr_officer_vitaly_primakov = { set_nationality = SOV }
+     SOV = { country_event = { id = nw_rp_staff.1 } }
+    }
+    else_if = {
+     limit = { SOV = { has_completed_focus = NW_RP_agrarians } has_character = nw_nr_officer_vasyl_shakhrai }
+     nw_nr_officer_vasyl_shakhrai = { set_nationality = SOV }
+     SOV = { country_event = { id = nw_rp_staff.2 } }
+    }
+    else_if = {
+     limit = { SOV = { has_completed_focus = NW_RP_anarchists } has_character = nw_nr_officer_viktor_bilash }
+     nw_nr_officer_viktor_bilash = { set_nationality = SOV }
+     SOV = { country_event = { id = nw_rp_staff.3 } }
+    }
+   }
+  }
+ }
+}
+
+nw_rp_install_staff = {
+ if = {
+  limit = {
+   has_country_flag = nw_rus_war_started
+   NOR = { has_completed_focus = NW_RP_eagle has_character = nw_rp_staff_nikolai_nekrasov }
+  }
+  recruit_character = nw_rp_staff_nikolai_nekrasov
+ }
+ if = {
+  limit = { has_completed_focus = NW_RP_eagle has_character = nw_rp_staff_nikolai_nekrasov }
+  retire_character = nw_rp_staff_nikolai_nekrasov
+ }
+ if = {
+  limit = { has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nw_rp_staff_installed } }
+  set_country_flag = nw_rp_staff_installed
+  recruit_character = nw_rp_staff_irakli_tsereteli
+  recruit_character = nw_rp_staff_nikolai_avksentiev
+  recruit_character = nw_rp_staff_pavel_milyukov
+  recruit_character = nw_rp_staff_leonid_serebryakov
+  recruit_character = nw_rp_staff_nikolay_kuznetsov
+  recruit_character = nw_rp_staff_alexander_novikov
+  if = {
+   limit = { NOR = { has_character = nw_sr_kamkov MOL = { has_character = nw_sr_kamkov } } }
+   recruit_character = nw_sr_kamkov
+  }
+ }
+}
+
+nw_rp_staff_review_one = {
+ if = {
+  limit = { any_army_leader = { nw_rp_staff_review_target = yes } }
+  random_army_leader = {
+   limit = { nw_rp_staff_review_target = yes }
+   if = { limit = { has_trait = nw_rp_camp_regionalist } SOV = { set_country_flag = nw_rp_staff_regional_case } }
+   PREV = { retire_character = PREV }
+  }
+  SOV = { set_country_flag = nw_rp_staff_review_changed }
+ }
+}
+
+# Begin after a grace period. Review at most one eligible commander per country in each round.
+nw_rp_update_staff_review = {
+ if = {
+  limit = {
+   NOT = { has_country_flag = nw_rp_staff_review_started }
+   OR = {
+    has_completed_focus = NW_RP_socialists
+    has_completed_focus = NW_RP_center
+    has_completed_focus = NW_RP_right
+    has_completed_focus = NW_RP_bolsheviks
+    has_completed_focus = NW_RP_anarchists
+   }
+  }
+  set_country_flag = nw_rp_staff_review_started
+  if = {
+   limit = { OR = { has_completed_focus = NW_RP_bolsheviks has_completed_focus = NW_RP_anarchists } }
+   set_country_flag = { flag = nw_rp_staff_review_wait days = 30 }
+  }
+  else_if = {
+   limit = { has_completed_focus = NW_RP_right }
+   set_country_flag = { flag = nw_rp_staff_review_wait days = 60 }
+  }
+  else = { set_country_flag = { flag = nw_rp_staff_review_wait days = 120 } }
+ }
+ if = {
+  limit = {
+   has_country_flag = nw_rp_staff_review_started
+   NOR = { has_country_flag = nw_rp_staff_review_wait has_completed_focus = NW_RP_agrarians }
+  }
+  set_country_flag = { flag = nw_rp_staff_review_wait days = 30 }
+  clr_country_flag = nw_rp_staff_review_changed
+  clr_country_flag = nw_rp_staff_regional_case
+  nw_rp_staff_review_one = yes
+  every_subject_country = {
+   limit = { exists = yes has_country_flag = nw14_cw_participant }
+   nw_rp_staff_review_one = yes
+  }
+  if = {
+   limit = {
+    has_completed_focus = NW_RP_right
+    has_country_flag = nw_rp_staff_regional_case
+    NOT = { has_country_flag = nw_rp_staff_trial_reported }
+   }
+   set_country_flag = nw_rp_staff_trial_reported
+   country_event = { id = nw_rp_staff.5 }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_rp_staff_review_changed NOT = { has_country_flag = nw_rp_staff_review_reported } }
+   set_country_flag = nw_rp_staff_review_reported
+   country_event = { id = nw_rp_staff.4 }
+  }
+ }
+}
+
+
+# Character definitions cover newly recruited officers. Migrate officers from existing saves.
+nw_rp_apply_command_camp_badges = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_rp_staff_badges_applied } }
+  set_country_flag = nw_rp_staff_badges_applied
+  if = {
+   limit = { has_character = nw_nr_officer_konstantin_rokossovsky }
+   nw_nr_officer_konstantin_rokossovsky = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_yurii_tiutiunnyk }
+   nw_nr_officer_yurii_tiutiunnyk = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_genrikh_eikhe }
+   nw_nr_officer_genrikh_eikhe = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_nukh_bek_tarkovsky }
+   nw_nr_officer_nukh_bek_tarkovsky = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_stanislau_bulak_balakhovich }
+   nw_nr_officer_stanislau_bulak_balakhovich = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_kanstancin_jezavitau }
+   nw_nr_officer_kanstancin_jezavitau = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_wladyslaw_korczyc }
+   nw_nr_officer_wladyslaw_korczyc = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_drastamat_kanayan }
+   nw_nr_officer_drastamat_kanayan = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_sergey_kamenev }
+   nw_nr_officer_sergey_kamenev = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_mikhail_frunze }
+   nw_nr_officer_mikhail_frunze = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_grigory_maslakov }
+   nw_nr_officer_grigory_maslakov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_mikhail_levandovsky }
+   nw_nr_officer_mikhail_levandovsky = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_grigory_mironenko }
+   nw_nr_officer_grigory_mironenko = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_vasily_khomutnikov }
+   nw_nr_officer_vasily_khomutnikov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_alexander_grekov }
+   nw_nr_officer_alexander_grekov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_ivan_pavlenko }
+   nw_nr_officer_ivan_pavlenko = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_hasan_konopatsky }
+   nw_nr_officer_hasan_konopatsky = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_regionalist } } add_unit_leader_trait = nw_rp_camp_regionalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_iosif_adamovich }
+   nw_nr_officer_iosif_adamovich = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_feliksas_baltusis }
+   nw_nr_officer_feliksas_baltusis = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_ioakim_vatsetis }
+   nw_nr_officer_ioakim_vatsetis = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_peter_avens }
+   nw_nr_officer_peter_avens = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_nestor_makhno }
+   nw_nr_officer_nestor_makhno = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_semen_karetnyk }
+   nw_nr_officer_semen_karetnyk = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_sr_sheripov }
+   nw_sr_sheripov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_sr_mironov }
+   nw_sr_mironov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+ }
+ if = {
+  limit = { NOT = { has_country_flag = nw_nr_command_camps_revised } }
+  set_country_flag = nw_nr_command_camps_revised
+  if = {
+   limit = { has_character = nw_nr_officer_fedor_podtyolkov nw_nr_officer_fedor_podtyolkov = { is_unit_leader = no } }
+   add_corps_commander_role = {
+    character = nw_nr_officer_fedor_podtyolkov
+    traits = { nw_rp_camp_federalist }
+    skill = 2
+    attack_skill = 2
+    defense_skill = 3
+    planning_skill = 2
+    logistics_skill = 1
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_alexander_avtonomov }
+   nw_nr_officer_alexander_avtonomov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_ivan_kochubey }
+   nw_nr_officer_ivan_kochubey = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_alexander_yegorov }
+   nw_nr_officer_alexander_yegorov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_mikhail_tukhachevsky }
+   nw_nr_officer_mikhail_tukhachevsky = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_semyon_budyonny }
+   nw_nr_officer_semyon_budyonny = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_akseli_anttila }
+   nw_nr_officer_akseli_anttila = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_fedor_podtyolkov }
+   nw_nr_officer_fedor_podtyolkov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+  if = {
+   limit = { has_character = UKR_mykhailo_omelianovych_pavlenko }
+   UKR_mykhailo_omelianovych_pavlenko = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+  if = { limit = { has_character = nw_nr_officer_baikal_field_staff } retire_character = nw_nr_officer_baikal_field_staff }
+  if = { limit = { has_character = nw_nr_officer_uzbek_field_staff } retire_character = nw_nr_officer_uzbek_field_staff }
+  if = { limit = { has_character = nw_nr_officer_tajik_field_staff } retire_character = nw_nr_officer_tajik_field_staff }
+ }
+ if = {
+  limit = { NOT = { has_country_flag = nw_nr_federal_officer_roster_updated } }
+  set_country_flag = nw_nr_federal_officer_roster_updated
+  if = {
+   limit = { has_character = nw_nr_officer_boris_dumenko }
+   nw_nr_officer_boris_dumenko = {
+    if = { limit = { has_trait = nw_rp_camp_federalist } remove_unit_leader_trait = nw_rp_camp_federalist }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_mikhail_krivoshlykov nw_nr_officer_mikhail_krivoshlykov = { is_unit_leader = no } }
+   add_corps_commander_role = {
+    character = nw_nr_officer_mikhail_krivoshlykov
+    traits = { nw_rp_camp_federalist }
+    skill = 1
+    attack_skill = 1
+    defense_skill = 2
+    planning_skill = 1
+    logistics_skill = 2
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_giorgi_mazniashvili }
+   nw_nr_officer_giorgi_mazniashvili = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_christophor_araratov }
+   nw_nr_officer_christophor_araratov = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+  if = {
+   limit = { has_character = nw_nr_officer_valerian_anchabadze }
+   nw_nr_officer_valerian_anchabadze = {
+    if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+   }
+  }
+ }
+ if = {
+  limit = { has_character = nw_nr_officer_ivan_sorokin }
+  nw_nr_officer_ivan_sorokin = {
+   if = { limit = { NOT = { has_trait = nw_rp_camp_federalist } } add_unit_leader_trait = nw_rp_camp_federalist }
+  }
+ }
+}

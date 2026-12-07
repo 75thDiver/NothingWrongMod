@@ -1,0 +1,58 @@
+add_namespace = nw_kadet_constitution
+
+news_event = {
+ id = nw_kadet_constitution.1
+ title = nw_kadet_constitution.1.t
+ desc = nw_kadet_constitution.1.d
+ picture = GFX_news_event_nw_kadet_black_thursday
+ major = yes
+ fire_only_once = yes
+ is_triggered_only = yes
+ option = { name = nw_kadet_constitution.1.a }
+}
+
+country_event = {
+ id = nw_kadet_constitution.2
+ title = nw_kadet_constitution.2.t
+ desc = nw_kadet_constitution.2.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ trigger = { tag = SOV has_country_flag = nw_rp_mandate_liberal }
+
+ option = {
+  name = nw_kadet_constitution.2.a
+  country_event = { id = nw_kadet_constitution.4 days = 1 }
+ }
+}
+
+news_event = {
+ id = nw_kadet_constitution.3
+ title = nw_kadet_constitution.3.t
+ desc = nw_kadet_constitution.3.d
+ picture = GFX_news_event_nw_kadet_new_duma
+ major = yes
+ fire_only_once = yes
+ is_triggered_only = yes
+ option = { name = nw_kadet_constitution.3.a }
+}
+
+# Open the chamber once in Russia, then publish the international report.
+country_event = {
+ id = nw_kadet_constitution.4
+ hidden = yes
+ is_triggered_only = yes
+ trigger = {
+  tag = SOV
+  has_country_flag = nw_rp_mandate_liberal
+  NOT = { has_country_flag = nw_rp_duma }
+ }
+ immediate = {
+  if = {
+   limit = { has_country_flag = nw_rp_show_assembly }
+   remove_dynamic_modifier = { modifier = nw_rp_assembly }
+   clr_country_flag = nw_rp_show_assembly
+  }
+  set_country_flag = nw_rp_duma
+  news_event = { id = nw_kadet_constitution.3 }
+ }
+}

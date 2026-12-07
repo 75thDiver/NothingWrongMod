@@ -1,0 +1,84 @@
+nw_soc_moscow_pact_active = {
+ has_completed_focus = NW_RP_soc_moscow_pact
+ is_in_faction = yes
+ is_faction_leader = yes
+}
+
+nw_soc_berlin_agreement_active = {
+ has_completed_focus = NW_RP_soc_german_axis
+ is_in_faction_with = GER
+ GER = { has_government = democratic }
+}
+
+# Scope: a successor state, including civil-war tags and later breakaways.
+nw_soc_reunion_west = {
+ OR = {
+  original_tag = FIN original_tag = KAR original_tag = POL original_tag = UKR original_tag = BLR
+  original_tag = EST original_tag = LAT original_tag = LIT original_tag = BLW original_tag = BLF
+  original_tag = UBD original_tag = BTR original_tag = MOL
+ }
+}
+
+nw_soc_reunion_south = {
+ OR = {
+  original_tag = CRI original_tag = DON original_tag = DNR original_tag = KUB original_tag = AKV
+  original_tag = KAL original_tag = NCR original_tag = TCF original_tag = GEO original_tag = ARM
+  original_tag = AZR original_tag = ABK original_tag = AFS original_tag = DAG
+ }
+}
+
+nw_soc_reunion_steppe = {
+ OR = {
+  original_tag = KAZ original_tag = KIR original_tag = KYR original_tag = TRK original_tag = UZB
+  original_tag = TMS original_tag = TAJ original_tag = KHI original_tag = BUK original_tag = KKP
+ }
+}
+
+nw_soc_reunion_east = {
+ OR = {
+  original_tag = TAN original_tag = ALT original_tag = BYA original_tag = YAK original_tag = RSB
+  original_tag = FER original_tag = TAY original_tag = YAM original_tag = CKK original_tag = OVO
+  original_tag = BSK original_tag = TAT original_tag = KOM original_tag = CHU original_tag = UDM original_tag = MEL
+ }
+}
+
+nw_soc_reunion_eligible = {
+ exists = yes
+ has_war = no
+ has_capitulated = no
+ NOT = {
+  tag = SOV
+  AND = { is_subject_of = SOV has_autonomy_state = autonomy_nw_confederate_republic }
+ }
+ SOV = {
+  has_country_flag = nw_rp_mandate_socialist
+  OR = { nw_soc_moscow_pact_active = yes nw_soc_berlin_agreement_active = yes }
+ }
+}
+
+nw_soc_reunion_can_accede = {
+ nw_soc_reunion_eligible = yes
+ OR = { is_in_faction_with = SOV is_faction_leader = no }
+}
+
+# Once a mission is sent, the route may be used for countries that appear later.
+nw_soc_reunion_open = {
+ OR = {
+  AND = {
+   nw_soc_reunion_west = yes
+   SOV = { OR = { has_completed_focus = NW_RP_soc_reunion_moscow_west has_completed_focus = NW_RP_soc_reunion_berlin_west } }
+  }
+  AND = {
+   nw_soc_reunion_south = yes
+   SOV = { OR = { has_completed_focus = NW_RP_soc_reunion_moscow_south has_completed_focus = NW_RP_soc_reunion_berlin_south } }
+  }
+  AND = {
+   nw_soc_reunion_steppe = yes
+   SOV = { OR = { has_completed_focus = NW_RP_soc_reunion_moscow_steppe has_completed_focus = NW_RP_soc_reunion_berlin_steppe } }
+  }
+  AND = {
+   nw_soc_reunion_east = yes
+   SOV = { OR = { has_completed_focus = NW_RP_soc_reunion_moscow_east has_completed_focus = NW_RP_soc_reunion_berlin_east } }
+  }
+ }
+}

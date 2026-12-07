@@ -218,6 +218,7 @@ on_actions = {
 					SOV = { puppet = ROOT }
 					recruit_character = nw_pol_provisional_committee
 					promote_character = nw_pol_provisional_committee
+					nw_nr_appoint_polish_republican_command = yes
 					log = "[NW14 CW] capitulation puppet loser=POL overlord=SOV"
 				}
 				else_if = {
@@ -262,7 +263,7 @@ on_actions = {
 					set_country_flag = nw14_cw_capitulation_annexed
 					if = {
 						limit = {
-							SOV = { has_country_flag = nw14_cw_baltic_partition_policy }
+							SOV = { has_country_flag = nw14_cw_lithuanian_uprising }
 							LIT = { NOT = { has_war_with = SOV } }
 						}
 						every_owned_state = {
@@ -278,7 +279,7 @@ on_actions = {
 						}
 					}
 					if = {
-						limit = { SOV = { OR = { has_country_flag = nw14_cw_baltic_partition_policy has_country_flag = nw14_cw_lithuanian_uprising } } }
+						limit = { SOV = { has_country_flag = nw14_cw_lithuanian_uprising } }
 						SOV = { nw14_cw_lithuanian_settlement = yes }
 					}
 				}
@@ -564,6 +565,21 @@ on_actions = {
 				}
 				nw_nr_apply_front_bonus = yes
 			}
+			if = {
+				limit = {
+					NOT = { tag = SOV }
+					OR = {
+						has_idea = nw14_cw_kir_regional_command
+						has_idea = nw14_cw_steppe_defence
+						has_idea = nw14_cw_united_baltic_defence
+						has_idea = nw14_cw_karelian_front
+					}
+				}
+				if = { limit = { has_idea = nw14_cw_kir_regional_command } SOV = { nw14_cw_kir_regional_command_grant = yes } remove_ideas = nw14_cw_kir_regional_command }
+				if = { limit = { has_idea = nw14_cw_steppe_defence } SOV = { nw14_cw_steppe_defence_grant = yes } remove_ideas = nw14_cw_steppe_defence }
+				if = { limit = { has_idea = nw14_cw_united_baltic_defence } SOV = { nw14_cw_united_baltic_defence_grant = yes } remove_ideas = nw14_cw_united_baltic_defence }
+				if = { limit = { has_idea = nw14_cw_karelian_front } SOV = { nw14_cw_karelian_front_grant = yes } remove_ideas = nw14_cw_karelian_front }
+			}
 
 			# The penalty ends even if the rival is defeated by a third country.
 			if = {
@@ -629,6 +645,41 @@ on_actions = {
 
 	on_daily_SOV = {
 		effect = {
+			if = {
+				limit = {
+					# Reopen the event for saves that used the retired postponement option.
+					has_country_flag = nw_rus_war_pending
+					has_completed_focus = NW14_SOV_funeral_uprising
+					has_war = no
+					is_subject = no
+					owns_state = 195
+					owns_state = 219
+					owns_state = 202
+					owns_state = 218
+					owns_state = 570
+					NOT = {
+						has_country_flag = nw_rus_war_started
+						country_exists = RSB
+						country_exists = RDN
+						country_exists = UKR
+					}
+				}
+				clr_country_flag = nw_rus_war_pending
+				country_event = { id = nw14.20 }
+			}
+			if = {
+				limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_global_flag = nw14_russian_cw_ended } }
+				if = {
+					limit = { has_completed_focus = NW14_SOV_provisional_food has_idea = nw14_war_supply }
+					remove_ideas = nw14_war_supply
+					add_ideas = nw14_cw_republic_rations
+				}
+				if = {
+					limit = { has_completed_focus = NW14_SOV_eastern_reserves NOT = { has_country_flag = nw14_cw_guard_distributed } }
+					nw14_cw_share_revolutionary_guard = yes
+				}
+				nw14_cw_show_republic_spirit = yes
+			}
 			nw14_cw_recover_central_settlements = yes
 			nw14_cw_update_caucasus_offers = yes
 			if = {
@@ -660,8 +711,9 @@ on_actions = {
 			}
 			if = {
 				limit = {
-					NOT = { has_country_flag = nw_rp_radical_subject_break_applied }
+					NOT = { has_country_flag = nw_rp_radical_subject_break_applied has_country_flag = nw_rp_left_sr_devolution }
 					OR = {
+						has_completed_focus = NW_RP_coup
 						has_completed_focus = NW_RP_bolsheviks
 						has_completed_focus = NW_RP_anarchists
 						has_completed_focus = NW_RP_agrarians

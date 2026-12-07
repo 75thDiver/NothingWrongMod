@@ -5,21 +5,27 @@ nw_nr_appoint_command = {
 		set_country_flag = nw_nr_officers_registered
 		if = {
 			limit = { tag = SOV }
-			if = { limit = { NOT = { has_character = nw_nr_officer_mikhail_tukhachevsky } } recruit_character = nw_nr_officer_mikhail_tukhachevsky }
+			if = { limit = { NOT = { has_character = nw_nr_officer_sergey_kamenev } } recruit_character = nw_nr_officer_sergey_kamenev }
 			if = { limit = { NOT = { has_character = nw_nr_officer_boris_shaposhnikov } } recruit_character = nw_nr_officer_boris_shaposhnikov }
 			if = { limit = { NOT = { has_character = nw_nr_officer_alexander_yegorov } } recruit_character = nw_nr_officer_alexander_yegorov }
-			if = { limit = { NOT = { has_character = nw_nr_officer_georgy_zhukov } } recruit_character = nw_nr_officer_georgy_zhukov }
-			if = { limit = { NOT = { has_character = nw_nr_officer_konstantin_rokossovsky } } recruit_character = nw_nr_officer_konstantin_rokossovsky }
-			if = { limit = { NOT = { has_character = nw_nr_officer_semyon_timoshenko } } recruit_character = nw_nr_officer_semyon_timoshenko }
-			if = { limit = { NOT = { has_character = nw_nr_officer_ivan_konev } } recruit_character = nw_nr_officer_ivan_konev }
-			if = { limit = { NOT = { has_character = nw_nr_officer_rodion_malinovsky } } recruit_character = nw_nr_officer_rodion_malinovsky }
-			if = { limit = { NOT = { has_character = nw_nr_officer_alexander_vasilevsky } } recruit_character = nw_nr_officer_alexander_vasilevsky }
+			if = { limit = { NOT = { has_character = nw_nr_officer_mikhail_tukhachevsky } } recruit_character = nw_nr_officer_mikhail_tukhachevsky }
 			if = { limit = { NOT = { has_character = nw_nr_officer_ieronim_uborevich } } recruit_character = nw_nr_officer_ieronim_uborevich }
+			if = { limit = { NOT = { has_character = nw_nr_officer_georgy_zhukov } } recruit_character = nw_nr_officer_georgy_zhukov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_bonch_bruyevich } } recruit_character = nw_nr_officer_bonch_bruyevich }
 		}
 		else_if = {
 			limit = { tag = UKR }
-			if = { limit = { NOT = { has_character = nw_nr_officer_mykhailo_omelianovych_pavlenko } } recruit_character = nw_nr_officer_mykhailo_omelianovych_pavlenko }
+			if = { limit = { NOT = { has_character = UKR_mykhailo_omelianovych_pavlenko } } recruit_character = UKR_mykhailo_omelianovych_pavlenko }
+			if = {
+				limit = { has_character = UKR_mykhailo_omelianovych_pavlenko }
+				UKR_mykhailo_omelianovych_pavlenko = {
+					if = { limit = { NOT = { has_trait = nw_rp_camp_republican } } add_unit_leader_trait = nw_rp_camp_republican }
+				}
+			}
+			if = { limit = { NOT = { has_character = UKR_pavlo_shandruk } } recruit_character = UKR_pavlo_shandruk }
 			if = { limit = { NOT = { has_character = nw_nr_officer_yurii_tiutiunnyk } } recruit_character = nw_nr_officer_yurii_tiutiunnyk }
+			if = { limit = { NOT = { has_character = nw_nr_officer_alexander_grekov } } recruit_character = nw_nr_officer_alexander_grekov }
+			nw_nr_appoint_ukrainian_left_officers_once = yes
 		}
 		else_if = {
 			limit = { tag = FER }
@@ -38,46 +44,41 @@ nw_nr_appoint_command = {
 			limit = { tag = TCF }
 			if = { limit = { NOT = { has_character = nw_nr_officer_giorgi_kvinitadze } } recruit_character = nw_nr_officer_giorgi_kvinitadze }
 			if = { limit = { NOT = { has_character = nw_nr_officer_christophor_araratov } } recruit_character = nw_nr_officer_christophor_araratov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_giorgi_mazniashvili } } recruit_character = nw_nr_officer_giorgi_mazniashvili }
+			if = { limit = { NOT = { has_character = nw_nr_officer_ali_agha_shikhlinski } } recruit_character = nw_nr_officer_ali_agha_shikhlinski }
 		}
 		else_if = {
 			limit = { tag = BLW }
-			if = { limit = { NOT = { has_character = nw_nr_officer_janis_kurelis } } recruit_character = nw_nr_officer_janis_kurelis }
-			if = { limit = { NOT = { has_character = nw_nr_officer_johan_laidoner } } recruit_character = nw_nr_officer_johan_laidoner }
+			if = { limit = { NOT = { has_character = nw_nr_officer_ioakim_vatsetis } } recruit_character = nw_nr_officer_ioakim_vatsetis }
+			if = { limit = { NOT = { has_character = nw_nr_officer_peter_avens } } recruit_character = nw_nr_officer_peter_avens }
 		}
 		else_if = {
 			limit = { tag = BLR }
-			if = { limit = { NOT = { has_character = nw_nr_officer_stanislau_bulak_balakhovich } } recruit_character = nw_nr_officer_stanislau_bulak_balakhovich }
 			if = { limit = { NOT = { has_character = nw_nr_officer_kanstancin_jezavitau } } recruit_character = nw_nr_officer_kanstancin_jezavitau }
 		}
 		else_if = {
 			limit = { tag = KIR }
 			if = { limit = { NOT = { has_character = nw_nr_officer_shakir_zheksenbayev } } recruit_character = nw_nr_officer_shakir_zheksenbayev }
+			if = { limit = { NOT = { has_character = nw_nr_officer_amangeldy_imanov } } recruit_character = nw_nr_officer_amangeldy_imanov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_alibi_dzhangildin } } recruit_character = nw_nr_officer_alibi_dzhangildin }
 		}
 		else_if = {
 			limit = { tag = DNR }
+			nw_nr_assign_don_mironov = yes
+			if = { limit = { NOT = { has_character = nw_nr_officer_boris_dumenko } } recruit_character = nw_nr_officer_boris_dumenko }
 			if = { limit = { NOT = { has_character = nw_nr_officer_semyon_budyonny } } recruit_character = nw_nr_officer_semyon_budyonny }
+			if = { limit = { NOT = { has_character = nw_nr_officer_fedor_podtyolkov } } recruit_character = nw_nr_officer_fedor_podtyolkov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_mikhail_krivoshlykov } } recruit_character = nw_nr_officer_mikhail_krivoshlykov }
 		}
 		else_if = {
 			limit = { tag = KAL }
 			if = { limit = { NOT = { has_character = nw_nr_officer_oka_gorodovikov } } recruit_character = nw_nr_officer_oka_gorodovikov }
-		}
-		else_if = {
-			limit = { original_tag = POL }
-			if = { limit = { NOT = { has_character = nw_nr_officer_wladyslaw_sikorski } } recruit_character = nw_nr_officer_wladyslaw_sikorski }
-			if = { limit = { NOT = { has_character = nw_nr_officer_wladyslaw_korczyc } } recruit_character = nw_nr_officer_wladyslaw_korczyc }
-		}
-		else_if = {
-			limit = { tag = FIN }
-			if = { limit = { NOT = { has_character = nw_nr_officer_carl_mannerheim } } recruit_character = nw_nr_officer_carl_mannerheim }
-			if = { limit = { NOT = { has_character = nw_nr_officer_erik_heinrichs } } recruit_character = nw_nr_officer_erik_heinrichs }
+			if = { limit = { NOT = { has_character = nw_nr_officer_vasily_khomutnikov } } recruit_character = nw_nr_officer_vasily_khomutnikov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_mina_aristov } } recruit_character = nw_nr_officer_mina_aristov }
 		}
 		else_if = {
 			limit = { tag = LIT }
-			if = { limit = { NOT = { has_character = nw_nr_officer_stasys_rastikis } } recruit_character = nw_nr_officer_stasys_rastikis }
-		}
-		else_if = {
-			limit = { tag = ARM }
-			if = { limit = { NOT = { has_character = nw_nr_officer_drastamat_kanayan } } recruit_character = nw_nr_officer_drastamat_kanayan }
+			if = { limit = { NOT = { has_character = nw_nr_officer_feliksas_baltusis } } recruit_character = nw_nr_officer_feliksas_baltusis }
 		}
 		else_if = {
 			limit = { tag = TRK }
@@ -88,25 +89,14 @@ nw_nr_appoint_command = {
 			if = { limit = { NOT = { has_character = nw_nr_officer_akseli_anttila } } recruit_character = nw_nr_officer_akseli_anttila }
 		}
 		else_if = {
-			limit = { tag = BYA }
-			if = { limit = { NOT = { has_character = nw_nr_officer_urzhin_garmaev } } recruit_character = nw_nr_officer_urzhin_garmaev }
-		}
-		else_if = {
 			limit = { tag = YAK }
 			if = { limit = { NOT = { has_character = nw_nr_officer_ivan_strod } } recruit_character = nw_nr_officer_ivan_strod }
 		}
 		else_if = {
-			limit = { tag = UZB }
-			if = { limit = { NOT = { has_character = nw_nr_officer_abdul_qahhor } } recruit_character = nw_nr_officer_abdul_qahhor }
-		}
-		else_if = {
 			limit = { tag = KYR }
-			if = { limit = { NOT = { has_character = nw_nr_officer_torokul_dzhanuzakov } } recruit_character = nw_nr_officer_torokul_dzhanuzakov }
+			if = { limit = { NOT = { has_character = nw_nr_officer_arstanaly_osmonbekov } } recruit_character = nw_nr_officer_arstanaly_osmonbekov }
 		}
-		else_if = {
-			limit = { tag = TAJ }
-			if = { limit = { NOT = { has_character = nw_nr_officer_ibrahim_bek } } recruit_character = nw_nr_officer_ibrahim_bek }
-		}
+		nw_rp_apply_command_camp_badges = yes
 	}
 }
 

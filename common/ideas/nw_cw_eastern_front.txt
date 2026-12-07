@@ -1,8 +1,30 @@
 ideas = {
  country = {
+  nw14_cw_republic_rations = {
+   picture = generic_goods_red_bonus
+   removal_cost = -1
+   visible = { always = no }
+   cancel = { OR = { has_global_flag = nw14_russian_cw_ended has_capitulated = yes } }
+   modifier = { supply_consumption_factor = -0.05 consumer_goods_factor = 0.02 }
+  }
+  nw14_cw_guard_organisation = {
+   picture = generic_army_war_college
+   removal_cost = -1
+   visible = { always = no }
+   cancel = {
+    OR = {
+     has_global_flag = nw14_russian_cw_ended
+     has_capitulated = yes
+     NOT = { nw14_cw_aligned_with_republic = yes }
+     has_war_with = SOV
+    }
+   }
+   modifier = { army_org_factor = 0.05 }
+  }
   nw14_cw_eastern_staff = {
    picture = generic_army_war_college
    removal_cost = -1
+   visible = { always = no }
    cancel = { OR = { has_global_flag = nw14_russian_cw_ended has_capitulated = yes } }
    modifier = {
     supply_consumption_factor = -0.12

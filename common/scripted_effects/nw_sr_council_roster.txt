@@ -1,0 +1,36 @@
+# Player-country scope. The 3-by-3 page is a view of the full Moscow roster.
+nw_sr_refresh_roster_page = {
+ if = {
+  limit = {
+   OR = {
+    NOT = { has_variable = nw_sr_roster_offset }
+    check_variable = { nw_sr_roster_offset < 0 }
+    check_variable = { var = nw_sr_roster_offset value = SOV.nw_sr_council_flags^num compare = greater_than_or_equals }
+   }
+  }
+  set_variable = { nw_sr_roster_offset = 0 }
+ }
+ set_variable = { nw_sr_roster_page = nw_sr_roster_offset }
+ divide_variable = { nw_sr_roster_page = 9 }
+ add_to_variable = { nw_sr_roster_page = 1 }
+ set_variable = { nw_sr_roster_pages = SOV.nw_sr_council_flags^num }
+ add_to_variable = { nw_sr_roster_pages = 4 }
+ divide_variable = { nw_sr_roster_pages = 9 }
+ round_variable = nw_sr_roster_pages
+ set_variable = { nw_sr_roster_next_offset = nw_sr_roster_offset }
+ add_to_variable = { nw_sr_roster_next_offset = 9 }
+
+ set_temp_variable = { nw_sr_roster_limit = nw_sr_roster_next_offset }
+ clamp_temp_variable = { var = nw_sr_roster_limit max = SOV.nw_sr_council_flags^num }
+ clear_array = nw_sr_roster_page_members
+ for_loop_effect = {
+  start = nw_sr_roster_offset
+  end = nw_sr_roster_limit
+  compare = less_than
+  value = nw_sr_roster_index
+  SOV = {
+   var:nw_sr_council_flags^nw_sr_roster_index = { save_event_target_as = nw_sr_roster_entry }
+  }
+  add_to_array = { array = nw_sr_roster_page_members value = event_target:nw_sr_roster_entry }
+ }
+}

@@ -1,0 +1,54 @@
+nw_cadet_trade_active = {
+ original_tag = SOV
+ has_country_flag = nw_rpr_cadet_federation
+ has_country_flag = nw_rp_mandate_liberal
+}
+
+nw_cadet_trade_partner = {
+ exists = yes
+ has_capitulated = no
+ NOT = { tag = SOV has_government = communism has_war_with = SOV }
+}
+
+nw_cadet_trade_standard_partner = {
+ nw_cadet_trade_partner = yes
+ NOT = { has_country_flag = nw_cadet_trade_standard_signed }
+}
+
+nw_cadet_trade_wartime_partner = {
+ nw_cadet_trade_partner = yes
+ has_war = yes
+ has_country_flag = nw_cadet_trade_standard_signed
+ NOT = { has_country_flag = nw_cadet_trade_wartime_signed }
+}
+
+nw_cadet_trade_ita_partner = {
+ OR = {
+  tag = ITA
+  AND = {
+   is_major = yes
+   OR = { tag = SPM tag = PAP tag = LBV tag = TOS tag = TTS tag = SRI }
+  }
+ }
+}
+
+nw_cadet_trade_spr_partner = {
+ OR = { tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD }
+}
+
+nw_cadet_trade_focus_partner = {
+ OR = {
+  tag = ENG
+  tag = FRA
+  tag = GER
+  tag = AUS
+  nw_cadet_trade_ita_partner = yes
+  tag = GRE
+  tag = DEN
+  tag = SWE
+  nw_cadet_trade_spr_partner = yes
+  tag = USA
+  tag = CHI
+  tag = JAP
+ }
+}

@@ -1,0 +1,60 @@
+nw_bol_workers_category = {
+ nw_bol_worker_propaganda = {
+  icon = GFX_decision_generic_political_discourse
+  target_array = SOV.nw_bol_workers_targets
+  target_trigger = { FROM = { nw_bol_can_start_rising = yes } }
+  available = {
+   FROM = {
+    NOT = { has_country_flag = nw_sr_propaganda_cooldown }
+    check_variable = { party_popularity_100@communism < 45 }
+   }
+  }
+  cost = 25
+  fire_only_once = no
+  complete_effect = { FROM = { nw_sr_raise_communist_support = yes } }
+  ai_will_do = { factor = 3 }
+ }
+ nw_bol_worker_rising = {
+  icon = GFX_decision_generic_ignite_civil_war
+  target_array = SOV.nw_bol_workers_targets
+  target_trigger = { FROM = { nw_bol_can_start_rising = yes } }
+  available = {
+   custom_trigger_tooltip = {
+    tooltip = nw_bol_worker_support_required
+    FROM = { NOT = { check_variable = { party_popularity_100@communism < 45 } } }
+   }
+  }
+  cost = 35
+  fire_only_once = yes
+  complete_effect = { FROM = { nw_bol_start_workers_rising = yes } }
+  ai_will_do = { factor = 7 }
+ }
+ nw_bol_integrate_foreign_republic = {
+  icon = GFX_decision_generic_political_discourse
+  target_array = SOV.nw_bol_victorious_republics
+  target_trigger = {
+   FROM = { exists = yes is_subject_of = SOV has_country_flag = nw_bol_revolution_predates_union }
+  }
+  visible = { has_country_flag = nw_rp_ussr_proclaimed }
+  available = {
+   has_war = no
+   has_stability > 0.60
+   custom_trigger_tooltip = {
+    tooltip = nw_bol_integration_requirements_tt
+    FROM = {
+     has_war = no
+     has_government = communism
+     has_stability > 0.60
+     NOT = { has_country_flag = nw_bol_integration_wait }
+    }
+   }
+  }
+  cost = 150
+  fire_only_once = yes
+  complete_effect = {
+   FROM = { every_owned_state = { add_core_of = SOV } }
+   annex_country = { target = FROM transfer_troops = yes }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

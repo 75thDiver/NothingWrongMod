@@ -6,11 +6,33 @@ scripted_gui = {
   ai_enabled = { always = no }
   dynamic_lists = {
    nw_sr_council_grid = {
-    array = SOV.nw_sr_council_flags
+    array = nw_sr_roster_page_members
     entry_container = nw_sr_council_entry
     change_scope = yes
    }
   }
-  properties = { nw_sr_council_flag = { image = [THIS.GetFlag] } }
+  triggers = {
+   nw_sr_roster_page_label_visible = { check_variable = { SOV.nw_sr_council_flags^num > 9 } }
+   nw_sr_roster_prev_visible = { check_variable = { SOV.nw_sr_council_flags^num > 9 } }
+   nw_sr_roster_next_visible = { check_variable = { SOV.nw_sr_council_flags^num > 9 } }
+   nw_sr_roster_prev_click_enabled = { check_variable = { nw_sr_roster_offset > 0 } }
+   nw_sr_roster_next_click_enabled = { check_variable = { nw_sr_roster_next_offset < SOV.nw_sr_council_flags^num } }
+  }
+  effects = {
+   nw_sr_roster_prev_click = {
+    if = {
+     limit = { check_variable = { nw_sr_roster_offset > 0 } }
+     subtract_from_variable = { nw_sr_roster_offset = 9 }
+     nw_sr_refresh_roster_page = yes
+    }
+   }
+   nw_sr_roster_next_click = {
+    if = {
+     limit = { check_variable = { nw_sr_roster_next_offset < SOV.nw_sr_council_flags^num } }
+     set_variable = { nw_sr_roster_offset = nw_sr_roster_next_offset }
+     nw_sr_refresh_roster_page = yes
+    }
+   }
+  }
  }
 }

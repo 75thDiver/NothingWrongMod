@@ -60,16 +60,18 @@ nw14_cw_open_polish_union = {
    country_event = { id = nw_theatres.33 hours = 1 }
   }
  }
+ country_event = { id = nw_theatres.57 }
 }
 
 nw14_cw_set_up_polish_union = {
  nw14_cw_join_new_republic = yes
  set_country_flag = nw14_cw_peasant_union_actor
+ nw_nr_appoint_polish_republican_command = yes
  clr_country_flag = nw14_cw_capitulation_annexed
  set_country_flag = nw14_cw_independence_disabled
  set_cosmetic_tag = NW14_POLISH_PEASANT_UNION
  set_party_name = { ideology = democratic name = nw14_cw_polish_peasant_party long_name = nw14_cw_polish_peasant_party }
- create_country_leader = { name = nw14_cw_polish_peasant_council picture = GFX_NW14_CW_Collective_POL ideology = socialism expire = "2000.1.1" traits = { } }
+ create_country_leader = { name = nw14_cw_polish_peasant_council picture = GFX_NW14_CW_Collective_POL ideology = nw_democratic_narodnichestvo expire = "2000.1.1" traits = { } }
  random_character = {
   limit = { is_country_leader = yes }
   set_character_name = nw14_cw_polish_peasant_council
@@ -110,6 +112,15 @@ nw14_cw_finish_polish_rising = {
  if = {
   limit = { tag = POL }
   event_target:nw14_cw_polish_union = { annex_country = { target = ROOT transfer_troops = yes } }
+  SOV = { country_event = { id = nw_theatres.58 hours = 1 } }
  }
- else = { POL = { annex_country = { target = ROOT transfer_troops = yes } } }
+ else = {
+  if = {
+   limit = { has_character = nw_nr_officer_konstantin_rokossovsky }
+   nw_nr_officer_konstantin_rokossovsky = { set_nationality = SOV }
+   SOV = { clr_country_flag = nw_nr_rokossovsky_polish_service }
+  }
+  POL = { annex_country = { target = ROOT transfer_troops = yes } }
+  SOV = { country_event = { id = nw_theatres.59 hours = 1 } }
+ }
 }

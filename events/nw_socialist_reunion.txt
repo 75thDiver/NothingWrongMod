@@ -1,0 +1,98 @@
+add_namespace = nw_soc_reunion
+
+country_event = {
+ id = nw_soc_reunion.1
+ title = nw_soc_reunion.1.t
+ desc = { trigger = { SOV = { nw_soc_moscow_pact_active = yes } } text = nw_soc_reunion.1.pact }
+ desc = { trigger = { SOV = { nw_soc_berlin_agreement_active = yes } } text = nw_soc_reunion.1.berlin }
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ timeout_days = 14
+ trigger = { nw_soc_reunion_eligible = yes }
+
+ option = {
+  name = nw_soc_reunion.1.b
+  ai_chance = { base = 40 }
+  SOV = { country_event = { id = nw_soc_reunion.2 hours = 1 } }
+ }
+ option = {
+  name = nw_soc_reunion.1.a
+  trigger = { nw_soc_reunion_can_accede = yes }
+  ai_chance = {
+   base = 60
+   modifier = { factor = 2 has_government = democratic }
+   modifier = { factor = 2 is_subject_of = SOV }
+  }
+  nw_soc_reunion_accede = yes
+ }
+}
+
+country_event = {
+ id = nw_soc_reunion.2
+ title = nw_soc_reunion.2.t
+ desc = nw_soc_reunion.2.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+
+ option = { name = nw_soc_reunion.2.a ai_chance = { base = 80 } }
+ option = {
+  name = nw_soc_reunion.2.b
+  trigger = {
+   nw_soc_moscow_pact_active = yes
+   NOT = { has_wargoal_against = FROM has_non_aggression_pact_with = FROM }
+   FROM = { nw_rp_can_challenge_country = yes }
+  }
+  ai_chance = { base = 20 }
+  create_wargoal = { target = FROM type = puppet_wargoal_focus expire = 730 }
+  FROM = { set_country_flag = { flag = nw_rpr_confederation_enforced days = 730 } }
+ }
+}
+
+country_event = {
+ id = nw_soc_reunion.3
+ is_triggered_only = yes
+ hidden = yes
+ trigger = {
+  nw_soc_reunion_can_accede = yes
+  SOV = { nw_soc_berlin_agreement_active = yes has_completed_focus = NW_RP_soc_reunion_berlin_coup }
+ }
+ immediate = {
+  if = {
+   limit = { has_government = democratic }
+   country_event = { id = nw_soc_reunion.1 hours = 12 }
+  }
+  else = {
+   random_list = {
+    55 = {
+     modifier = { factor = 1.5 check_variable = { party_popularity@democratic > 0.35 } }
+     modifier = { factor = 0.5 has_stability > 0.70 }
+     set_politics = { ruling_party = democratic elections_allowed = yes }
+     set_popularities = { democratic = 55 neutrality = 25 communism = 15 fascism = 5 }
+     add_stability = -0.05
+     nw_soc_reunion_accede = yes
+    }
+    45 = {
+     SOV = { country_event = { id = nw_soc_reunion.5 hours = 1 } }
+    }
+   }
+  }
+ }
+}
+
+country_event = {
+ id = nw_soc_reunion.4
+ title = nw_soc_reunion.4.t
+ desc = nw_soc_reunion.4.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = { name = nw_soc_reunion.ack }
+}
+
+country_event = {
+ id = nw_soc_reunion.5
+ title = nw_soc_reunion.5.t
+ desc = nw_soc_reunion.5.d
+ picture = GFX_report_event_generic_sign_treaty2
+ is_triggered_only = yes
+ option = { name = nw_soc_reunion.ack }
+}

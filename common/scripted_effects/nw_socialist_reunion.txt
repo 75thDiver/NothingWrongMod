@@ -1,0 +1,43 @@
+# Scope: the government receiving the mission.
+nw_soc_reunion_contact = {
+ if = {
+  limit = {
+   nw_soc_reunion_eligible = yes
+   NOT = { has_country_flag = nw_soc_reunion_contact_cooldown has_country_flag = nw_rpr_pending }
+  }
+  set_country_flag = { flag = nw_soc_reunion_contact_cooldown days = 180 }
+  if = {
+   limit = {
+    NOT = { has_government = democratic }
+    nw_soc_reunion_can_accede = yes
+    SOV = { nw_soc_berlin_agreement_active = yes has_completed_focus = NW_RP_soc_reunion_berlin_coup }
+   }
+   country_event = { id = nw_soc_reunion.3 days = 7 }
+  }
+  else = { country_event = { id = nw_soc_reunion.1 hours = 12 } }
+ }
+}
+
+nw_soc_reunion_accede = {
+ if = {
+  limit = { nw_soc_reunion_can_accede = yes }
+  # The charter checks its original membership marker, which may have
+  # survived an earlier loss of confederate autonomy.
+  clr_country_flag = nw_rpr_confederate_member
+  set_country_flag = nw_rpr_confederate_nominee
+  nw_rpr_sign_confederation = yes
+  if = {
+   limit = { is_subject_of = SOV has_autonomy_state = autonomy_nw_confederate_republic }
+   if = {
+    limit = { NOT = { is_in_faction_with = SOV } SOV = { nw_soc_moscow_pact_active = yes } }
+    set_rule = { can_join_factions = yes }
+    SOV = { add_to_faction = PREV }
+   }
+   SOV = { country_event = { id = nw_soc_reunion.4 hours = 1 } }
+  }
+  else = {
+   clr_country_flag = nw_rpr_confederate_nominee
+   SOV = { country_event = { id = nw_soc_reunion.2 hours = 1 } }
+  }
+ }
+}

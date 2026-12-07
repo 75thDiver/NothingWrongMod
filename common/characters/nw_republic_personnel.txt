@@ -12,7 +12,7 @@ characters = {
 		name = nw_rp_rafail_abramovich
 		portraits = { civilian = { large = "gfx/leaders/NW14/Portrait_RP_Rafail_Abramovich.png" } }
 		country_leader = {
-			ideology = socialism
+			ideology = nw_democratic_socialism
 			expire = "2000.1.1"
 		}
 	}
@@ -21,7 +21,7 @@ characters = {
 		name = nw_rp_viktor_chernov
 		portraits = { civilian = { large = "gfx/leaders/NW14/Portrait_RP_Viktor_Chernov.png" } }
 		country_leader = {
-			ideology = socialism
+			ideology = nw_democratic_narodnichestvo
 			expire = "2000.1.1"
 		}
 	}
@@ -67,64 +67,112 @@ characters = {
 		name = nw_rp_maria_spiridonova
 		portraits = { civilian = { large = "gfx/leaders/NW14/Portrait_RP_Maria_Spiridonova.png" } }
 		country_leader = {
-			ideology = leninism
+			ideology = nw_revolutionary_narodnichestvo
 			expire = "2000.1.1"
 		}
 	}
 
 	nw_nr_officer_mikhail_tukhachevsky = {
 		name = nw_nr_mikhail_tukhachevsky
-		portraits = { army = { large = GFX_portrait_SOV_mikhail_tukhachevsky } }
-		field_marshal = {
-			skill = 4
-			attack_skill = 4
+		portraits = { army = { small = GFX_idea_mikhail_tukhachevsky large = GFX_portrait_SOV_mikhail_tukhachevsky } }
+		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_bolshevik }
+			skill = 3
+			attack_skill = 3
 			defense_skill = 2
-			planning_skill = 4
-			logistics_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
 		}
-	}
+  advisor = {
+   slot = high_command
+   idea_token = nw_rp_staff_mikhail_tukhachevsky
+   ledger = army
+   allowed = { tag = SOV }
+   visible = { SOV = { has_country_flag = nw_rus_war_started } has_completed_focus = NW_RP_recovery }
+   traits = { army_armored_2 }
+   cost = 100
+   ai_will_do = { base = 1 }
+  }
+ }
 
 	nw_nr_officer_boris_shaposhnikov = {
 		name = nw_nr_boris_shaposhnikov
-		portraits = { army = { large = GFX_portrait_SOV_boris_shaposhnikov } }
+		portraits = { army = { small = GFX_idea_boris_shaposhnikov large = GFX_portrait_SOV_boris_shaposhnikov } }
 		field_marshal = {
-			skill = 4
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			skill = 3
 			attack_skill = 2
 			defense_skill = 3
 			planning_skill = 4
-			logistics_skill = 4
+			logistics_skill = 3
 		}
-	}
+  advisor = {
+   slot = army_chief
+   idea_token = nw_rp_staff_boris_shaposhnikov
+   ledger = army
+   allowed = { tag = SOV }
+   visible = { SOV = { has_country_flag = nw_rus_war_started } OR = { has_country_flag = nw_rus_war_started has_completed_focus = NW_RP_eagle } }
+   traits = { army_chief_reform_2 }
+   cost = 100
+   ai_will_do = { base = 1 }
+  }
+ }
 
 	nw_nr_officer_alexander_yegorov = {
 		name = nw_nr_alexander_yegorov
-		portraits = { army = { large = GFX_portrait_SOV_aleksandr_yegorov } }
-		field_marshal = {
+		portraits = { army = { small = GFX_idea_aleksandr_yegorov large = GFX_portrait_SOV_aleksandr_yegorov } }
+		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_federalist }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 3
 			logistics_skill = 2
 		}
-	}
+  advisor = {
+   slot = army_chief
+   idea_token = nw_rp_staff_alexander_yegorov
+   ledger = army
+   allowed = { tag = SOV }
+   visible = { SOV = { has_country_flag = nw_rus_war_started } OR = { has_country_flag = nw_rus_war_started has_completed_focus = NW_RP_eagle } }
+   traits = { army_chief_defensive_2 }
+   cost = 100
+   ai_will_do = { base = 1 }
+  }
+ }
 
 	nw_nr_officer_georgy_zhukov = {
 		name = nw_nr_georgy_zhukov
-		portraits = { army = { large = GFX_portrait_SOV_georgy_zhukov } }
+		portraits = { army = { small = GFX_idea_georgy_zhukov large = GFX_portrait_SOV_georgy_zhukov } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 4
 			defense_skill = 3
 			planning_skill = 2
 			logistics_skill = 2
 		}
-	}
+  advisor = {
+   slot = army_chief
+   idea_token = nw_rp_staff_georgy_zhukov
+   ledger = army
+   allowed = { tag = SOV }
+   visible = { SOV = { has_country_flag = nw_rus_war_started } has_completed_focus = NW_RP_recovery }
+   traits = { army_chief_offensive_2 }
+   cost = 100
+   ai_will_do = { base = 1 }
+  }
+ }
 
 	nw_nr_officer_konstantin_rokossovsky = {
 		name = nw_nr_konstantin_rokossovsky
 		portraits = { army = { large = GFX_portrait_SOV_konstantin_rokossovsky } }
 		corps_commander = {
-			skill = 3
+			visible = { OR = { NOT = { tag = SOV } has_country_flag = nw_nr_operational_reserve_called SOV = { OR = { has_completed_focus = NW14_SOV_eastern_reserves has_completed_focus = NW_RP_eagle } } } }
+			traits = { nw_rp_camp_bolshevik }
+   skill = 3
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 3
@@ -136,6 +184,7 @@ characters = {
 		name = nw_nr_semyon_timoshenko
 		portraits = { army = { large = GFX_portrait_SOV_semyon_timoshenko } }
 		corps_commander = {
+			visible = { OR = { NOT = { tag = SOV } has_country_flag = nw_nr_operational_reserve_called SOV = { OR = { has_completed_focus = NW14_SOV_eastern_reserves has_completed_focus = NW_RP_eagle } } } }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -148,6 +197,7 @@ characters = {
 		name = nw_nr_ivan_konev
 		portraits = { army = { large = GFX_portrait_SOV_ivan_konev } }
 		corps_commander = {
+			visible = { SOV = { has_completed_focus = NW_RP_recovery } }
 			skill = 2
 			attack_skill = 3
 			defense_skill = 2
@@ -160,6 +210,7 @@ characters = {
 		name = nw_nr_rodion_malinovsky
 		portraits = { army = { large = GFX_portrait_SOV_rodion_malinovsky } }
 		corps_commander = {
+			visible = { SOV = { has_completed_focus = NW_RP_recovery } }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -172,6 +223,7 @@ characters = {
 		name = nw_nr_alexander_vasilevsky
 		portraits = { army = { large = GFX_portrait_SOV_aleksandr_vasilevsky } }
 		corps_commander = {
+			visible = { SOV = { has_completed_focus = NW_RP_recovery } }
 			skill = 2
 			attack_skill = 1
 			defense_skill = 2
@@ -184,6 +236,7 @@ characters = {
 		name = nw_nr_ieronim_uborevich
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_ieronim_uborevich.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 2
@@ -208,7 +261,9 @@ characters = {
 		name = nw_nr_yurii_tiutiunnyk
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_yurii_tiutiunnyk.png" } }
 		corps_commander = {
-			skill = 2
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_regionalist }
+   skill = 2
 			attack_skill = 3
 			defense_skill = 2
 			planning_skill = 1
@@ -220,6 +275,7 @@ characters = {
 		name = nw_nr_vasily_blyukher
 		portraits = { army = { large = GFX_portrait_SOV_blyukher } }
 		field_marshal = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -232,7 +288,9 @@ characters = {
 		name = nw_nr_genrikh_eikhe
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_genrikh_eikhe.png" } }
 		corps_commander = {
-			skill = 2
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_bolshevik }
+   skill = 2
 			attack_skill = 2
 			defense_skill = 2
 			planning_skill = 1
@@ -244,6 +302,8 @@ characters = {
 		name = nw_nr_valerian_anchabadze
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_valerian_anchabadze.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_republican }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -256,7 +316,9 @@ characters = {
 		name = nw_nr_nukh_bek_tarkovsky
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_nukh_bek_tarkovsky.png" } }
 		field_marshal = {
-			skill = 2
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_regionalist }
+   skill = 2
 			attack_skill = 2
 			defense_skill = 3
 			planning_skill = 1
@@ -268,6 +330,7 @@ characters = {
 		name = nw_nr_giorgi_kvinitadze
 		portraits = { army = { large = GFX_portrait_GEO_giorgi_kvinitadze } }
 		field_marshal = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -280,6 +343,8 @@ characters = {
 		name = nw_nr_christophor_araratov
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_christophor_araratov.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_republican }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -292,6 +357,7 @@ characters = {
 		name = nw_nr_janis_kurelis
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_janis_kurelis.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 3
@@ -304,6 +370,7 @@ characters = {
 		name = nw_nr_johan_laidoner
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_johan_laidoner.png" } }
 		field_marshal = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -316,7 +383,8 @@ characters = {
 		name = nw_nr_stanislau_bulak_balakhovich
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_stanislau_bulak_balakhovich.png" } }
 		field_marshal = {
-			skill = 3
+			traits = { nw_rp_camp_regionalist }
+   skill = 3
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 2
@@ -328,7 +396,9 @@ characters = {
 		name = nw_nr_kanstancin_jezavitau
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_kanstancin_jezavitau.png" } }
 		corps_commander = {
-			skill = 2
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_regionalist }
+   skill = 2
 			attack_skill = 2
 			defense_skill = 2
 			planning_skill = 2
@@ -340,6 +410,7 @@ characters = {
 		name = nw_nr_shakir_zheksenbayev
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_shakir_zheksenbayev.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -352,6 +423,8 @@ characters = {
 		name = nw_nr_semyon_budyonny
 		portraits = { army = { large = GFX_portrait_SOV_semyon_budyonny } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_bolshevik }
 			skill = 3
 			attack_skill = 4
 			defense_skill = 2
@@ -364,6 +437,7 @@ characters = {
 		name = nw_nr_oka_gorodovikov
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_oka_gorodovikov.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 2
 			attack_skill = 3
 			defense_skill = 2
@@ -388,7 +462,8 @@ characters = {
 		name = nw_nr_wladyslaw_korczyc
 		portraits = { army = { large = GFX_portrait_POL_vladislav_korchits } }
 		corps_commander = {
-			skill = 2
+			traits = { nw_rp_camp_bolshevik }
+   skill = 2
 			attack_skill = 2
 			defense_skill = 2
 			planning_skill = 2
@@ -398,7 +473,14 @@ characters = {
 
 	nw_nr_officer_carl_mannerheim = {
 		name = nw_nr_carl_mannerheim
-		portraits = { army = { large = GFX_portrait_FIN_carl_mannerheim } }
+		portraits = {
+			civilian = { large = GFX_portrait_FIN_carl_mannerheim }
+			army = { large = GFX_portrait_FIN_carl_mannerheim small = GFX_idea_carl_mannerheim }
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "2000.1.1"
+		}
 		field_marshal = {
 			skill = 4
 			attack_skill = 3
@@ -412,6 +494,7 @@ characters = {
 		name = nw_nr_erik_heinrichs
 		portraits = { army = { large = GFX_portrait_FIN_erik_heinrichs } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 2
 			defense_skill = 4
@@ -424,6 +507,7 @@ characters = {
 		name = nw_nr_stasys_rastikis
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_stasys_rastikis.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 2
 			attack_skill = 2
 			defense_skill = 2
@@ -436,7 +520,9 @@ characters = {
 		name = nw_nr_drastamat_kanayan
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_drastamat_kanayan.png" } }
 		corps_commander = {
-			skill = 3
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_regionalist }
+   skill = 3
 			attack_skill = 3
 			defense_skill = 3
 			planning_skill = 2
@@ -448,6 +534,7 @@ characters = {
 		name = nw_nr_oraz_geldy_kandzhik
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_oraz_geldy_kandzhik.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 2
 			attack_skill = 3
 			defense_skill = 2
@@ -460,6 +547,8 @@ characters = {
 		name = nw_nr_akseli_anttila
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_akseli_anttila.dds" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
+			traits = { nw_rp_camp_bolshevik }
 			skill = 3
 			attack_skill = 3
 			defense_skill = 3
@@ -484,6 +573,7 @@ characters = {
 		name = nw_nr_ivan_strod
 		portraits = { army = { large = "gfx/leaders/nw_new_russia_command/nw_nr_ivan_strod.png" } }
 		corps_commander = {
+			visible = { SOV = { has_country_flag = nw_rus_war_started } }
 			skill = 3
 			attack_skill = 2
 			defense_skill = 4
@@ -531,12 +621,12 @@ characters = {
 	nw_rp_oleksandr_shumskyi = {
 		name = nw_rp_oleksandr_shumskyi
 		portraits = { civilian = { large = "gfx/leaders/NW14/nw_rp_oleksandr_shumskyi.png" } }
-		country_leader = { ideology = leninism expire = "2000.1.1" }
+		country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" }
 	}
 
 	nw_rp_lucretiu_patrascanu = {
 		name = nw_rp_lucretiu_patrascanu
 		portraits = { civilian = { large = "gfx/leaders/NW14/nw_rp_lucretiu_patrascanu.png" } }
-		country_leader = { ideology = leninism expire = "2000.1.1" }
+		country_leader = { ideology = marxism expire = "2000.1.1" }
 	}
 }

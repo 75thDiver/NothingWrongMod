@@ -3,10 +3,27 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					OR = { has_country_flag = nw_rus_war_started has_completed_focus = NW_RP_eagle }
-					NOT = { has_country_flag = nw_nr_officers_registered }
+					has_government = democratic
+					has_elections = yes
+					OR = { has_cosmetic_tag = NW_RUS_REPUBLIC has_completed_focus = NW_RP_eagle }
+					NOR = {
+						has_completed_focus = NW_RP_socialists
+						has_completed_focus = NW_RP_center
+						has_completed_focus = NW_RP_right
+					}
 				}
-				nw_nr_appoint_command = yes
+				set_politics = { elections_allowed = no }
+			}
+			if = {
+				limit = {
+					OR = { has_country_flag = nw_rus_war_started has_completed_focus = NW_RP_eagle }
+				}
+				nw_nr_upgrade_command_roster = yes
+				nw_nr_expand_sov_command = yes
+				nw_rp_install_staff = yes
+				nw_rp_offer_ukrainian_staff = yes
+				nw_rp_update_staff_review = yes
+				nw_rp_apply_command_camp_badges = yes
 			}
 			if = {
 				limit = { has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nw_rp_leaders_upgraded } }
@@ -20,7 +37,59 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					NOT = { has_country_flag = nw_nr_officers_registered }
+					tag = POL
+					exists = yes
+					NOR = {
+						has_cosmetic_tag = NW_POLISH_PEOPLES_REPUBLIC
+						has_government = communism
+						has_character = nw_pol_provisional_committee
+						has_country_flag = nw14_cw_peasant_union_actor
+						has_country_flag = nw_pol_regular_command_initialized
+					}
+				}
+				nw_pol_muster_regular_command = yes
+			}
+			if = {
+				limit = {
+					tag = BLR
+					exists = yes
+					NOT = { has_country_flag = nw_nr_adamovich_appointment_recorded }
+					SOV = {
+						OR = { has_completed_focus = NW14_SOV_bialystok_belarus has_country_flag = nw14_cw_bialystok_belarus }
+					}
+				}
+				nw_nr_appoint_belarusian_reserve = yes
+			}
+			if = {
+				limit = { tag = FIN exists = yes }
+				if = {
+					limit = {
+						is_subject = no
+						has_country_flag = nw14_cw_participant
+						NOT = { has_global_flag = nw14_russian_cw_ended }
+						NOR = {
+							has_government = communism
+							has_government = fascism
+							has_cosmetic_tag = NW_FINNISH_FEDERATION
+							has_cosmetic_tag = NW_RP_DREP_FIN
+							has_country_flag = nw_fin_mannerheim_presidency_installed
+						}
+					}
+					nw_fin_install_mannerheim = yes
+				}
+				nw_fin_mannerheim_wartime_command = yes
+			}
+			if = {
+				limit = {
+					exists = yes
+					SOV = { has_country_flag = nw_rus_war_started }
+					OR = { tag = POL tag = FIN tag = BLF tag = ARM tag = BLR tag = BLW tag = LIT tag = KAR tag = KYR }
+				}
+				nw_nr_realign_regional_officers = yes
+			}
+			if = {
+				limit = {
+					exists = yes
 					OR = {
 						tag = UKR tag = FER tag = ABK tag = NCR tag = TCF
 						tag = BLW tag = BLR tag = KIR tag = DNR tag = KAL
@@ -29,14 +98,25 @@ on_actions = {
 					}
 					OR = {
 						nw14_new_russia_joint_member = yes
+						AND = { has_country_flag = nw14_cw_participant SOV = { has_country_flag = nw_rus_war_started } }
+						has_country_flag = nw_nr_officers_registered
 						AND = {
-							exists = yes
 							has_global_flag = nw14_russian_cw_ended
 							has_country_flag = nw14_cw_former_new_russia_member
 						}
 					}
 				}
-				nw_nr_appoint_command = yes
+				nw_nr_upgrade_command_roster = yes
+				if = {
+					limit = { tag = UKR }
+					nw_nr_appoint_ukrainian_left_officers_once = yes
+					if = {
+						limit = { SOV = { has_completed_focus = NW14_SOV_eastern_reserves } nw14_cw_aligned_with_republic = yes }
+						nw_nr_appoint_ukrainian_cavalry = yes
+					}
+				}
+				nw_rp_apply_command_camp_badges = yes
+				if = { limit = { nw14_new_russia_joint_member = yes } nw_nr_expand_regional_command = yes }
 			}
 		}
 	}

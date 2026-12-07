@@ -1,0 +1,21 @@
+# Run in the customer's country scope. Charge only for a shipment from the Russian stockpile.
+nw_cadet_trade_ship = {
+ if = {
+  limit = {
+   nw_cadet_trade_partner = yes
+   NOT = { has_country_flag = $FLAG$ }
+   SOV = {
+    nw_cadet_trade_active = yes
+    NOT = { has_equipment = { motorized_equipment < $TRUCKS$ } }
+   }
+  }
+  set_country_flag = $FLAG$
+  add_opinion_modifier = { target = SOV modifier = nw_rp_relations }
+  SOV = {
+   send_equipment = { target = PREV type = motorized_equipment amount = $TRUCKS$ old_prioritised = yes }
+   add_political_power = $POWER$
+   add_opinion_modifier = { target = PREV modifier = nw_rp_relations }
+  }
+  give_market_access = SOV
+ }
+}

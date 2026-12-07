@@ -33,3 +33,42 @@ country_event = {
  is_triggered_only = yes
  option = { name = nw_sr_expansion.3.a }
 }
+country_event = {
+ id = nw_sr_expansion.4
+ title = nw_sr_expansion.4.t
+ desc = nw_sr_expansion.4.d
+ is_triggered_only = yes
+ option = {
+  name = nw_sr_expansion.4.a
+  trigger = { SOV = { nw_sr_union_active = yes } }
+  nw_sr_set_republic_government = yes
+  set_cosmetic_tag = NW_SR_DREP_ITA
+  nw_sr_admit_republic = yes
+  SOV = {
+   if = {
+    limit = { PREV = { nw_sr_union_member = yes } }
+    set_variable = { nw_sr_italian_republic = PREV }
+    set_country_flag = nw_sr_italy_accepted
+    country_event = { id = nw_sr_expansion.2 }
+   }
+   else = {
+    set_country_flag = nw_sr_italy_refused
+    country_event = { id = nw_sr_expansion.3 }
+   }
+  }
+  ai_chance = { factor = 80 }
+ }
+ option = {
+  name = nw_sr_expansion.4.b
+  SOV = { set_country_flag = nw_sr_italy_refused country_event = { id = nw_sr_expansion.3 } }
+  ai_chance = { factor = 20 }
+ }
+}
+
+country_event = {
+ id = nw_sr_expansion.5
+ title = nw_sr_expansion.5.t
+ desc = nw_sr_expansion.5.d
+ is_triggered_only = yes
+ option = { name = nw_sr_expansion.5.a }
+}

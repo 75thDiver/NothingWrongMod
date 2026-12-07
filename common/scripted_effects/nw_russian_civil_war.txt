@@ -28,7 +28,7 @@ nw14_rus_civil_war_join_white_subjects = {
 }
 
 
-# Called by the existing nw14.20.a option, including the resume decision path.
+# Called when the republican uprising is confirmed in nw14.20.
 nw14_rus_civil_war_start = {
 	if = {
 		limit = { NOT = { has_country_flag = nw_rus_war_started } }
@@ -48,9 +48,10 @@ nw14_rus_civil_war_start = {
 			drop_cosmetic_tag = yes
 			set_country_flag = nw14_cw_participant
 			set_country_flag = nw14_cw_active
-			set_politics = { ruling_party = democratic elections_allowed = yes }
+			nw_fin_install_mannerheim = yes
 			set_popularities = { democratic = 100 }
 			set_party_name = { ideology = democratic name = NW_FIN_democratic_party long_name = NW_FIN_democratic_party_long }
+			nw_fin_mannerheim_wartime_command = yes
 		}
 		POL = {
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = POL } }
@@ -64,6 +65,7 @@ nw14_rus_civil_war_start = {
 			set_party_name = { ideology = democratic name = NW_POL_democratic_party long_name = NW_POL_democratic_party_long }
 			recruit_character = nw_pol_pilsudski
 			promote_character = nw_pol_pilsudski
+			nw_pol_muster_regular_command = yes
 		}
 		DON = {
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = DON } }
@@ -90,7 +92,7 @@ nw14_rus_civil_war_start = {
 			set_rule = { can_join_factions = no can_create_factions = no }
 		}
 
-		set_politics = { ruling_party = democratic elections_allowed = yes }
+		set_politics = { ruling_party = democratic elections_allowed = no }
 		set_popularities = { democratic = 65 neutrality = 25 fascism = 5 communism = 5 }
 		if = { limit = { is_in_faction = yes } leave_faction = yes }
 		drop_cosmetic_tag = yes
@@ -114,7 +116,21 @@ nw14_rus_civil_war_start = {
 			capital = 239
 			states = { 219 220 221 222 223 224 239 240 250 251 252 253 254 255 257 258 260 401 829 }
 			states_filter = { is_owned_by = SOV }
-			keep_all_characters = no
+			keep_unit_leaders_trigger = {
+				OR = {
+					is_character = nw_nr_officer_sergey_kamenev
+					is_character = nw_nr_officer_boris_shaposhnikov
+					is_character = nw_nr_officer_alexander_yegorov
+					is_character = nw_nr_officer_mikhail_tukhachevsky
+					is_character = nw_nr_officer_ieronim_uborevich
+					is_character = nw_nr_officer_georgy_zhukov
+					is_character = nw_nr_officer_konstantin_rokossovsky
+					is_character = nw_nr_officer_semyon_timoshenko
+					is_character = nw_nr_officer_ivan_konev
+					is_character = nw_nr_officer_rodion_malinovsky
+					is_character = nw_nr_officer_alexander_vasilevsky
+				}
+			}
 			keep_political_leader = no
 			save_global_event_target_as = nw14_rus_royal
 		}
@@ -135,7 +151,7 @@ nw14_rus_civil_war_start = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
 			set_party_name = { ideology = neutrality name = nw14_cw_crown_party long_name = nw14_cw_crown_party_long }
-			create_country_leader = { name = "Кирилл Владимирович" picture = GFX_NW14_CW_Kyril_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			create_country_leader = { name = "Кирилл Владимирович" picture = GFX_NW14_CW_Kyril_Leader ideology = nw_absolutism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
 			set_country_flag = nw14_fragment
@@ -401,7 +417,7 @@ nw14_rus_civil_war_start = {
 			set_party_name = { ideology = democratic name = nw14_ukr_party_democratic long_name = nw14_ukr_party_democratic_long }
 			set_party_name = { ideology = communism name = nw14_ukr_party_communist long_name = nw14_ukr_party_communist_long }
 			create_country_leader = { name = "Михаил Грушевский" picture = GFX_NW14_CW_Hrushevsky_Leader ideology = liberalism expire = "2000.1.1" traits = { } }
-			create_field_marshal = { name = "Симон Петлюра" gfx = GFX_NW14_CW_Petliura skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 traits = { } }
+			create_field_marshal = { name = "Симон Петлюра" gfx = GFX_NW14_CW_Petliura skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 traits = { nw_rp_camp_regionalist } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3300 }
@@ -709,6 +725,19 @@ nw14_rus_civil_war_start = {
 			add_to_faction = KIR
 			add_to_faction = BLR
 			nw_nr_appoint_command = yes
+			UKR = { nw_nr_appoint_command = yes }
+			BLR = { nw_nr_appoint_command = yes }
+			BLW = { nw_nr_appoint_command = yes }
+			ABK = { nw_nr_appoint_command = yes }
+			FER = { nw_nr_appoint_command = yes }
+			KIR = { nw_nr_appoint_command = yes }
+			NCR = { nw_nr_appoint_command = yes }
+			TCF = { nw_nr_appoint_command = yes }
+			POL = { nw_nr_realign_regional_officers = yes }
+			FIN = { nw_nr_realign_regional_officers = yes }
+			BLF = { nw_nr_realign_regional_officers = yes }
+			ARM = { nw_nr_realign_regional_officers = yes }
+			NCR = { nw_nr_expand_regional_command = yes }
 			if = {
 				limit = { DNR = { exists = yes } }
 				DNR = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }

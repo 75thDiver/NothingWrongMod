@@ -1,0 +1,23 @@
+# Country scope: Russia. Focus completion marks the end of the transition of power.
+nw_rp_staff_radical_government = {
+ OR = {
+  has_completed_focus = NW_RP_bolsheviks
+  has_completed_focus = NW_RP_anarchists
+  has_completed_focus = NW_RP_agrarians
+ }
+}
+
+# Officer scope. Unmarked professionals are outside the review.
+nw_rp_staff_review_target = {
+ OR = {
+  has_trait = nw_rp_camp_regionalist
+  AND = {
+   has_trait = nw_rp_camp_anarchist
+   SOV = { OR = { has_completed_focus = NW_RP_bolsheviks has_completed_focus = NW_RP_right } }
+  }
+  AND = {
+   has_trait = nw_rp_camp_bolshevik
+   SOV = { OR = { has_completed_focus = NW_RP_anarchists has_completed_focus = NW_RP_right } }
+  }
+ }
+}

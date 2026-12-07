@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import re
 
-from pdx_source import atom, parse, val, vals
+from pdx_source import atom, parse, val, vals, walk
 
 
 MOD = Path(__file__).resolve().parents[1]
@@ -20,6 +20,29 @@ def check(name, condition):
 
 def load(path):
     return parse(path.read_text(encoding="utf-8-sig"))
+
+
+# Only direct children of an ideology group's types block register as subtypes.
+subtypes = {}
+for path in sorted((MOD / "common/ideologies").glob("*.txt")):
+    for ideologies in vals(load(path), "ideologies"):
+        for group in ideologies:
+            for types in vals(group.value, "types"):
+                for subtype in types:
+                    check(f"{path.name}: unique ideology subtype {subtype.key}",
+                          subtype.key is not None and subtype.key not in subtypes)
+                    subtypes[subtype.key] = group.key
+                check(f"{path.name}: custom subtypes are direct children of {group.key}.types",
+                      all(not node.key or not node.key.startswith("nw_")
+                          for subtype in types for node in walk(subtype.value)))
+
+custom_subtype_ref = re.compile(r'\b(?:ideology|has_country_leader_ideology)\s*=\s*"?(nw_\w+)')
+for folder in ("common", "events", "history"):
+    for path in sorted((MOD / folder).rglob("*.txt")):
+        source = path.read_text(encoding="utf-8-sig", errors="replace")
+        for subtype in set(custom_subtype_ref.findall(re.sub(r"(?m)#.*$", "", source))):
+            check(f"{path.relative_to(MOD)}: registered ideology subtype {subtype}",
+                  subtype in subtypes)
 
 
 # Engine only registers hooks within the on_actions container.

@@ -2,7 +2,9 @@
 nw_sr_install_sheripov = {
  if = {
   limit = { tag = CIN has_country_flag = nw_sr_chartered_CIN has_government = communism NOT = { has_country_flag = nw_sr_named_leader_installed } }
-  if = { limit = { NOT = { has_character = nw_sr_sheripov } } recruit_character = nw_sr_sheripov }
+  if = { limit = { NCR = { has_character = nw_sr_sheripov } } NCR = { nw_sr_sheripov = { set_nationality = CIN } } }
+  else_if = { limit = { TCF = { has_character = nw_sr_sheripov } } TCF = { nw_sr_sheripov = { set_nationality = CIN } } }
+  else_if = { limit = { NOT = { has_character = nw_sr_sheripov } } recruit_character = nw_sr_sheripov }
   promote_character = nw_sr_sheripov
   set_country_flag = nw_sr_named_leader_installed
  }
@@ -23,5 +25,134 @@ nw_sr_install_kalmykov = {
   if = { limit = { NOT = { has_character = nw_sr_kalmykov } } recruit_character = nw_sr_kalmykov }
   promote_character = nw_sr_kalmykov
   set_country_flag = nw_sr_named_leader_installed
+ }
+}
+
+# Called after the regional government is installed. Each member keeps its own character.
+nw_sr_install_european_leader = {
+ if = {
+  limit = {
+   has_government = communism
+   NOT = { has_country_flag = nw_sr_named_leader_installed }
+  }
+  if = {
+   limit = { tag = EST }
+   if = { limit = { NOT = { has_character = nw_sr_kruus } } recruit_character = nw_sr_kruus }
+   promote_character = nw_sr_kruus
+   set_country_flag = nw_sr_named_leader_installed
+  }
+  else_if = {
+   limit = { tag = LAT }
+   if = { limit = { NOT = { has_character = nw_sr_steinberg } } recruit_character = nw_sr_steinberg }
+   promote_character = nw_sr_steinberg
+   set_country_flag = nw_sr_named_leader_installed
+  }
+  else_if = {
+   limit = { tag = BLR }
+   if = { limit = { NOT = { has_character = nw_sr_ignatovsky } } recruit_character = nw_sr_ignatovsky }
+   promote_character = nw_sr_ignatovsky
+   set_country_flag = nw_sr_named_leader_installed
+  }
+  else_if = {
+   limit = { tag = DNR has_country_flag = nw_sr_chartered_DNR }
+   nw_sr_install_don_mironov = yes
+  }
+  else_if = {
+   limit = { tag = KAL has_country_flag = nw_sr_chartered_KAL }
+   if = { limit = { NOT = { has_character = nw_sr_chapchaev } } recruit_character = nw_sr_chapchaev }
+   promote_character = nw_sr_chapchaev
+   set_country_flag = nw_sr_named_leader_installed
+  }
+  else_if = {
+   limit = { tag = CRI has_country_flag = nw_sr_chartered_CRI }
+   if = { limit = { NOT = { has_character = nw_sr_bakkal } } recruit_character = nw_sr_bakkal }
+   promote_character = nw_sr_bakkal
+   set_country_flag = nw_sr_named_leader_installed
+  }
+ }
+}
+
+nw_sr_create_regional_council = {
+ create_country_leader = {
+  name = nw_sr_regional_council_leader
+  picture = "GFX_nw_sr_regional_council"
+  ideology = nw_revolutionary_narodnichestvo
+  expire = "2000.1.1"
+  traits = { }
+ }
+ set_country_flag = nw_sr_council_portrait_assigned
+}
+
+# One-time work for established republican governments in old saves.
+nw_sr_refresh_european_leaders = {
+ every_country = {
+  limit = {
+   NOT = { tag = SOV }
+   has_government = communism
+   has_country_flag = nw_rp_radical_republic_government
+   OR = {
+    nw_sr_union_member = yes
+    has_country_flag = nw_sr_autonomous_rising
+    AND = { has_country_flag = nw_sr_local_autonomy overlord = { nw_sr_union_member = yes } }
+   }
+  }
+  nw_sr_install_european_leader = yes
+  if = {
+   limit = {
+    NOT = {
+     has_country_flag = nw_sr_named_leader_installed
+     has_country_flag = nw_sr_council_portrait_assigned
+     tag = UKR
+     tag = RMR
+    }
+   }
+   nw_sr_create_regional_council = yes
+  }
+ }
+}
+
+# Mironov is one person. A left SR charter can recall him from the common army.
+nw_sr_install_don_mironov = {
+ if = {
+  limit = { SOV = { has_character = nw_sr_mironov } }
+  SOV = { nw_sr_mironov = { set_nationality = DNR } }
+ }
+ else = { nw_nr_assign_don_mironov = yes }
+ if = {
+  limit = { has_character = nw_sr_mironov }
+  if = {
+   limit = { has_country_leader = { character = nw_sr_mironov ruling_only = no } }
+   promote_character = nw_sr_mironov
+  }
+  else = {
+   nw_sr_mironov = {
+    add_country_leader_role = {
+     promote_leader = yes
+     country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" }
+    }
+   }
+  }
+  set_country_flag = nw_sr_named_leader_installed
+ }
+}
+
+# Retain a commission already granted at the congress. If the Don no longer exists,
+# Mironov can enter service without taking a commander away from another republic.
+nw_rp_recruit_mironov = {
+ if = {
+  limit = {
+   tag = SOV
+   has_country_flag = nw_rp_mandate_bolshevik
+   has_government = communism
+   NOT = { has_country_flag = nw_rp_mironov_general_recruited }
+  }
+  if = {
+   limit = {
+    DNR = { exists = no }
+    NOR = { has_character = nw_sr_mironov has_character = nw_rp_mironov_general }
+   }
+   recruit_character = nw_sr_mironov
+  }
+  set_country_flag = nw_rp_mironov_general_recruited
  }
 }

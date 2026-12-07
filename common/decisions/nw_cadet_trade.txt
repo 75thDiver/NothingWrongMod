@@ -1,0 +1,36 @@
+nw_cadet_world_trade_category = {
+ nw_cadet_world_standard = {
+  icon = GFX_decision_generic_trucks
+  target_root_trigger = {
+   nw_cadet_trade_active = yes
+   has_completed_focus = NW_RP_lib_world_trade
+  }
+  target_trigger = { FROM = { nw_cadet_trade_standard_partner = yes nw_cadet_trade_focus_partner = no } }
+  available = {
+   has_equipment = { motorized_equipment > 99 }
+   FROM = { nw_cadet_trade_standard_partner = yes }
+  }
+  cost = 0
+  complete_effect = {
+   FROM = { nw_cadet_trade_ship = { TRUCKS = 100 POWER = 20 FLAG = nw_cadet_trade_standard_signed } }
+  }
+  ai_will_do = { factor = 0 }
+ }
+ nw_cadet_world_wartime = {
+  icon = GFX_decision_generic_trucks
+  target_root_trigger = {
+   nw_cadet_trade_active = yes
+   has_completed_focus = NW_RP_lib_world_trade
+  }
+  target_trigger = { FROM = { nw_cadet_trade_wartime_partner = yes nw_cadet_trade_focus_partner = no } }
+  available = {
+   has_equipment = { motorized_equipment > 299 }
+   FROM = { nw_cadet_trade_wartime_partner = yes }
+  }
+  cost = 0
+  complete_effect = {
+   FROM = { nw_cadet_trade_ship = { TRUCKS = 300 POWER = 50 FLAG = nw_cadet_trade_wartime_signed } }
+  }
+  ai_will_do = { factor = 0 }
+ }
+}

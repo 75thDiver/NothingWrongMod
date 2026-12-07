@@ -26,40 +26,90 @@ nw_sr_has_request = {
  NOT = { tag = SOV }
  check_variable = { nw_sr_request_quantity > 0 }
 }
-nw_sr_eligible_donor = {
- nw_sr_union_member = yes
- NOT = { event_target:nw_sr_applicant = { tag = PREV } }
- set_temp_variable = { nw_sr_required_donor_stock = event_target:nw_sr_applicant.nw_sr_request_quantity }
- OR = {
-  AND = {
-   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 1 } }
-   add_to_temp_variable = { nw_sr_required_donor_stock = 1800 }
-   check_variable = { var = num_equipment@infantry_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
-  }
-  AND = {
-   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 2 } }
-   add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
-   check_variable = { var = num_equipment@artillery_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
-  }
-  AND = {
-   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 3 } }
-   add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
-   check_variable = { var = num_equipment@motorized_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
-  }
-  AND = {
-   event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 4 } }
-   add_to_temp_variable = { nw_sr_required_donor_stock = 30 }
-   check_variable = { var = num_equipment@train_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
-  }
+nw_sr_agenda_has_applicant = {
+ if = {
+  limit = { SOV = { has_country_flag = nw_sr_aid_open has_variable = nw_sr_applicant } }
+  var:SOV.nw_sr_applicant = { nw_sr_has_request = yes }
  }
+ else = { always = no }
 }
-nw_sr_partial_available = {
- OR = {
-  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 1 } } check_variable = { nw_sr_reserve_rifles > 0 } }
-  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 2 } } check_variable = { nw_sr_reserve_artillery > 0 } }
-  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 3 } } check_variable = { nw_sr_reserve_trucks > 0 } }
-  AND = { event_target:nw_sr_applicant = { check_variable = { nw_sr_request_kind = 4 } } check_variable = { nw_sr_reserve_trains > 0 } }
+
+nw_sr_eligible_donor = {
+ if = {
+  limit = { nw_sr_agenda_has_applicant = yes }
+  nw_sr_union_member = yes
+  NOT = { var:SOV.nw_sr_applicant = { tag = PREV } }
+  var:SOV.nw_sr_applicant = {
+   set_temp_variable = { nw_sr_donor_kind = nw_sr_request_kind }
+   set_temp_variable = { nw_sr_donor_quantity = nw_sr_request_quantity }
+  }
+  OR = {
+    AND = {
+     check_variable = { nw_sr_donor_kind = 1 }
+     set_temp_variable = { nw_sr_required_donor_stock = nw_sr_donor_quantity }
+     add_to_temp_variable = { nw_sr_required_donor_stock = 1800 }
+     check_variable = { var = num_equipment@infantry_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+    }
+    AND = {
+     check_variable = { nw_sr_donor_kind = 2 }
+     set_temp_variable = { nw_sr_required_donor_stock = nw_sr_donor_quantity }
+     add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
+     check_variable = { var = num_equipment@artillery_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+    }
+    AND = {
+     check_variable = { nw_sr_donor_kind = 3 }
+     set_temp_variable = { nw_sr_required_donor_stock = nw_sr_donor_quantity }
+     add_to_temp_variable = { nw_sr_required_donor_stock = 300 }
+     check_variable = { var = num_equipment@motorized_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+    }
+    AND = {
+     check_variable = { nw_sr_donor_kind = 4 }
+     set_temp_variable = { nw_sr_required_donor_stock = nw_sr_donor_quantity }
+     add_to_temp_variable = { nw_sr_required_donor_stock = 30 }
+     check_variable = { var = num_equipment@train_equipment value = nw_sr_required_donor_stock compare = greater_than_or_equals }
+    }
+  }
  }
+ else = { always = no }
+}
+
+nw_sr_partial_available = {
+ if = {
+  limit = { nw_sr_agenda_has_applicant = yes }
+  OR = {
+    AND = { var:SOV.nw_sr_applicant = { check_variable = { nw_sr_request_kind = 1 } } check_variable = { nw_sr_reserve_rifles > 0 } }
+    AND = { var:SOV.nw_sr_applicant = { check_variable = { nw_sr_request_kind = 2 } } check_variable = { nw_sr_reserve_artillery > 0 } }
+    AND = { var:SOV.nw_sr_applicant = { check_variable = { nw_sr_request_kind = 3 } } check_variable = { nw_sr_reserve_trucks > 0 } }
+    AND = { var:SOV.nw_sr_applicant = { check_variable = { nw_sr_request_kind = 4 } } check_variable = { nw_sr_reserve_trains > 0 } }
+  }
+ }
+ else = { always = no }
+}
+
+nw_sr_aid_factory_state = {
+ is_core_of = OWNER
+ is_fully_controlled_by = OWNER
+ free_building_slots = { building = industrial_complex size > 0 include_locked = no }
+}
+
+nw_sr_aid_infrastructure_state = {
+ is_core_of = OWNER
+ is_fully_controlled_by = OWNER
+ infrastructure < 5
+}
+
+nw_sr_civilian_aid_available = {
+ if = {
+  limit = { nw_sr_agenda_has_applicant = yes }
+  var:SOV.nw_sr_applicant = {
+   OR = {
+    AND = { check_variable = { nw_sr_request_kind = 5 } SOV = { check_variable = { var = political_power value = 35 compare = greater_than_or_equals } } }
+    AND = { check_variable = { nw_sr_request_kind = 6 } SOV = { check_variable = { var = political_power value = 25 compare = greater_than_or_equals } } any_owned_state = { nw_sr_aid_factory_state = yes } }
+    AND = { check_variable = { nw_sr_request_kind = 7 } SOV = { check_variable = { var = political_power value = 15 compare = greater_than_or_equals } } any_owned_state = { nw_sr_aid_infrastructure_state = yes } }
+   }
+  }
+ }
+ else = { always = no }
 }
 
 nw_sr_can_contribute = {
@@ -73,5 +123,7 @@ nw_sr_request_resolved_locally = {
   AND = { check_variable = { nw_sr_request_kind = 2 } has_equipment = { artillery_equipment > 49 } }
   AND = { check_variable = { nw_sr_request_kind = 3 } has_equipment = { motorized_equipment > 49 } }
   AND = { check_variable = { nw_sr_request_kind = 4 } has_equipment = { train_equipment > 9 } }
+  AND = { check_variable = { nw_sr_request_kind = 6 } NOT = { any_owned_state = { nw_sr_aid_factory_state = yes } } }
+  AND = { check_variable = { nw_sr_request_kind = 7 } NOT = { any_owned_state = { nw_sr_aid_infrastructure_state = yes } } }
  }
 }

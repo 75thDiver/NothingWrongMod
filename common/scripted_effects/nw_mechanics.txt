@@ -2828,11 +2828,11 @@ nw14_ger_fragmentation = {
 set_politics = { ruling_party = communism elections_allowed = no } set_popularities = { communism = 65 neutrality = 25 fascism = 5 democratic = 5 }
 if = { limit = { is_in_faction = yes } leave_faction = yes }
 clr_country_flag = nw_parliament_active remove_ideas = nw14_deadlock remove_ideas = nw_ger_crown_and_reichstag
-create_country_leader = { name = "Совет НСДПГ и КПГ" ideology = leninism expire = "2000.1.1" traits = { } }
+create_country_leader = { name = "Совет НСДПГ и КПГ" ideology = marxism expire = "2000.1.1" traits = { } }
 set_cosmetic_tag = NW_GER_SOCIALIST set_party_name = { ideology = communism name = NW14_ger_red_party long_name = NW14_ger_red_party_long }
 if = { limit = { check_variable = { nw_army_support > 0 } } start_civil_war = { ideology = neutrality size = 0.45 states = { 5 58 59 61 62 63 66 } states_filter = { is_owned_by = GER } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_ger_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.35 } } else = { start_civil_war = { ideology = neutrality size = 0.45 states = { 5 58 59 61 62 63 66 } states_filter = { is_owned_by = GER } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_ger_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.45 } }
 set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no }
-event_target:nw14_ger_royal = { set_capital = { state = 59 } set_cosmetic_tag = NW_GER_CROWN create_country_leader = { name = "Вильгельм II" ideology = despotism expire = "2000.1.1" traits = { } picture = "gfx/leaders/NW/wilhelm_ii.dds" } }
+event_target:nw14_ger_royal = { set_capital = { state = 59 } set_cosmetic_tag = NW_GER_CROWN create_country_leader = { name = "Вильгельм II" ideology = nw_imperial_constitutionalism expire = "2000.1.1" traits = { } picture = "gfx/leaders/NW/wilhelm_ii.dds" } }
 if = { limit = { GER = { owns_state = 53 } } 53 = { add_core_of = BAY } BAY = { transfer_state = 53 } }
 if = { limit = { GER = { owns_state = 54 } } 54 = { add_core_of = BAY } BAY = { transfer_state = 54 } }
 BAY = { if = { limit = { owns_state = 53 } set_capital = { state = 53 } } set_politics = { ruling_party = neutrality elections_allowed = no } set_popularities = { neutrality = 100 } create_country_leader = { name = "Баварское государство" ideology = despotism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW14_BAY set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
@@ -2851,14 +2851,14 @@ BAY = { if = { limit = { GPL = { exists = yes } NOT = { has_war_with = GPL } } d
 set_country_flag = nw_ger_war_started set_country_flag = nw_ger_revolution_committed
 }
 nw14_rus_fragmentation_legacy_disabled = {
-set_politics = { ruling_party = democratic elections_allowed = yes } set_popularities = { democratic = 65 neutrality = 25 fascism = 5 communism = 5 }
+set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 fascism = 5 communism = 5 }
 if = { limit = { is_in_faction = yes } leave_faction = yes }
 drop_cosmetic_tag = yes remove_ideas = nw_sov_fragile_sovereign remove_ideas = nw_sov_court_government
 create_country_leader = { name = "Временное коалиционное правительство" ideology = socialism expire = "2000.1.1" traits = { } }
 set_cosmetic_tag = NW_RUS_REPUBLIC set_party_name = { ideology = democratic name = NW14_rus_provisional_party long_name = NW14_rus_provisional_party_long }
 if = { limit = { has_country_flag = nw_rus_garrisons } start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_rus_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.35 } } else = { start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_rus_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.45 } }
 set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no }
-event_target:nw14_rus_royal = { set_capital = { state = 219 } set_cosmetic_tag = NW_RUS_CROWN create_country_leader = { name = "Кирилл Владимирович" ideology = despotism expire = "2000.1.1" traits = { } } }
+event_target:nw14_rus_royal = { set_capital = { state = 219 } set_cosmetic_tag = NW_RUS_CROWN create_country_leader = { name = "Кирилл Владимирович" ideology = nw_absolutism expire = "2000.1.1" traits = { } } }
 if = { limit = { SOV = { owns_state = 560 } } 560 = { add_core_of = RSB } RSB = { transfer_state = 560 } }
 if = { limit = { SOV = { owns_state = 561 } } 561 = { add_core_of = RSB } RSB = { transfer_state = 561 } }
 if = { limit = { SOV = { owns_state = 562 } } 562 = { add_core_of = RSB } RSB = { transfer_state = 562 } }

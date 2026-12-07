@@ -12,3 +12,61 @@ nw14_cw_prepare_eastern_uprising = {
  clear_variable = nw_nr_reinforcement_count
  add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1000 producer = SOV }
 }
+
+# The visible spirit lists the active wartime modifiers carried by the hidden ideas.
+nw14_cw_show_republic_spirit = {
+ if = {
+  limit = { NOT = { has_dynamic_modifier = { modifier = nw14_cw_republic_war_spirit } } }
+  add_dynamic_modifier = { modifier = nw14_cw_republic_war_spirit }
+ }
+}
+
+nw14_cw_karelian_front_grant = {
+ if = {
+  limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_global_flag = nw14_russian_cw_ended has_idea = nw14_cw_karelian_front } }
+  add_ideas = nw14_cw_karelian_front
+  nw14_cw_show_republic_spirit = yes
+ }
+}
+
+nw14_cw_kir_regional_command_grant = {
+ if = {
+  limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_global_flag = nw14_russian_cw_ended has_idea = nw14_cw_kir_regional_command } }
+  add_ideas = nw14_cw_kir_regional_command
+  nw14_cw_show_republic_spirit = yes
+ }
+}
+
+nw14_cw_steppe_defence_grant = {
+ if = {
+  limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_global_flag = nw14_russian_cw_ended has_idea = nw14_cw_steppe_defence } }
+  add_ideas = nw14_cw_steppe_defence
+  nw14_cw_show_republic_spirit = yes
+ }
+}
+
+nw14_cw_united_baltic_defence_grant = {
+ if = {
+  limit = { has_country_flag = nw_rus_war_started has_capitulated = no NOT = { has_global_flag = nw14_russian_cw_ended has_idea = nw14_cw_united_baltic_defence } }
+  add_ideas = nw14_cw_united_baltic_defence
+  nw14_cw_show_republic_spirit = yes
+ }
+}
+
+# The Guard is the only bonus from the personal branch shared with wartime allies.
+nw14_cw_share_revolutionary_guard = {
+ if = {
+  limit = { NOT = { has_global_flag = nw14_russian_cw_ended has_country_flag = nw14_cw_guard_distributed } }
+  set_country_flag = nw14_cw_guard_distributed
+  add_ideas = nw14_cw_guard_organisation
+  nw14_cw_show_republic_spirit = yes
+  every_other_country = {
+   limit = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes NOT = { has_war_with = SOV } }
+   add_ideas = nw14_cw_guard_organisation
+   if = {
+    limit = { NOT = { has_dynamic_modifier = { modifier = nw14_new_russia_cooperation_dynamic_modifier } } }
+    add_dynamic_modifier = { modifier = nw14_new_russia_cooperation_dynamic_modifier }
+   }
+  }
+ }
+}

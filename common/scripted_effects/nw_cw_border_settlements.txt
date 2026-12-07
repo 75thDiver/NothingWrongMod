@@ -88,6 +88,22 @@ nw14_cw_caucasus_accession = {
   }
  }
  else = {
+  if = {
+   limit = { tag = NCR }
+   if = { limit = { has_character = nw_nr_officer_mikhail_levandovsky } nw_nr_officer_mikhail_levandovsky = { set_nationality = TCF } }
+   if = {
+    limit = {
+     has_character = nw_nr_officer_grigory_mironenko
+     has_character = nw_nr_officer_ivan_sorokin
+     SOV = { has_country_flag = nw14_cw_federal_caucasus_policy }
+    }
+    nw_nr_officer_grigory_mironenko = { set_nationality = SOV }
+    SOV = { country_event = { id = nw_rp_staff.6 } }
+   }
+   else_if = { limit = { has_character = nw_nr_officer_grigory_mironenko } nw_nr_officer_grigory_mironenko = { set_nationality = TCF } }
+   if = { limit = { has_character = nw_nr_officer_ivan_sorokin } nw_nr_officer_ivan_sorokin = { set_nationality = TCF } }
+   if = { limit = { has_character = nw_sr_sheripov } nw_sr_sheripov = { set_nationality = TCF } }
+  }
   every_owned_state = { add_core_of = TCF }
   TCF = {
    annex_country = { target = event_target:nw14_cw_caucasus_accession_country transfer_troops = yes }
@@ -274,12 +290,18 @@ nw14_cw_apply_liberated_borders = {
  }
  if = {
   limit = {
-   OR = { has_country_flag = nw14_cw_baltic_partition_policy has_country_flag = nw14_cw_lithuanian_uprising }
+   has_country_flag = nw14_cw_lithuanian_uprising
   }
   if = {
    limit = {
     LIT = { NOT = { has_war_with = SOV } }
-    any_owned_state = { is_core_of = LIT is_fully_controlled_by = SOV }
+    OR = {
+     any_owned_state = { is_core_of = LIT is_fully_controlled_by = SOV }
+     BLW = {
+      nw14_cw_border_partner = yes
+      any_owned_state = { is_core_of = LIT is_fully_controlled_by = BLW }
+     }
+    }
    }
    nw14_cw_lithuanian_settlement = yes
   }

@@ -304,8 +304,8 @@ FRA = {
  remove_ideas = FRA_victors_of_wwi
  remove_ideas = FRA_protected_by_the_maginot_line
  remove_ideas = FRA_disjointed_government
-set_politics = { ruling_party = neutrality elections_allowed = no }
-set_popularities = { neutrality = 60 democratic = 25 communism = 10 fascism = 5 }
+set_politics = { ruling_party = fascism elections_allowed = no }
+set_popularities = { fascism = 60 democratic = 25 communism = 10 neutrality = 5 }
 
  set_party_name = { ideology = democratic name = NW_FRA_democratic_party long_name = NW_FRA_democratic_party_long }
  set_party_name = { ideology = fascism name = NW_FRA_fascism_party long_name = NW_FRA_fascism_party_long }
@@ -551,8 +551,8 @@ set_popularities = { democratic = 20 fascism = 5 communism = 5 neutrality = 70 }
  add_ideas = { nw_sau_conquered_hejaz }
 }
 SER = {
-set_politics = { ruling_party = democratic elections_allowed = yes }
-set_popularities = { democratic = 55 fascism = 7 communism = 8 neutrality = 30 }
+set_politics = { ruling_party = neutrality elections_allowed = yes }
+set_popularities = { democratic = 30 fascism = 7 communism = 8 neutrality = 55 }
 
  set_party_name = { ideology = democratic name = NW_SER_democratic_party long_name = NW_SER_democratic_party_long }
  set_party_name = { ideology = fascism name = NW_SER_fascism_party long_name = NW_SER_fascism_party_long }
@@ -665,9 +665,20 @@ YUN = {
  add_ideas = { nw_yun_provincial_bargain }
 }
 FRA = {
- set_politics = { ruling_party = neutrality elections_allowed = no }
- set_popularities = { neutrality = 60 democratic = 25 communism = 10 fascism = 5 }
- set_party_name = { ideology = neutrality name = NW_FRA_neutrality_party long_name = NW_FRA_neutrality_party_long }
+ if = {
+  limit = { NOT = { has_character = FRA_charles_maurras } }
+  recruit_character = FRA_charles_maurras
+ }
+ FRA_charles_maurras = {
+  add_country_leader_role = {
+   promote_leader = yes
+   country_leader = {
+    ideology = nw_integral_nationalism
+    traits = { editor monarchist_media_mogul }
+    expire = "1949.1.1.12"
+   }
+  }
+ }
 }
 
 POL = { set_cosmetic_tag = NW_POLISH_KINGDOM }

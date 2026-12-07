@@ -4,7 +4,11 @@ nw_sr_prepare_campaign = {
   limit = {
    NOT = { has_country_flag = nw_sr_organised }
    OR = {
-    AND = { exists = yes NOT = { has_government = communism is_subject_of = SOV } }
+    AND = {
+     exists = yes
+     NOT = { has_government = communism }
+     OR = { NOT = { is_subject_of = SOV } tag = SIK }
+    }
     nw_sr_can_raise_dormant = yes
    }
   }
@@ -31,23 +35,30 @@ nw_sr_prepare_bessarabia = {
 nw_sr_prime_revolutionary_mood = {
  if = {
   limit = { exists = yes }
-  add_timed_idea = { idea = nw_sr_revolutionary_mood days = 365 }
+  if = {
+   limit = { NOT = { has_idea = nw_sr_revolutionary_mood } }
+   add_timed_idea = { idea = nw_sr_revolutionary_mood days = 365 }
+  }
  }
  else = { nw_sr_raise_communist_support = yes }
 }
 
 nw_sr_raise_communist_support = {
  if = {
-  limit = { exists = yes }
-  add_popularity = { ideology = communism popularity = 0.10 }
+  limit = { NOT = { has_country_flag = nw_sr_propaganda_cooldown } }
+  set_country_flag = { flag = nw_sr_propaganda_cooldown days = 30 }
   if = {
-   limit = { has_idea = nw_sr_revolutionary_mood }
-   remove_ideas = nw_sr_revolutionary_mood
+   limit = { exists = yes }
+   add_timed_idea = { idea = nw_sr_foreign_worker_influence days = 30 }
   }
-  add_timed_idea = { idea = nw_sr_revolutionary_mood days = 365 }
  }
- else = {
-  add_to_variable = { nw_sr_local_communism = 0.15 }
+}
+
+# A government without a country cannot receive an idea. Use the same daily drift on its local support.
+nw_sr_tick_local_communist_support = {
+ if = {
+  limit = { exists = no has_country_flag = nw_sr_propaganda_cooldown nw_sr_campaign_allowed = yes }
+  add_to_variable = { nw_sr_local_communism = 0.001 }
   clamp_variable = { var = nw_sr_local_communism min = 0 max = 1 }
  }
 }
@@ -86,6 +97,7 @@ nw_sr_start_revolution = {
  if = {
   limit = { event_target:nw_sr_created_revolution = { exists = yes } }
   set_country_flag = nw_sr_rising_done
+  if = { limit = { has_idea = nw_sr_revolutionary_mood } remove_ideas = nw_sr_revolutionary_mood }
   if = {
    limit = { has_country_flag = nw_sr_danubian_organiser }
    set_variable = { nw_sr_danubian_rebel = event_target:nw_sr_created_revolution }
@@ -136,7 +148,11 @@ nw_sr_set_republic_government = {
   set_country_flag = nw_sr_republic_initialised
   set_party_name = { ideology = communism long_name = nw_sr_foreign_party_long name = nw_sr_foreign_party }
   set_country_flag = nw_rp_radical_republic_government
-  create_country_leader = { name = nw_rp_radical_sr_council ideology = leninism expire = "2000.1.1" traits = { } }
+  nw_sr_install_european_leader = yes
+  if = {
+   limit = { NOT = { has_country_flag = nw_sr_named_leader_installed } }
+   nw_sr_create_regional_council = yes
+  }
  }
  nw_sr_name_republic_cosmetic = yes
 }
@@ -159,6 +175,7 @@ nw_sr_admit_republic = {
 }
 
 nw_sr_daily_expansion = {
+ nw_sr_expand_chinese_republic = yes
  nw_sr_check_held_regions = yes
  every_subject_country = {
   limit = { nw_sr_union_member = yes has_war = yes }
@@ -239,7 +256,8 @@ nw_sr_found_occupation_republic = {
 
 # Cosmetic tags also resolve when the actual country has a generated D-tag.
 nw_sr_name_republic_cosmetic = {
- if = { limit = { original_tag = GER } set_cosmetic_tag = NW_SR_DREP_GER }
+ if = { limit = { tag = PRC has_country_flag = nw_sr_unified_chinese_republic } set_cosmetic_tag = NW_SR_CHINA_COUNCILS }
+ else_if = { limit = { original_tag = GER } set_cosmetic_tag = NW_SR_DREP_GER }
  else_if = { limit = { original_tag = FRA } set_cosmetic_tag = NW_SR_DREP_FRA }
  else_if = { limit = { original_tag = AUS } set_cosmetic_tag = NW_SR_DREP_AUS }
  else_if = { limit = { original_tag = CRO } set_cosmetic_tag = NW_SR_DREP_CRO }
@@ -254,7 +272,7 @@ nw_sr_name_republic_cosmetic = {
  else_if = { limit = { original_tag = PER } set_cosmetic_tag = NW_SR_DREP_PER }
  else_if = { limit = { original_tag = AFG } set_cosmetic_tag = NW_SR_DREP_AFG }
  else_if = { limit = { original_tag = ROM } set_cosmetic_tag = NW_SR_DREP_ROM }
- else_if = { limit = { original_tag = ITA } set_cosmetic_tag = NW_SR_DREP_ITA }
+ else_if = { limit = { OR = { original_tag = ITA original_tag = SRI } } set_cosmetic_tag = NW_SR_DREP_ITA }
  else_if = { limit = { original_tag = SWI } set_cosmetic_tag = NW_SR_DREP_SWI }
  else_if = { limit = { original_tag = DEN } set_cosmetic_tag = NW_SR_DREP_DEN }
  else_if = { limit = { original_tag = NOR } set_cosmetic_tag = NW_SR_DREP_NOR }
@@ -278,6 +296,27 @@ nw_sr_name_republic_cosmetic = {
  else_if = { limit = { original_tag = MEL } set_cosmetic_tag = NW_SR_DREP_MEL }
  else_if = { limit = { original_tag = VGE } set_cosmetic_tag = NW_SR_DREP_VGE }
  else_if = { limit = { original_tag = TAJ } set_cosmetic_tag = NW_SR_DREP_TAJ }
+ else_if = { limit = { original_tag = MAN } set_cosmetic_tag = NW_SR_DREP_MAN }
+ else_if = { limit = { original_tag = KUR } set_cosmetic_tag = NW_SR_DREP_KUR }
+ else_if = { limit = { original_tag = SYR } set_cosmetic_tag = NW_SR_DREP_SYR }
+ else_if = { limit = { original_tag = IRQ } set_cosmetic_tag = NW_SR_DREP_IRQ }
+ else_if = { limit = { original_tag = TIB } set_cosmetic_tag = NW_SR_DREP_TIB }
+ else_if = { limit = { original_tag = MAC } set_cosmetic_tag = NW_SR_DREP_MAC }
+ else_if = { limit = { original_tag = STR } set_cosmetic_tag = NW_SR_DREP_STR }
+ else_if = { limit = { original_tag = ION } set_cosmetic_tag = NW_SR_DREP_ION }
+ else_if = { limit = { original_tag = TRP } set_cosmetic_tag = NW_SR_DREP_TRP }
  else = { set_cosmetic_tag = NW_SR_DREP_GENERIC }
  nw_rp_radical_name_left_sr_republic = yes
+}
+
+# Scope: Russia. Apply once, including saves already taking part in the campaign.
+nw_sr_apply_japanese_campaign = {
+ if = {
+  limit = {
+   has_war_with = JAP
+   NOT = { has_country_flag = nw_sr_japanese_campaign_applied }
+  }
+  add_ideas = nw_sr_japanese_campaign
+  set_country_flag = nw_sr_japanese_campaign_applied
+ }
 }
