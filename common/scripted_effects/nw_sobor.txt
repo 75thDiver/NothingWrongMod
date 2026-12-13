@@ -1,0 +1,36 @@
+nw_sobor_clear = {
+ remove_ideas = nw_sobor_petitions
+ remove_ideas = nw_sobor_obstruction
+}
+nw_sobor_refresh = {
+ clamp_variable = { var = nw_sobor_nobles min = 0 max = 12 }
+ clamp_variable = { var = nw_sobor_pressure min = 0 max = 6 }
+ if = {
+  limit = { check_variable = { nw_sobor_pressure > 3 } }
+  remove_ideas = nw_sobor_petitions
+  if = { limit = { NOT = { has_idea = nw_sobor_obstruction } } add_ideas = nw_sobor_obstruction }
+ }
+ else = {
+  remove_ideas = nw_sobor_obstruction
+  if = { limit = { NOT = { has_idea = nw_sobor_petitions } } add_ideas = nw_sobor_petitions }
+ }
+}
+nw_sobor_open = {
+ set_country_flag = nw_sobor_constituted
+ set_variable = { nw_sobor_nobles = 2 }
+ set_variable = { nw_sobor_pressure = 2 }
+ nw_sobor_refresh = yes
+}
+nw_sobor_pause = {
+ set_country_flag = nw_sobor_recess
+ set_variable = { nw_sobor_pressure = 2 }
+ nw_sobor_clear = yes
+}
+nw_sobor_dissolve = {
+ nw_sobor_clear = yes
+ clr_country_flag = nw_sobor_constituted
+ clr_country_flag = nw_sobor_recess
+ clr_country_flag = nw_sobor_returned
+ clear_variable = nw_sobor_nobles
+ clear_variable = nw_sobor_pressure
+}

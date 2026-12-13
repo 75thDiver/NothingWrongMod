@@ -8,8 +8,8 @@ country_event = {
  immediate = {
   every_country = {
    limit = { is_ai = no }
-   set_country_flag = nw_black_regent_visible
-   scoped_play_song = "nw_god_save_the_tsar"
+   set_country_flag = nw_black_regent_pending
+   nw_kir_show_next = yes
   }
  }
 }
@@ -135,4 +135,21 @@ country_event = {
  picture = GFX_report_event_generic_sign_treaty1
  is_triggered_only = yes
  option = { name = nwbh.24.a }
+}
+
+# Queued adjournments cannot restore a dissolved assembly.
+country_event = {
+ id = nwbh.40
+ hidden = yes
+ is_triggered_only = yes
+ trigger = {
+  tag = SOV has_country_flag = nw_sobor_recess
+  has_country_flag = nw_bh_regent
+  NOT = { has_completed_focus = NW14_SOV_black_long_17 }
+ }
+ immediate = {
+  clr_country_flag = nw_sobor_recess
+  set_country_flag = nw_sobor_returned
+  if = { limit = { has_government = fascism } nw_sobor_refresh = yes }
+ }
 }

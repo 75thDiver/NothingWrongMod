@@ -8,27 +8,89 @@ on_actions = {
 			if = { limit = { tag = JAP has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_JAP } }
   }
  }
+ # One bulletin for each opposing country, whichever side joined last.
  on_war_relation_added = {
   effect = {
    if = {
-    limit = {
-     OR = {
-      AND = { tag = SOV FROM = { tag = GER } }
-      AND = { tag = GER FROM = { tag = SOV } }
+    limit = { OR = { tag = SOV FROM = { tag = SOV } } }
+    SOV = {
+     if = {
+      limit = {
+       OR = { ROOT = { tag = GER } FROM = { tag = GER } }
+       NOT = { has_global_flag = nw_war_bulletin_GER }
+      }
+      set_global_flag = nw_war_bulletin_GER
+      country_event = { id = nwkir.22 }
      }
-     SOV = { has_country_flag = nw_rus_kirill }
-    }
-    SOV = { country_event = { id = nwkir.22 } }
-   }
-   if = {
-    limit = {
-     OR = {
-      AND = { tag = SOV FROM = { tag = JAP } }
-      AND = { tag = JAP FROM = { tag = SOV } }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = JAP } FROM = { tag = JAP } }
+       NOT = { has_global_flag = nw_war_bulletin_JAP }
+      }
+      set_global_flag = nw_war_bulletin_JAP
+      country_event = { id = nwkir.23 }
      }
-     SOV = { has_country_flag = nw_rus_kirill }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = FRA } FROM = { tag = FRA } }
+       NOT = { has_global_flag = nw_war_bulletin_FRA }
+      }
+      set_global_flag = nw_war_bulletin_FRA
+      every_country = {
+       limit = { is_ai = no }
+       set_country_flag = nw_kir_news_france_pending
+       nw_kir_show_next = yes
+      }
+     }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = ENG } FROM = { tag = ENG } }
+       NOT = { has_global_flag = nw_war_bulletin_ENG }
+      }
+      set_global_flag = nw_war_bulletin_ENG
+      every_country = {
+       limit = { is_ai = no }
+       set_country_flag = nw_kir_news_britain_pending
+       nw_kir_show_next = yes
+      }
+     }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = AUS } FROM = { tag = AUS } }
+       NOT = { has_global_flag = nw_war_bulletin_AUS }
+      }
+      set_global_flag = nw_war_bulletin_AUS
+      every_country = {
+       limit = { is_ai = no }
+       set_country_flag = nw_kir_news_austria_pending
+       nw_kir_show_next = yes
+      }
+     }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = PER } FROM = { tag = PER } }
+       NOT = { has_global_flag = nw_war_bulletin_PER }
+      }
+      set_global_flag = nw_war_bulletin_PER
+      every_country = {
+       limit = { is_ai = no }
+       set_country_flag = nw_kir_news_persia_pending
+       nw_kir_show_next = yes
+      }
+     }
+     if = {
+      limit = {
+       OR = { ROOT = { tag = TUR } FROM = { tag = TUR } }
+       NOT = { has_global_flag = nw_war_bulletin_TUR }
+      }
+      set_global_flag = nw_war_bulletin_TUR
+      every_country = {
+       limit = { is_ai = no }
+       set_country_flag = nw_kir_news_turkey_pending
+       nw_kir_show_next = yes
+      }
+     }
     }
-    SOV = { country_event = { id = nwkir.23 } }
    }
   }
  }

@@ -1,0 +1,34 @@
+# Monthly sitting and migration of earlier regency saves.
+on_actions = {
+ on_monthly = {
+  effect = {
+   if = {
+    limit = { tag = SOV has_country_flag = nw_bh_regent }
+    if = {
+     limit = { NOT = { has_government = fascism } }
+     nw_sobor_clear = yes
+    }
+    else_if = {
+     limit = { nw_sobor_in_session = yes }
+     add_to_variable = { nw_sobor_pressure = 1 }
+     if = {
+      limit = { check_variable = { nw_sobor_pressure > 5 } }
+      subtract_from_variable = { nw_sobor_nobles = 1 }
+     }
+     nw_sobor_refresh = yes
+    }
+    else_if = {
+     limit = { NOT = { has_country_flag = nw_sobor_constituted } NOT = { has_completed_focus = NW14_SOV_black_long_17 } }
+     # Save made before the Sobor system was introduced.
+     nw_sobor_open = yes
+     if = {
+      limit = { has_completed_focus = NW14_SOV_forced_centralisation }
+      set_variable = { nw_sobor_nobles = 6 }
+      nw_sobor_pause = yes
+      country_event = { id = nwbh.40 days = 730 }
+     }
+    }
+   }
+  }
+ }
+}

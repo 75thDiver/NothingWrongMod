@@ -4616,7 +4616,7 @@ focus = {
 
 	focus = {
 		id = NW14_SOV_for_republic
-		icon = GFX_focus_generic_conference
+		icon = GFX_goal_nw_regime_0
 		x = 6
 		y = 2
 		relative_position_id = NW14_SOV_royal_bulletin
@@ -5099,6 +5099,7 @@ focus = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
 			set_cosmetic_tag = NW_RUS_BLACK
 			add_ideas = nw_bh_vacancy
+			nw_sobor_open = yes
 			hidden_effect = { country_event = { id = nwbh.1 } }
 		}
 		ai_will_do = { factor = 7 }
@@ -5141,8 +5142,15 @@ focus = {
 		cost = 5
 		prerequisite = { focus = NW14_SOV_national_corporations }
 		prerequisite = { focus = NW14_SOV_officer_leagues }
+		available = { custom_trigger_tooltip = { tooltip = nw_sobor_votes check_variable = { nw_sobor_nobles > 5 } } }
+		cancel_if_invalid = no
 		completion_reward = {
 			swap_ideas = { remove_idea = nw_bh_vacancy add_idea = nw14_black_admin }
+			custom_effect_tooltip = nw_sobor_two_years
+			hidden_effect = {
+				nw_sobor_pause = yes
+				country_event = { id = nwbh.40 days = 730 }
+			}
 		}
 		ai_will_do = { factor = 7 }
 	}
@@ -5635,6 +5643,8 @@ focus = {
 		cost = 5
 		prerequisite = { focus = NW14_SOV_bh_register }
 		completion_reward = {
+			custom_effect_tooltip = nw_sobor_end_tt
+			hidden_effect = { nw_sobor_dissolve = yes }
 			add_stability = -0.04 add_political_power = 120
 		}
 		ai_will_do = { factor = 7 }
@@ -7371,7 +7381,7 @@ focus = {
 	# Postwar Republican politics.
 	focus = {
 		id = NW_RP_eagle
-		icon = GFX_focus_generic_phoenix
+		icon = GFX_goal_nw_regime_1
 		x = 0
 		y = 1
 		relative_position_id = NW14_SOV_revolutionary_congress

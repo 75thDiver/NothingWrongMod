@@ -1,0 +1,83 @@
+nw_sobor = {
+ # No business is conducted during a recess.
+ nw_sobor_minutes = {
+  visible = { nw_sobor_in_session = yes }
+  icon = GFX_decision_generic_political_address
+  cost = 15
+  days_re_enable = 50
+  available = { check_variable = { nw_sobor_pressure > 0 } }
+  complete_effect = {
+   custom_effect_tooltip = nw_sobor_minutes_tt
+   hidden_effect = {
+    subtract_from_variable = { nw_sobor_pressure = 2 }
+    nw_sobor_refresh = yes
+   }
+  }
+  ai_will_do = { factor = 12 modifier = { factor = 0 check_variable = { nw_sobor_pressure < 2 } } }
+ }
+ nw_sobor_hear = {
+  visible = { nw_sobor_in_session = yes }
+  icon = GFX_decision_generic_civil_support
+  days_re_enable = 90
+  available = { check_variable = { nw_sobor_pressure > 2 } }
+  complete_effect = {
+   add_stability = -0.01
+   custom_effect_tooltip = nw_sobor_hear_tt
+   hidden_effect = {
+    subtract_from_variable = { nw_sobor_pressure = 3 }
+    nw_sobor_refresh = yes
+   }
+  }
+  ai_will_do = { factor = 15 modifier = { factor = 0 check_variable = { nw_sobor_pressure < 4 } } }
+ }
+ nw_sobor_dinner = {
+  visible = { nw_sobor_in_session = yes }
+  icon = GFX_decision_generic_political_address
+  cost = 25
+  days_re_enable = 30
+  available = { check_variable = { nw_sobor_nobles < 12 } }
+  complete_effect = {
+   custom_effect_tooltip = nw_sobor_dinner_tt
+   hidden_effect = {
+    add_to_variable = { nw_sobor_nobles = 2 }
+    add_to_variable = { nw_sobor_pressure = 1 }
+    nw_sobor_refresh = yes
+   }
+  }
+  ai_will_do = { factor = 10 modifier = { factor = 0 check_variable = { nw_sobor_nobles > 7 } } }
+ }
+ nw_sobor_seats = {
+  visible = { nw_sobor_in_session = yes }
+  icon = GFX_decision_generic_civil_support
+  days_re_enable = 75
+  available = { check_variable = { nw_sobor_nobles < 12 } }
+  complete_effect = {
+   add_war_support = -0.015
+   custom_effect_tooltip = nw_sobor_seats_tt
+   hidden_effect = {
+    add_to_variable = { nw_sobor_nobles = 2 }
+    nw_sobor_refresh = yes
+   }
+  }
+  ai_will_do = { factor = 6 modifier = { factor = 0 check_variable = { nw_sobor_nobles > 5 } } }
+ }
+ nw_sobor_six_months = {
+  visible = { nw_sobor_in_session = yes has_country_flag = nw_sobor_returned }
+  icon = GFX_decision_generic_political_address
+
+  cost = 50
+  available = {
+   custom_trigger_tooltip = { tooltip = nw_sobor_votes check_variable = { nw_sobor_nobles > 5 } }
+   custom_trigger_tooltip = { tooltip = nw_sobor_calm check_variable = { nw_sobor_pressure < 4 } }
+  }
+  complete_effect = {
+   custom_effect_tooltip = nw_sobor_six_tt
+   hidden_effect = {
+    subtract_from_variable = { nw_sobor_nobles = 3 }
+    nw_sobor_pause = yes
+    country_event = { id = nwbh.40 days = 182 }
+   }
+  }
+  ai_will_do = { factor = 30 }
+ }
+}
