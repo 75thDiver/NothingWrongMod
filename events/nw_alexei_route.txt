@@ -1,0 +1,104 @@
+add_namespace = nw_alexei_route
+
+country_event = {
+	id = nw_alexei_route.1
+	title = nw_alexei_route.1.t
+	desc = nw_alexei_route.1.d
+	picture = GFX_report_event_nw_alexei_inheritance
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.1.a }
+}
+
+country_event = {
+	id = nw_alexei_route.2
+	title = nw_alexei_route.2.t
+	desc = nw_alexei_route.2.d
+	picture = GFX_report_event_nw_alexei_home_readiness
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.2.a }
+}
+
+country_event = {
+	id = nw_alexei_route.3
+	title = nw_alexei_route.3.t
+	desc = nw_alexei_route.3.d
+	picture = GFX_report_event_nw_alexei_peacekeeper
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.3.a }
+}
+
+country_event = {
+	id = nw_alexei_route.4
+	title = nw_alexei_route.4.t
+	desc = nw_alexei_route.4.d
+	picture = GFX_report_event_nw_alexei_restoration
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.4.a }
+}
+
+country_event = {
+	id = nw_alexei_route.5
+	title = nw_alexei_route.5.t
+	desc = nw_alexei_route.5.d
+	picture = GFX_report_event_nw_alexei_gendarmes
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.5.a }
+}
+
+country_event = {
+	id = nw_alexei_route.6
+	title = nw_alexei_route.6.t
+	desc = nw_alexei_route.6.d
+	picture = GFX_report_event_nw_alexei_protected_peace
+	is_triggered_only = yes
+	option = { name = nw_alexei_route.6.a }
+}
+
+country_event = {
+	id = nw_alexei_route.7
+	title = nw_alexei_route.7.t
+	desc = nw_alexei_route.7.d
+	picture = GFX_report_event_nw_alexei_bread_question
+	is_triggered_only = yes
+
+	option = {
+		name = nw_alexei_route.7.a
+		ai_chance = { factor = 65 }
+		if = {
+			limit = { owns_state = 572 controls_state = 572 }
+			572 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	option = {
+		name = nw_alexei_route.7.b
+		ai_chance = { factor = 35 }
+		if = {
+			limit = { owns_state = 572 controls_state = 572 }
+			572 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+			}
+			add_ideas = nw_alexei_chelyabinsk_rations
+		}
+	}
+}
+
+# The domestic bulletin appears for Russia after the player dismisses the super event.
+country_event = {
+	id = nw_alexei_route.8
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		every_country = {
+			limit = { is_ai = no }
+			set_country_flag = nw_alexei_tsar_lives_visible
+			scoped_play_song = "nw_god_save_the_tsar"
+		}
+	}
+}

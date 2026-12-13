@@ -1,0 +1,276 @@
+add_namespace = nwkir
+
+country_event = {
+	id = nwkir.1
+	title = nwkir.1.t
+	desc = nwkir.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.1.a
+		trigger = { FRA = { nw_kir_can_partner_FRA = yes } SOV = { is_in_faction = no is_subject = no } }
+		ai_chance = { factor = 85 }
+		if = {
+		 limit = { is_faction_leader = yes }
+		 add_to_faction = SOV
+		}
+		else = {
+		 SOV = {
+		  create_faction = nw_kir_pact_paris
+		  add_to_faction = FRA
+		 }
+		}
+		SOV = { set_country_flag = nw_kir_partner_FRA country_event = { id = nwkir.4 } }
+	}
+	option = {
+		name = nwkir.1.b
+		ai_chance = { factor = 15 }
+		SOV = { country_event = { id = nwkir.5 } }
+	}
+}
+
+country_event = {
+	id = nwkir.2
+	title = nwkir.2.t
+	desc = nwkir.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.2.a
+		trigger = { ENG = { nw_kir_can_partner_ENG = yes } SOV = { is_in_faction = no is_subject = no } }
+		ai_chance = { factor = 85 }
+		if = {
+		 limit = { is_faction_leader = yes }
+		 add_to_faction = SOV
+		}
+		else = {
+		 SOV = {
+		  create_faction = nw_kir_pact_london
+		  add_to_faction = ENG
+		 }
+		}
+		SOV = { set_country_flag = nw_kir_partner_ENG country_event = { id = nwkir.4 } }
+	}
+	option = {
+		name = nwkir.2.b
+		ai_chance = { factor = 15 }
+		SOV = { country_event = { id = nwkir.5 } }
+	}
+}
+
+country_event = {
+	id = nwkir.3
+	title = nwkir.3.t
+	desc = nwkir.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.3.a
+		trigger = { GER = { nw_kir_can_partner_GER = yes } SOV = { is_in_faction = no is_subject = no } }
+		ai_chance = { factor = 85 }
+		if = {
+		 limit = { is_faction_leader = yes }
+		 add_to_faction = SOV
+		}
+		else = {
+		 SOV = {
+		  create_faction = nw_kir_pact_berlin
+		  add_to_faction = GER
+		 }
+		}
+		SOV = { set_country_flag = nw_kir_partner_GER country_event = { id = nwkir.4 } }
+	}
+	option = {
+		name = nwkir.3.b
+		ai_chance = { factor = 15 }
+		SOV = { country_event = { id = nwkir.5 } }
+	}
+}
+
+country_event = {
+	id = nwkir.4
+	title = nwkir.4.t
+	desc = nwkir.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.4.a
+		ai_chance = { factor = 1 }
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = nwkir.5
+	title = nwkir.5.t
+	desc = nwkir.5.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = nwkir.5.a
+		ai_chance = { factor = 1 }
+		set_country_flag = nw_kir_solo
+		add_ideas = nw_kir_alone
+		add_political_power = -45
+	}
+}
+
+country_event = {
+	id = nwkir.10
+	title = nwkir.10.t
+	desc = nwkir.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.10.a
+		trigger = { NOT = { has_war_with = SOV } }
+		ai_chance = { factor = 65 }
+		random_owned_controlled_state = {
+		 limit = { is_core_of = ROOT }
+		 add_extra_state_shared_building_slots = 1
+		 add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		give_military_access = SOV
+		add_timed_idea = { idea = nw_kir_credit days = 1095 }
+		SOV = { set_country_flag = nw_kir_yes_PER country_event = { id = nwkir.14 } }
+	}
+	option = {
+		name = nwkir.10.b
+		ai_chance = { factor = 35 }
+		SOV = { set_country_flag = nw_kir_no_PER country_event = { id = nwkir.15 } }
+	}
+}
+
+country_event = {
+	id = nwkir.11
+	title = nwkir.11.t
+	desc = nwkir.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.11.a
+		trigger = { NOT = { has_war_with = SOV } }
+		ai_chance = { factor = 65 }
+		random_owned_controlled_state = {
+		 limit = { is_core_of = ROOT }
+		 add_extra_state_shared_building_slots = 1
+		 add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		give_military_access = SOV
+		add_timed_idea = { idea = nw_kir_credit days = 1095 }
+		SOV = { set_country_flag = nw_kir_yes_AFG country_event = { id = nwkir.14 } }
+	}
+	option = {
+		name = nwkir.11.b
+		ai_chance = { factor = 35 }
+		SOV = { set_country_flag = nw_kir_no_AFG country_event = { id = nwkir.15 } }
+	}
+}
+
+country_event = {
+	id = nwkir.12
+	title = nwkir.12.t
+	desc = nwkir.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = nwkir.12.a
+		trigger = { NOT = { has_war_with = SOV } }
+		ai_chance = { factor = 65 }
+		random_owned_controlled_state = {
+		 limit = { is_core_of = ROOT }
+		 add_extra_state_shared_building_slots = 1
+		 add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		give_military_access = SOV
+		add_timed_idea = { idea = nw_kir_credit days = 1095 }
+		SOV = { set_country_flag = nw_kir_yes_MAN country_event = { id = nwkir.14 } }
+	}
+	option = {
+		name = nwkir.12.b
+		ai_chance = { factor = 35 }
+		SOV = { set_country_flag = nw_kir_no_MAN country_event = { id = nwkir.15 } }
+	}
+}
+
+country_event = {
+	id = nwkir.14
+	title = nwkir.14.t
+	desc = nwkir.14.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = nwkir.14.a
+		ai_chance = { factor = 1 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = nwkir.15
+	title = nwkir.15.t
+	desc = nwkir.15.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+	option = {
+		name = nwkir.15.a
+		ai_chance = { factor = 1 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+ id = nwkir.21
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = {
+  every_country = {
+   limit = { is_ai = no }
+   set_country_flag = nw_kir_news_throne_pending
+   nw_kir_show_next = yes
+  }
+ }
+}
+
+country_event = {
+ id = nwkir.22
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = {
+  every_country = {
+   limit = { is_ai = no }
+   set_country_flag = nw_kir_news_germany_pending
+   nw_kir_show_next = yes
+  }
+ }
+}
+
+country_event = {
+ id = nwkir.23
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = {
+  every_country = {
+   limit = { is_ai = no }
+   set_country_flag = nw_kir_news_japan_pending
+   nw_kir_show_next = yes
+  }
+ }
+}
+
+country_event = {
+ id = nwkir.20
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ immediate = {
+  every_country = {
+   limit = { is_ai = no }
+   set_country_flag = nw_kir_news_empire_pending
+   nw_kir_show_next = yes
+  }
+ }
+}

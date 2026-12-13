@@ -1,121 +1,114 @@
-nw24_alexei = {
-	nw24_state_council = {
-		icon = generic_political_actions
-		cost = 25
-		visible = {
-			has_completed_focus = NW14_SOV_crown_long_05
+nw_alexei_foreign_policy = {
+	nw_alexei_factory_contract_offer = {
+		icon = GFX_decision_nw_alexei_factory_contract_offer
+		cost = 10
+		target_root_trigger = {
+			nw_alexei_route_active = yes
+			has_idea = nw_alexei_peacekeeper
+			has_capitulated = no
+		}
+		target_trigger = {
+			FROM = {
+				nw_alexei_trade_region_open = yes
+				nw_alexei_trade_partner_eligible = yes
+				NOT = { has_country_flag = nw_alexei_trade_pending }
+			}
 		}
 		available = {
-			check_variable = {
-				nw_trust < 89
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = nw_alexei_trade_funded_tt
+					nw_alexei_trade_quote_funded = yes
+				}
+				NOT = { has_country_flag = nw_alexei_trade_recently_resolved }
 			}
 		}
-		days_re_enable = 60
 		complete_effect = {
-			add_to_variable = {
-				var = nw_trust
-				value = 12
+			custom_effect_tooltip = nw_alexei_trade_offer_tt
+			hidden_effect = {
+				FROM = {
+					if = {
+						limit = {
+							nw_alexei_trade_region_open = yes
+							nw_alexei_trade_partner_eligible = yes
+							nw_alexei_trade_quote_funded = yes
+							NOR = {
+								has_country_flag = nw_alexei_trade_pending
+								has_country_flag = nw_alexei_trade_recently_resolved
+							}
+						}
+						nw_alexei_trade_send_offer = yes
+					}
+				}
 			}
-			clamp_variable = {
-				var = nw_trust
-				min = 0
-				max = 100
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	nw_alexei_intervene = {
+		icon = GFX_decision_nw_alexei_intervene
+		cost = 50
+		target_root_trigger = {
+			nw_alexei_route_active = yes
+			has_idea = nw_alexei_gendarme
+			is_subject = no
+			has_capitulated = no
+		}
+		target_trigger = { FROM = { nw_alexei_intervention_target = yes } }
+		complete_effect = {
+			custom_effect_tooltip = nw_alexei_intervention_effect_tt
+			hidden_effect = {
+				FROM = {
+					if = {
+						limit = { nw_alexei_intervention_target = yes }
+						random_enemy_country = {
+							limit = { nw_alexei_intervention_enemy = yes }
+							save_event_target_as = nw_alexei_revolter
+						}
+						save_event_target_as = nw_alexei_protected_government
+						event_target:nw_alexei_revolter = {
+							nw_alexei_enter_protective_war = yes
+							if = {
+								limit = { has_war_with = SOV FROM = { has_war_together_with = SOV } }
+								if = {
+									limit = { NOT = { is_in_array = { nw_alexei_civil_war_clients = FROM } } }
+									add_to_array = { nw_alexei_civil_war_clients = FROM }
+								}
+							}
+						}
+					}
+				}
 			}
 		}
 		ai_will_do = {
-			factor = 6
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					has_war = yes
+					FROM = { NOT = { is_neighbor_of = ROOT } }
+				}
+			}
 		}
 	}
-	nw24_retry_pol = {
-		icon = generic_political_actions
-		cost = 35
-		visible = {
-			has_completed_focus = NW14_SOV_dominion_charters
-			POL = {
-				is_subject_of = SOV
-				NOT = {
-					has_country_flag = nw24_charter_signed
-				}
-			}
-		}
-		available = {
-			POL = {
-				NOT = {
-					has_country_flag = nw24_charter_pending
-				}
-			}
-		}
+
+	nw_alexei_send_relief = {
+		icon = GFX_decision_nw_alexei_send_relief
+		cost = 15
 		days_re_enable = 90
-		complete_effect = {
-			POL = {
-				set_country_flag = nw24_charter_pending
-				country_event = {
-					id = nw24.3
-					days = 1
-				}
-			}
+		target_root_trigger = {
+			nw_alexei_route_active = yes
+			has_completed_focus = NW14_SOV_alexei_restoration
+			has_capitulated = no
 		}
-		ai_will_do = {
-			factor = 4
-		}
-	}
-	nw24_retry_fin = {
-		icon = generic_political_actions
-		cost = 35
-		visible = {
-			has_completed_focus = NW14_SOV_dominion_charters
-			FIN = {
-				is_subject_of = SOV
-				NOT = {
-					has_country_flag = nw24_charter_signed
-				}
-			}
-		}
+		target_trigger = { FROM = { nw_alexei_relief_recipient = yes } }
 		available = {
-			FIN = {
-				NOT = {
-					has_country_flag = nw24_charter_pending
-				}
-			}
+			has_equipment = { support_equipment > 199 }
+			has_equipment = { motorized_equipment > 99 }
 		}
-		days_re_enable = 90
 		complete_effect = {
-			FIN = {
-				set_country_flag = nw24_charter_pending
-				country_event = {
-					id = nw24.3
-					days = 1
-				}
-			}
+			nw_alexei_dispatch_relief = yes
 		}
-		ai_will_do = {
-			factor = 4
-		}
-	}
-	nw24_restore_personal_rule = {
-		icon = generic_political_actions
-		cost = 40
-		visible = {
-			has_idea = nw24_limited_rule
-			has_country_flag = nw24_cabinet_personal
-		}
-		available = {
-			check_variable = {
-				nw_health > 69
-			}
-		}
-		fire_only_once = yes
-		complete_effect = {
-			swap_ideas = {
-				remove_idea = nw24_limited_rule
-				add_idea = nw24_personal_rule
-			}
-			remove_ideas = nw24_convalescence
-			clr_country_flag = nw24_outcome_limited
-			set_country_flag = nw24_outcome_personal
-		}
-		ai_will_do = {
-			factor = 10
-		}
+		ai_will_do = { factor = 0 }
 	}
 }

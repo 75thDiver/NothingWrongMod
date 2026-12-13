@@ -1,0 +1,18 @@
+# Scope: the government accepting Russian aid.
+nw_alexei_dispatch_african_aid = {
+	SOV = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = -200 }
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = SOV }
+	add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SOV }
+	if = {
+		limit = {
+			NOR = {
+				has_war_with = event_target:nw_alexei_african_aid_opponent
+				has_wargoal_against = { target = event_target:nw_alexei_african_aid_opponent type = topple_government }
+			}
+		}
+		create_wargoal = { target = event_target:nw_alexei_african_aid_opponent type = topple_government }
+	}
+}

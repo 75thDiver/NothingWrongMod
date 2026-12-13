@@ -1,0 +1,141 @@
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					nw_alexei_peace_policy_current = yes
+					NOT = { has_idea = nw_alexei_grandfathers_legacy }
+				}
+				add_ideas = nw_alexei_grandfathers_legacy
+			}
+		}
+	}
+
+	# Admit newly eligible governments to an existing package. If a former protectorate
+	# becomes independent, replace its scripted protection with a regular guarantee.
+	on_government_change = {
+		effect = { nw_alexei_withdraw_communist_guarantee = yes }
+	}
+
+	on_monthly = {
+		effect = {
+			nw_alexei_withdraw_communist_guarantee = yes
+			if = {
+				limit = {
+					nw_alexei_package_candidate = yes
+					OR = {
+						NOT = { has_country_flag = nw_alexei_package_enrolled }
+						AND = {
+							has_country_flag = nw_alexei_package_scripted_protection
+							is_subject = no
+							NOT = { is_in_faction_with = SOV }
+						}
+					}
+					SOV = {
+						nw_alexei_route_active = yes
+						has_idea = nw_alexei_peacekeeper
+						has_capitulated = no
+					}
+					nw_alexei_activated_package_member = yes
+					SOV = { NOT = { fighting_army_strength_ratio = { tag = PREV ratio < 1 } } }
+				}
+				nw_alexei_grant_package_guarantee = yes
+			}
+		}
+	}
+
+	# ROOT is the aggressor. FROM is the country that was attacked.
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { original_tag = FROM }
+					FROM = { nw_alexei_defence_in_force = yes }
+				}
+				FROM = { save_event_target_as = nw_alexei_protected_government }
+				nw_alexei_enter_protective_war = yes
+			}
+		}
+	}
+
+	# A declaration can be processed before the attacker and defender actually become enemies.
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { is_in_array = { nw_alexei_helped_defenders = FROM } }
+				FROM = { save_event_target_as = nw_alexei_protected_government }
+				nw_alexei_enter_protective_war = yes
+			}
+			else_if = {
+				limit = { FROM = { is_in_array = { nw_alexei_helped_defenders = ROOT } } }
+				save_event_target_as = nw_alexei_protected_government
+				FROM = { nw_alexei_enter_protective_war = yes }
+			}
+		}
+	}
+
+	# ROOT capitulated. Only retain cases with Russian forces on the beneficiary's side.
+	on_capitulation = {
+		effect = {
+			for_each_scope_loop = {
+				array = nw_alexei_helped_defenders
+				if = {
+					limit = {
+						has_capitulated = no
+						has_war_with = ROOT
+						has_war_together_with = SOV
+						SOV = {
+							nw_alexei_route_active = yes
+							has_capitulated = no
+							has_war_with = ROOT
+						}
+					}
+					ROOT = { add_to_array = { nw_alexei_defence_winners = PREV } }
+				}
+			}
+			clear_array = nw_alexei_helped_defenders
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = { FROM = { is_in_array = { nw_alexei_defence_winners = ROOT } } }
+				FROM = { remove_from_array = { nw_alexei_defence_winners = ROOT } }
+				nw_alexei_apply_defence_payment = yes
+			}
+		}
+	}
+
+	# Scripted settlements can annex a defeated tag before a peace conference.
+	on_annex = {
+		effect = {
+			if = {
+				limit = { FROM = { is_in_array = { nw_alexei_defence_winners = ROOT } } }
+				FROM = { remove_from_array = { nw_alexei_defence_winners = ROOT } }
+				nw_alexei_apply_defence_payment = yes
+			}
+		}
+	}
+
+	# In a civil war the rebel tag is annexed and may not attend a peace conference.
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						OR = {
+							is_in_array = { nw_alexei_civil_war_clients = ROOT }
+							is_in_array = { nw_alexei_defence_winners = ROOT }
+						}
+					}
+				}
+				FROM = {
+					remove_from_array = { nw_alexei_civil_war_clients = ROOT }
+					remove_from_array = { nw_alexei_defence_winners = ROOT }
+				}
+				nw_alexei_apply_defence_payment = yes
+			}
+		}
+	}
+}

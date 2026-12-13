@@ -1,0 +1,97 @@
+nw_alexei_peace_policy_current = {
+	tag = SOV
+	has_government = neutrality
+	NOR = {
+		has_country_flag = nw_alexei_dead
+		has_country_flag = nw_rus_kirill_path
+		has_country_flag = nw_rus_republic
+		has_country_flag = nw_rus_blackhundred_path
+		has_country_flag = nw_rus_war_started
+	}
+}
+
+nw_alexei_route_active = {
+	custom_trigger_tooltip = {
+		tooltip = nw_alexei_throne_tt
+		nw_alexei_peace_policy_current = yes
+	}
+	custom_trigger_tooltip = {
+		tooltip = nw_tt_alexei_treatment
+		has_country_flag = nw_rus_path_recovery
+	}
+	custom_trigger_tooltip = {
+		tooltip = nw_alexei_recovery_recorded_tt
+		has_country_flag = nw_rus_recovered
+	}
+}
+
+# Scope: the original government selected by the intervention decision.
+nw_alexei_intervention_target = {
+	NOT = { has_government = communism }
+	exists = yes
+	has_civil_war = yes
+	is_dynamic_country = no
+	has_capitulated = no
+	NOR = {
+		original_tag = SOV
+		has_war_with = SOV
+	}
+	any_enemy_country = {
+		nw_alexei_intervention_enemy = yes
+	}
+}
+
+# Scope: an enemy of the original government. PREV is the government.
+nw_alexei_intervention_enemy = {
+	is_dynamic_country = yes
+	original_tag = PREV
+	has_civil_war = yes
+	has_capitulated = no
+	NOR = {
+		has_war_with = SOV
+		has_war_together_with = SOV
+		is_in_faction_with = SOV
+		is_subject_of = SOV
+		has_truce_with = SOV
+		has_non_aggression_pact_with = SOV
+	}
+}
+
+# A previous Russian guarantee must have been honoured in a victorious defence.
+nw_alexei_relief_recipient = {
+	exists = yes
+	has_idea = nw_alexei_russian_influence
+	has_capitulated = no
+	NOT = { has_war_with = SOV }
+}
+
+# Scope: the country under protection. Independent guarantees use the normal diplomatic relation.
+nw_alexei_defence_in_force = {
+	NOT = { has_government = communism }
+	exists = yes
+	NOR = { tag = SOV is_subject_of = SOV has_war_with = SOV }
+	OR = {
+		is_guaranteed_by = SOV
+		AND = {
+			has_country_flag = nw_alexei_conflict_protected
+			OR = { is_subject = yes is_in_faction_with = SOV }
+		}
+	}
+}
+
+# Scope: the aggressor. The Russian government can only intervene on the current route.
+nw_alexei_russia_can_enter_against = {
+	NOR = {
+		tag = SOV
+		is_in_faction_with = SOV
+		is_subject_of = SOV
+		has_truce_with = SOV
+		has_non_aggression_pact_with = SOV
+	}
+	SOV = {
+		nw_alexei_route_active = yes
+		has_idea = nw_alexei_peacekeeper
+		has_capitulated = no
+		is_subject = no
+	}
+}

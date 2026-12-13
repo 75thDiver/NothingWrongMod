@@ -1,0 +1,391 @@
+add_namespace = nw_alexei_diplomacy
+
+# Russia recognises the Greek protectorates and asks the Porte to abandon its claims.
+country_event = {
+	id = nw_alexei_diplomacy.1
+	title = nw_alexei_diplomacy.1.t
+	desc = nw_alexei_diplomacy.1.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = TUR SOV = { nw_alexei_route_active = yes } }
+
+	option = {
+		name = nw_alexei_diplomacy.1.a
+		ai_chance = { factor = 45 }
+		remove_state_claim = 339
+		remove_state_claim = 340
+		remove_state_claim = 341
+		remove_state_claim = 797
+		SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+		GRE = { nw_alexei_offer_mediation_payment = yes }
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 55 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.2
+	title = nw_alexei_diplomacy.2.t
+	desc = nw_alexei_diplomacy.2.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { nw_alexei_can_answer_straits_demand = yes TUR = { exists = yes } SOV = { nw_alexei_route_active = yes } }
+
+	option = {
+		name = nw_alexei_diplomacy.2.a
+		ai_chance = { factor = 35 }
+		hidden_effect = {
+			if = {
+				limit = { nw_alexei_can_answer_straits_demand = yes TUR = { exists = yes } SOV = { nw_alexei_route_active = yes } }
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+				nw_alexei_accept_straits_demand = yes
+				TUR = { nw_alexei_offer_mediation_payment = yes }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 65 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.3
+	title = nw_alexei_diplomacy.3.t
+	desc = nw_alexei_diplomacy.3.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = TUR SOV = { nw_alexei_route_active = yes } }
+
+	option = {
+		name = nw_alexei_diplomacy.3.a
+		ai_chance = { factor = 70 }
+		SOV = {
+			nw_alexei_sign_anatolian_peace = yes
+			country_event = { id = nw_alexei_diplomacy.6 }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 30 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.4
+	title = nw_alexei_diplomacy.4.t
+	desc = nw_alexei_diplomacy.4.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = {
+		nw_alexei_chinese_claimant = yes
+		nw_alexei_chinese_negotiations_active = yes
+	}
+
+	option = {
+		name = nw_alexei_diplomacy.4.a
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 6 OR = { is_subject_of = CHI is_in_faction_with = CHI } }
+		}
+		hidden_effect = {
+			if = {
+				limit = { nw_alexei_chinese_negotiations_active = yes }
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+				CHI = { annex_country = { target = ROOT transfer_troops = yes } }
+			}
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.4.b
+		ai_chance = { factor = 65 }
+		hidden_effect = {
+			if = {
+				limit = { nw_alexei_chinese_negotiations_active = yes }
+				if = {
+					limit = { nw_alexei_chinese_intervention_enemy = yes NOT = { has_war_with = CHI } }
+					CHI = { declare_war_on = { target = ROOT type = annex_everything } }
+				}
+				if = {
+					limit = { has_war_with = CHI }
+					SOV = { country_event = { id = nw_alexei_diplomacy.11 } }
+				}
+				else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+				nw_alexei_join_chinese_war = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.5
+	title = nw_alexei_diplomacy.5.t
+	desc = nw_alexei_diplomacy.5.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = CHI SOV = { nw_alexei_route_active = yes } }
+
+	option = {
+		name = nw_alexei_diplomacy.5.a
+		SOV = { nw_alexei_enact_chinese_settlement = yes }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.6
+	title = nw_alexei_diplomacy.6.t
+	desc = nw_alexei_diplomacy.6.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.7
+	title = nw_alexei_diplomacy.7.t
+	desc = nw_alexei_diplomacy.7.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.8
+	title = nw_alexei_diplomacy.8.t
+	desc = nw_alexei_diplomacy.8.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}
+
+# An agreed settlement can lead to a separate reconstruction contract with its beneficiary.
+country_event = {
+	id = nw_alexei_diplomacy.9
+	title = nw_alexei_diplomacy.9.t
+	desc = nw_alexei_diplomacy.9.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { has_country_flag = nw_alexei_mediation_payment_pending SOV = { nw_alexei_route_active = yes } }
+
+	option = {
+		name = nw_alexei_diplomacy.9.a
+		ai_chance = { factor = 70 }
+		clr_country_flag = nw_alexei_mediation_payment_pending
+		nw_alexei_apply_defence_payment = yes
+	}
+	option = {
+		name = nw_alexei_diplomacy.9.b
+		ai_chance = { factor = 30 }
+		clr_country_flag = nw_alexei_mediation_payment_pending
+		SOV = { country_event = { id = nw_alexei_diplomacy.10 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.10
+	title = nw_alexei_diplomacy.10.t
+	desc = nw_alexei_diplomacy.10.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.11
+	title = nw_alexei_diplomacy.11.t
+	desc = nw_alexei_diplomacy.11.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.12
+	title = nw_alexei_diplomacy.12.t
+	desc = nw_alexei_diplomacy.12.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = AUS SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_illyria = yes }
+
+	option = {
+		name = nw_alexei_diplomacy.12.a
+		ai_chance = { factor = 40 }
+		hidden_effect = {
+			if = {
+				limit = { SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_illyria = yes }
+				end_puppet = CRO
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 60 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.13
+	title = nw_alexei_diplomacy.13.t
+	desc = nw_alexei_diplomacy.13.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = AUS SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_bohemia = yes }
+
+	option = {
+		name = nw_alexei_diplomacy.13.a
+		ai_chance = { factor = 25 }
+		hidden_effect = {
+			if = {
+				limit = { SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_bohemia = yes }
+				nw_alexei_recognise_bohemian_independence = yes
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 75 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.14
+	title = nw_alexei_diplomacy.14.t
+	desc = nw_alexei_diplomacy.14.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = { tag = AUS SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_galicia = yes }
+
+	option = {
+		name = nw_alexei_diplomacy.14.a
+		ai_chance = { factor = 35 }
+		hidden_effect = {
+			if = {
+				limit = { SOV = { nw_alexei_route_active = yes } nw_alexei_can_negotiate_galicia = yes }
+				end_puppet = GAL
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 65 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.15
+	title = nw_alexei_diplomacy.15.t
+	desc = nw_alexei_diplomacy.15.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = {
+		tag = AUS
+		SOV = { nw_alexei_route_active = yes }
+		nw_alexei_serbian_question_open = yes
+	}
+
+	option = {
+		name = nw_alexei_diplomacy.15.a
+		ai_chance = { factor = 45 }
+		hidden_effect = {
+			if = {
+				limit = { SOV = { nw_alexei_route_active = yes } nw_alexei_serbian_question_open = yes }
+				end_puppet = SER
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.7 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.7.a
+		ai_chance = { factor = 55 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.16
+	title = nw_alexei_diplomacy.16.t
+	desc = nw_alexei_diplomacy.16.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = {
+		tag = ETH
+		SOV = { nw_alexei_route_active = yes }
+		nw_alexei_ogaden_aid_available = yes
+	}
+
+	option = {
+		name = nw_alexei_diplomacy.16.a
+		ai_chance = { factor = 80 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SOV = { nw_alexei_route_active = yes nw_alexei_african_aid_funded = yes }
+					nw_alexei_ogaden_aid_available = yes
+				}
+				SOM = { save_event_target_as = nw_alexei_african_aid_opponent }
+				nw_alexei_dispatch_african_aid = yes
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.18 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.16.b
+		ai_chance = { factor = 20 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.17
+	title = nw_alexei_diplomacy.17.t
+	desc = nw_alexei_diplomacy.17.d
+	is_triggered_only = yes
+	timeout_days = 15
+	trigger = {
+		tag = SAF
+		SOV = { nw_alexei_route_active = yes }
+		nw_alexei_northern_front_aid_available = yes
+	}
+
+	option = {
+		name = nw_alexei_diplomacy.17.a
+		ai_chance = { factor = 80 }
+		hidden_effect = {
+			if = {
+				limit = {
+					SOV = { nw_alexei_route_active = yes nw_alexei_african_aid_funded = yes }
+					nw_alexei_northern_front_aid_available = yes
+				}
+				PUA = { save_event_target_as = nw_alexei_african_aid_opponent }
+				nw_alexei_dispatch_african_aid = yes
+				SOV = { country_event = { id = nw_alexei_diplomacy.6 } }
+			}
+			else = { SOV = { country_event = { id = nw_alexei_diplomacy.18 } } }
+		}
+	}
+	option = {
+		name = nw_alexei_diplomacy.17.b
+		ai_chance = { factor = 20 }
+		SOV = { country_event = { id = nw_alexei_diplomacy.7 } }
+	}
+}
+
+country_event = {
+	id = nw_alexei_diplomacy.18
+	title = nw_alexei_diplomacy.18.t
+	desc = nw_alexei_diplomacy.18.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_diplomacy.6.a }
+}

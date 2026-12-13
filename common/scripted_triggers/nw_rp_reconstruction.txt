@@ -59,6 +59,18 @@ nw_rpr_can_receive_cadet_union = {
  OR = { is_subject_of = SOV nw_rpr_can_receive_note = yes }
 }
 
+# A regional enforcement focus may bypass once no demand awaits a reply or can be enforced.
+nw_rpr_cadet_enforcement_pending = {
+ OR = {
+  nw_rpr_can_enforce = yes
+  AND = {
+   exists = yes
+   custom_trigger_tooltip = { tooltip = nw_rpr_pending has_country_flag = nw_rpr_pending }
+   custom_trigger_tooltip = { tooltip = nw_rpr_term_cadet_union has_country_flag = nw_rpr_term_cadet_union }
+  }
+ }
+}
+
 nw_rpr_can_trade = {
  exists = yes
  has_capitulated = no

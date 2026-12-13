@@ -1,0 +1,17 @@
+scripted_gui = {
+	nw_alexei_tsar_lives = {
+		context_type = player_context
+		window_name = "nw_alexei_tsar_lives_window"
+		visible = { has_country_flag = nw_alexei_tsar_lives_visible }
+		ai_enabled = { always = no }
+		effects = {
+			nw_alexei_tsar_lives_close_click = {
+				clr_country_flag = nw_alexei_tsar_lives_visible
+				if = {
+					limit = { tag = SOV }
+					country_event = { id = nw_alexei_route.1 }
+				}
+			}
+		}
+	}
+}

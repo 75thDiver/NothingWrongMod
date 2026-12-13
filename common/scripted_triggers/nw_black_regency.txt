@@ -1,0 +1,74 @@
+nw_bh_won_GER = { OR = { has_country_flag = nw_bh_victory_GER GER = { is_subject_of = SOV } AND = { has_war_with = GER GER = { has_capitulated = yes } } } }
+nw_bh_won_AUS = { OR = { has_country_flag = nw_bh_victory_AUS AUS = { is_subject_of = SOV } AND = { has_war_with = AUS AUS = { has_capitulated = yes } } } }
+nw_bh_won_PER = { OR = { has_country_flag = nw_bh_victory_PER PER = { is_subject_of = SOV } AND = { has_war_with = PER PER = { has_capitulated = yes } } } }
+nw_bh_won_JAP = { OR = { has_country_flag = nw_bh_victory_JAP JAP = { is_subject_of = SOV } AND = { has_war_with = JAP JAP = { has_capitulated = yes } } } }
+nw_bh_won_TUR = { OR = { has_country_flag = nw_bh_victory_TUR TUR = { is_subject_of = SOV } AND = { has_war_with = TUR TUR = { has_capitulated = yes } } } }
+
+nw_bh_invite_FRA = {
+ has_government = fascism
+ is_faction_leader = yes
+ custom_trigger_tooltip = { tooltip = nw_bh_pact_tt has_country_flag = nw_bh_charter }
+ FRA = { exists = yes is_subject = no is_in_faction = no has_capitulated = no NOT = { has_war_with = SOV }  }
+ NOT = { any_allied_country = { has_war_with = FRA } }
+}
+
+nw_bh_invite_BUL = {
+ has_government = fascism
+ is_faction_leader = yes
+ custom_trigger_tooltip = { tooltip = nw_bh_pact_tt has_country_flag = nw_bh_charter }
+ is_in_faction_with = FRA
+ BUL = { exists = yes is_subject = no is_in_faction = no has_capitulated = no NOT = { has_war_with = SOV } NOT = { has_war_with = FRA } }
+ NOT = { any_allied_country = { has_war_with = BUL } }
+}
+
+nw_bh_invite_ROM = {
+ has_government = fascism
+ is_faction_leader = yes
+ custom_trigger_tooltip = { tooltip = nw_bh_pact_tt has_country_flag = nw_bh_charter }
+ is_in_faction_with = FRA
+ ROM = { exists = yes is_subject = no is_in_faction = no has_capitulated = no NOT = { has_war_with = SOV } NOT = { has_war_with = FRA } }
+ NOT = { any_allied_country = { has_war_with = ROM } }
+}
+
+DIPLOMACY_JOIN_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+			original_tag = DEN
+			has_country_flag = DEN_is_protectorate_flag
+			is_subject = yes
+
+		}
+		custom_trigger_tooltip = {
+			tooltip = DENMARK_IS_A_PUPPET_FACTION
+			always = no
+		}
+	}
+ custom_trigger_tooltip = {
+  tooltip = nw_bh_exclusive
+  NOT = { has_country_flag = nw_rus_blackhundred_path }
+  FROM = { NOT = { has_country_flag = nw_rus_blackhundred_path } }
+ }
+}
+
+DIPLOMACY_OFFER_JOIN_FACTION_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+			FROM = {
+				original_tag = DEN
+				has_country_flag = DEN_is_protectorate_flag
+				is_subject = yes
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DENMARK_IS_A_PUPPET_FACTION
+			always = no
+		}
+	}
+ custom_trigger_tooltip = {
+  tooltip = nw_bh_exclusive
+  NOT = { has_country_flag = nw_rus_blackhundred_path }
+  FROM = { NOT = { has_country_flag = nw_rus_blackhundred_path } }
+ }
+}

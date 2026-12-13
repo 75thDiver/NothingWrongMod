@@ -1,0 +1,81 @@
+add_namespace = nw_alexei_trade
+
+country_event = {
+	id = nw_alexei_trade.1
+	title = nw_alexei_trade.1.t
+	desc = nw_alexei_trade.1.d
+	is_triggered_only = yes
+	timeout_days = 30
+	trigger = { has_country_flag = nw_alexei_trade_pending }
+
+	option = {
+		name = nw_alexei_trade.1.a
+		ai_chance = { factor = 30 }
+		SOV = { country_event = { id = nw_alexei_trade.3 } }
+	}
+
+	option = {
+		name = nw_alexei_trade.1.b
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 2 has_defensive_war = yes }
+			modifier = { factor = 0 nw_alexei_trade_partner_eligible = no }
+		}
+		custom_effect_tooltip = nw_alexei_trade_accept_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = nw_alexei_trade_pending
+					nw_alexei_trade_partner_eligible = yes
+					SOV = {
+						nw_alexei_route_active = yes
+						has_capitulated = no
+						has_equipment = { infantry_equipment > ROOT.nw_alexei_trade_floor }
+					}
+				}
+				SOV = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = ROOT.nw_alexei_trade_debit }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = nw_alexei_trade_quantity producer = SOV }
+				add_ideas = nw_alexei_foreign_factory_contract
+				SOV = { country_event = { id = nw_alexei_trade.2 } }
+			}
+			else = {
+				country_event = { id = nw_alexei_trade.4 }
+				SOV = { country_event = { id = nw_alexei_trade.4 } }
+			}
+		}
+	}
+
+	after = {
+		clr_country_flag = nw_alexei_trade_pending
+		set_country_flag = { flag = nw_alexei_trade_recently_resolved days = 90 }
+		clear_variable = nw_alexei_trade_quantity
+		clear_variable = nw_alexei_trade_floor
+		clear_variable = nw_alexei_trade_debit
+	}
+}
+
+country_event = {
+	id = nw_alexei_trade.2
+	title = nw_alexei_trade.2.t
+	desc = nw_alexei_trade.2.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_trade.2.a }
+}
+
+country_event = {
+	id = nw_alexei_trade.3
+	title = nw_alexei_trade.3.t
+	desc = nw_alexei_trade.3.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_trade.3.a }
+}
+
+country_event = {
+	id = nw_alexei_trade.4
+	title = nw_alexei_trade.4.t
+	desc = nw_alexei_trade.4.d
+	is_triggered_only = yes
+	option = { name = nw_alexei_trade.4.a }
+}

@@ -1,0 +1,33 @@
+nw_kir_show_next = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_kir_showing } }
+  if = {
+   limit = { has_country_flag = nw_kir_news_throne_pending }
+   clr_country_flag = nw_kir_news_throne_pending
+   set_country_flag = nw_kir_showing
+   set_country_flag = nw_kir_news_throne_visible
+   scoped_play_song = "nw_god_save_the_tsar"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_kir_news_germany_pending }
+   clr_country_flag = nw_kir_news_germany_pending
+   set_country_flag = nw_kir_showing
+   set_country_flag = nw_kir_news_germany_visible
+   scoped_play_song = "nw_kirill_slavianka"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_kir_news_japan_pending }
+   clr_country_flag = nw_kir_news_japan_pending
+   set_country_flag = nw_kir_showing
+   set_country_flag = nw_kir_news_japan_visible
+   scoped_play_song = "nw_kirill_manchuria"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_kir_news_empire_pending }
+   clr_country_flag = nw_kir_news_empire_pending
+   set_country_flag = nw_kir_showing
+   set_country_flag = nw_kir_news_empire_visible
+   scoped_play_song = "nw_kirill_overture"
+  }
+ }
+}

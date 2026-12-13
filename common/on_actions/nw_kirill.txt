@@ -1,0 +1,35 @@
+on_actions = {
+ on_capitulation = {
+  effect = {
+			if = { limit = { tag = AUS has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_AUS } }
+			if = { limit = { tag = GER has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_GER } }
+			if = { limit = { tag = FRA has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_FRA } }
+			if = { limit = { tag = ENG has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_ENG } }
+			if = { limit = { tag = JAP has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_JAP } }
+  }
+ }
+ on_war_relation_added = {
+  effect = {
+   if = {
+    limit = {
+     OR = {
+      AND = { tag = SOV FROM = { tag = GER } }
+      AND = { tag = GER FROM = { tag = SOV } }
+     }
+     SOV = { has_country_flag = nw_rus_kirill }
+    }
+    SOV = { country_event = { id = nwkir.22 } }
+   }
+   if = {
+    limit = {
+     OR = {
+      AND = { tag = SOV FROM = { tag = JAP } }
+      AND = { tag = JAP FROM = { tag = SOV } }
+     }
+     SOV = { has_country_flag = nw_rus_kirill }
+    }
+    SOV = { country_event = { id = nwkir.23 } }
+   }
+  }
+ }
+}

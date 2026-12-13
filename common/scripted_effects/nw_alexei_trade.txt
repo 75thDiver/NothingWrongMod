@@ -1,0 +1,32 @@
+# Scope: the trading partner. Freeze the quote until they answer or it expires.
+nw_alexei_trade_send_offer = {
+	if = {
+		limit = { nw_alexei_trade_quote_small = yes }
+		set_variable = { nw_alexei_trade_quantity = 12000 }
+	}
+	else_if = {
+		limit = { nw_alexei_trade_quote_regional = yes }
+		set_variable = { nw_alexei_trade_quantity = 20000 }
+	}
+	else_if = {
+		limit = { nw_alexei_trade_quote_medium = yes }
+		set_variable = { nw_alexei_trade_quantity = 40000 }
+	}
+	else_if = {
+		limit = { nw_alexei_trade_quote_large = yes }
+		set_variable = { nw_alexei_trade_quantity = 60000 }
+	}
+	else_if = {
+		limit = { nw_alexei_trade_quote_major = yes }
+		set_variable = { nw_alexei_trade_quantity = 80000 }
+	}
+	else = {
+		set_variable = { nw_alexei_trade_quantity = 100000 }
+	}
+	set_variable = { nw_alexei_trade_floor = nw_alexei_trade_quantity }
+	subtract_from_variable = { nw_alexei_trade_floor = 1 }
+	set_variable = { nw_alexei_trade_debit = nw_alexei_trade_quantity }
+	multiply_variable = { nw_alexei_trade_debit = -1 }
+	set_country_flag = { flag = nw_alexei_trade_pending days = 45 }
+	country_event = { id = nw_alexei_trade.1 hours = 1 }
+}

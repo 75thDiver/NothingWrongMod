@@ -1,0 +1,56 @@
+nw_alexei_straits_state_available = {
+	owner = { OR = { tag = GRE tag = STR } }
+	OR = {
+		AND = { is_owned_by = GRE is_controlled_by = GRE }
+		AND = { is_owned_by = STR is_controlled_by = STR }
+	}
+}
+
+nw_alexei_italian_fragment = {
+	OR = { tag = SPM tag = LBV tag = PAP tag = ITA tag = SRI }
+}
+
+nw_alexei_italian_aid_recipient = {
+	exists = yes
+	has_capitulated = no
+	NOR = { has_war_with = SOV has_government = communism }
+}
+
+nw_alexei_chinese_claimant = {
+	OR = { tag = GXC tag = SHX tag = XSM tag = YUN tag = PRC }
+}
+
+nw_alexei_chinese_intervention_enemy = {
+	exists = yes
+	nw_alexei_chinese_claimant = yes
+	has_capitulated = no
+	is_subject = no
+	NOR = {
+		is_in_faction_with = SOV
+		is_in_faction_with = CHI
+		has_war_together_with = SOV
+	}
+}
+
+nw_alexei_chinese_claimant_resolved = {
+	OR = {
+		exists = no
+		AND = { has_capitulated = yes has_war_with = CHI }
+	}
+}
+
+# Scope: Greece or the Republic of the Straits. Each government answers for its own territory.
+nw_alexei_can_answer_straits_demand = {
+	exists = yes
+	has_capitulated = no
+	NOT = { has_war_with = TUR }
+	any_owned_state = {
+		OR = { state = 340 state = 341 state = 797 }
+		nw_alexei_straits_state_available = yes
+	}
+}
+
+nw_alexei_chinese_negotiations_active = {
+	CHI = { exists = yes has_capitulated = no NOT = { has_war_with = SOV } }
+	SOV = { nw_alexei_route_active = yes has_country_flag = nw_alexei_chinese_intervention_active }
+}

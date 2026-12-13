@@ -1,0 +1,40 @@
+# Scope: Russia. Apply the project once per relevant state.
+nw_alexei_transport_revolution = {
+	custom_effect_tooltip = nw_alexei_transport_revolution_tt
+	hidden_effect = {
+		every_state = {
+			limit = {
+				OR = {
+					# Central Russia
+					state = 209 state = 210 state = 219 state = 220 state = 222 state = 223 state = 224 state = 225 state = 240 state = 241 state = 242 state = 243 state = 246 state = 247 state = 248 state = 252 state = 253 state = 254 state = 257 state = 258 state = 259 state = 260 state = 262
+					# Kyiv, eastern Ukraine and the Crimean route
+					state = 137 state = 193 state = 196 state = 200 state = 202 state = 203 state = 221 state = 226 state = 227 state = 245
+					# The Don, Kuban and Stavropol
+					state = 217 state = 218 state = 228 state = 234 state = 235 state = 238 state = 265
+				}
+				infrastructure < 5
+				owner = {
+					OR = { tag = ROOT is_subject_of = ROOT is_in_faction_with = ROOT }
+				}
+				controller = {
+					OR = { tag = ROOT is_subject_of = ROOT is_in_faction_with = ROOT }
+				}
+			}
+			add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+		}
+
+		# Each physical link can overlap several routes. Apply the upgrade only once.
+		# Moscow to Kyiv
+		build_railway = { level = 2 build_only_on_allied = yes path = { 6380 6414 6348 3263 11300 11235 11284 6252 3335 3306 288 3225 9566 6508 11489 6458 11557 525 } }
+		# Kyiv to Sevastopol
+		build_railway = { level = 2 build_only_on_allied = yes path = { 525 504 9465 11438 458 3452 6451 11561 11715 737 568 3722 705 3686 } }
+		# Sevastopol to Yuzovka
+		build_railway = { level = 2 build_only_on_allied = yes path = { 737 3573 588 11405 3399 472 3449 3466 6474 } }
+		# Yuzovka to Ekaterinodar
+		build_railway = { level = 2 build_only_on_allied = yes path = { 6474 6493 9430 9417 585 3587 3765 3752 3734 } }
+		# Ekaterinodar to Moscow
+		build_railway = { level = 2 build_only_on_allied = yes path = { 3752 765 11559 9417 11434 11450 11459 3519 3540 6591 11412 11475 3527 413 6341 6398 6230 6279 3356 9330 11268 9282 9348 6414 } }
+		# Sevastopol to Ekaterinodar via Melitopol and Mariupol
+		build_railway = { level = 2 build_only_on_allied = yes path = { 588 6596 9729 9571 6420 3421 6493 } }
+	}
+}

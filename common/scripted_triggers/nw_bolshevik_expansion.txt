@@ -173,7 +173,7 @@ nw_bol_foreign_target = {
 }
 nw_bol_military_target = {
  nw_bol_foreign_target = yes
- OR = { NOT = { has_government = communism } has_country_flag = nw_bol_bloc_refused }
+ OR = { NOT = { has_government = communism } custom_trigger_tooltip = { tooltip = nw_bol_bloc_refused has_country_flag = nw_bol_bloc_refused } }
 }
 nw_bol_diplomatic_target = {
  nw_bol_foreign_target = yes
@@ -192,7 +192,7 @@ nw_bol_european_camp = {
   tag = AUS
   is_subject_of = GER
   is_subject_of = AUS
-  has_country_flag = nw_bol_berlin_camp_member
+  custom_trigger_tooltip = { tooltip = nw_bol_berlin_camp_member has_country_flag = nw_bol_berlin_camp_member }
  }
 }
 nw_bol_can_partition_state = {
@@ -202,15 +202,15 @@ nw_bol_can_partition_state = {
    is_fully_controlled_by = OWNER
    owner = {
     is_subject_of = SOV
-    has_country_flag = nw_bol_european_opponent
+    custom_trigger_tooltip = { tooltip = nw_bol_european_opponent has_country_flag = nw_bol_european_opponent }
     NOT = { has_war_with = SOV }
    }
   }
  }
 }
 nw_bol_europe_won = {
- has_country_flag = nw_bol_europe_challenged
- NOT = { has_country_flag = nw_bol_monarchs_settled any_country = { has_country_flag = nw_bol_european_opponent has_war_with = SOV } }
+ custom_trigger_tooltip = { tooltip = nw_bol_europe_challenged has_country_flag = nw_bol_europe_challenged }
+ NOT = { custom_trigger_tooltip = { tooltip = nw_bol_monarchs_settled has_country_flag = nw_bol_monarchs_settled } any_country = { custom_trigger_tooltip = { tooltip = nw_bol_european_opponent has_country_flag = nw_bol_european_opponent } has_war_with = SOV } }
  OR = {
   GER = { is_subject_of = SOV }
   AND = {

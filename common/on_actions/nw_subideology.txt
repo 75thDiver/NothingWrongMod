@@ -1,0 +1,25 @@
+on_actions = {
+ on_startup = {
+  effect = {
+   every_country = {
+    limit = { exists = yes }
+    nw_sync_subideology_effects = yes
+   }
+  }
+ }
+ on_ruling_party_change = {
+  effect = { nw_sync_subideology_effects = yes }
+ }
+ on_new_term_election = {
+  effect = { nw_sync_subideology_effects = yes }
+ }
+ # Also catches same-party succession, releases, and older saved games.
+ on_daily = {
+  effect = {
+   if = {
+    limit = { exists = yes }
+    nw_sync_subideology_effects = yes
+   }
+  }
+ }
+}

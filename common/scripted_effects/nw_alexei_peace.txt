@@ -1,0 +1,116 @@
+# Scope: invited government. Consultations do not create a guarantee.
+nw_alexei_hold_consultations = {
+	if = {
+		limit = {
+			exists = yes
+			NOT = { has_war_with = SOV }
+		}
+		add_opinion_modifier = { target = SOV modifier = nw_alexei_consultation }
+		SOV = { add_opinion_modifier = { target = PREV modifier = nw_alexei_consultation } }
+	}
+}
+
+# Scope: Russia. FROM is the defended country selected by the decision.
+nw_alexei_dispatch_relief = {
+	if = {
+		limit = {
+			FROM = { nw_alexei_relief_recipient = yes }
+			has_equipment = { support_equipment > 199 }
+			has_equipment = { motorized_equipment > 99 }
+		}
+		add_equipment_to_stockpile = { type = support_equipment amount = -200 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = -100 }
+		FROM = {
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SOV }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = SOV }
+			add_stability = 0.02
+		}
+	}
+}
+
+# Scope: the opposing country. Save nw_alexei_protected_government before calling.
+nw_alexei_enter_protective_war = {
+	if = {
+		limit = {
+			nw_alexei_russia_can_enter_against = yes
+			event_target:nw_alexei_protected_government = {
+				exists = yes
+				has_capitulated = no
+				NOR = { tag = SOV has_war_with = SOV has_government = communism }
+			}
+		}
+		if = {
+			limit = { NOT = { is_in_array = { nw_alexei_helped_defenders = event_target:nw_alexei_protected_government } } }
+			add_to_array = { nw_alexei_helped_defenders = event_target:nw_alexei_protected_government }
+		}
+		if = {
+			limit = { has_war_with = event_target:nw_alexei_protected_government NOT = { has_war_with = SOV } }
+			SOV = {
+				add_to_war = {
+					targeted_alliance = event_target:nw_alexei_protected_government
+					enemy = PREV
+					hostility_reason = asked_to_join
+					single_target_only = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: the beneficiary of Russian military support or an accepted mediation contract.
+nw_alexei_apply_defence_payment = {
+	if = {
+		limit = {
+			exists = yes
+			has_capitulated = no
+			NOR = { tag = SOV has_war_with = SOV has_idea = nw_alexei_price_of_defence }
+			SOV = { nw_alexei_route_active = yes }
+		}
+		remove_ideas = nw_alexei_russian_influence
+		add_timed_idea = { idea = nw_alexei_russian_influence days = 730 }
+		add_timed_idea = { idea = nw_alexei_price_of_defence days = 730 }
+		SOV = {
+			remove_ideas = nw_alexei_defence_industry
+			add_timed_idea = { idea = nw_alexei_defence_industry days = 730 }
+			country_event = { id = nw_alexei_diplomacy.8 }
+		}
+	}
+}
+
+nw_alexei_offer_mediation_payment = {
+	if = {
+		limit = {
+			exists = yes
+			has_capitulated = no
+			NOR = {
+				has_war_with = SOV
+				has_idea = nw_alexei_price_of_defence
+				has_country_flag = nw_alexei_mediation_payment_pending
+			}
+			SOV = { nw_alexei_route_active = yes }
+		}
+		set_country_flag = { flag = nw_alexei_mediation_payment_pending days = 20 }
+		country_event = { id = nw_alexei_diplomacy.9 hours = 12 }
+	}
+}
+
+# Scope: a country with a communist government.
+nw_alexei_withdraw_communist_guarantee = {
+	if = {
+		limit = {
+			has_government = communism
+			SOV = { nw_alexei_peace_policy_current = yes }
+			OR = {
+				is_guaranteed_by = SOV
+				has_country_flag = nw_alexei_conflict_protected
+			}
+		}
+		if = {
+			limit = { is_guaranteed_by = SOV }
+			SOV = { diplomatic_relation = { country = PREV relation = guarantee active = no } }
+		}
+		clr_country_flag = nw_alexei_conflict_protected
+		clr_country_flag = nw_alexei_package_enrolled
+		clr_country_flag = nw_alexei_package_scripted_protection
+	}
+}

@@ -1,0 +1,153 @@
+nw_kir_duma = {
+ nw_kir_obj_land_talk = {
+  icon = GFX_decision_generic_civil_support
+  cost = 25
+  days_re_enable = 35
+  visible = { has_country_flag = nw_kir_open }
+  available = { check_variable = { nw_kir_obj_land > 0 } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_obj_land_reduce
+   hidden_effect = {
+    subtract_from_variable = { nw_kir_obj_land = 2 }
+    clamp_variable = { var = nw_kir_obj_land min = 0 max = 5 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 4 modifier = { factor = 0 check_variable = { nw_kir_obj_land < 3 } } }
+ }
+ nw_kir_deal_land = {
+  icon = GFX_decision_generic_political_address
+  cost = 45
+  fire_only_once = yes
+  visible = { has_country_flag = nw_kir_open NOT = { has_country_flag = nw_kir_deal_land } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_deal_land_tt
+   add_timed_idea = { idea = nw_kir_price_land days = 365 }
+   hidden_effect = {
+    set_country_flag = nw_kir_deal_land
+    set_variable = { nw_kir_done_land = 0 }
+    set_variable = { nw_kir_obj_land = 0 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_kir_obj_cash_talk = {
+  icon = GFX_decision_generic_industry
+  cost = 25
+  days_re_enable = 35
+  visible = { has_country_flag = nw_kir_open }
+  available = { check_variable = { nw_kir_obj_cash > 0 } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_obj_cash_reduce
+   hidden_effect = {
+    subtract_from_variable = { nw_kir_obj_cash = 2 }
+    clamp_variable = { var = nw_kir_obj_cash min = 0 max = 5 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 4 modifier = { factor = 0 check_variable = { nw_kir_obj_cash < 3 } } }
+ }
+ nw_kir_deal_cash = {
+  icon = GFX_decision_generic_political_address
+  cost = 55
+  fire_only_once = yes
+  visible = { has_country_flag = nw_kir_open NOT = { has_country_flag = nw_kir_deal_cash } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_deal_cash_tt
+   add_timed_idea = { idea = nw_kir_price_cash days = 365 }
+   hidden_effect = {
+    set_country_flag = nw_kir_deal_cash
+    set_variable = { nw_kir_done_cash = 0 }
+    set_variable = { nw_kir_obj_cash = 0 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_kir_obj_sejm_talk = {
+  icon = GFX_decision_generic_political_discourse
+  cost = 25
+  days_re_enable = 35
+  visible = { has_country_flag = nw_kir_open }
+  available = { check_variable = { nw_kir_obj_sejm > 0 } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_obj_sejm_reduce
+   hidden_effect = {
+    subtract_from_variable = { nw_kir_obj_sejm = 2 }
+    clamp_variable = { var = nw_kir_obj_sejm min = 0 max = 5 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 4 modifier = { factor = 0 check_variable = { nw_kir_obj_sejm < 3 } } }
+ }
+ nw_kir_deal_sejm = {
+  icon = GFX_decision_generic_political_address
+  cost = 65
+  fire_only_once = yes
+  visible = { has_country_flag = nw_kir_open NOT = { has_country_flag = nw_kir_deal_sejm } }
+  complete_effect = {
+   custom_effect_tooltip = nw_kir_deal_sejm_tt
+   add_timed_idea = { idea = nw_kir_price_sejm days = 365 }
+   hidden_effect = {
+    set_country_flag = nw_kir_deal_sejm
+    set_variable = { nw_kir_done_sejm = 0 }
+    set_variable = { nw_kir_obj_sejm = 0 }
+    nw_kir_balance = yes
+   }
+  }
+  ai_will_do = { factor = 3 }
+ }
+ nw_kir_all = {
+  icon = GFX_decision_generic_civil_support
+  cost = 60
+  fire_only_once = yes
+  visible = { has_country_flag = nw_kir_open }
+  available = {
+   custom_trigger_tooltip = {
+    tooltip = nw_kir_ready
+    has_country_flag = nw_kir_deal_land
+    has_country_flag = nw_kir_deal_cash
+    has_country_flag = nw_kir_deal_sejm
+    check_variable = { nw_kir_done_land > 1 }
+    nw_kir_pass_land = yes
+    check_variable = { nw_kir_done_cash > 1 }
+    nw_kir_pass_cash = yes
+    check_variable = { nw_kir_done_sejm > 1 }
+    nw_kir_pass_sejm = yes
+   }
+  }
+  complete_effect = {
+   clr_country_flag = nw_kir_open
+   add_ideas = nw_kir_charter
+  }
+  ai_will_do = { factor = 5 }
+ }
+ nw_kir_bill_land = {
+  icon = GFX_decision_generic_construction
+  cost = 35
+  days_re_enable = 90
+  visible = { has_country_flag = nw_kir_open has_country_flag = nw_kir_deal_land check_variable = { nw_kir_done_land < 2 } }
+  available = { custom_trigger_tooltip = { tooltip = nw_kir_pass_land nw_kir_pass_land = yes } }
+  complete_effect = { nw_kir_spend_land = yes add_stability = 0.01 }
+  ai_will_do = { factor = 1 }
+ }
+ nw_kir_bill_cash = {
+  icon = GFX_decision_generic_construction
+  cost = 35
+  days_re_enable = 90
+  visible = { has_country_flag = nw_kir_open has_country_flag = nw_kir_deal_cash check_variable = { nw_kir_done_cash < 2 } }
+  available = { custom_trigger_tooltip = { tooltip = nw_kir_pass_cash nw_kir_pass_cash = yes } }
+  complete_effect = { nw_kir_spend_cash = yes add_stability = 0.01 }
+  ai_will_do = { factor = 1 }
+ }
+ nw_kir_bill_sejm = {
+  icon = GFX_decision_generic_construction
+  cost = 35
+  days_re_enable = 90
+  visible = { has_country_flag = nw_kir_open has_country_flag = nw_kir_deal_sejm check_variable = { nw_kir_done_sejm < 2 } }
+  available = { custom_trigger_tooltip = { tooltip = nw_kir_pass_sejm nw_kir_pass_sejm = yes } }
+  complete_effect = { nw_kir_spend_sejm = yes add_stability = 0.01 }
+  ai_will_do = { factor = 1 }
+ }
+}

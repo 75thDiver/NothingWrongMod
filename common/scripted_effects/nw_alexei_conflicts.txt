@@ -1,0 +1,159 @@
+# Special protection includes dependent states, in addition to the native guarantee.
+# Scope: the country to protect.
+nw_alexei_conflict_guarantee = {
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			exists = yes
+			has_capitulated = no
+			NOR = { tag = SOV is_subject_of = SOV has_war_with = SOV }
+		}
+		set_country_flag = nw_alexei_conflict_protected
+		if = {
+			limit = {
+				is_subject = no
+				NOR = { is_guaranteed_by = SOV is_in_faction_with = SOV }
+			}
+			SOV = { give_guarantee = PREV }
+		}
+	}
+}
+
+nw_alexei_dispatch_straits_demands = {
+	every_country = {
+		limit = {
+			OR = { tag = GRE tag = STR }
+			nw_alexei_can_answer_straits_demand = yes
+		}
+		country_event = { id = nw_alexei_diplomacy.2 hours = 6 }
+	}
+}
+
+nw_alexei_accept_straits_demand = {
+	every_state = {
+		limit = {
+			OR = { state = 340 state = 341 state = 797 }
+			nw_alexei_straits_state_available = yes
+			owner = { tag = ROOT }
+		}
+		transfer_state_to = TUR
+	}
+}
+
+nw_alexei_fortify_anatolian_frontier = {
+	every_owned_state = {
+		limit = {
+			is_controlled_by = ROOT
+			OR = { state = 230 state = 353 state = 354 state = 800 }
+		}
+		add_building_construction = {
+			type = bunker
+			level = 2
+			instant_build = yes
+			province = { all_provinces = yes limit_to_border = yes }
+		}
+	}
+}
+
+nw_alexei_sign_anatolian_peace = {
+	TUR = {
+		if = { limit = { SOV = { owns_state = 230 } } remove_state_claim = 230 }
+		if = { limit = { SOV = { owns_state = 353 } } remove_state_claim = 353 }
+		if = { limit = { SOV = { owns_state = 354 } } remove_state_claim = 354 }
+		if = { limit = { SOV = { owns_state = 800 } } remove_state_claim = 800 }
+	}
+	if = {
+		limit = { has_war_with = TUR }
+		white_peace = { tag = TUR }
+	}
+	if = {
+		limit = { NOT = { has_war_with = TUR } }
+		diplomatic_relation = { country = TUR relation = non_aggression_pact active = yes }
+	}
+}
+
+# Shipments are voluntary transfers from the actual Russian stockpile.
+# Scope: a non-communist Italian claimant.
+nw_alexei_arm_italian_claimant = {
+	if = {
+		limit = { nw_alexei_italian_aid_recipient = yes SOV = { has_equipment = { infantry_equipment > 1999 } } }
+		SOV = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = SOV }
+	}
+}
+
+# Scope: the client chosen by Russia. The client decides whether to use its war goals.
+nw_alexei_enable_italian_unification = {
+	save_event_target_as = nw_alexei_italian_unifier
+	every_country = {
+		limit = {
+			nw_alexei_italian_fragment = yes
+			exists = yes
+			NOR = {
+				tag = event_target:nw_alexei_italian_unifier
+				has_war_with = event_target:nw_alexei_italian_unifier
+				is_in_faction_with = event_target:nw_alexei_italian_unifier
+				is_subject_of = event_target:nw_alexei_italian_unifier
+			}
+		}
+		event_target:nw_alexei_italian_unifier = {
+			if = {
+				limit = { NOT = { is_subject_of = PREV } }
+				create_wargoal = { target = PREV type = annex_everything }
+			}
+		}
+	}
+}
+
+# Scope: a Chinese claimant. Send a demand even to friendly governments.
+nw_alexei_dispatch_chinese_demand = {
+	if = {
+		limit = { exists = yes has_capitulated = no }
+		if = {
+			limit = { has_war_with = CHI }
+			nw_alexei_join_chinese_war = yes
+		}
+		else = {
+			country_event = { id = nw_alexei_diplomacy.4 hours = 6 }
+		}
+	}
+}
+
+# Scope: a Chinese claimant already at war with Nanjing.
+nw_alexei_join_chinese_war = {
+	if = {
+		limit = {
+			nw_alexei_chinese_intervention_enemy = yes
+			has_war_with = CHI
+		}
+		CHI = { save_event_target_as = nw_alexei_protected_government }
+		nw_alexei_enter_protective_war = yes
+	}
+}
+
+# Scope: a Chinese claimant whose war or negotiations have ended.
+nw_alexei_integrate_chinese_claimant = {
+	if = {
+		limit = { exists = yes has_capitulated = yes has_war_with = CHI }
+		CHI = { annex_country = { target = PREV transfer_troops = no } }
+	}
+}
+
+# Scope: Russia, after Nanjing signs the settlement.
+nw_alexei_enact_chinese_settlement = {
+	GXC = { nw_alexei_integrate_chinese_claimant = yes }
+	SHX = { nw_alexei_integrate_chinese_claimant = yes }
+	XSM = { nw_alexei_integrate_chinese_claimant = yes }
+	YUN = { nw_alexei_integrate_chinese_claimant = yes }
+	PRC = { nw_alexei_integrate_chinese_claimant = yes }
+	every_owned_state = {
+		limit = {
+			is_controlled_by = SOV
+			is_core_of = CHI
+			OR = { is_core_of = GXC is_core_of = SHX is_core_of = XSM is_core_of = YUN is_core_of = PRC }
+			NOR = { is_core_of = SOV is_core_of = MAN is_core_of = SIK }
+		}
+		transfer_state_to = CHI
+	}
+	clr_country_flag = nw_alexei_chinese_intervention_active
+}

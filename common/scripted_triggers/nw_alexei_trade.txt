@@ -1,0 +1,132 @@
+# Scope: potential trading partner.
+nw_alexei_trade_region_open = {
+	OR = {
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_nordic_trade }
+			OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = ICE }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_low_countries_trade }
+			OR = { tag = BEL tag = HOL tag = LUX }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_atlantic_trade }
+			OR = { tag = ENG tag = FRA tag = IRE tag = POR tag = SPR }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_danube_trade }
+			OR = { tag = ROM tag = BUL tag = GRE }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_italian_trade }
+			OR = { tag = SER tag = YUG tag = ALB tag = MNT tag = SPM tag = ITA tag = SRI }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_persian_trade }
+			OR = { tag = PER tag = IRQ tag = KUR }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_levant_trade }
+			OR = { tag = SYR tag = JOR tag = LEB tag = SAU tag = YEM }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_overland_trade }
+			OR = { tag = AFG tag = RAJ tag = TIB tag = BRM tag = SIK tag = MON }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_pacific_trade }
+			OR = { tag = SIA tag = PHI tag = INS }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_east_asian_trade }
+			OR = { tag = CHI tag = MAN tag = JAP }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_american_trade }
+			capital_scope = { OR = { is_on_continent = north_america is_on_continent = south_america } }
+		}
+		AND = {
+			SOV = { has_completed_focus = NW14_SOV_alexei_oceanian_trade }
+			capital_scope = { is_on_continent = australia }
+		}
+	}
+}
+
+nw_alexei_trade_partner_eligible = {
+	exists = yes
+	has_capitulated = no
+	is_subject = no
+	NOR = {
+		tag = SOV
+		has_war_with = SOV
+		has_idea = nw_alexei_foreign_factory_contract
+	}
+	OR = {
+		num_of_civilian_factories > 0
+		num_of_military_factories > 0
+	}
+}
+
+# Every quote belongs to exactly one band, including Belgium's fixed entry band.
+nw_alexei_trade_quote_small = {
+	OR = { tag = BEL num_of_controlled_factories < 14 }
+}
+
+nw_alexei_trade_quote_regional = {
+	NOT = { tag = BEL }
+	num_of_controlled_factories > 13
+	num_of_controlled_factories < 25
+}
+
+nw_alexei_trade_quote_medium = {
+	NOT = { tag = BEL }
+	num_of_controlled_factories > 24
+	num_of_controlled_factories < 45
+}
+
+nw_alexei_trade_quote_large = {
+	NOT = { tag = BEL }
+	num_of_controlled_factories > 44
+	num_of_controlled_factories < 75
+}
+
+nw_alexei_trade_quote_major = {
+	NOT = { tag = BEL }
+	num_of_controlled_factories > 74
+	num_of_controlled_factories < 100
+}
+
+nw_alexei_trade_quote_great = {
+	NOT = { tag = BEL }
+	num_of_controlled_factories > 99
+}
+
+# Scope: trading partner. Search against the Russian stockpile.
+nw_alexei_trade_quote_funded = {
+	OR = {
+		AND = {
+			nw_alexei_trade_quote_small = yes
+			SOV = { has_equipment = { infantry_equipment > 11999 } }
+		}
+		AND = {
+			nw_alexei_trade_quote_regional = yes
+			SOV = { has_equipment = { infantry_equipment > 19999 } }
+		}
+		AND = {
+			nw_alexei_trade_quote_medium = yes
+			SOV = { has_equipment = { infantry_equipment > 39999 } }
+		}
+		AND = {
+			nw_alexei_trade_quote_large = yes
+			SOV = { has_equipment = { infantry_equipment > 59999 } }
+		}
+		AND = {
+			nw_alexei_trade_quote_major = yes
+			SOV = { has_equipment = { infantry_equipment > 79999 } }
+		}
+		AND = {
+			nw_alexei_trade_quote_great = yes
+			SOV = { has_equipment = { infantry_equipment > 99999 } }
+		}
+	}
+}

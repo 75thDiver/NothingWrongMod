@@ -1,0 +1,22 @@
+ideas = {
+	country = {
+		nw_alexei_foreign_factory_contract = {
+			picture = generic_foreign_capital
+			removal_cost = -1
+			allowed_civil_war = { always = no }
+			cancel = {
+				OR = {
+					has_war_with = SOV
+					is_subject_of = SOV
+					SOV = { nw_alexei_route_active = no }
+				}
+			}
+			# Native transfer, as in SWI_frozen_assets.
+			targeted_modifier = {
+				tag = SOV
+				cic_to_target_factor = 0.10
+				mic_to_target_factor = 0.10
+			}
+		}
+	}
+}
