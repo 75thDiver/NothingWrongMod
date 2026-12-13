@@ -374,21 +374,9 @@ nw_rp_ensure_postwar_program = {
 }
 
 # Country scope. Projects still work after a civil war with few free slots.
-nw_rp_build_program_arms_factory = { nw_econ_build = { TYPE = arms_factory COUNT = 1 } }
-nw_rp_build_program_civilian_factory = { nw_econ_build = { TYPE = industrial_complex COUNT = 1 } }
+nw_rp_build_program_arms_factory = { nw_econ_build_arms_factory_1 = yes }
+nw_rp_build_program_civilian_factory = { nw_econ_build_industrial_complex_1 = yes }
 nw_rp_build_program_infrastructure = { nw_econ_other_roads = yes }
-
-nw_rp_build_program_railway = {
- if = {
-  limit = {
-   $START$ = { is_owned_by = ROOT is_controlled_by = ROOT }
-   $END$ = { is_owned_by = ROOT is_controlled_by = ROOT }
-   can_build_railway = { start_state = $START$ target_state = $END$ build_only_on_allied = yes }
-  }
-  build_railway = { level = 3 start_state = $START$ target_state = $END$ build_only_on_allied = yes }
- }
- else = { nw_econ_other_roads = yes }
-}
 
 # Scope: the partner accepting Russia's offer.
 nw_rp_ratify_alliance = {

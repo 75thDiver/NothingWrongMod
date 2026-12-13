@@ -1,25 +1,74 @@
-# Country scope. Explicit state projects relocate if borders change.
-nw_econ_build = {
+# Country scope. Fixed effects for HOI4. Regional projects relocate when borders change.
+nw_econ_build_arms_factory_1 = {
  if = {
   limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
   random_owned_controlled_state = {
    limit = { is_core_of = ROOT impassable = no }
-   add_extra_state_shared_building_slots = $COUNT$
-   add_building_construction = { type = $TYPE$ level = $COUNT$ instant_build = yes }
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
   }
  }
  else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
 }
 
-nw_econ_regional_build = {
+nw_econ_build_arms_factory_2 = {
  if = {
-  limit = { $STATE$ = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
-  $STATE$ = {
-   add_extra_state_shared_building_slots = $COUNT$
-   add_building_construction = { type = $TYPE$ level = $COUNT$ instant_build = yes }
+  limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
+  random_owned_controlled_state = {
+   limit = { is_core_of = ROOT impassable = no }
+   add_extra_state_shared_building_slots = 2
+   add_building_construction = { type = arms_factory level = 2 instant_build = yes }
   }
  }
- else = { nw_econ_build = { TYPE = $TYPE$ COUNT = $COUNT$ } }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_build_fuel_silo_1 = {
+ if = {
+  limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
+  random_owned_controlled_state = {
+   limit = { is_core_of = ROOT impassable = no }
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+  }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_build_industrial_complex_1 = {
+ if = {
+  limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
+  random_owned_controlled_state = {
+   limit = { is_core_of = ROOT impassable = no }
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_build_industrial_complex_2 = {
+ if = {
+  limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
+  random_owned_controlled_state = {
+   limit = { is_core_of = ROOT impassable = no }
+   add_extra_state_shared_building_slots = 2
+   add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+  }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_build_synthetic_refinery_1 = {
+ if = {
+  limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT impassable = no } }
+  random_owned_controlled_state = {
+   limit = { is_core_of = ROOT impassable = no }
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+  }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
 }
 
 nw_econ_other_roads = {
@@ -33,18 +82,490 @@ nw_econ_other_roads = {
  else = { add_political_power = 25 }
 }
 
-nw_econ_roads = {
+nw_econ_195_arms_factory_1 = {
  if = {
-  limit = { $STATE$ = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
-  $STATE$ = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+  limit = { 195 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  195 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_1 = yes }
+}
+
+nw_econ_195_industrial_complex_1 = {
+ if = {
+  limit = { 195 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  195 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_219_arms_factory_1 = {
+ if = {
+  limit = { 219 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  219 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_1 = yes }
+}
+
+nw_econ_219_industrial_complex_1 = {
+ if = {
+  limit = { 219 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  219 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_223_arms_factory_1 = {
+ if = {
+  limit = { 223 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  223 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_1 = yes }
+}
+
+nw_econ_227_coal_6 = {
+ if = {
+  limit = { 227 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  227 = { add_resource = { type = coal amount = 6 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_229_fuel_silo_1 = {
+ if = {
+  limit = { 229 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  229 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_fuel_silo_1 = yes }
+}
+
+nw_econ_229_industrial_complex_1 = {
+ if = {
+  limit = { 229 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  229 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_229_oil_8 = {
+ if = {
+  limit = { 229 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  229 = { add_resource = { type = oil amount = 8 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_248_industrial_complex_1 = {
+ if = {
+  limit = { 248 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  248 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_248_synthetic_refinery_1 = {
+ if = {
+  limit = { 248 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  248 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_synthetic_refinery_1 = yes }
+}
+
+nw_econ_249_arms_factory_1 = {
+ if = {
+  limit = { 249 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  249 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_1 = yes }
+}
+
+nw_econ_251_industrial_complex_1 = {
+ if = {
+  limit = { 251 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  251 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_252_industrial_complex_1 = {
+ if = {
+  limit = { 252 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  252 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_253_industrial_complex_1 = {
+ if = {
+  limit = { 253 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  253 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_253_industrial_complex_2 = {
+ if = {
+  limit = { 253 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  253 = {
+   add_extra_state_shared_building_slots = 2
+   add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_2 = yes }
+}
+
+nw_econ_398_arms_factory_1 = {
+ if = {
+  limit = { 398 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  398 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_1 = yes }
+}
+
+nw_econ_398_arms_factory_2 = {
+ if = {
+  limit = { 398 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  398 = {
+   add_extra_state_shared_building_slots = 2
+   add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_arms_factory_2 = yes }
+}
+
+nw_econ_398_industrial_complex_1 = {
+ if = {
+  limit = { 398 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  398 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_398_steel_6 = {
+ if = {
+  limit = { 398 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  398 = { add_resource = { type = steel amount = 6 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_571_industrial_complex_1 = {
+ if = {
+  limit = { 571 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  571 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_578_industrial_complex_1 = {
+ if = {
+  limit = { 578 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  578 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_653_industrial_complex_1 = {
+ if = {
+  limit = { 653 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  653 = {
+   add_extra_state_shared_building_slots = 1
+   add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  }
+ }
+ else = { nw_econ_build_industrial_complex_1 = yes }
+}
+
+nw_econ_653_steel_10 = {
+ if = {
+  limit = { 653 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  653 = { add_resource = { type = steel amount = 10 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_653_steel_12 = {
+ if = {
+  limit = { 653 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  653 = { add_resource = { type = steel amount = 12 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_653_steel_6 = {
+ if = {
+  limit = { 653 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  653 = { add_resource = { type = steel amount = 6 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_653_steel_8 = {
+ if = {
+  limit = { 653 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
+  653 = { add_resource = { type = steel amount = 8 } }
+ }
+ else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+}
+
+nw_econ_roads_219 = {
+ if = {
+  limit = { 219 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  219 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
  }
  else = { nw_econ_other_roads = yes }
 }
 
-nw_econ_resource = {
+nw_econ_roads_229 = {
  if = {
-  limit = { $STATE$ = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT } }
-  $STATE$ = { add_resource = { type = $RESOURCE$ amount = $AMOUNT$ } }
+  limit = { 229 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  229 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
  }
- else = { add_tech_bonus = { name = industrial_bonus bonus = 0.5 uses = 1 category = industry } }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_248 = {
+ if = {
+  limit = { 248 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  248 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_249 = {
+ if = {
+  limit = { 249 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  249 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_251 = {
+ if = {
+  limit = { 251 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  251 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_252 = {
+ if = {
+  limit = { 252 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  252 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_253 = {
+ if = {
+  limit = { 253 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  253 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_398 = {
+ if = {
+  limit = { 398 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  398 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_571 = {
+ if = {
+  limit = { 571 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  571 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_econ_roads_578 = {
+ if = {
+  limit = { 578 = { is_owned_by = ROOT is_controlled_by = ROOT is_core_of = ROOT infrastructure < 5 } }
+  578 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_195_219 = {
+ if = {
+  limit = {
+   195 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   219 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 195 target_state = 219 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 195 target_state = 219 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_219_223 = {
+ if = {
+  limit = {
+   219 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   223 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 219 target_state = 223 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 219 target_state = 223 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_219_248 = {
+ if = {
+  limit = {
+   219 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   248 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 219 target_state = 248 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 219 target_state = 248 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_219_252 = {
+ if = {
+  limit = {
+   219 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   252 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 219 target_state = 252 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 219 target_state = 252 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_223_219 = {
+ if = {
+  limit = {
+   223 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   219 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 223 target_state = 219 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 223 target_state = 219 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_248_214 = {
+ if = {
+  limit = {
+   248 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   214 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 248 target_state = 214 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 248 target_state = 214 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_249_398 = {
+ if = {
+  limit = {
+   249 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   398 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 249 target_state = 398 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 249 target_state = 398 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_251_249 = {
+ if = {
+  limit = {
+   251 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   249 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 251 target_state = 249 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 251 target_state = 249 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_252_249 = {
+ if = {
+  limit = {
+   252 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   249 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 252 target_state = 249 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 252 target_state = 249 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_398_653 = {
+ if = {
+  limit = {
+   398 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   653 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 398 target_state = 653 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 398 target_state = 653 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
+}
+
+nw_rp_rail_571_578 = {
+ if = {
+  limit = {
+   571 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   578 = { is_owned_by = ROOT is_controlled_by = ROOT }
+   can_build_railway = { start_state = 571 target_state = 578 build_only_on_allied = yes }
+  }
+  build_railway = { level = 3 start_state = 571 target_state = 578 build_only_on_allied = yes }
+ }
+ else = { nw_econ_other_roads = yes }
 }
