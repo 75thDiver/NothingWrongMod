@@ -1,0 +1,111 @@
+add_namespace = nwlands
+country_event = {
+    id = nwlands.1
+    title = nwlands.1.t
+    desc = nwlands.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.1.a }
+}
+country_event = {
+    id = nwlands.2
+    title = nwlands.2.t
+    desc = nwlands.2.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.2.a }
+}
+country_event = {
+    id = nwlands.3
+    title = nwlands.3.t
+    desc = nwlands.3.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.3.a }
+}
+country_event = {
+    id = nwlands.4
+    title = nwlands.4.t
+    desc = nwlands.4.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.4.a }
+}
+country_event = {
+    id = nwlands.5
+    title = nwlands.5.t
+    desc = nwlands.5.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.5.a }
+}
+country_event = {
+    id = nwlands.6
+    title = nwlands.6.t
+    desc = nwlands.6.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.6.a }
+}
+country_event = {
+    id = nwlands.7
+    title = nwlands.7.t
+    desc = nwlands.7.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.7.a }
+}
+country_event = {
+    id = nwlands.8
+    title = nwlands.8.t
+    desc = nwlands.8.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.8.a }
+}
+country_event = {
+    id = nwlands.9
+    title = nwlands.9.t
+    desc = nwlands.9.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwlands.9.a }
+}
+country_event = {
+    id = nwlands.10
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { tag = GER has_country_flag = nwb_belligerent has_global_flag = nw_september_war has_capitulated = no }
+            set_temp_variable = { nwb_remaining = 100 }
+            if = {
+                limit = {
+                    has_country_flag = nwb_dispatch_1
+                    event_target:nwb_muster_1 = { exists = yes has_capitulated = no has_war_with = GER has_country_flag = nwb_second_wave }
+                }
+                nwb_corps_mobilise_1 = yes
+            }
+            if = {
+                limit = {
+                    has_country_flag = nwb_dispatch_2
+                    event_target:nwb_muster_2 = { exists = yes has_capitulated = no has_war_with = GER has_country_flag = nwb_second_wave }
+                }
+                nwb_corps_mobilise_2 = yes
+            }
+            if = {
+                limit = {
+                    has_country_flag = nwb_dispatch_3
+                    event_target:nwb_muster_3 = { exists = yes has_capitulated = no has_war_with = GER has_country_flag = nwb_second_wave }
+                }
+                nwb_corps_mobilise_3 = yes
+            }
+            set_country_flag = nwb_rally
+            nwb_census = yes
+            clr_country_flag = nwb_rally
+        }
+        clr_country_flag = nwb_dispatch_1
+        clr_country_flag = nwb_dispatch_2
+        clr_country_flag = nwb_dispatch_3
+    }
+}

@@ -89,7 +89,7 @@ modifier = {
 ```
 modifier = {
     navy_org_factor = 0.10
-    naval_coordination_factor = 0.15
+    naval_coordination = 0.15
     convoy_escort_efficiency = 0.10
 }
 ```
@@ -118,7 +118,7 @@ modifier = {
 modifier = {
     air_attack_factor = 0.15
     air_defence_factor = 0.10
-    air_superiority_attack_factor = 0.10
+    air_superiority_efficiency = 0.10 # Mission efficiency
 }
 ```
 

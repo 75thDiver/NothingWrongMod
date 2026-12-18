@@ -1,0 +1,68 @@
+nwb_land_council = {
+    nwb_militia_wave = {
+        icon = hol_draw_up_staff_plans
+        priority = 2000
+        visible = { has_country_flag = nwb_second_wave has_country_flag = nwb_belligerent }
+        available = {
+            custom_trigger_tooltip = { tooltip = nwb_militia_ready NOT = { has_country_flag = nwb_mustering } }
+            capital_scope = { is_controlled_by = ROOT }
+        }
+        cost = 0
+        fire_only_once = yes
+        complete_effect = {
+            if = { limit = { has_country_flag = nwb_front_bvp } nwb_raise_wave_1_yes = yes }
+            else_if = { limit = { has_country_flag = nwb_front_saxony } nwb_raise_wave_2_yes = yes }
+            else_if = { limit = { has_country_flag = nwb_front_wur } nwb_raise_wave_3_yes = yes }
+            clr_country_flag = nwb_second_wave
+        }
+        ai_will_do = { factor = 1000 }
+    }
+    nwb_land_civic = {
+        icon = generic_political_actions
+        visible = { has_country_flag = nwb_regional has_country_flag = nwb_belligerent }
+        available = {
+            has_completed_focus = NW_GER_land_0
+            custom_trigger_tooltip = { tooltip = nwb_land_wait NOT = { has_country_flag = nwb_land_month } }
+            custom_trigger_tooltip = { tooltip = nwb_land_req_civic check_variable = { nwb_backing < 4 } }
+        }
+        cost = 15
+        complete_effect = {
+            set_country_flag = { flag = nwb_land_month days = 30 }
+            add_to_variable = { var = nwb_backing value = 1 }
+            add_war_support = -0.01
+        }
+        ai_will_do = { factor = 3 }
+    }
+    nwb_land_draft = {
+        icon = generic_political_actions
+        visible = { has_country_flag = nwb_regional has_country_flag = nwb_belligerent }
+        available = {
+            has_completed_focus = NW_GER_land_0
+            custom_trigger_tooltip = { tooltip = nwb_land_wait NOT = { has_country_flag = nwb_land_month } }
+            custom_trigger_tooltip = { tooltip = nwb_land_req_draft check_variable = { nwb_backing > 1 } }
+        }
+        cost = 0
+        complete_effect = {
+            set_country_flag = { flag = nwb_land_month days = 30 }
+            add_to_variable = { var = nwb_backing value = -2 }
+            add_manpower = 4000 add_equipment_to_stockpile = { type = infantry_equipment amount = 650 producer = GER }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_land_work = {
+        icon = generic_political_actions
+        visible = { has_country_flag = nwb_regional has_country_flag = nwb_belligerent }
+        available = {
+            has_completed_focus = NW_GER_land_0
+            custom_trigger_tooltip = { tooltip = nwb_land_wait NOT = { has_country_flag = nwb_land_month } }
+            custom_trigger_tooltip = { tooltip = nwb_land_req_work check_variable = { nwb_backing > 0 } }
+        }
+        cost = 10
+        complete_effect = {
+            set_country_flag = { flag = nwb_land_month days = 30 }
+            add_to_variable = { var = nwb_backing value = -1 }
+            add_equipment_to_stockpile = { type = support_equipment amount = 65 producer = GER } add_equipment_to_stockpile = { type = artillery_equipment amount = 36 producer = GER }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

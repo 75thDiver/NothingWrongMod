@@ -258,7 +258,7 @@ class ModifierDatabase:
                 "example": "0.10",
                 "tags": ["convoy", "raiding", "naval"]
             },
-            "naval_coordination_factor": {
+            "naval_coordination": {
                 "category": "navy",
                 "description": "Naval coordination",
                 "example": "0.10",

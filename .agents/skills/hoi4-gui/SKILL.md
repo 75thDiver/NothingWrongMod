@@ -1,11 +1,13 @@
 ---
 name: hoi4-gui
-description: Create Hearts of Iron IV scripted GUIs and interface files for BSM mods. Use when creating custom GUI windows, decision category interfaces, topbar elements, information displays, selection menus, dynamic lists, or any interactive UI elements for HOI4 mods. Provides comprehensive syntax, BSM naming conventions, performance optimization, templates for common patterns (buttons, windows, dynamic lists), and scripted localisation integration.
+description: Проектирование и проверка scripted GUI HOI4, окон, кнопок, динамических списков и интерфейсов решений. Для выбора изображения без интерфейса использовать поиск GFX.
 ---
 
 # HOI4 Scripted GUI and Interface Builder
 
 Build custom GUIs for Hearts of Iron IV mods using scripted_gui system.
+
+Для Nothing Wrong префиксы `bsm_` и чужие пути ниже служат примерами. Для новых имён применять `nw_` и DESIGN/FILE_LAYOUT.md. При обновлении списка с тем же числом строк отдельно проверить смену содержимого и выбора. Для `dirty` нужны явные точки обновления. См. DESIGN/REFERENCE_LAB/MECHANICS/MODELS.md.
 
 ## Quick Start
 

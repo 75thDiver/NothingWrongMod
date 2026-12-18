@@ -571,16 +571,8 @@ Handle state capture and occupation.
 ```
 on_state_control_changed = {
     effect = {
-        # ROOT = state
-        # FROM = new controller
-
-        ROOT = {
-            set_state_flag = recently_captured
-        }
-
-        FROM = {
-            log = "[This.GetName] captured [ROOT.GetName]"
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
     }
 }
 ```
@@ -589,14 +581,7 @@ on_state_control_changed = {
 
 ```
 on_state_control_changed = {
-    effect = {
-        FROM = {
-            country_event = {
-                id = occupation.1
-                days = 1
-            }
-        }
-    }
+    effect = { country_event = { id = occupation.1 days = 1 } }
 }
 ```
 

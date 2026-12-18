@@ -1,0 +1,94 @@
+add_namespace = nwbills
+
+country_event = {
+    id = nwbills.1
+    title = nwbills.1.t
+    desc = nwbills.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwbills.1.a }
+}
+
+country_event = {
+    id = nwbills.2
+    title = nwbills.2.t
+    desc = nwbills.2.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    trigger = { tag = GER has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_belligerent } }
+    immediate = { add_to_variable = { var = nwb_riots value = 1 } }
+    option = {
+        name = nwbills.2.a
+        ai_chance = { factor = 55 }
+        add_political_power = -45
+        add_to_variable = { var = nw_tension value = -5 }
+        clamp_variable = { var = nw_tension min = 0 max = 100 }
+    }
+    option = {
+        name = nwbills.2.b
+        ai_chance = { factor = 45 }
+        add_to_variable = { var = nw_tension value = 10 }
+        clamp_variable = { var = nw_tension min = 0 max = 100 }
+        set_country_flag = { flag = nwb_act_strike days = 60 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 60 }
+    }
+}
+
+country_event = {
+    id = nwbills.3
+    title = nwbills.3.t
+    desc = nwbills.3.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwbills.3.a }
+}
+
+country_event = {
+    id = nwbills.4
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { nwb_update_laws = yes }
+}
+
+country_event = {
+    id = nwbills.5
+    title = nwb_petition_mission
+    desc = nwbills.5.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwb_petition_yes
+        trigger = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwb_emergency_vote } }
+        ai_chance = { factor = 70 }
+        add_political_power = -20
+        nwb_grant_petition = yes
+        nwb_petition_end = yes
+    }
+    option = {
+        name = nwb_petition_no
+        ai_chance = { factor = 30 }
+        add_to_variable = { var = nw_tension value = 3 }
+        nwb_petition_end = yes
+    }
+}
+
+country_event = {
+    id = nwbills.6
+    title = nwb_petition_mission
+    desc = nwbills.6.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwb_petition_yes
+        trigger = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwb_emergency_vote } }
+        ai_chance = { factor = 70 }
+        add_political_power = -35
+        nwb_grant_petition = yes
+        nwb_petition_end = yes
+    }
+    option = {
+        name = nwb_petition_no
+        ai_chance = { factor = 30 }
+        add_to_variable = { var = nw_tension value = 7 }
+        nwb_petition_end = yes
+    }
+}

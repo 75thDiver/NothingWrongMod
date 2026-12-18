@@ -20,25 +20,31 @@ nw_cadet_world_trade_category = {
   }
   ai_will_do = { factor = 0 }
  }
- nw_cadet_world_wartime = {
+ nw_contract_repeat = {
   icon = GFX_decision_generic_trucks
-  target_root_trigger = {
-   nw_cadet_trade_active = yes
-   has_completed_focus = NW_RP_lib_world_trade
-  }
-  target_trigger = { FROM = { nw_cadet_trade_wartime_partner = yes NOT = { nw_cadet_trade_ita_partner = yes } } }
-  available = {
-   has_equipment = { motorized_equipment > 299 }
-   FROM = { nw_cadet_trade_wartime_partner = yes }
-  }
+  target_root_trigger = { original_tag = SOV }
+  target_trigger = { FROM = { has_country_flag = nw_cadet_trade_standard_signed nw_cadet_trade_partner = yes NOT = { has_country_flag = nw_contract_transit }  } }
+  available = { has_equipment = { motorized_equipment > 149 } FROM = { has_country_flag = nw_cadet_trade_standard_signed nw_cadet_trade_partner = yes NOT = { has_country_flag = nw_contract_transit }  } }
   cost = 0
-  complete_effect = {
-   FROM = {
-    set_temp_variable = { nw_cadet_trade_trucks = 300 }
-    set_temp_variable = { nw_cadet_trade_payment = 50 }
-    nw_cadet_trade_ship_wartime = yes
-   }
-  }
+  complete_effect = { FROM = { set_temp_variable = { nw_cadet_trade_trucks = 150 } set_temp_variable = { nw_cadet_trade_payment = 25 } nw_cadet_trade_transfer = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ nw_contract_rush = {
+  icon = GFX_decision_generic_trucks
+  target_root_trigger = { original_tag = SOV }
+  target_trigger = { FROM = { has_country_flag = nw_cadet_trade_standard_signed nw_cadet_trade_partner = yes NOT = { has_country_flag = nw_contract_transit } has_war = yes } }
+  available = { has_equipment = { motorized_equipment > 399 } FROM = { has_country_flag = nw_cadet_trade_standard_signed nw_cadet_trade_partner = yes NOT = { has_country_flag = nw_contract_transit } has_war = yes } }
+  cost = 0
+  complete_effect = { FROM = { set_temp_variable = { nw_cadet_trade_trucks = 400 } set_temp_variable = { nw_cadet_trade_payment = 75 } nw_cadet_trade_transfer = yes } }
+  ai_will_do = { factor = 0 }
+ }
+ nw_contract_suspend = {
+  icon = GFX_decision_generic_trucks
+  target_root_trigger = { original_tag = SOV }
+  target_trigger = { FROM = { has_country_flag = nw_cadet_trade_standard_signed exists = yes NOT = { has_idea = nw_contract_ban } } }
+  available = {  FROM = { has_country_flag = nw_cadet_trade_standard_signed exists = yes NOT = { has_idea = nw_contract_ban } } }
+  cost = 35
+  complete_effect = { FROM = { add_timed_idea = { idea = nw_contract_ban days = 180 } } }
   ai_will_do = { factor = 0 }
  }
 }

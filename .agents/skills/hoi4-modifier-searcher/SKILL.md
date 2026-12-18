@@ -19,7 +19,7 @@ This skill activates when:
 
 ## Quick Start
 
-Use the search script to find modifiers:
+For Nothing Wrong use `python -B DESIGN/REFERENCE_LAB/MECHANICS/lookup.py modifier stability_factor` from the repository root. Add `--contains` for partial matches. Check scope, DLC and actual use. Generated names are matched only against listed types. The bundled search below uses a small hand-maintained subset. Run those relative commands from this skill directory.
 
 ```bash
 # Search by keyword

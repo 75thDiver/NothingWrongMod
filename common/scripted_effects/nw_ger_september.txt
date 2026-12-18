@@ -1,0 +1,835 @@
+nwb_measure = {
+    set_variable = { nwb_unrest = 0 }
+    if = { limit = { check_variable = { nwb_land1 > 59 } } add_to_variable = { var = nwb_unrest value = 1 } }
+    if = { limit = { check_variable = { nwb_land2 > 59 } } add_to_variable = { var = nwb_unrest value = 1 } }
+    if = { limit = { check_variable = { nwb_land3 > 59 } } add_to_variable = { var = nwb_unrest value = 1 } }
+}
+# Forced seats on the emergency ballot do not create regional organisations.
+nwb_record_movements = {
+    set_variable = { nwb_allegiance = 0 }
+    clr_country_flag = nwb_movement_bvp
+    if = { limit = { check_variable = { nw_bvp > 0 } } set_country_flag = nwb_movement_bvp }
+    clr_country_flag = nwb_movement_rhein
+    if = { limit = { check_variable = { nw_rhein > 0 } } set_country_flag = nwb_movement_rhein }
+    clr_country_flag = nwb_movement_city
+    if = { limit = { check_variable = { nw_city > 0 } } set_country_flag = nwb_movement_city }
+}
+nwb_all_lists = {
+    nwb_record_movements = yes
+    set_country_flag = nwb_all_lists
+    nwb_split_bvp = yes
+    nwb_split_rhein = yes
+    nwb_split_farm = yes
+    nwb_split_westarp = yes
+    nwb_split_nlp = yes
+    nwb_split_city = yes
+    nwb_split_christ = yes
+    nwb_split_council = yes
+    nwb_split_peace = yes
+    nwb_split_union = yes
+    nwb_split_nation = yes
+    clr_country_flag = nw_coal_kpd
+    clr_country_flag = nw_coal_spd
+    clr_country_flag = nw_coal_fvp
+    clr_country_flag = nw_coal_centre
+    clr_country_flag = nw_coal_dnvp
+    clr_country_flag = nw_coal_bvp
+    clr_country_flag = nw_coal_rhein
+    clr_country_flag = nw_coal_farm
+    clr_country_flag = nw_coal_westarp
+    clr_country_flag = nw_coal_nlp
+    clr_country_flag = nw_coal_city
+    clr_country_flag = nw_coal_christ
+    clr_country_flag = nw_coal_council
+    clr_country_flag = nw_coal_peace
+    clr_country_flag = nw_coal_union
+    clr_country_flag = nw_coal_nation
+    set_variable = { nwb_swing = 1 }
+    set_variable = { nw_kpd = 39 }
+    set_variable = { nw_spd = 115 }
+    set_variable = { nw_fvp = 7 }
+    set_variable = { nw_centre = 27 }
+    set_variable = { nw_dnvp = 19 }
+    set_variable = { nw_bvp = 18 }
+    set_variable = { nw_rhein = 12 }
+    set_variable = { nw_farm = 19 }
+    set_variable = { nw_westarp = 23 }
+    set_variable = { nw_nlp = 15 }
+    set_variable = { nw_city = 10 }
+    set_variable = { nw_christ = 11 }
+    set_variable = { nw_council = 17 }
+    set_variable = { nw_peace = 9 }
+    set_variable = { nw_union = 24 }
+    set_variable = { nw_nation = 32 }
+    set_variable = { nw_seat_196 = 2 }
+    set_variable = { nw_seat_197 = 2 }
+    set_variable = { nw_seat_198 = 2 }
+    set_variable = { nw_seat_199 = 2 }
+    set_variable = { nw_seat_200 = 2 }
+    set_variable = { nw_seat_201 = 2 }
+    set_variable = { nw_seat_202 = 2 }
+    set_variable = { nw_seat_203 = 2 }
+    clr_country_flag = nwb_absent
+    clr_country_flag = nwb_election
+    clr_country_flag = nwb_talk
+    set_country_flag = nwb_all_lists
+    set_country_flag = nwb_emergency_vote
+    set_country_flag = nw_parliament_active
+    set_variable = { nwb_risk = 2 }
+    nw14_recount = yes
+}
+nwb_war_setup = {
+    set_country_flag = nwb_belligerent
+    set_country_flag = nw14_fragment
+    set_rule = { can_join_factions = no can_create_factions = no }
+    clr_country_flag = nwb_emergency_vote
+    clr_country_flag = nw_parliament_active
+    set_country_flag = nw_ger_war_started
+    set_global_flag = nw_september_war
+    if = { limit = { is_in_faction = yes } leave_faction = yes }
+    FRA = { set_country_flag = nw25_fra_ger_notice }
+}
+nwb_breakup = {
+    if = {
+        limit = { NOT = { has_global_flag = nw_september_war } tag = GER has_civil_war = no }
+        nwb_upper = yes
+        nwb_census = yes
+        nwb_war_setup = yes
+        if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
+        nwb_berlin_front = yes
+        if = {
+            limit = {
+                owns_state = 57
+                controls_state = 57
+                NOT = { check_variable = { nwb_head = 1 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_0 }
+            if = { limit = { owns_state = 57 controls_state = 57 } 57 = { transfer_state_to = event_target:nwc_0 } }
+            event_target:nwc_0 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 57 }
+                set_cosmetic_tag = NWC_0
+                set_politics = { ruling_party = communism elections_allowed = no }
+                set_popularities = { communism = 100 }
+                set_party_name = { ideology = communism name = nwb_pkpd long_name = nwb_fullkpd }
+                create_country_leader = {
+                    name = "Эрнст Тельман"
+                    picture = "gfx/leaders/NW/nw_ger_kpd.dds"
+                    ideology = marxism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_0
+                set_country_flag = nwb_front_kpd
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 65
+                controls_state = 65
+                NOT = { check_variable = { nwb_head = 2 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_1 }
+            if = { limit = { owns_state = 65 controls_state = 65 } 65 = { transfer_state_to = event_target:nwc_1 } }
+            event_target:nwc_1 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 65 }
+                set_cosmetic_tag = NWC_1
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pspd long_name = nwb_fullspd }
+                create_country_leader = {
+                    name = "Отто Вельс"
+                    picture = "gfx/leaders/NW/nw_ger_spd.dds"
+                    ideology = nw_democratic_socialism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_1
+                set_country_flag = nwb_front_spd
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 55
+                controls_state = 55
+                NOT = { check_variable = { nwb_head = 3 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_2 }
+            if = { limit = { owns_state = 55 controls_state = 55 } 55 = { transfer_state_to = event_target:nwc_2 } }
+            event_target:nwc_2 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 55 }
+                set_cosmetic_tag = NWC_2
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pfvp long_name = nwb_fullfvp }
+                create_country_leader = {
+                    name = "Эрих Кох-Везер"
+                    picture = "gfx/leaders/NW/nw_ger_fvp.dds"
+                    ideology = liberalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_2
+                set_country_flag = nwb_front_fvp
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 51
+                controls_state = 51
+                NOT = { check_variable = { nwb_head = 4 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_3 }
+            if = { limit = { owns_state = 51 controls_state = 51 } 51 = { transfer_state_to = event_target:nwc_3 } }
+            event_target:nwc_3 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 51 }
+                set_cosmetic_tag = NWC_3
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pcentre long_name = nwb_fullcentre }
+                create_country_leader = {
+                    name = "Людвиг Каас"
+                    picture = "gfx/leaders/NW/nw_ger_centre.dds"
+                    ideology = conservatism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_3
+                set_country_flag = nwb_front_centre
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 63
+                controls_state = 63
+                NOT = { check_variable = { nwb_head = 5 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_4 }
+            if = { limit = { owns_state = 63 controls_state = 63 } 63 = { transfer_state_to = event_target:nwc_4 } }
+            if = { limit = { owns_state = 807 controls_state = 807 } 807 = { transfer_state_to = event_target:nwc_4 } }
+            event_target:nwc_4 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 63 }
+                set_cosmetic_tag = NWC_4
+                set_politics = { ruling_party = fascism elections_allowed = no }
+                set_popularities = { fascism = 100 }
+                set_party_name = { ideology = fascism name = nwb_pdnvp long_name = nwb_fulldnvp }
+                create_country_leader = {
+                    name = "Альфред Гугенберг"
+                    picture = "gfx/leaders/NW/nw_ger_dnvp.dds"
+                    ideology = nw_national_monarchism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_4
+                set_country_flag = nwb_front_dnvp
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 53
+                controls_state = 53
+                has_country_flag = nwb_movement_bvp
+            }
+            if = {
+                limit = { BAY = { exists = no } }
+                BAY = { save_global_event_target_as = nwc_5 }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_5 }
+            }
+            if = { limit = { owns_state = 53 controls_state = 53 } 53 = { transfer_state_to = event_target:nwc_5 } }
+            if = { limit = { owns_state = 52 controls_state = 52 } 52 = { transfer_state_to = event_target:nwc_5 } }
+            if = { limit = { owns_state = 54 controls_state = 54 } 54 = { transfer_state_to = event_target:nwc_5 } }
+            event_target:nwc_5 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 53 }
+                set_cosmetic_tag = NWC_5
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_pbvp long_name = nwb_fullbvp }
+                create_country_leader = {
+                    name = "Генрих Хельд"
+                    picture = "gfx/leaders/NW/nw_ger_bvp.dds"
+                    ideology = nw_federal_monarchism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_5
+                set_country_flag = nwb_front_bvp set_country_flag = nwb_regional
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 42
+                controls_state = 42
+                has_country_flag = nwb_movement_rhein
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_6 }
+            if = { limit = { owns_state = 42 controls_state = 42 } 42 = { transfer_state_to = event_target:nwc_6 } }
+            event_target:nwc_6 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 42 }
+                set_cosmetic_tag = NWC_6
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_prhein long_name = nwb_fullrhein }
+                create_country_leader = {
+                    name = "Конрад Аденауэр"
+                    picture = "gfx/leaders/NW/nw_ger_rhein.dds"
+                    ideology = nw_federal_monarchism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_6
+                set_country_flag = nwb_front_rhein set_country_flag = nwb_regional
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 763
+                controls_state = 763
+                NOT = { check_variable = { nwb_head = 8 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_7 }
+            if = { limit = { owns_state = 763 controls_state = 763 } 763 = { transfer_state_to = event_target:nwc_7 } }
+            if = { limit = { owns_state = 188 controls_state = 188 } 188 = { transfer_state_to = event_target:nwc_7 } }
+            event_target:nwc_7 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 763 }
+                set_cosmetic_tag = NWC_7
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm }
+                create_country_leader = {
+                    name = "Ганс Шланге-Шёнинген"
+                    picture = "gfx/leaders/NW/nw_ger_farm.dds"
+                    ideology = moderatism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_7
+                set_country_flag = nwb_front_farm
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 62
+                controls_state = 62
+                NOT = { check_variable = { nwb_head = 9 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_8 }
+            if = { limit = { owns_state = 62 controls_state = 62 } 62 = { transfer_state_to = event_target:nwc_8 } }
+            event_target:nwc_8 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 62 }
+                set_cosmetic_tag = NWC_8
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_pwestarp long_name = nwb_fullwestarp }
+                create_country_leader = {
+                    name = "Куно фон Вестарп"
+                    picture = "gfx/leaders/NW/nw_ger_westarp.dds"
+                    ideology = nw_federal_monarchism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_8
+                set_country_flag = nwb_front_westarp
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 978
+                controls_state = 978
+                NOT = { check_variable = { nwb_head = 10 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_9 }
+            if = { limit = { owns_state = 978 controls_state = 978 } 978 = { transfer_state_to = event_target:nwc_9 } }
+            event_target:nwc_9 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 978 }
+                set_cosmetic_tag = NWC_9
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_pnlp long_name = nwb_fullnlp }
+                create_country_leader = {
+                    name = "Густав Штреземан"
+                    picture = "gfx/leaders/NW/nw_ger_nlp.dds"
+                    ideology = nw_imperial_constitutionalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_9
+                set_country_flag = nwb_front_nlp
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 58
+                controls_state = 58
+                has_country_flag = nwb_movement_city
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_10 }
+            if = { limit = { owns_state = 58 controls_state = 58 } 58 = { transfer_state_to = event_target:nwc_10 } }
+            if = { limit = { owns_state = 909 controls_state = 909 } 909 = { transfer_state_to = event_target:nwc_10 } }
+            if = { limit = { owns_state = 912 controls_state = 912 } 912 = { transfer_state_to = event_target:nwc_10 } }
+            event_target:nwc_10 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 58 }
+                set_cosmetic_tag = NWC_10
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pcity long_name = nwb_fullcity }
+                create_country_leader = {
+                    name = "Карл Гёрделер"
+                    picture = "gfx/leaders/NW/nw_ger_city.dds"
+                    ideology = liberalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_10
+                set_country_flag = nwb_front_city set_country_flag = nwb_regional
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 50
+                controls_state = 50
+                NOT = { check_variable = { nwb_head = 12 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_11 }
+            if = { limit = { owns_state = 50 controls_state = 50 } 50 = { transfer_state_to = event_target:nwc_11 } }
+            event_target:nwc_11 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 50 }
+                set_cosmetic_tag = NWC_11
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pchrist long_name = nwb_fullchrist }
+                create_country_leader = {
+                    name = "Витус Хеллер"
+                    picture = "gfx/leaders/NW/nw_ger_christ.dds"
+                    ideology = socialism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_11
+                set_country_flag = nwb_front_christ
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 56
+                controls_state = 56
+                NOT = { check_variable = { nwb_head = 13 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_12 }
+            if = { limit = { owns_state = 56 controls_state = 56 } 56 = { transfer_state_to = event_target:nwc_12 } }
+            event_target:nwc_12 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 56 }
+                set_cosmetic_tag = NWC_12
+                set_politics = { ruling_party = communism elections_allowed = no }
+                set_popularities = { communism = 100 }
+                set_party_name = { ideology = communism name = nwb_pcouncil long_name = nwb_fullcouncil }
+                create_country_leader = {
+                    name = "Генрих Лауфенберг"
+                    picture = "gfx/leaders/NW/nw_ger_council.dds"
+                    ideology = nw_council_communism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_12
+                set_country_flag = nwb_front_council
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 60
+                controls_state = 60
+                NOT = { check_variable = { nwb_head = 14 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_13 }
+            if = { limit = { owns_state = 60 controls_state = 60 } 60 = { transfer_state_to = event_target:nwc_13 } }
+            event_target:nwc_13 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 60 }
+                set_cosmetic_tag = NWC_13
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_ppeace long_name = nwb_fullpeace }
+                create_country_leader = {
+                    name = "Людвиг Квидде"
+                    picture = "gfx/leaders/NW/nw_ger_peace.dds"
+                    ideology = liberalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_13
+                set_country_flag = nwb_front_peace
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 66
+                controls_state = 66
+                NOT = { check_variable = { nwb_head = 15 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_14 }
+            if = { limit = { owns_state = 66 controls_state = 66 } 66 = { transfer_state_to = event_target:nwc_14 } }
+            event_target:nwc_14 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 66 }
+                set_cosmetic_tag = NWC_14
+                set_politics = { ruling_party = fascism elections_allowed = no }
+                set_popularities = { fascism = 100 }
+                set_party_name = { ideology = fascism name = nwb_punion long_name = nwb_fullunion }
+                create_country_leader = {
+                    name = "Генрих Класс"
+                    picture = "gfx/leaders/NW/nw_ger_union.dds"
+                    ideology = nw_national_monarchism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_14
+                set_country_flag = nwb_front_union
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 59
+                controls_state = 59
+                NOT = { check_variable = { nwb_head = 16 } }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_15 }
+            if = { limit = { owns_state = 59 controls_state = 59 } 59 = { transfer_state_to = event_target:nwc_15 } }
+            event_target:nwc_15 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 59 }
+                set_cosmetic_tag = NWC_15
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_pnation long_name = nwb_fullnation }
+                create_country_leader = {
+                    name = "Густав Носке"
+                    picture = "gfx/leaders/NW/nw_ger_nation.dds"
+                    ideology = nw_republican_radicalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_15
+                set_country_flag = nwb_front_nation
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 86
+                controls_state = 86
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_16 }
+            if = { limit = { owns_state = 86 controls_state = 86 } 86 = { transfer_state_to = event_target:nwc_16 } }
+            if = { limit = { owns_state = 68 controls_state = 68 } 68 = { transfer_state_to = event_target:nwc_16 } }
+            if = { limit = { owns_state = 85 controls_state = 85 } 85 = { transfer_state_to = event_target:nwc_16 } }
+            event_target:nwc_16 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 86 }
+                set_cosmetic_tag = NWC_16
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_faction16 long_name = nwb_faction16 }
+                create_country_leader = {
+                    name = "Познанский комитет"
+                    picture = "gfx/leaders/NW14/collective/Portrait_CW_Collective_POL.png"
+                    ideology = liberalism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_16
+                set_country_flag = nwb_front_polish set_country_flag = nwb_regional
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 61
+                controls_state = 61
+                OR = { check_variable = { nwb_risk > 9 } has_country_flag = nwb_army has_country_flag = nwb_martial }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_17 }
+            if = { limit = { owns_state = 61 controls_state = 61 } 61 = { transfer_state_to = event_target:nwc_17 } }
+            event_target:nwc_17 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 61 }
+                set_cosmetic_tag = NWC_17
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_faction17 long_name = nwb_faction17 }
+                create_country_leader = {
+                    name = "Курт фон Шлейхер"
+                    picture = "gfx/leaders/NW/nw_ger_nwc_17.dds"
+                    ideology = despotism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_17
+                set_country_flag = nwb_front_north
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        if = {
+            limit = {
+                owns_state = 5
+                controls_state = 5
+                OR = { check_variable = { nwb_risk > 9 } has_country_flag = nwb_army has_country_flag = nwb_martial }
+            }
+            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_18 }
+            if = { limit = { owns_state = 5 controls_state = 5 } 5 = { transfer_state_to = event_target:nwc_18 } }
+            if = { limit = { owns_state = 67 controls_state = 67 } 67 = { transfer_state_to = event_target:nwc_18 } }
+            if = { limit = { owns_state = 762 controls_state = 762 } 762 = { transfer_state_to = event_target:nwc_18 } }
+            event_target:nwc_18 = {
+                set_country_flag = nwb_belligerent
+                set_country_flag = nw14_fragment
+                set_rule = { can_join_factions = no can_create_factions = no }
+                set_capital = { state = 5 }
+                set_cosmetic_tag = NWC_18
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_popularities = { neutrality = 100 }
+                set_party_name = { ideology = neutrality name = nwb_faction18 long_name = nwb_faction18 }
+                create_country_leader = {
+                    name = "Курт фон Хаммерштейн-Экворд"
+                    picture = "gfx/leaders/NW/nw_ger_nwc_18.dds"
+                    ideology = despotism
+                    expire = "2000.1.1"
+                    traits = { }
+                }
+                set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+                add_manpower = 35000
+                load_oob = nw_ger_front_18
+                set_country_flag = nwb_front_silesia
+                load_focus_tree = { tree = NW14_GER_tree keep_completed = no }
+                reserve_dynamic_country = no
+            }
+        }
+        nwb_front_wars = yes
+        if = {
+            limit = { OR = { has_country_flag = nwb_dispatch_1 has_country_flag = nwb_dispatch_2 } }
+            country_event = { id = nwlands.10 days = 1 }
+        }
+        mark_focus_tree_layout_dirty = yes
+        nwb_follow_mandate = yes
+    }
+}
+nwb_front_wars = {
+    set_global_flag = nw_september_lines
+    every_country = {
+        limit = { exists = yes has_country_flag = nwb_belligerent }
+        save_event_target_as = nwc_first
+        every_other_country = {
+            limit = { exists = yes has_country_flag = nwb_belligerent NOT = { has_war_with = event_target:nwc_first } }
+            declare_war_on = { target = event_target:nwc_first type = annex_everything }
+        }
+    }
+}
+nwb_recover = {
+    if = {
+        limit = { tag = FRA exists = yes NOT = { has_country_flag = nwb_recovered } }
+        set_country_flag = nwb_recovered
+        set_country_flag = nw25_fra_alsace_returned
+        transfer_state = 28
+        if = {
+            limit = { has_country_flag = nwb_limited has_war_with = event_target:nwc_opponent }
+            white_peace = event_target:nwc_opponent
+        }
+        clr_country_flag = nwb_intervention
+        clr_country_flag = nwb_limited
+        country_event = { id = nwsept.209 }
+    }
+}
+
+# Only move the human player after the front, OOB and war have been established.
+# An incumbent already leads its own side in Berlin.
+nwb_follow_mandate = {
+    if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 1 }
+            NOT = { has_country_flag = nwb_front_kpd }
+            event_target:nwc_0 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_kpd }
+        }
+        event_target:nwc_0 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 2 }
+            NOT = { has_country_flag = nwb_front_spd }
+            event_target:nwc_1 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_spd }
+        }
+        event_target:nwc_1 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 13 }
+            NOT = { has_country_flag = nwb_front_council }
+            event_target:nwc_12 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_council }
+        }
+        event_target:nwc_12 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 15 }
+            NOT = { has_country_flag = nwb_front_union }
+            event_target:nwc_14 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_union }
+        }
+        event_target:nwc_14 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 18 }
+            NOT = { has_country_flag = nwb_front_north }
+            event_target:nwc_17 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_north }
+        }
+        event_target:nwc_17 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 19 }
+            NOT = { has_country_flag = nwb_front_silesia }
+            event_target:nwc_18 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
+        }
+        event_target:nwc_18 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else = { country_event = { id = nwsept.208 days = 1 } }
+}

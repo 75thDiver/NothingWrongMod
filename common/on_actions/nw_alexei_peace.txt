@@ -53,12 +53,17 @@ on_actions = {
 					FROM = { nw_alexei_defence_in_force = yes }
 				}
 				FROM = { save_event_target_as = nw_alexei_protected_government }
-				nw_alexei_enter_protective_war = yes
+				if = {
+					limit = { nw_alexei_defence_in_force = yes nw_alexei_russia_can_enter_against = yes }
+					save_event_target_as = nw_attacker
+					SOV = { country_event = { id = nwsettle.2 days = 1 } }
+				}
+				else = { nw_alexei_enter_protective_war = yes }
 			}
 		}
 	}
 
-	# A declaration can be processed before the attacker and defender actually become enemies.
+ # A declaration can be processed before the attacker and defender actually become enemies.
 	on_war_relation_added = {
 		effect = {
 			if = {

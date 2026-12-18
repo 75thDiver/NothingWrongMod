@@ -163,7 +163,7 @@ modifier = {
 ```
 modifier = {
     navy_org_factor = 0.10
-    naval_coordination_factor = 0.15
+    naval_coordination = 0.15
     convoy_escort_efficiency = 0.10
 }
 ```

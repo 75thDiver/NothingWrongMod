@@ -140,7 +140,7 @@ l_japanese:
 - `navy_max_range_factor` - Naval range
 - `navy_org_factor` - Naval organization
 - `convoy_escort_efficiency`, `convoy_raiding_efficiency_factor`
-- `naval_coordination_factor`, `naval_speed_factor`
+- `naval_coordination`, `naval_speed_factor`
 - `spotting_chance`, `sub_detection`
 
 ### Intelligence & Resistance

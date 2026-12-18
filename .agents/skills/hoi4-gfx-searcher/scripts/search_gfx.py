@@ -43,11 +43,11 @@ class GFXDatabase:
             # Pattern matches: SpriteType = { name = ... texturefile = ... }
             sprite_pattern = re.compile(
                 r'SpriteType\s*=\s*\{[^}]*?name\s*=\s*([^\s\n]+)[^}]*?texture[fF]ile\s*=\s*"([^"]+)"',
-                re.MULTILINE | re.DOTALL
+                re.MULTILINE | re.DOTALL | re.IGNORECASE
             )
 
             for match in sprite_pattern.finditer(content):
-                name = match.group(1).strip()
+                name = match.group(1).strip().strip('"')
                 texture_path = match.group(2).strip()
 
                 # Calculate line number

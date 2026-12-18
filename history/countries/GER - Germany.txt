@@ -323,20 +323,7 @@ if = {
 }
 
 # Dedicated country-history OOB selectors, as in the original game files.
-if = {
-	limit = {
-		NOT = {
-			has_dlc = "No Step Back"
-		}
-	}
-	set_oob = "GER_1936"
-}
-if = {
-	limit = {
-		has_dlc = "No Step Back"
-	}
-	set_oob = "GER_1936_nsb"
-}
+set_oob = "NW_GER_1936"
 
 # Scenario political setup; no map transfers or world initializer.
 set_politics = { ruling_party = neutrality elections_allowed = yes }
@@ -349,3 +336,101 @@ add_ideas = { nw_ger_continental_workshop nw_ger_crown_and_reichstag nw_ger_high
 create_country_leader = { name = "Вильгельм II" ideology = nw_imperial_constitutionalism expire = "2000.1.1" traits = { } picture = "gfx/leaders/NW/wilhelm_ii.dds" }
 
 diplomatic_relation = { country = ENG relation = non_aggression_pact active = yes }
+
+if = {
+ limit = { has_dlc = "No Step Back" }
+
+ add_equipment_production = { equipment = { type = light_tank_chassis_2 creator = GER version_name = "Panzer II" } requested_factories = 3 progress = 0.2 efficiency = 40 }
+}
+if = {
+ limit = { NOT = { has_dlc = "No Step Back" } }
+
+
+ add_equipment_production = { equipment = { type = light_tank_equipment_1 creator = GER } requested_factories = 3 progress = 0.2 efficiency = 40 }
+}
+
+# Surface fleet and submarine service
+if = {
+ limit = { has_dlc = "Man the Guns" }
+ set_technology = { early_ship_hull_light = 1 early_ship_hull_submarine = 1 early_ship_hull_cruiser = 1 early_ship_hull_heavy = 1 basic_torpedo = 1 basic_depth_charges = 1 mtg_transport = 1 basic_battery = 1 basic_light_battery = 1 basic_ship_hull_heavy = 1 basic_heavy_battery = 1 basic_ship_hull_light = 1 basic_ship_hull_cruiser = 1 basic_cruiser_armor_scheme = 1 }
+ create_equipment_variant = {
+		name = "Bayern"
+		type = ship_hull_heavy_2
+
+
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_2
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_bc_1
+			front_1_custom_slot = ship_anti_air_1
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_secondaries_1
+			rear_1_custom_slot = ship_heavy_battery_2
+		}
+	}
+ create_equipment_variant = {
+		name = "Königsberg"
+		type = ship_hull_cruiser_1
+
+
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_light_medium_battery_1
+			rear_1_custom_slot = ship_mine_layer_1
+		}
+		obsolete = yes
+	}
+ create_equipment_variant = {
+		name = "Type 24"
+		type = ship_hull_light_1
+
+
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_mine_layer_1
+		}
+		obsolete = yes
+	}
+ create_equipment_variant = {
+		name = "Type II"
+		type = ship_hull_submarine_1
+
+
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+		obsolete = yes
+	}
+ set_naval_oob = "NW_GER_navy_mtg"
+}
+if = {
+ limit = { NOT = { has_dlc = "Man the Guns" } }
+
+ set_technology = { early_submarine = 1 early_destroyer = 1 early_light_cruiser = 1 early_battleship = 1 transport = 1 }
+ set_naval_oob = "NW_GER_navy"
+}
+
+if = {
+ limit = { has_dlc = "By Blood Alone" }
+ set_air_oob = "NW_GER_air_bba"
+}
+if = {
+ limit = { NOT = { has_dlc = "By Blood Alone" } }
+ set_air_oob = "NW_GER_air" }

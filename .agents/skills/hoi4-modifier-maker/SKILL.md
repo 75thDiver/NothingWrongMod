@@ -386,7 +386,7 @@ Use searcher to find appropriate modifiers:
 
 ```
 User: "I want factory bonuses"
-1. Run: python3 scripts/search_modifiers.py --search factory
+1. From project root run `python -B DESIGN/REFERENCE_LAB/MECHANICS/lookup.py modifier factory --contains`. For the small curated list use `python -B .agents/skills/hoi4-modifier-searcher/scripts/search_modifiers.py --search factory`.
 2. Present options to user
 3. Build modifier block with selected options
 ```

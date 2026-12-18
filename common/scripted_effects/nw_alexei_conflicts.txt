@@ -1,6 +1,16 @@
+nw_alexei_conflict_guarantee = {
+ if = {
+  limit = {
+   exists = yes has_capitulated = no
+   NOR = { tag = SOV has_government = communism has_war_with = SOV is_subject_of = SOV has_country_flag = nw_proposal_pending has_country_flag = nw_declined_protection }
+  }
+  if = { limit = { has_country_flag = nw_alexei_conflict_protected } nw_alexei_accept_guarantee = yes }
+  else = { hidden_effect = { set_country_flag = nw_proposal_pending } country_event = { id = nwsettle.1 } }
+ }
+}
 # Special protection includes dependent states, in addition to the native guarantee.
 # Scope: the country to protect.
-nw_alexei_conflict_guarantee = {
+nw_alexei_accept_guarantee = {
 	if = {
 		limit = {
 			NOT = { has_government = communism }

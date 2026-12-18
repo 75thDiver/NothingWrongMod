@@ -1,0 +1,29 @@
+nwb_september = {
+    allowed = { always = yes }
+    visible = { has_country_flag = nwb_emergency_vote }
+    visible_when_empty = yes
+    priority = 1200
+}
+nwb_fronts = {
+    allowed = { always = yes }
+    visible = { has_global_flag = nw_september_war has_country_flag = nwb_belligerent has_capitulated = no }
+    visible_when_empty = yes
+    priority = 1200
+}
+nwb_alsace = {
+    allowed = { always = yes }
+    visible = {
+        tag = FRA
+        has_global_flag = nw_september_war
+        NOT = { has_country_flag = nwb_recovered }
+        28 = { NOT = { is_owned_by = FRA } owner = { has_country_flag = nwb_belligerent exists = yes } }
+    }
+    visible_when_empty = yes
+    priority = 1200
+}
+nwb_land_council = {
+    allowed = { always = yes }
+    visible = { has_country_flag = nwb_regional has_country_flag = nwb_belligerent }
+    visible_when_empty = yes
+    priority = 1250
+}

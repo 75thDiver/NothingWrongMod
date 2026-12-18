@@ -1,8 +1,9 @@
 ---
 name: hoi4-decisions-helper
-version: 1.0.0
 description: Helper for creating and managing decisions in Hearts of Iron IV mods - player-activated choices with costs, conditions, and effects
-tags: [hoi4, modding, decisions, decision_categories]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, decisions, decision_categories]
 ---
 
 # HOI4 Decisions Helper

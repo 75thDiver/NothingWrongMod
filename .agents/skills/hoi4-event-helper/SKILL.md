@@ -1,8 +1,9 @@
 ---
 name: hoi4-event-helper
-version: 1.0.0
 description: Helper for creating and managing events in Hearts of Iron IV mods - country events, news events, state events with options, triggers, and effects
-tags: [hoi4, modding, events, country_event, news_event, state_event]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, events, country_event, news_event, state_event]
 ---
 
 # HOI4 Event Helper

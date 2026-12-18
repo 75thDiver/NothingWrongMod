@@ -1,0 +1,132 @@
+on_actions = {
+    on_daily_GER = {
+        effect = {
+            if = {
+                limit = { date > 1937.08.14 NOT = { has_country_flag = nwb_date200 } }
+                set_country_flag = nwb_date200
+                if = {
+                    limit = {
+                        tag = GER
+                        exists = yes
+                        has_capitulated = no
+                        has_civil_war = no
+                        NOT = { has_country_flag = nw_ger_war_started }
+                        NOT = { has_global_flag = nw_september_war }
+                    }
+                    country_event = { id = nwsept.200 }
+                }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_flag = nwb_sept_check }
+                    date > 1937.09.11
+                    date < 1937.10.01
+                    tag = GER
+                    exists = yes
+                    has_capitulated = no
+                    has_civil_war = no
+                    NOT = { has_country_flag = nw_ger_war_started }
+                    NOT = { has_global_flag = nw_september_war }
+                }
+                set_country_flag = nwb_sept_check
+                nwb_measure = yes
+                if = {
+                    limit = {
+                        OR = {
+                            has_stability < 0.40
+                            check_variable = { nw_tension > 69 }
+                            check_variable = { nwb_fails > 2 }
+                            AND = { check_variable = { nwb_unrest > 1 } check_variable = { nwb_riots > 1 } }
+                            AND = { has_country_flag = nwb_free has_stability < 0.55 }
+                        }
+                    }
+                    nwb_all_lists = yes
+                    country_event = { id = nwsept.201 }
+                }
+                else = { country_event = { id = nwsept.202 } }
+            }
+        }
+    }
+    on_capitulation = {
+        effect = {
+            if = {
+                limit = { has_country_flag = nwb_belligerent owns_state = 28 FRA = { exists = yes has_country_flag = nwb_intervention } }
+                FRA = { nwb_recover = yes }
+            }
+            if = {
+                limit = {
+                    has_global_flag = nw_september_war
+                    has_country_flag = nwb_belligerent
+                    NOT = { AND = { tag = GER has_global_flag = nwb_local_war } }
+                    NOT = { has_country_flag = nwb_annexed }
+                    FROM = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                }
+                set_country_flag = nwb_annexed
+                FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+            }
+        }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = { tag = GER has_global_flag = nwb_local_war }
+                if = {
+                    limit = { NOT = { any_other_country = { exists = yes has_country_flag = nwb_local_side has_war_with = GER } } }
+                    nwb_local_settlement = yes
+                    country_event = { id = nwlands.8 }
+                }
+            }
+            if = {
+                limit = {
+                    has_global_flag = nwb_local_war
+                    has_country_flag = nwb_local_side
+                    NOT = { tag = GER }
+                    exists = yes
+                    OR = {
+                        NOT = { country_exists = GER }
+                        GER = { has_capitulated = yes }
+                        AND = {
+                            NOT = { has_country_flag = nwb_local_clock }
+                            capital_scope = { is_controlled_by = ROOT }
+                        }
+                    }
+                }
+                if = { limit = { has_war_with = GER } white_peace = GER }
+                nwb_local_settlement = yes
+                country_event = { id = nwlands.9 }
+                if = { limit = { country_exists = GER } GER = { country_event = { id = nwlands.9 } } }
+            }
+            if = {
+                limit = {
+                    tag = FRA
+                    has_country_flag = nwb_intervention
+                    28 = { OR = { is_fully_controlled_by = FRA owner = { has_capitulated = yes } } }
+                }
+                nwb_recover = yes
+            }
+            if = {
+                limit = {
+                    has_global_flag = nw_september_war
+                    has_country_flag = nwb_belligerent
+                    has_global_flag = nw_september_lines
+                    has_capitulated = no
+                    NOT = { any_other_country = { exists = yes has_country_flag = nwb_belligerent has_capitulated = no } }
+                }
+                clr_global_flag = nw_september_war
+                clr_global_flag = nw_september_lines
+                clr_country_flag = nwb_belligerent
+                clr_country_flag = nw14_fragment
+                set_rule = { can_join_factions = yes can_create_factions = yes }
+                if = {
+                    limit = { tag = GER NOT = { has_country_flag = nwb_soviet } }
+                    set_country_flag = nw_parliament_active
+                    set_country_flag = nwb_talk
+                    set_country_flag = nwb_election
+                    nw14_recount = yes
+                }
+                nwb_end_front = yes
+                country_event = { id = nwsept.211 }
+            }
+        }
+    }
+}

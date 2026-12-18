@@ -1,0 +1,964 @@
+nwb_september = {
+    nwb_sept_pol = {
+        icon = generic_political_actions
+        cost = 40
+        days_re_enable = 90
+        visible = { has_country_flag = nwb_emergency_vote NOT = { has_country_flag = nwb_acted_pol } }
+        available = { always = yes }
+        complete_effect = {
+            clr_country_flag = nwb_polish
+            add_to_variable = { var = nwb_risk value = -1 }
+            clamp_variable = { var = nwb_risk min = 0 max = 100 }
+            set_country_flag = nwb_acted_pol
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_sept_land = {
+        icon = generic_political_actions
+        cost = 40
+        days_re_enable = 90
+        visible = { has_country_flag = nwb_emergency_vote NOT = { has_country_flag = nwb_acted_land } }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nwb_pact
+            add_to_variable = { var = nwb_risk value = -1 }
+            clamp_variable = { var = nwb_risk min = 0 max = 100 }
+            set_country_flag = nwb_acted_land
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_sept_officer = {
+        icon = generic_political_actions
+        cost = 40
+        days_re_enable = 90
+        visible = { has_country_flag = nwb_emergency_vote NOT = { has_country_flag = nwb_acted_officer } }
+        available = { always = yes }
+        complete_effect = {
+            clr_country_flag = nwb_army
+            add_to_variable = { var = nwb_risk value = -1 }
+            clamp_variable = { var = nwb_risk min = 0 max = 100 }
+            set_country_flag = nwb_acted_officer
+        }
+        ai_will_do = { factor = 4 }
+    }
+}
+nwb_fronts = {
+    nwb_sector_5 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 5 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            5 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            5 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_28 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 28 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            28 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            28 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_42 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 42 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            42 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            42 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_50 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 50 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            50 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            50 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_51 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 51 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            51 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            51 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_52 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 52 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            52 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            52 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_53 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 53 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            53 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            53 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_54 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 54 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            54 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            54 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_55 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 55 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            55 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            55 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_56 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 56 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            56 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            56 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_57 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 57 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            57 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            57 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_58 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 58 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            58 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            58 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_59 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 59 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            59 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            59 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_60 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 60 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            60 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            60 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_61 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 61 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            61 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            61 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_62 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 62 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            62 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            62 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_63 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 63 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            63 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            63 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_64 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 64 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            64 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            64 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_65 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 65 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            65 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            65 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_66 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 66 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            66 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            66 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_67 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 67 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            67 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            67 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_68 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 68 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            68 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            68 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_85 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 85 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            85 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            85 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_86 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 86 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            86 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            86 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_188 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 188 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            188 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            188 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_762 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 762 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            762 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            762 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_763 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 763 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            763 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            763 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_807 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 807 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            807 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            807 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_909 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 909 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            909 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            909 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_912 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 912 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            912 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            912 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_sector_978 = {
+        icon = hol_draw_up_staff_plans
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 978 } highlight_color_while_active = 1 }
+        cost = 15
+        days_remove = 30
+        visible = {
+            has_country_flag = nwb_belligerent
+            978 = {
+                OR = {
+                    AND = {
+                        is_controlled_by = ROOT
+                        any_neighbor_state = { controller = { has_country_flag = nwb_belligerent has_war_with = ROOT } }
+                    }
+                    AND = {
+                        controller = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        any_neighbor_state = { is_controlled_by = ROOT }
+                    }
+                }
+            }
+        }
+        available = { NOT = { has_country_flag = nwb_busyfront } }
+        complete_effect = {
+            set_country_flag = { flag = nwb_busyfront days = 30 }
+            978 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
+        }
+        ai_will_do = { factor = 12 }
+    }
+}
+nwb_alsace = {
+    nwb_alsace_attack = {
+        icon = generic_political_actions
+        cost = 0
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 28 } }
+        visible = {
+            tag = FRA
+            has_global_flag = nw_september_war
+            28 = { NOT = { is_owned_by = FRA } owner = { has_country_flag = nwb_belligerent exists = yes } }
+            NOT = { has_country_flag = nwb_intervention }
+            28 = { owner = { NOT = { is_in_faction_with = FRA } } }
+        }
+        available = {
+            28 = { NOT = { is_owned_by = FRA } owner = { has_country_flag = nwb_belligerent exists = yes } }
+        }
+        complete_effect = {
+            set_country_flag = nwb_intervention
+            28 = { owner = { save_global_event_target_as = nwc_opponent } }
+            if = {
+                limit = { NOT = { has_war_with = event_target:nwc_opponent } }
+                set_country_flag = nwb_limited
+                declare_war_on = { target = event_target:nwc_opponent type = annex_everything }
+            }
+        }
+        ai_will_do = { factor = 90 }
+    }
+    nwb_alsace_coup = {
+        icon = generic_political_actions
+        cost = 0
+        on_map_mode = map_and_decisions_view
+        highlight_states = { highlight_state_targets = { state = 28 } }
+        visible = {
+            tag = FRA
+            has_global_flag = nw_september_war
+            28 = { NOT = { is_owned_by = FRA } owner = { has_country_flag = nwb_belligerent exists = yes } }
+            NOT = { has_country_flag = nwb_intervention }
+            NOT = { has_country_flag = nwb_attempted }
+            28 = { owner = { NOT = { has_war_with = FRA } } }
+        }
+        available = {
+            28 = { NOT = { is_owned_by = FRA } owner = { has_country_flag = nwb_belligerent exists = yes } }
+        }
+        complete_effect = {
+            set_country_flag = nwb_attempted
+            random_list = { 30 = { nwb_recover = yes } 70 = { country_event = { id = nwsept.210 } } }
+        }
+        ai_will_do = { factor = 10 }
+    }
+}

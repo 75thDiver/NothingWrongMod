@@ -1,11 +1,14 @@
 ---
 name: hoi4-on-actions-helper
-version: 1.0.0
 description: Helper for creating and managing on_actions in Hearts of Iron IV mods - event handlers that trigger automatically on game events
-tags: [hoi4, modding, on_actions, events, triggers]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, on_actions, events, triggers]
 ---
 
 # HOI4 On Actions Helper
+
+Check installed `common/on_actions/_documentation.md` and the matching vanilla handler first. In `00_on_actions.txt` see lines 649, 923, 1628 and 5205. A faction join request and `add_to_faction` can have different hooks. For strike scope see `04_mtg_on_actions.txt` line 3275.
 
 This skill helps you create and manage **on_actions** in Hearts of Iron IV mods. On_actions are event handlers that automatically trigger effects or events when specific game events occur (e.g., game start, war declaration, capitulation).
 
@@ -98,11 +101,11 @@ Ask the user which type of on_action they want to use:
 - `on_civil_war_end_before_annexation` - Before civil war loser is annexed
 
 #### State and Territory Events
-- `on_state_control_changed` - When state control changes (ROOT = state, FROM = new controller)
-- `on_annex` - When a country is annexed (ROOT = annexed, FROM = annexer)
+- `on_state_control_changed` - When state control changes (ROOT = new controller, FROM = previous controller, FROM.FROM = state)
+- `on_annex` - When a country is annexed (ROOT = annexer, FROM = annexed)
 
 #### Military Events
-- `on_nuke_drop` - When a nuke is dropped (ROOT = state, FROM = country that dropped)
+- `on_nuke_drop` - When a nuke is dropped (ROOT = country that dropped, FROM = state)
 - `on_naval_invasion` - When naval invasion lands
 - `on_paradrop` - When paratroopers drop
 - `on_units_paradropped_in_state` - When units paradrop into state
@@ -177,14 +180,14 @@ Ask user to confirm scope understanding:
 - `on_puppet`: ROOT = puppet, FROM = overlord
 - `on_join_faction`: ROOT = joiner, FROM = faction leader
 
-**Country Scope Only:**
-- `on_startup`: ROOT = each country
+**Startup and country pulses:**
+- `on_startup`: global initialization, select countries explicitly
 - `on_daily/weekly/monthly`: ROOT = each country
 - `on_war`: ROOT = country at war
 
-**State Scope:**
-- `on_state_control_changed`: ROOT = state, FROM = new controller
-- `on_nuke_drop`: ROOT = state, FROM = nuking country
+**Hooks with a state argument:**
+- `on_state_control_changed`: ROOT = new controller, FROM = previous controller, FROM.FROM = state
+- `on_nuke_drop`: ROOT = nuking country, FROM = state
 
 ### Step 1.4: Write the Effect/Event Trigger
 
@@ -309,8 +312,7 @@ Start a new game and check console logs or observe effects
 ```
 Use console command:
 tag GER
-declare_war_on FRA
-# Observe if on_declare_war fires
+# Declare war through diplomacy in a test save and inspect on_declare_war.
 ```
 
 **For time-based events:**
@@ -475,13 +477,8 @@ on_startup = {
 ```
 on_state_control_changed = {
     effect = {
-        # ROOT = state
-        # FROM = new controller (country)
-
-        FROM = {
-            # Country scope
-            log = "[This.GetName] took control of [ROOT.GetName]"
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
     }
 }
 ```
@@ -747,21 +744,9 @@ Track when states change hands.
 ```
 on_state_control_changed = {
     effect = {
-        # ROOT = state
-        # FROM = new controller
-
-        FROM = {
-            # New controller scope
-            country_event = {
-                id = state_captured.1
-                days = 1
-            }
-        }
-
-        # Set state flag
-        ROOT = {
-            set_state_flag = recently_captured
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
+        country_event = { id = state_captured.1 days = 1 }
     }
 }
 ```

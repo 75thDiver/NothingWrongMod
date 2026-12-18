@@ -8,7 +8,7 @@ on_actions = {
 			if = { limit = { tag = JAP has_war_with = SOV SOV = { has_country_flag = nw_rus_kirill } } SOV = { set_country_flag = nw_kir_defeated_JAP } }
   }
  }
- # One bulletin for each opposing country, whichever side joined last.
+ # Major wars only.
  on_war_relation_added = {
   effect = {
    if = {
@@ -51,42 +51,6 @@ on_actions = {
       every_country = {
        limit = { is_ai = no }
        set_country_flag = nw_kir_news_britain_pending
-       nw_kir_show_next = yes
-      }
-     }
-     if = {
-      limit = {
-       OR = { ROOT = { tag = AUS } FROM = { tag = AUS } }
-       NOT = { has_global_flag = nw_war_bulletin_AUS }
-      }
-      set_global_flag = nw_war_bulletin_AUS
-      every_country = {
-       limit = { is_ai = no }
-       set_country_flag = nw_kir_news_austria_pending
-       nw_kir_show_next = yes
-      }
-     }
-     if = {
-      limit = {
-       OR = { ROOT = { tag = PER } FROM = { tag = PER } }
-       NOT = { has_global_flag = nw_war_bulletin_PER }
-      }
-      set_global_flag = nw_war_bulletin_PER
-      every_country = {
-       limit = { is_ai = no }
-       set_country_flag = nw_kir_news_persia_pending
-       nw_kir_show_next = yes
-      }
-     }
-     if = {
-      limit = {
-       OR = { ROOT = { tag = TUR } FROM = { tag = TUR } }
-       NOT = { has_global_flag = nw_war_bulletin_TUR }
-      }
-      set_global_flag = nw_war_bulletin_TUR
-      every_country = {
-       limit = { is_ai = no }
-       set_country_flag = nw_kir_news_turkey_pending
        nw_kir_show_next = yes
       }
      }

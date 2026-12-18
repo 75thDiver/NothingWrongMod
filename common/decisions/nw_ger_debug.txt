@@ -1,0 +1,307 @@
+nwb_debug_war = {
+    nwb_test_land3 = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_3 = yes }
+        cost = 0
+        complete_effect = {
+            set_variable = { nwb_land3 = 85 }
+            clr_country_flag = nwb_riot3
+            nwb_regions = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_corps3 = {
+        icon = hol_draw_up_staff_plans
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_3 = yes }
+        cost = 0
+        complete_effect = { nwb_rebel_3 = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_land2 = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_2 = yes }
+        cost = 0
+        complete_effect = {
+            set_variable = { nwb_land2 = 85 }
+            clr_country_flag = nwb_riot2
+            nwb_regions = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_corps2 = {
+        icon = hol_draw_up_staff_plans
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_2 = yes }
+        cost = 0
+        complete_effect = { nwb_rebel_2 = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_land1 = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_1 = yes }
+        cost = 0
+        complete_effect = {
+            set_variable = { nwb_land1 = 85 }
+            clr_country_flag = nwb_riot1
+            nwb_regions = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_corps1 = {
+        icon = hol_draw_up_staff_plans
+        visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_1 = yes }
+        cost = 0
+        complete_effect = { nwb_rebel_1 = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_debug_crisis = {
+        icon = generic_political_actions
+        visible = { nwb_debug_can_start = yes }
+        cost = 0
+        fire_only_once = yes
+        complete_effect = {
+            set_country_flag = nwb_date200
+            set_country_flag = nwb_sept_check
+            nwb_measure = yes
+            nwb_all_lists = yes
+            country_event = { id = nwsept.201 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_debug_lands = {
+        icon = generic_political_actions
+        visible = { nwb_debug_can_start = yes }
+        cost = 0
+        fire_only_once = yes
+        complete_effect = {
+            set_country_flag = nwb_date200
+            set_country_flag = nwb_sept_check
+            nwb_measure = yes
+            nwb_all_lists = yes
+            clr_country_flag = nwb_movement_bvp
+            clr_country_flag = nwb_movement_rhein
+            clr_country_flag = nwb_movement_city
+            set_variable = { nwb_risk = 5 }
+            clr_country_flag = nwb_army
+            clr_country_flag = nwb_polish
+            nwb_breakup = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_debug_fronts = {
+        icon = generic_political_actions
+        visible = { nwb_debug_can_start = yes }
+        cost = 0
+        fire_only_once = yes
+        complete_effect = {
+            set_country_flag = nwb_date200
+            set_country_flag = nwb_sept_check
+            nwb_measure = yes
+            nwb_all_lists = yes
+            set_country_flag = nwb_movement_bvp
+            set_country_flag = nwb_movement_rhein
+            clr_country_flag = nwb_movement_city
+            set_variable = { nwb_risk = 8 }
+            clr_country_flag = nwb_army
+            clr_country_flag = nwb_polish
+            nwb_breakup = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_debug_collapse = {
+        icon = generic_political_actions
+        visible = { nwb_debug_can_start = yes }
+        cost = 0
+        fire_only_once = yes
+        complete_effect = {
+            set_country_flag = nwb_date200
+            set_country_flag = nwb_sept_check
+            nwb_measure = yes
+            nwb_all_lists = yes
+            set_country_flag = nwb_movement_bvp
+            set_country_flag = nwb_movement_rhein
+            set_country_flag = nwb_movement_city
+            set_variable = { nwb_risk = 10 }
+            clr_country_flag = nwb_army
+            clr_country_flag = nwb_polish
+            nwb_breakup = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_debug_switch = {
+        icon = hol_draw_up_staff_plans
+        target_root_trigger = { nwb_debug_can_switch = yes }
+        target_trigger = {
+            FROM = {
+                exists = yes
+                is_ai = yes
+                has_country_flag = nwb_belligerent
+                has_capitulated = no
+            }
+        }
+        visible = { nwb_debug_can_switch = yes }
+        available = {
+            FROM = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_capitulated = no }
+        }
+        cost = 0
+        complete_effect = {
+            FROM = { change_tag_from = ROOT }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+nwb_debug_party = {
+    nwb_test_kpd = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_form_kpd = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_spd = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_form_spd = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_fvp = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_form_fvp = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_centre = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_form_centre = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_dnvp = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_form_dnvp = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_farm = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_farm = yes
+            nwb_form_farm = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_westarp = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_westarp = yes
+            nwb_form_westarp = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_nlp = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_nlp = yes
+            nwb_form_nlp = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_christ = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_christ = yes
+            nwb_form_christ = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_council = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_council = yes
+            nwb_form_council = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_peace = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_peace = yes
+            nwb_form_peace = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_union = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_union = yes
+            nwb_form_union = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_nation = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            nwb_split_nation = yes
+            nwb_form_nation = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_test_court = {
+        icon = generic_political_actions
+        visible = { nwb_debug_cabinet = yes }
+        cost = 0
+        complete_effect = {
+            
+            nwb_kaiser = yes
+            mark_focus_tree_layout_dirty = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

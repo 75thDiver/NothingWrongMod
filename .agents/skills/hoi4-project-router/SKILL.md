@@ -9,14 +9,18 @@ Use this router for every change to Nothing Wrong. Project instructions and the 
 
 ## Required context
 
-1. Read the repository-root `AGENTS.md` and the relevant current document under `docs/`.
+1. Read the repository-root `AGENTS.md` and the relevant current document under `DESIGN/`.
 2. Treat `NothingWrongMod/` as the only active game build. `HISTORY_WORKSPACE/` and archive documents are historical references, never replacement source files.
-3. Do not edit `history/states/`, map IDs, provinces, owners, cores, controllers, state filenames, or capitals without an explicit map assignment. Preserve the approved state ID canon in `docs/STATE_ID_CANON.md`.
+3. Do not edit `history/states/`, map IDs, provinces, owners, cores, controllers, state filenames, or capitals without an explicit map assignment. Preserve the approved state ID canon in `DESIGN/STATE_ID_CANON.md`.
 4. Preserve the protected Russian focus prerequisites and political flags listed in `AGENTS.md` unless the owner explicitly requests changes to them.
-5. Keep new mechanics consistent with `docs/LORE_CURRENT.md`, `docs/MECHANICS_INDEX.md`, and the live source code. A proposal or old report is not proof that a mechanic exists.
+5. Check `DESIGN/LORE_MIRA.md`, `DESIGN/FILE_LAYOUT.md` and the live source code. A proposal or old report is not proof that a mechanic exists.
 
 ## Selecting references
 
+- Use `hoi4-system-model` for quantitative mechanics, inventories, logistics, recurring calculations and AI allocation. For engine lookup see `DESIGN/REFERENCE_LAB/MECHANICS/lookup.py`.
+- Use `hoi4-reference-lab` to trace vanilla and mod sources or compare a reused focus ID. Start with `DESIGN/REFERENCE_LAB/README.md` and read only the relevant route.
+- Use `hoi4-mechanic-lifecycle` for multi-step systems involving missions, votes, external responses, AI, changing governments or timed effects. Pair with the relevant specialist below.
+- Project naming, map restrictions, approved lore and art rules apply to all imported templates, including BSM examples.
 - For general HOI4 syntax and broad file-system coverage, start with `hoi4-modding/references/common-directory-index.md`, then open only the matching `*-template.md` and `modding-rules.md` sections.
 - For focused work on national focuses, events, decisions, ideas, scripted effects/triggers, GUI, localisation, modifiers, variables, on_actions, GFX, or unit design, use the matching `hoi4-*-` specialist skill and its relevant references.
 - Confirm commands, scopes, modifiers, equipment, technologies, and GUI fields against the active project or original game files for the target version. Imported references are leads, not authoritative engine validation.

@@ -13,7 +13,7 @@ On_actions are automatic event handlers that fire when specific game events occu
 **Fires:** Once when the game starts
 
 **Scope:**
-- ROOT: Each country (fires for every country)
+- Global initialization. Select countries explicitly.
 - FROM: Not defined
 
 **Use Cases:**
@@ -398,8 +398,8 @@ on_peace = {
 **Fires:** When peace conference begins
 
 **Scope:**
-- ROOT: Participant country
-- FROM: Not defined
+- ROOT: Winning country
+- FROM: Losing country. Guard one-off outcomes across winner/loser pairs.
 
 **Use Cases:**
 - Pre-conference setup
@@ -424,8 +424,8 @@ on_peaceconference_started = {
 **Fires:** When peace conference ends
 
 **Scope:**
-- ROOT: Participant country
-- FROM: Not defined
+- ROOT: Winning country
+- FROM: Losing country. Guard one-off outcomes across winner/loser pairs.
 
 **Use Cases:**
 - Post-war cleanup
@@ -977,8 +977,9 @@ on_civil_war_end_before_annexation = {
 **Fires:** When state control changes (occupation, liberation, capture)
 
 **Scope:**
-- ROOT: State
-- FROM: New controller (country)
+- ROOT: New controller (country)
+- FROM: Previous controller (country)
+- FROM.FROM: State
 
 **Use Cases:**
 - Track state captures
@@ -989,12 +990,8 @@ on_civil_war_end_before_annexation = {
 ```
 on_state_control_changed = {
     effect = {
-        ROOT = {
-            set_state_flag = recently_captured
-        }
-        FROM = {
-            log = "[This.GetName] captured [ROOT.GetName]"
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
     }
 }
 ```
@@ -1006,8 +1003,8 @@ on_state_control_changed = {
 **Fires:** When a country is annexed
 
 **Scope:**
-- ROOT: Country being annexed
-- FROM: Annexing country
+- ROOT: Annexing country
+- FROM: Country being annexed
 
 **Use Cases:**
 - Pre-annexation cleanup
@@ -1017,15 +1014,7 @@ on_state_control_changed = {
 **Example:**
 ```
 on_annex = {
-    effect = {
-        FROM = {
-            add_political_power = 50
-        }
-        ROOT = {
-            # Clean up before annexation
-            clr_country_flag = all_flags
-        }
-    }
+    effect = { add_political_power = 50 } # ROOT annexed FROM
 }
 ```
 
@@ -1038,8 +1027,8 @@ on_annex = {
 **Fires:** When a nuclear bomb is dropped
 
 **Scope:**
-- ROOT: State where nuke was dropped
-- FROM: Country that dropped the nuke
+- ROOT: Country that dropped the nuke
+- FROM: State where nuke was dropped
 
 **Use Cases:**
 - Track nuclear strikes
@@ -1049,14 +1038,7 @@ on_annex = {
 **Example:**
 ```
 on_nuke_drop = {
-    effect = {
-        FROM = {
-            add_war_support = -0.2
-        }
-        ROOT = {
-            add_resistance = 10
-        }
-    }
+    effect = { FROM = { set_state_flag = nw_strike_recorded } }
 }
 ```
 
@@ -1581,7 +1563,7 @@ on_wargoal_expire = {
 
 | On_Action | ROOT | FROM | Frequency |
 |-----------|------|------|-----------|
-| on_startup | Each country | - | Once |
+| on_startup | Global initialization | - | Once |
 | on_daily | Each country | - | Daily |
 | on_weekly | Each country | - | Weekly |
 | on_monthly | Each country | - | Monthly |
@@ -1590,13 +1572,13 @@ on_wargoal_expire = {
 | on_war_relation_added | Country | Enemy | Event |
 | on_capitulation | Loser | Winner | Event |
 | on_peace | Country | Former enemy | Event |
-| on_peaceconference_ended | Participant | - | Event |
+| on_peaceconference_ended | Winner | Loser | Per pair |
 | on_create_faction | Creator | - | Event |
 | on_join_faction | Joiner | Leader | Event |
 | on_leave_faction | Leaver | Leader | Event |
 | on_puppet | Puppet | Overlord | Event |
-| on_state_control_changed | State | New controller | Event |
-| on_annex | Annexed | Annexer | Event |
+| on_state_control_changed | New controller | Previous controller (FROM.FROM = state) | Event |
+| on_annex | Annexer | Annexed | Event |
 | on_government_change | Country | - | Event |
 | on_ruling_party_change | Country | - | Event |
 

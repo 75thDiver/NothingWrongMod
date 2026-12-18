@@ -1,0 +1,13 @@
+nwb_cabinet_control = {
+    has_country_flag = nwb_talk
+    NOT = { has_country_flag = nwb_belligerent }
+    has_country_flag = nwb_intro_done
+    has_country_flag = nwb_date9
+    OR = {
+        has_country_flag = nwb_election
+        AND = {
+            has_country_flag = nwb_settled
+            OR = { has_country_flag = nwb_house has_country_flag = nwb_labour has_country_flag = nwb_republic }
+        }
+    }
+}

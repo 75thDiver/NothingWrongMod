@@ -1,0 +1,997 @@
+# GER. All strengths use thousands to stay within the fixed-point range.
+# No map work in tooltips, ballots or daily pulses.
+nwb_census = {
+    set_variable = { nwb_pool = 0 }
+    set_variable = { nwb_weight0 = 0 }
+    set_variable = { nwb_plants0 = 0 }
+    set_variable = { nwb_roads0 = 0 }
+    set_variable = { nwb_states0 = 0 }
+    set_variable = { nwb_weight1 = 0 }
+    set_variable = { nwb_plants1 = 0 }
+    set_variable = { nwb_roads1 = 0 }
+    set_variable = { nwb_states1 = 0 }
+    set_variable = { nwb_weight2 = 0 }
+    set_variable = { nwb_plants2 = 0 }
+    set_variable = { nwb_roads2 = 0 }
+    set_variable = { nwb_states2 = 0 }
+    set_variable = { nwb_weight3 = 0 }
+    set_variable = { nwb_plants3 = 0 }
+    set_variable = { nwb_roads3 = 0 }
+    set_variable = { nwb_states3 = 0 }
+    every_owned_state = {
+        limit = { OR = { AND = { is_controlled_by = GER is_core_of = GER } GER = { has_country_flag = nwb_rally } } }
+        if = {
+            limit = { GER = { has_country_flag = nwb_rally } }
+            teleport_armies = { limit = { has_country_flag = nwb_second_wave has_country_flag = nwb_belligerent has_war_with = GER } }
+        }
+        if = {
+            limit = { is_controlled_by = GER is_core_of = GER }
+            set_temp_variable = { nwb_industry = THIS.industrial_complex_level }
+            add_to_temp_variable = { nwb_industry = THIS.arms_factory_level }
+            set_temp_variable = { nwb_weight = nwb_industry }
+            multiply_temp_variable = { nwb_weight = 30 }
+            set_temp_variable = { nwb_transport = THIS.infrastructure_level }
+            multiply_temp_variable = { nwb_transport = 20 }
+            add_to_temp_variable = { nwb_weight = nwb_transport }
+            add_to_temp_variable = { nwb_weight = THIS.state_population_k }
+            add_to_variable = { GER.nwb_pool = nwb_weight }
+            if = {
+                limit = { is_core_of = PRE }
+                add_to_variable = { GER.nwb_weight0 = nwb_weight }
+                add_to_variable = { GER.nwb_plants0 = nwb_industry }
+                add_to_variable = { GER.nwb_roads0 = THIS.infrastructure_level }
+                add_to_variable = { GER.nwb_states0 = 1 }
+            }
+            else_if = {
+                limit = { OR = { state = 52 state = 53 state = 54 } }
+                add_to_variable = { GER.nwb_weight1 = nwb_weight }
+                add_to_variable = { GER.nwb_plants1 = nwb_industry }
+                add_to_variable = { GER.nwb_roads1 = THIS.infrastructure_level }
+                add_to_variable = { GER.nwb_states1 = 1 }
+            }
+            else_if = {
+                limit = { OR = { state = 65 } }
+                add_to_variable = { GER.nwb_weight2 = nwb_weight }
+                add_to_variable = { GER.nwb_plants2 = nwb_industry }
+                add_to_variable = { GER.nwb_roads2 = THIS.infrastructure_level }
+                add_to_variable = { GER.nwb_states2 = 1 }
+            }
+            else_if = {
+                limit = { OR = { state = 50 } }
+                add_to_variable = { GER.nwb_weight3 = nwb_weight }
+                add_to_variable = { GER.nwb_plants3 = nwb_industry }
+                add_to_variable = { GER.nwb_roads3 = THIS.infrastructure_level }
+                add_to_variable = { GER.nwb_states3 = 1 }
+            }
+        }
+    }
+    clamp_variable = { var = nwb_pool min = 1 max = 2000000 }
+    nwb_land_capacity_0 = yes
+    nwb_land_capacity_1 = yes
+    nwb_land_capacity_2 = yes
+    nwb_land_capacity_3 = yes
+    nwb_elites = yes
+}
+
+# The cabinet can change the delegates' vote without changing regional development.
+nwb_elites = {
+    set_variable = { nwb_nobles0 = nwb_land0 }
+    multiply_variable = { nwb_nobles0 = 0.2 }
+    round_variable = nwb_nobles0
+    set_variable = { nwb_identity0 = 25 }
+    add_to_variable = { nwb_identity0 = nwb_dev0 }
+    add_to_variable = { nwb_identity0 = nwb_nobles0 }
+    nwb_land_identity_1_30_nwb_rights = yes
+    nwb_land_identity_2_24_nwb_jobs = yes
+    nwb_land_identity_3_21_nwb_postal = yes
+}
+
+# Freeze the prewar values before transferring territory or resetting discontent.
+
+# Called by the delayed hidden event, never while a dynamic country is being created.
+
+nwb_corps_dispatch = {
+    if = {
+        limit = {
+            num_divisions > 0
+            event_target:nwb_destination = {
+                exists = yes has_capitulated = no has_war_with = GER
+                has_country_flag = nwb_belligerent has_country_flag = nwb_second_wave
+                check_variable = { nwb_army_pct > 0 }
+            }
+        }
+        event_target:nwb_destination = { set_temp_variable = { nwb_part = nwb_army_pct } }
+        set_temp_variable = { nwb_send = nwb_part }
+        multiply_temp_variable = { nwb_send = 100 }
+        divide_temp_variable = { nwb_send = nwb_remaining }
+        round_temp_variable = nwb_send
+        if = { limit = { check_variable = { nwb_send > 24 } } nwb_corps_transfer_0_25 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 23 } } nwb_corps_transfer_0_24 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 22 } } nwb_corps_transfer_0_23 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 21 } } nwb_corps_transfer_0_22 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 20 } } nwb_corps_transfer_0_21 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 19 } } nwb_corps_transfer_0_20 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 18 } } nwb_corps_transfer_0_19 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 17 } } nwb_corps_transfer_0_18 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 16 } } nwb_corps_transfer_0_17 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 15 } } nwb_corps_transfer_0_16 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 14 } } nwb_corps_transfer_0_15 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 13 } } nwb_corps_transfer_0_14 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 12 } } nwb_corps_transfer_0_13 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 11 } } nwb_corps_transfer_0_12 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 10 } } nwb_corps_transfer_0_11 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 9 } } nwb_corps_transfer_0_10 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 8 } } nwb_corps_transfer_0_09 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 7 } } nwb_corps_transfer_0_08 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 6 } } nwb_corps_transfer_0_07 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 5 } } nwb_corps_transfer_0_06 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 4 } } nwb_corps_transfer_0_05 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 3 } } nwb_corps_transfer_0_04 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 2 } } nwb_corps_transfer_0_03 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 1 } } nwb_corps_transfer_0_02 = yes }
+        else_if = { limit = { check_variable = { nwb_send > 0 } } nwb_corps_transfer_0_01 = yes }
+        subtract_from_temp_variable = { nwb_remaining = nwb_part }
+    }
+}
+
+# Explicit variants: HOI4 must resolve each OOB and event target at load time.
+nwb_land_capacity_0 = {
+    set_variable = { nwb_dev0 = nwb_roads0 }
+    if = {
+        limit = { check_variable = { nwb_states0 > 0 } }
+        multiply_variable = { nwb_dev0 = 2 }
+        divide_variable = { nwb_dev0 = nwb_states0 }
+    }
+    clamp_variable = { var = nwb_plants0 min = 0 max = 15 }
+    add_to_variable = { nwb_dev0 = nwb_plants0 }
+    round_variable = nwb_dev0
+    set_variable = { nwb_share0 = nwb_weight0 }
+    divide_variable = { nwb_share0 = nwb_pool }
+    multiply_variable = { nwb_share0 = 100 }
+}
+
+nwb_land_capacity_1 = {
+    set_variable = { nwb_dev1 = nwb_roads1 }
+    if = {
+        limit = { check_variable = { nwb_states1 > 0 } }
+        multiply_variable = { nwb_dev1 = 2 }
+        divide_variable = { nwb_dev1 = nwb_states1 }
+    }
+    clamp_variable = { var = nwb_plants1 min = 0 max = 15 }
+    add_to_variable = { nwb_dev1 = nwb_plants1 }
+    round_variable = nwb_dev1
+    set_variable = { nwb_share1 = nwb_weight1 }
+    divide_variable = { nwb_share1 = nwb_pool }
+    multiply_variable = { nwb_share1 = 100 }
+}
+
+nwb_land_capacity_2 = {
+    set_variable = { nwb_dev2 = nwb_roads2 }
+    if = {
+        limit = { check_variable = { nwb_states2 > 0 } }
+        multiply_variable = { nwb_dev2 = 2 }
+        divide_variable = { nwb_dev2 = nwb_states2 }
+    }
+    clamp_variable = { var = nwb_plants2 min = 0 max = 15 }
+    add_to_variable = { nwb_dev2 = nwb_plants2 }
+    round_variable = nwb_dev2
+    set_variable = { nwb_share2 = nwb_weight2 }
+    divide_variable = { nwb_share2 = nwb_pool }
+    multiply_variable = { nwb_share2 = 100 }
+}
+
+nwb_land_capacity_3 = {
+    set_variable = { nwb_dev3 = nwb_roads3 }
+    if = {
+        limit = { check_variable = { nwb_states3 > 0 } }
+        multiply_variable = { nwb_dev3 = 2 }
+        divide_variable = { nwb_dev3 = nwb_states3 }
+    }
+    clamp_variable = { var = nwb_plants3 min = 0 max = 15 }
+    add_to_variable = { nwb_dev3 = nwb_plants3 }
+    round_variable = nwb_dev3
+    set_variable = { nwb_share3 = nwb_weight3 }
+    divide_variable = { nwb_share3 = nwb_pool }
+    multiply_variable = { nwb_share3 = 100 }
+}
+
+nwb_land_identity_1_30_nwb_rights = {
+    set_variable = { nwb_history1 = 30 }
+    set_variable = { nwb_nobles1 = nwb_land1 }
+    multiply_variable = { nwb_nobles1 = 0.2 }
+    round_variable = nwb_nobles1
+    set_variable = { nwb_delegates1 = 0 }
+    if = { limit = { check_variable = { nwb_yes1 = 0 } } set_variable = { nwb_delegates1 = 8 } }
+    set_variable = { nwb_king1 = 0 }
+    if = {
+        limit = { NOT = { has_country_flag = nwb_rights } }
+        set_variable = { nwb_king1 = 10 }
+    }
+    set_variable = { nwb_heir1 = 0 }
+    if = {
+        limit = {
+            NOT = { has_country_flag = nwb_heir_visit1 }
+            OR = {
+                check_variable = { nwb_land1 > 59 }
+                AND = {
+                    has_country_flag = nwb_valid0 has_country_flag = nwb_valid1
+                    has_country_flag = nwb_valid2 has_country_flag = nwb_valid3
+                    check_variable = { nwb_sum1 = 0 }
+                }
+            }
+        }
+        set_variable = { nwb_heir1 = 7 }
+    }
+    set_variable = { nwb_identity1 = nwb_history1 }
+    add_to_variable = { nwb_identity1 = nwb_dev1 }
+    add_to_variable = { nwb_identity1 = nwb_nobles1 }
+    add_to_variable = { nwb_identity1 = nwb_delegates1 }
+    add_to_variable = { nwb_identity1 = nwb_king1 }
+    add_to_variable = { nwb_identity1 = nwb_heir1 }
+    clamp_variable = { var = nwb_identity1 min = 0 max = 100 }
+    set_variable = { nwb_army1 = nwb_share1 }
+    multiply_variable = { nwb_army1 = nwb_identity1 }
+    divide_variable = { nwb_army1 = 100 }
+    round_variable = nwb_army1
+    clamp_variable = { var = nwb_army1 min = 0 max = 20 }
+    # Two equal waves of 6,000. At full identity 1.5% of the weighted pool is mobilisable.
+    set_variable = { nwb_wave1 = nwb_weight1 }
+    divide_variable = { nwb_wave1 = 800 }
+    multiply_variable = { nwb_wave1 = nwb_identity1 }
+    divide_variable = { nwb_wave1 = 100 }
+    round_variable = nwb_wave1
+    if = {
+        limit = { check_variable = { nwb_states1 > 0 } }
+        clamp_variable = { var = nwb_wave1 min = 1 max = 6 }
+    }
+}
+
+nwb_land_identity_2_24_nwb_jobs = {
+    set_variable = { nwb_history2 = 24 }
+    set_variable = { nwb_nobles2 = nwb_land2 }
+    multiply_variable = { nwb_nobles2 = 0.2 }
+    round_variable = nwb_nobles2
+    set_variable = { nwb_delegates2 = 0 }
+    if = { limit = { check_variable = { nwb_yes2 = 0 } } set_variable = { nwb_delegates2 = 8 } }
+    set_variable = { nwb_king2 = 0 }
+    if = {
+        limit = { NOT = { has_country_flag = nwb_jobs } }
+        set_variable = { nwb_king2 = 10 }
+    }
+    set_variable = { nwb_heir2 = 0 }
+    if = {
+        limit = {
+            NOT = { has_country_flag = nwb_heir_visit2 }
+            OR = {
+                check_variable = { nwb_land2 > 59 }
+                AND = {
+                    has_country_flag = nwb_valid0 has_country_flag = nwb_valid1
+                    has_country_flag = nwb_valid2 has_country_flag = nwb_valid3
+                    check_variable = { nwb_sum2 = 0 }
+                }
+            }
+        }
+        set_variable = { nwb_heir2 = 7 }
+    }
+    set_variable = { nwb_identity2 = nwb_history2 }
+    add_to_variable = { nwb_identity2 = nwb_dev2 }
+    add_to_variable = { nwb_identity2 = nwb_nobles2 }
+    add_to_variable = { nwb_identity2 = nwb_delegates2 }
+    add_to_variable = { nwb_identity2 = nwb_king2 }
+    add_to_variable = { nwb_identity2 = nwb_heir2 }
+    clamp_variable = { var = nwb_identity2 min = 0 max = 100 }
+    set_variable = { nwb_army2 = nwb_share2 }
+    multiply_variable = { nwb_army2 = nwb_identity2 }
+    divide_variable = { nwb_army2 = 100 }
+    round_variable = nwb_army2
+    clamp_variable = { var = nwb_army2 min = 0 max = 20 }
+    # Two equal waves of 6,000. At full identity 1.5% of the weighted pool is mobilisable.
+    set_variable = { nwb_wave2 = nwb_weight2 }
+    divide_variable = { nwb_wave2 = 800 }
+    multiply_variable = { nwb_wave2 = nwb_identity2 }
+    divide_variable = { nwb_wave2 = 100 }
+    round_variable = nwb_wave2
+    if = {
+        limit = { check_variable = { nwb_states2 > 0 } }
+        clamp_variable = { var = nwb_wave2 min = 1 max = 6 }
+    }
+}
+
+nwb_land_identity_3_21_nwb_postal = {
+    set_variable = { nwb_history3 = 21 }
+    set_variable = { nwb_nobles3 = nwb_land3 }
+    multiply_variable = { nwb_nobles3 = 0.2 }
+    round_variable = nwb_nobles3
+    set_variable = { nwb_delegates3 = 0 }
+    if = { limit = { check_variable = { nwb_yes3 = 0 } } set_variable = { nwb_delegates3 = 8 } }
+    set_variable = { nwb_king3 = 0 }
+    if = {
+        limit = { NOT = { has_country_flag = nwb_postal } }
+        set_variable = { nwb_king3 = 10 }
+    }
+    set_variable = { nwb_heir3 = 0 }
+    if = {
+        limit = {
+            NOT = { has_country_flag = nwb_heir_visit3 }
+            OR = {
+                check_variable = { nwb_land3 > 59 }
+                AND = {
+                    has_country_flag = nwb_valid0 has_country_flag = nwb_valid1
+                    has_country_flag = nwb_valid2 has_country_flag = nwb_valid3
+                    check_variable = { nwb_sum3 = 0 }
+                }
+            }
+        }
+        set_variable = { nwb_heir3 = 7 }
+    }
+    set_variable = { nwb_identity3 = nwb_history3 }
+    add_to_variable = { nwb_identity3 = nwb_dev3 }
+    add_to_variable = { nwb_identity3 = nwb_nobles3 }
+    add_to_variable = { nwb_identity3 = nwb_delegates3 }
+    add_to_variable = { nwb_identity3 = nwb_king3 }
+    add_to_variable = { nwb_identity3 = nwb_heir3 }
+    clamp_variable = { var = nwb_identity3 min = 0 max = 100 }
+    set_variable = { nwb_army3 = nwb_share3 }
+    multiply_variable = { nwb_army3 = nwb_identity3 }
+    divide_variable = { nwb_army3 = 100 }
+    round_variable = nwb_army3
+    clamp_variable = { var = nwb_army3 min = 0 max = 20 }
+    # Two equal waves of 6,000. At full identity 1.5% of the weighted pool is mobilisable.
+    set_variable = { nwb_wave3 = nwb_weight3 }
+    divide_variable = { nwb_wave3 = 800 }
+    multiply_variable = { nwb_wave3 = nwb_identity3 }
+    divide_variable = { nwb_wave3 = 100 }
+    round_variable = nwb_wave3
+    if = {
+        limit = { check_variable = { nwb_states3 > 0 } }
+        clamp_variable = { var = nwb_wave3 min = 1 max = 6 }
+    }
+}
+
+nwb_corps_transfer_0_25 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.25
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_24 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.24
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_23 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.23
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_22 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.22
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_21 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.21
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_20 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.20
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_19 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.19
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_18 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.18
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_17 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.17
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_16 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.16
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_15 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.15
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_14 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.14
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_13 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.13
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_12 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.12
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_11 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.11
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_10 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.10
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_09 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.09
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_08 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.08
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_07 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.07
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_06 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.06
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_05 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.05
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_04 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.04
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_03 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.03
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_02 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.02
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_corps_transfer_0_01 = {
+    transfer_units_fraction = {
+        target = event_target:nwb_destination
+        size = 0
+        army_ratio = 0.01
+        navy_ratio = 0
+        air_ratio = 0
+        stockpile_ratio = 0
+        keep_unit_leaders_trigger = { always = yes }
+    }
+}
+
+nwb_raise_wave_1_yes = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = yes }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_raise_wave_2_yes = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = yes }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_raise_wave_3_yes = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = yes }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_raise_wave_1_no = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = no }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 1. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_prepare_land_1 = {
+    set_variable = { nwb_wave = GER.nwb_wave1 }
+    set_variable = { nwb_army_pct = GER.nwb_army1 }
+    set_variable = { nwb_local_identity = GER.nwb_identity1 }
+    save_global_event_target_as = nwb_muster_1
+    GER = { set_country_flag = nwb_dispatch_1 }
+    set_country_flag = nwb_second_wave
+    set_country_flag = { flag = nwb_mustering days = 7 }
+    load_oob = nw_ger_corps_1
+    nwb_raise_wave_1_no = yes
+}
+
+nwb_raise_wave_2_no = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = no }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 2. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_prepare_land_2 = {
+    set_variable = { nwb_wave = GER.nwb_wave2 }
+    set_variable = { nwb_army_pct = GER.nwb_army2 }
+    set_variable = { nwb_local_identity = GER.nwb_identity2 }
+    save_global_event_target_as = nwb_muster_2
+    GER = { set_country_flag = nwb_dispatch_2 }
+    set_country_flag = nwb_second_wave
+    set_country_flag = { flag = nwb_mustering days = 7 }
+    load_oob = nw_ger_corps_2
+    nwb_raise_wave_2_no = yes
+}
+
+nwb_raise_wave_3_no = {
+    capital_scope = {
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 0 } } always = no }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 1 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 2 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 3 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 4 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+        if = {
+            limit = { PREV = { check_variable = { nwb_wave > 5 } }  }
+            create_unit = {
+                division = "division_template = \"Landwehr 3. Korps\" start_experience_factor = 0.15 start_equipment_factor = 0.7"
+                owner = PREV
+            }
+        }
+    }
+}
+
+nwb_prepare_land_3 = {
+    set_variable = { nwb_wave = GER.nwb_wave3 }
+    set_variable = { nwb_army_pct = GER.nwb_army3 }
+    set_variable = { nwb_local_identity = GER.nwb_identity3 }
+    save_global_event_target_as = nwb_muster_3
+    GER = { set_country_flag = nwb_dispatch_3 }
+    set_country_flag = nwb_second_wave
+    set_country_flag = { flag = nwb_mustering days = 7 }
+    load_oob = nw_ger_corps_3
+    nwb_raise_wave_3_no = yes
+}
+
+nwb_corps_mobilise_1 = {
+    # The entire reserve is earmarked once, including the deferred half.
+    event_target:nwb_muster_1 = { set_temp_variable = { nwb_cost = nwb_wave } }
+    multiply_temp_variable = { nwb_cost = -12000 }
+    add_manpower = var:nwb_cost
+    event_target:nwb_muster_1 = { save_event_target_as = nwb_destination }
+    nwb_corps_dispatch = yes
+    clr_country_flag = nwb_dispatch_1
+}
+
+nwb_corps_mobilise_2 = {
+    # The entire reserve is earmarked once, including the deferred half.
+    event_target:nwb_muster_2 = { set_temp_variable = { nwb_cost = nwb_wave } }
+    multiply_temp_variable = { nwb_cost = -12000 }
+    add_manpower = var:nwb_cost
+    event_target:nwb_muster_2 = { save_event_target_as = nwb_destination }
+    nwb_corps_dispatch = yes
+    clr_country_flag = nwb_dispatch_2
+}
+
+nwb_corps_mobilise_3 = {
+    # The entire reserve is earmarked once, including the deferred half.
+    event_target:nwb_muster_3 = { set_temp_variable = { nwb_cost = nwb_wave } }
+    multiply_temp_variable = { nwb_cost = -12000 }
+    add_manpower = var:nwb_cost
+    event_target:nwb_muster_3 = { save_event_target_as = nwb_destination }
+    nwb_corps_dispatch = yes
+    clr_country_flag = nwb_dispatch_3
+}

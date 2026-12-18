@@ -23,16 +23,18 @@ focus_tree = {
 		}
 	}
 
+
 	focus = {
 		id = NWG_political_change
 		icon = GFX_focus_generic_commission
-		x = 6
+		x = 9
 		y = 0
 		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_political_power = 120
+			add_political_power = 150
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
@@ -43,6 +45,7 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = NWG_political_change }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 30
 			custom_effect_tooltip = nw26_unlock_admin_tt
@@ -54,11 +57,12 @@ focus_tree = {
 		id = NWG_collectivist_ethos
 		icon = GFX_goal_generic_national_unity
 		relative_position_id = NWG_political_change
-		x = -3
+		x = -4
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_misc_political_actions }
 		mutually_exclusive = { focus = NWG_individualist_ethos }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 50
 			add_war_support = 0.04
@@ -70,11 +74,12 @@ focus_tree = {
 		id = NWG_individualist_ethos
 		icon = GFX_goal_support_democracy
 		relative_position_id = NWG_political_change
-		x = 3
+		x = 4
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_misc_political_actions }
 		mutually_exclusive = { focus = NWG_collectivist_ethos }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 35
@@ -86,10 +91,11 @@ focus_tree = {
 		id = NWG_mobilisation
 		icon = GFX_focus_generic_limited_social_mobilization
 		relative_position_id = NWG_political_change
-		x = -5
+		x = -6
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_collectivist_ethos }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			army_experience = 20
 			add_war_support = 0.04
@@ -101,11 +107,11 @@ focus_tree = {
 		id = NWG_public_works
 		icon = GFX_focus_generic_public_works
 		relative_position_id = NWG_political_change
-		x = -1
+		x = -2
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_collectivist_ethos }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			nw_econ_other_roads = yes
 			add_stability = 0.025
@@ -114,13 +120,30 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NWG_state_welfare
-		icon = GFX_focus_generic_workers
+		id = NWG_councils
+		icon = GFX_focus_generic_freedom_council
 		relative_position_id = NWG_political_change
-		x = 1
+		x = 2
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_individualist_ethos }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			nw_econ_other_roads = yes
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_state_welfare
+		icon = GFX_focus_generic_workers
+		relative_position_id = NWG_political_change
+		x = 6
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_individualist_ethos }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = -25
@@ -129,17 +152,33 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NWG_councils
-		icon = GFX_focus_generic_freedom_council
+		id = NWG_state_service
+		icon = GFX_goal_generic_military_sphere
 		relative_position_id = NWG_political_change
-		x = 5
-		y = 3
+		x = -4
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_individualist_ethos }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = NWG_mobilisation }
+		prerequisite = { focus = NWG_public_works }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			nw_econ_other_roads = yes
-			add_political_power = 35
+			add_ideas = nw_gen_service
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_city_charter
+		icon = GFX_goal_generic_national_unity
+		relative_position_id = NWG_political_change
+		x = 4
+		y = 4
+		cost = 10
+		prerequisite = { focus = NWG_councils }
+		prerequisite = { focus = NWG_state_welfare }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = nw_gen_charter
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -149,10 +188,10 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		relative_position_id = NWG_political_change
 		x = 0
-		y = 4
-		cost = 5
-		prerequisite = { focus = NWG_mobilisation focus = NWG_councils }
-		prerequisite = { focus = NWG_public_works focus = NWG_state_welfare }
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_state_service focus = NWG_city_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			set_country_flag = { flag = nw26_admin_pending days = 30 }
 			country_event = { id = nw26.1 days = 1 }
@@ -161,12 +200,90 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_armed_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		relative_position_id = NWG_political_change
+		x = -3
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_a_new_leader }
+		mutually_exclusive = { focus = NWG_foreign_service }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = nw_gen_neutral
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_foreign_service
+		icon = GFX_goal_generic_allies_build_infantry
+		relative_position_id = NWG_political_change
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_a_new_leader }
+		mutually_exclusive = { focus = NWG_armed_neutrality }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = nw_gen_expedition
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_civil_watch
+		icon = GFX_goal_generic_defence
+		relative_position_id = NWG_political_change
+		x = -3
+		y = 7
+		cost = 10
+		prerequisite = { focus = NWG_armed_neutrality }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03 army_experience = 20
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_war_mission
+		icon = GFX_goal_generic_forceful_treaty
+		relative_position_id = NWG_political_change
+		x = 3
+		y = 7
+		cost = 10
+		prerequisite = { focus = NWG_foreign_service }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = NWG_war_mission cost_reduction = 0.5 uses = 1 category = land_doctrine } add_war_support = 0.03
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_national_compact
+		icon = GFX_goal_generic_national_unity
+		relative_position_id = NWG_political_change
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = NWG_civil_watch focus = NWG_war_mission }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75 add_war_support = 0.05
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
 		id = NWG_industrial_effort
 		icon = GFX_goal_generic_production
-		x = 19
+		x = 25
 		y = 0
 		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = NWG_industrial_effort bonus = 1 uses = 1 category = industry }
 		}
@@ -177,7 +294,7 @@ focus_tree = {
 		id = NWG_construction_effort
 		icon = GFX_goal_generic_construct_civ_factory
 		relative_position_id = NWG_industrial_effort
-		x = -4
+		x = -5
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_industrial_effort }
@@ -185,7 +302,7 @@ focus_tree = {
 		completion_reward = {
 			nw_econ_build_industrial_complex_1 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
@@ -201,14 +318,14 @@ focus_tree = {
 			nw_econ_other_roads = yes
 			nw_econ_other_roads = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_armament_effort
 		icon = GFX_goal_generic_construct_mil_factory
 		relative_position_id = NWG_industrial_effort
-		x = 4
+		x = 5
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_industrial_effort }
@@ -216,14 +333,14 @@ focus_tree = {
 		completion_reward = {
 			nw_econ_build_arms_factory_1 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_construction_effort_ii
 		icon = GFX_goal_generic_construct_civ_factory
 		relative_position_id = NWG_industrial_effort
-		x = -4
+		x = -5
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_construction_effort }
@@ -231,7 +348,7 @@ focus_tree = {
 		completion_reward = {
 			nw_econ_build_industrial_complex_1 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
@@ -242,19 +359,19 @@ focus_tree = {
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_infrastructure_effort }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = NW20_GEN_economy_01 bonus = 1 uses = 1 category = construction_tech }
 			custom_effect_tooltip = nw26_unlock_investment_tt
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_armament_effort_ii
 		icon = GFX_goal_generic_construct_mil_factory
 		relative_position_id = NWG_industrial_effort
-		x = 4
+		x = 5
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_armament_effort }
@@ -262,23 +379,98 @@ focus_tree = {
 		completion_reward = {
 			nw_econ_build_arms_factory_1 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_housing
+		icon = GFX_goal_generic_construct_civ_factory
+		relative_position_id = NWG_industrial_effort
+		x = -7
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_construction_effort_ii }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.03 nw_econ_other_roads = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_engineering
+		icon = GFX_goal_generic_scientific_exchange
+		relative_position_id = NWG_industrial_effort
+		x = -3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_construction_effort_ii }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_engineering bonus = 1 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_rail_depots
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_industrial_effort
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = { focus = NW20_GEN_economy_01 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			nw_econ_other_roads = yes nw_econ_other_roads = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_tooling
+		icon = GFX_goal_generic_production
+		relative_position_id = NWG_industrial_effort
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_armament_effort_ii }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_tooling bonus = 1 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_reserve_plant
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = NWG_industrial_effort
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_armament_effort_ii }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			nw_econ_build_arms_factory_1 = yes
+		}
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_construction_effort_iii
 		icon = GFX_goal_generic_construct_civ_factory
 		relative_position_id = NWG_industrial_effort
-		x = -4
-		y = 3
+		x = -5
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_construction_effort_ii }
-		prerequisite = { focus = NW20_GEN_economy_01 }
+		prerequisite = { focus = NWG_housing }
+		prerequisite = { focus = NWG_engineering }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			nw_econ_build_industrial_complex_2 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
@@ -286,31 +478,80 @@ focus_tree = {
 		icon = GFX_focus_research
 		relative_position_id = NWG_industrial_effort
 		x = 0
-		y = 3
+		y = 4
 		cost = 10
-		prerequisite = { focus = NW20_GEN_economy_01 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = NWG_rail_depots }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			if = { limit = { amount_research_slots < 4 } add_research_slot = 1 }
 			else = { add_tech_bonus = { name = NWG_extra_research_slot bonus = 1 uses = 2 category = electronics } }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_armament_effort_iii
 		icon = GFX_goal_generic_construct_mil_factory
 		relative_position_id = NWG_industrial_effort
-		x = 4
-		y = 3
+		x = 5
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_armament_effort_ii }
-		prerequisite = { focus = NW20_GEN_economy_01 }
+		prerequisite = { focus = NWG_tooling }
+		prerequisite = { focus = NWG_reserve_plant }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			nw_econ_build_arms_factory_1 = yes
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_consumer
+		icon = GFX_goal_generic_construct_civ_factory
+		relative_position_id = NWG_industrial_effort
+		x = -3
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_construction_effort_iii }
+		prerequisite = { focus = NWG_extra_research_slot }
+		mutually_exclusive = { focus = NWG_contracts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = nw_gen_credit
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_contracts
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = NWG_industrial_effort
+		x = 3
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_extra_research_slot }
+		prerequisite = { focus = NWG_armament_effort_iii }
+		mutually_exclusive = { focus = NWG_consumer }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = nw_gen_contracts
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_chemical
+		icon = GFX_goal_generic_production
+		relative_position_id = NWG_industrial_effort
+		x = -5
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_consumer focus = NWG_contracts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			nw_econ_build_synthetic_refinery_1 = yes
+		}
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
@@ -318,52 +559,102 @@ focus_tree = {
 		icon = GFX_focus_research
 		relative_position_id = NWG_industrial_effort
 		x = 0
-		y = 4
+		y = 6
 		cost = 10
-		prerequisite = { focus = NWG_extra_research_slot }
-		prerequisite = { focus = NWG_construction_effort_iii focus = NWG_armament_effort_iii }
+		prerequisite = { focus = NWG_consumer focus = NWG_contracts }
 		available = { num_of_factories > 50 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			if = { limit = { amount_research_slots < 5 } add_research_slot = 1 }
 			else = { add_tech_bonus = { name = NWG_extra_research_slot_ii bonus = 1 uses = 2 category = electronics } }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = NWG_secret_weapons
 		icon = GFX_goal_generic_secret_weapon
 		relative_position_id = NWG_industrial_effort
-		x = 0
-		y = 5
+		x = 5
+		y = 6
 		cost = 10
-		prerequisite = { focus = NWG_extra_research_slot_ii }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		prerequisite = { focus = NWG_consumer focus = NWG_contracts }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = NWG_secret_weapons bonus = 1 uses = 2 category = electronics category = nuclear category = rocketry }
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 1 }
 	}
+
+	focus = {
+		id = NWG_fuel_stock
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_industrial_effort
+		x = -5
+		y = 7
+		cost = 5
+		prerequisite = { focus = NWG_chemical }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			nw_econ_build_fuel_silo_1 = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_patents
+		icon = GFX_focus_research
+		relative_position_id = NWG_industrial_effort
+		x = 5
+		y = 7
+		cost = 10
+		prerequisite = { focus = NWG_secret_weapons }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_patents bonus = 1 uses = 1 category = electronics }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_joint_research
+		icon = GFX_goal_generic_scientific_exchange
+		relative_position_id = NWG_industrial_effort
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = NWG_fuel_stock }
+		prerequisite = { focus = NWG_patents }
+		available = { is_in_faction = yes any_other_country = { is_in_faction_with = ROOT num_of_factories > 50 } }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_joint_research bonus = 0.75 uses = 2 category = industry }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
 
 	focus = {
 		id = NWG_army_effort
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 32
+		x = 41
 		y = 0
 		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			army_experience = 15
 			add_doctrine_cost_reduction = { name = NWG_army_effort cost_reduction = 0.5 uses = 1 category = land_doctrine }
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
 		id = NWG_equipment_effort
 		icon = GFX_goal_generic_small_arms
 		relative_position_id = NWG_army_effort
-		x = -4
+		x = -5
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_army_effort }
@@ -382,6 +673,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_army_effort }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = NWG_modernization_of_the_army cost_reduction = 0.5 uses = 1 category = land_doctrine }
 			army_experience = 25
@@ -393,7 +685,7 @@ focus_tree = {
 		id = NWG_motors
 		icon = GFX_goal_generic_army_motorized
 		relative_position_id = NWG_army_effort
-		x = 4
+		x = 5
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_army_effort }
@@ -408,7 +700,7 @@ focus_tree = {
 		id = NWG_equipment_effort_ii
 		icon = GFX_goal_generic_army_artillery
 		relative_position_id = NWG_army_effort
-		x = -4
+		x = -5
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_equipment_effort }
@@ -423,7 +715,7 @@ focus_tree = {
 		id = NWG_quantity
 		icon = GFX_focus_generic_diverse_army
 		relative_position_id = NWG_army_effort
-		x = -1
+		x = -2
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_modernization_of_the_army }
@@ -438,7 +730,7 @@ focus_tree = {
 		id = NWG_quality
 		icon = GFX_focus_generic_army_doctrines_2
 		relative_position_id = NWG_army_effort
-		x = 1
+		x = 2
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_modernization_of_the_army }
@@ -453,7 +745,7 @@ focus_tree = {
 		id = NWG_mechanized
 		icon = GFX_goal_generic_build_tank
 		relative_position_id = NWG_army_effort
-		x = 4
+		x = 5
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_motors }
@@ -468,7 +760,7 @@ focus_tree = {
 		id = NWG_equipment_effort_iii
 		icon = GFX_goal_generic_army_artillery2
 		relative_position_id = NWG_army_effort
-		x = -4
+		x = -5
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_equipment_effort_ii }
@@ -487,6 +779,7 @@ focus_tree = {
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_quantity focus = NWG_quality }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			army_experience = 20
 			add_timed_idea = { idea = nw26_gen_logistics days = 180 }
@@ -498,7 +791,7 @@ focus_tree = {
 		id = NWG_armor
 		icon = GFX_goal_generic_army_tanks
 		relative_position_id = NWG_army_effort
-		x = 4
+		x = 5
 		y = 3
 		cost = 10
 		prerequisite = { focus = NWG_mechanized }
@@ -510,15 +803,46 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NWG_specialists
-		icon = GFX_goal_generic_special_forces
+		id = NWG_officers
+		icon = GFX_goal_generic_army_doctrines
 		relative_position_id = NWG_army_effort
-		x = 0
+		x = -3
 		y = 4
 		cost = 10
 		prerequisite = { focus = NWG_equipment_effort_iii }
 		prerequisite = { focus = NW20_GEN_land_06 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = NWG_officers cost_reduction = 0.5 uses = 1 category = land_doctrine } army_experience = 10
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_mobile_staff
+		icon = GFX_goal_generic_army_motorized
+		relative_position_id = NWG_army_effort
+		x = 3
+		y = 4
+		cost = 10
+		prerequisite = { focus = NW20_GEN_land_06 }
 		prerequisite = { focus = NWG_armor }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_mobile_staff bonus = 1 uses = 1 category = electronics } army_experience = 10
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_specialists
+		icon = GFX_goal_generic_special_forces
+		relative_position_id = NWG_army_effort
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_officers focus = NWG_mobile_staff }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_ideas = special_forces
 			army_experience = 25
@@ -527,23 +851,69 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NWG_aviation_effort
-		icon = GFX_goal_generic_build_airforce
-		x = 45
-		y = 0
+		id = NWG_field_train
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_army_effort
+		x = -3
+		y = 6
 		cost = 10
+		prerequisite = { focus = NWG_specialists }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = ROOT air_base < 9 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
-			air_experience = 15
+			nw_econ_other_roads = yes add_timed_idea = { idea = nw26_gen_logistics days = 365 }
 		}
 		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_field_exercise
+		icon = GFX_goal_generic_army_tanks
+		relative_position_id = NWG_army_effort
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_specialists }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 35 add_war_support = 0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_general_staff
+		icon = GFX_goal_generic_army_doctrines
+		relative_position_id = NWG_army_effort
+		x = 0
+		y = 7
+		cost = 10
+		prerequisite = { focus = NWG_field_train }
+		prerequisite = { focus = NWG_field_exercise }
+		completion_reward = {
+			add_ideas = nw_gen_staff
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
+		id = NWG_aviation_effort
+		icon = GFX_goal_generic_build_airforce
+		x = 54
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_core_of = ROOT air_base < 9 } add_building_construction = { type = air_base level = 2 instant_build = yes } }
+			air_experience = 25
+		}
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
 		id = NWG_fighter_focus
 		icon = GFX_goal_generic_air_fighter
 		relative_position_id = NWG_aviation_effort
-		x = -2
+		x = -3
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_aviation_effort }
@@ -558,7 +928,7 @@ focus_tree = {
 		id = NWG_bomber_focus
 		icon = GFX_goal_generic_air_bomber
 		relative_position_id = NWG_aviation_effort
-		x = 2
+		x = 3
 		y = 1
 		cost = 10
 		prerequisite = { focus = NWG_aviation_effort }
@@ -570,10 +940,25 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_interception
+		icon = GFX_goal_generic_air_fighter
+		relative_position_id = NWG_aviation_effort
+		x = -5
+		y = 2
+		cost = 10
+		prerequisite = { focus = NWG_fighter_focus }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_interception bonus = 1 uses = 1 category = electronics }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
 		id = NWG_cas_effort
 		icon = GFX_goal_generic_CAS
 		relative_position_id = NWG_aviation_effort
-		x = -4
+		x = -1
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_fighter_focus }
@@ -588,7 +973,7 @@ focus_tree = {
 		id = NWG_aviation_effort_ii
 		icon = GFX_goal_generic_air_doctrine
 		relative_position_id = NWG_aviation_effort
-		x = 0
+		x = 1
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_fighter_focus focus = NWG_bomber_focus }
@@ -603,7 +988,7 @@ focus_tree = {
 		id = NWG_nav_effort
 		icon = GFX_goal_generic_air_naval_bomber
 		relative_position_id = NWG_aviation_effort
-		x = 4
+		x = 5
 		y = 2
 		cost = 10
 		prerequisite = { focus = NWG_bomber_focus }
@@ -616,13 +1001,46 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_instructors
+		icon = GFX_goal_generic_air_doctrine
+		relative_position_id = NWG_aviation_effort
+		x = -3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_interception }
+		prerequisite = { focus = NWG_cas_effort }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 25 add_doctrine_cost_reduction = { name = NWG_instructors cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_night
+		icon = GFX_goal_generic_air_bomber
+		relative_position_id = NWG_aviation_effort
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_aviation_effort_ii }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_night bonus = 1 uses = 1 category = tactical_bomber } air_experience = 15
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
 		id = NWG_aviation_effort_iii
 		icon = GFX_focus_rocketry
 		relative_position_id = NWG_aviation_effort
 		x = 0
-		y = 3
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_aviation_effort_ii }
+		prerequisite = { focus = NWG_instructors }
+		prerequisite = { focus = NWG_night }
+		search_filters = { FOCUS_FILTER_AIR_XP }
 		completion_reward = {
 			air_experience = 30
 			custom_effect_tooltip = nw26_unlock_training_tt
@@ -631,16 +1049,64 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_air_cover
+		icon = GFX_goal_generic_air_fighter
+		relative_position_id = NWG_aviation_effort
+		x = -2
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_aviation_effort_iii }
+		mutually_exclusive = { focus = NWG_air_range }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_air_cover bonus = 1 uses = 1 category = light_fighter } air_experience = 15
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_air_range
+		icon = GFX_goal_generic_build_airforce
+		relative_position_id = NWG_aviation_effort
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_aviation_effort_iii }
+		mutually_exclusive = { focus = NWG_air_cover }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_air_range bonus = 1 uses = 2 category = cat_strategic_bomber }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_air_command
+		icon = GFX_goal_generic_air_doctrine
+		relative_position_id = NWG_aviation_effort
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_air_cover focus = NWG_air_range }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = NWG_air_command cost_reduction = 0.5 uses = 1 category = air_doctrine } air_experience = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
 		id = NWG_naval_effort
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 58
+		x = 66
 		y = 0
 		cost = 10
 		available = { nw26_generic_coast = yes }
 		completion_reward = {
 			random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
@@ -742,15 +1208,49 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_patrol
+		icon = GFX_goal_generic_wolf_pack
+		relative_position_id = NWG_naval_effort
+		x = -3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_submarine_effort }
+		prerequisite = { focus = NWG_destroyer_effort }
+		available = { nw26_generic_coast = yes }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 25 add_doctrine_cost_reduction = { name = NWG_patrol cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_squadron
+		icon = GFX_goal_generic_navy_battleship
+		relative_position_id = NWG_naval_effort
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_cruiser_effort }
+		prerequisite = { focus = NWG_capital_ship_effort }
+		available = { nw26_generic_coast = yes }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			navy_experience = 25 add_tech_bonus = { name = NWG_squadron bonus = 1 uses = 1 category = ca_tech }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
 		id = NWG_naval_effort_ii
 		icon = GFX_goal_generic_build_navy
 		relative_position_id = NWG_naval_effort
 		x = 0
-		y = 3
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_destroyer_effort focus = NWG_cruiser_effort }
-		prerequisite = { focus = NWG_submarine_effort focus = NWG_capital_ship_effort }
+		prerequisite = { focus = NWG_patrol focus = NWG_squadron }
 		available = { nw26_generic_coast = yes }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
 			navy_experience = 35
 			add_doctrine_cost_reduction = { name = NWG_naval_effort_ii cost_reduction = 0.5 uses = 1 category = naval_doctrine }
@@ -759,9 +1259,57 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_repair
+		icon = GFX_goal_generic_construct_naval_dockyard
+		relative_position_id = NWG_naval_effort
+		x = -2
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_naval_effort_ii }
+		available = { nw26_generic_coast = yes }
+		completion_reward = {
+			random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_merchant
+		icon = GFX_goal_generic_build_navy
+		relative_position_id = NWG_naval_effort
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = NWG_naval_effort_ii }
+		available = { nw26_generic_coast = yes }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 20 add_political_power = 35
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_sea_board
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		relative_position_id = NWG_naval_effort
+		x = 0
+		y = 6
+		cost = 10
+		prerequisite = { focus = NWG_repair }
+		prerequisite = { focus = NWG_merchant }
+		available = { nw26_generic_coast = yes }
+		completion_reward = {
+			add_ideas = nw_gen_yards
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
 		id = NWG_espionage_agency_developments
 		icon = GFX_focus_generic_secret_service_agency
-		x = 69
+		x = 76
 		y = 0
 		cost = 10
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -769,7 +1317,7 @@ focus_tree = {
 			if = { limit = { has_dlc = "La Resistance" has_intelligence_agency = no } create_intelligence_agency = yes }
 			else = { add_tech_bonus = { name = NWG_espionage_agency_developments bonus = 1 uses = 1 category = electronics } }
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
@@ -805,14 +1353,44 @@ focus_tree = {
 	}
 
 	focus = {
+		id = NWG_wire
+		icon = GFX_goal_generic_secret_weapon
+		relative_position_id = NWG_espionage_agency_developments
+		x = -2
+		y = 2
+		cost = 5
+		prerequisite = { focus = NWG_codes }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_wire bonus = 0.5 uses = 1 category = electronics } add_political_power = 30
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_archives
+		icon = GFX_goal_generic_political_pressure
+		relative_position_id = NWG_espionage_agency_developments
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = NWG_agents }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_political_power = 45 add_stability = 0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
 		id = NWG_signals
 		icon = GFX_goal_generic_secret_weapon
 		relative_position_id = NWG_espionage_agency_developments
 		x = 0
-		y = 2
+		y = 3
 		cost = 10
-		prerequisite = { focus = NWG_codes }
-		prerequisite = { focus = NWG_agents }
+		prerequisite = { focus = NWG_wire }
+		prerequisite = { focus = NWG_archives }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			if = { limit = { has_dlc = "La Resistance" has_intelligence_agency = yes } add_ideas = nw26_gen_decryption
@@ -823,109 +1401,33 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NWG_lore_autonomy
-		icon = GFX_goal_support_democracy
-		x = 81
-		y = 0
-		cost = 5
-		available = { is_subject = yes }
-		completion_reward = {
-			add_political_power = 45
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	focus = {
-		id = NWG_dominion
-		icon = GFX_focus_generic_railroad
-		relative_position_id = NWG_lore_autonomy
-		x = -6
-		y = 1
+		id = NWG_foreign_labs
+		icon = GFX_goal_generic_scientific_exchange
+		relative_position_id = NWG_espionage_agency_developments
+		x = 0
+		y = 4
 		cost = 10
-		prerequisite = { focus = NWG_lore_autonomy }
-		available = { nw26_generic_dominion = yes }
+		prerequisite = { focus = NWG_signals }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_tech_bonus = { name = NWG_dominion bonus = 1 uses = 1 category = industry }
+			add_tech_bonus = { name = NWG_foreign_labs bonus = 1 uses = 1 category = industry } add_tech_bonus = { name = NWG_foreign_labs bonus = 0.5 uses = 1 category = electronics }
 		}
 		ai_will_do = { factor = 1 }
 	}
 
-	focus = {
-		id = NWG_crown
-		icon = GFX_focus_generic_monarchy_1
-		relative_position_id = NWG_lore_autonomy
-		x = -2
-		y = 1
-		cost = 10
-		prerequisite = { focus = NWG_lore_autonomy }
-		available = { nw26_generic_crown = yes }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			nw_econ_other_roads = yes
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	focus = {
-		id = NWG_colony
-		icon = GFX_goal_generic_construct_infrastructure
-		relative_position_id = NWG_lore_autonomy
-		x = 2
-		y = 1
-		cost = 10
-		prerequisite = { focus = NWG_lore_autonomy }
-		available = { nw26_generic_colony = yes }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			nw_econ_other_roads = yes
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	focus = {
-		id = NWG_dependent
-		icon = GFX_goal_generic_political_pressure
-		relative_position_id = NWG_lore_autonomy
-		x = 6
-		y = 1
-		cost = 10
-		prerequisite = { focus = NWG_lore_autonomy }
-		available = { is_subject = yes NOT = { OR = { nw26_generic_dominion = yes nw26_generic_crown = yes nw26_generic_colony = yes } } }
-		completion_reward = {
-			add_political_power = 45
-			add_stability = 0.02
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	focus = {
-		id = NWG_gain_autonomy
-		icon = GFX_focus_generic_diplomatic_treaty
-		relative_position_id = NWG_lore_autonomy
-		x = 0
-		y = 2
-		cost = 10
-		prerequisite = { focus = NWG_dominion focus = NWG_crown focus = NWG_colony focus = NWG_dependent }
-		available = { is_subject = yes NOT = { has_war_with = OVERLORD } NOT = { has_country_flag = nw26_subject_pending } }
-		completion_reward = {
-			custom_effect_tooltip = nw26_consultations_tt
-			nw26_subject_offer = yes
-		}
-		ai_will_do = { factor = 1 }
-	}
 
 	focus = {
 		id = NWG_lore_diplomacy
 		icon = GFX_goal_generic_alliance
-		x = 96
+		x = 85
 		y = 0
-		cost = 5
+		cost = 10
 		available = { is_subject = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 40
 		}
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
@@ -954,9 +1456,42 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = NWG_lore_diplomacy }
 		available = { is_subject = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = nw26_unlock_conference_tt
 			add_political_power = 35
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_ports
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_lore_diplomacy
+		x = -2
+		y = 2
+		cost = 10
+		prerequisite = { focus = NWG_lore_trade_missions }
+		available = { is_subject = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			nw_econ_other_roads = yes add_political_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_treaty
+		icon = GFX_goal_generic_forceful_treaty
+		relative_position_id = NWG_lore_diplomacy
+		x = 2
+		y = 2
+		cost = 10
+		prerequisite = { focus = NWG_lore_conference }
+		available = { is_subject = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.035 add_political_power = 30
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -966,10 +1501,10 @@ focus_tree = {
 		icon = GFX_goal_generic_scientific_exchange
 		relative_position_id = NWG_lore_diplomacy
 		x = 0
-		y = 2
+		y = 3
 		cost = 10
-		prerequisite = { focus = NWG_lore_trade_missions }
-		prerequisite = { focus = NWG_lore_conference }
+		prerequisite = { focus = NWG_ports }
+		prerequisite = { focus = NWG_treaty }
 		available = { is_subject = no }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -979,4 +1514,164 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 	}
 
+	focus = {
+		id = NWG_export
+		icon = GFX_goal_generic_production
+		relative_position_id = NWG_lore_diplomacy
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = NWG_lore_technical_exchange }
+		available = { is_subject = no }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = nw26_gen_trade_programme days = 365 } add_political_power = 30
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+
+	focus = {
+		id = NWG_lore_autonomy
+		icon = GFX_goal_support_democracy
+		x = 95
+		y = 0
+		cost = 10
+		available = { is_subject = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = NWG_dominion
+		icon = GFX_focus_generic_railroad
+		relative_position_id = NWG_lore_autonomy
+		x = -6
+		y = 1
+		cost = 10
+		prerequisite = { focus = NWG_lore_autonomy }
+		available = { nw26_generic_dominion = yes }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_dominion bonus = 1 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_crown
+		icon = GFX_focus_generic_monarchy_1
+		relative_position_id = NWG_lore_autonomy
+		x = -2
+		y = 1
+		cost = 10
+		prerequisite = { focus = NWG_lore_autonomy }
+		available = { nw26_generic_crown = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			nw_econ_other_roads = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_colony
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_lore_autonomy
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = NWG_lore_autonomy }
+		available = { nw26_generic_colony = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			nw_econ_other_roads = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_dependent
+		icon = GFX_goal_generic_political_pressure
+		relative_position_id = NWG_lore_autonomy
+		x = 6
+		y = 1
+		cost = 10
+		prerequisite = { focus = NWG_lore_autonomy }
+		available = { is_subject = yes NOT = { OR = { nw26_generic_dominion = yes nw26_generic_crown = yes nw26_generic_colony = yes } } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_province
+		icon = GFX_goal_generic_national_unity
+		relative_position_id = NWG_lore_autonomy
+		x = 0
+		y = 2
+		cost = 10
+		prerequisite = { focus = NWG_dominion focus = NWG_crown focus = NWG_colony focus = NWG_dependent }
+		available = { is_subject = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50 add_stability = 0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_teachers
+		icon = GFX_goal_generic_scientific_exchange
+		relative_position_id = NWG_lore_autonomy
+		x = -2
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_province }
+		available = { is_subject = yes }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = NWG_teachers bonus = 1 uses = 1 category = construction_tech }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_province_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = NWG_lore_autonomy
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = NWG_province }
+		available = { is_subject = yes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			nw_econ_other_roads = yes add_timed_idea = { idea = nw26_gen_subject_programme days = 180 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = NWG_gain_autonomy
+		icon = GFX_focus_generic_diplomatic_treaty
+		relative_position_id = NWG_lore_autonomy
+		x = 0
+		y = 4
+		cost = 10
+		prerequisite = { focus = NWG_teachers focus = NWG_province_roads }
+		available = { is_subject = yes NOT = { has_war_with = OVERLORD } NOT = { has_country_flag = nw26_subject_pending } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = nw26_consultations_tt
+			nw26_subject_offer = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
 }

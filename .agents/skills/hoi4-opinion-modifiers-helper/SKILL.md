@@ -1,8 +1,9 @@
 ---
 name: hoi4-opinion-modifiers-helper
-version: 1.0.0
 description: Helper for creating and managing opinion modifiers in Hearts of Iron IV mods - diplomatic relationship modifiers between countries
-tags: [hoi4, modding, opinion, diplomacy, relations]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, opinion, diplomacy, relations]
 ---
 
 # HOI4 Opinion Modifiers Helper

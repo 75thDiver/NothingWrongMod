@@ -3,27 +3,29 @@ nw_bh_transport = {
   icon = GFX_decision_generic_political_address
   cost = 35
   available = { custom_trigger_tooltip = { tooltip = nw_bh_free_tt NOT = { OR = { has_idea = nw_bh_machine has_idea = nw_bh_pacify } } } }
-  complete_effect = { add_timed_idea = { idea = nw_bh_pacify days = 90 } }
+  days_re_enable = 30
+  complete_effect = {
+   add_timed_idea = { idea = nw_bh_pacify days = 30 }
+   if = {
+    limit = { has_completed_focus = NW14_SOV_bh_board }
+    add_political_power = 15
+   }
+  }
   ai_will_do = { factor = 0 modifier = { add = 5 any_controlled_state = { resistance > 10 } } }
  }
  nw_bh_order_machine = {
   icon = GFX_decision_generic_political_address
   cost = 35
   available = { custom_trigger_tooltip = { tooltip = nw_bh_free_tt NOT = { OR = { has_idea = nw_bh_machine has_idea = nw_bh_pacify } } } }
-  complete_effect = { add_timed_idea = { idea = nw_bh_machine days = 90 } }
-  ai_will_do = { factor = 0 modifier = { add = 5 has_war = yes NOT = { any_controlled_state = { resistance > 20 } } } }
- }
- nw_bh_release = {
-  icon = GFX_decision_generic_civil_support
-  cost = 50
-  visible = { has_completed_focus = NW14_SOV_bh_board }
-  available = { OR = { has_idea = nw_bh_machine has_idea = nw_bh_pacify } }
+  days_re_enable = 30
   complete_effect = {
-   if = { limit = { has_idea = nw_bh_machine } remove_ideas = nw_bh_machine }
-   if = { limit = { has_idea = nw_bh_pacify } remove_ideas = nw_bh_pacify }
-   add_stability = -0.02
+   add_timed_idea = { idea = nw_bh_machine days = 30 }
+   if = {
+    limit = { has_completed_focus = NW14_SOV_bh_board }
+    add_political_power = 15
+   }
   }
-  ai_will_do = { factor = 0 }
+  ai_will_do = { factor = 0 modifier = { add = 5 has_war = yes NOT = { any_controlled_state = { resistance > 20 } } } }
  }
  nw_bh_again_FRA = {
   icon = GFX_decision_generic_political_address

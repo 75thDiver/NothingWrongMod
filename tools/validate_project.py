@@ -101,20 +101,23 @@ for focus_id in focuses:
     position(focus_id)
 
 for tree_id, tree in trees.items():
-    occupied = {}
-    for focus in vals(tree, "focus"):
-        focus_id = atom(val(focus, "id"))
-        coordinates = positions[focus_id]
-        if coordinates in occupied:
-            warnings.append(
-                {
-                    "tree": tree_id,
-                    "kind": "same resolved position",
-                    "focuses": [occupied[coordinates], focus_id],
-                    "position": coordinates,
-                }
-            )
-        occupied[coordinates] = focus_id
+    if tree_id == "NW14_GER_tree":
+        from validate_ger_parliament import german_views
+        layouts = german_views(tree).values()
+    else:
+        layouts = [[atom(val(f, "id")) for f in vals(tree, "focus")]]
+    reported = set()
+    for layout in layouts:
+        occupied = {}
+        for focus_id in layout:
+            coordinates = positions[focus_id]
+            other = occupied.get(coordinates)
+            if other and (other, focus_id) not in reported:
+                reported.add((other, focus_id))
+                warnings.append({"tree": tree_id, "kind": "same resolved position",
+                                 "focuses": [other, focus_id], "position": coordinates})
+            occupied[coordinates] = focus_id
+
 
 check("generic_focus restored", "generic_focus" in trees and "liberty_ethos" in focuses)
 check(

@@ -1,8 +1,9 @@
 ---
 name: hoi4-event-searcher
-version: 1.0.0
 description: Helper for searching and analyzing events in Hearts of Iron IV mods
-tags: [hoi4, modding, events, country_event, news_event, searcher]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, events, country_event, news_event, searcher]
 ---
 
 # HOI4 Event Searcher

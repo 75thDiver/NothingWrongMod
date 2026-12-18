@@ -1,0 +1,224 @@
+on_actions = {
+    on_daily_GER = {
+        effect = {
+            if = {
+                limit = { tag = GER NOT = { has_country_flag = nw14_fragment } }
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = nwb_intro_done }
+                        OR = { has_completed_focus = NW14_GER_audience has_completed_focus = NW14_GER_speech }
+                    }
+                    set_country_flag = nwb_intro_done
+                    mark_focus_tree_layout_dirty = yes
+                }
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = nw_overseas_unrest }
+                        NOT = { has_country_flag = nw_overseas_war }
+                        OR = { check_variable = { nw_tension > 59 } check_variable = { nwb_riots > 1 } }
+                        nw_has_colonies = yes
+                    }
+                    set_country_flag = nw_overseas_unrest
+                    country_event = { id = nwoverseas.1 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_register_open } }
+                    set_country_flag = nwb_register_open
+                    nwb_update_laws = yes
+                    if = {
+                        limit = {
+                            has_country_flag = nwb_settled
+                            NOT = { has_idea = nwb_chancellor }
+                            OR = {
+                                check_variable = { nwb_head = 3 }
+                                check_variable = { nwb_head = 4 }
+                                check_variable = { nwb_head = 5 }
+                                check_variable = { nwb_head = 8 }
+                                check_variable = { nwb_head = 9 }
+                                check_variable = { nwb_head = 10 }
+                                check_variable = { nwb_head = 15 }
+                            }
+                        }
+                        add_ideas = nwb_chancellor
+                    }
+                }
+                nwb_agenda_tick = yes
+                if = {
+                    limit = { date > 1936.01.07 NOT = { has_country_flag = nwb_date1 } }
+                    set_country_flag = nwb_date1
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.1 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.01.26 NOT = { has_country_flag = nwb_date2 } }
+                    set_country_flag = nwb_date2
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.2 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.02.17 NOT = { has_country_flag = nwb_date3 } }
+                    set_country_flag = nwb_date3
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.3 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.03.14 NOT = { has_country_flag = nwb_date4 } }
+                    set_country_flag = nwb_date4
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.4 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.04.30 NOT = { has_country_flag = nwb_date5 } }
+                    set_country_flag = nwb_date5
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.5 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.06.21 NOT = { has_country_flag = nwb_date6 } }
+                    set_country_flag = nwb_date6
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.6 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.08.31 NOT = { has_country_flag = nwb_date7 } }
+                    set_country_flag = nwb_date7
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.7 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.11.18 NOT = { has_country_flag = nwb_date8 } }
+                    set_country_flag = nwb_date8
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.8 }
+                    }
+                }
+                if = {
+                    limit = { date > 1936.12.11 NOT = { has_country_flag = nwb_date9 } }
+                    set_country_flag = nwb_date9
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.9 }
+                    }
+                }
+                if = {
+                    limit = { date > 1937.01.17 NOT = { has_country_flag = nwb_date10 } }
+                    set_country_flag = nwb_date10
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.10 }
+                    }
+                }
+                if = {
+                    limit = { date > 1937.04.14 NOT = { has_country_flag = nwb_date11 } }
+                    set_country_flag = nwb_date11
+                    if = {
+                        limit = {
+                            has_country_flag = nw_parliament_active
+                            NOT = { has_country_flag = nwb_all_lists }
+                            check_variable = { nwb_fails > 1 }
+                        }
+                        country_event = { id = nwber.11 }
+                    }
+                }
+                if = {
+                    limit = { date > 1937.09.30 NOT = { has_country_flag = nwb_date12 } }
+                    set_country_flag = nwb_date12
+                    if = {
+                        limit = { has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_all_lists } }
+                        country_event = { id = nwber.12 }
+                    }
+                }
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = nwb_volunteers }
+                        has_country_flag = nw_parliament_active
+                        check_variable = { nwb_riots > 1 }
+                    }
+                    set_country_flag = nwb_volunteers
+                    country_event = { id = nwber.34 }
+                }
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = nwb_rebellion }
+                        has_country_flag = nwb_free
+                        has_country_flag = nwb_soviet
+                        NOT = { has_country_flag = nwb_emergency_vote }
+                        has_civil_war = no
+                    }
+                    set_country_flag = nwb_rebellion
+                    country_event = { id = nwber.36 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1937 } date > 1937.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1937
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1938 } date > 1938.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1938
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1939 } date > 1939.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1939
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1940 } date > 1940.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1940
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1941 } date > 1941.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1941
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1942 } date > 1942.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1942
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1943 } date > 1943.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1943
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1944 } date > 1944.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1944
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1945 } date > 1945.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1945
+                    country_event = { id = nwber.39 }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_year1946 } date > 1946.3.14 has_country_flag = nw_parliament_active }
+                    set_country_flag = nwb_year1946
+                    country_event = { id = nwber.39 }
+                }
+            }
+        }
+    }
+    on_monthly_GER = {
+        effect = {
+            if = { limit = { tag = GER NOT = { has_country_flag = nwb_belligerent } } nw14_recount = yes nwb_census = yes nwb_regions = yes }
+        }
+    }
+}

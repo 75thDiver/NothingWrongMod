@@ -1,0 +1,19 @@
+nw_refresh_joint_tree = {
+ load_focus_tree = { tree = NW_generic_development keep_completed = yes }
+ mark_focus_tree_layout_dirty = yes
+ set_country_flag = nw_joint_reloaded
+}
+
+nw_bh_alsace = {
+ if = {
+  limit = {
+   has_country_flag = nw_bh_regent
+   is_in_faction_with = FRA
+   NOT = { has_war_with = GER }
+   NOT = { has_country_flag = nw_bh_alsace_settled }
+   nw_bh_won_GER = yes
+  }
+  if = { limit = { 28 = { NOT = { is_owned_by = FRA } } } FRA = { transfer_state = 28 } }
+  set_country_flag = nw_bh_alsace_settled
+ }
+}

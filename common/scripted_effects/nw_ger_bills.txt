@@ -1,0 +1,655 @@
+# Party positions are recomputed on opening, changes of coalition and division.
+nwb_division = {
+    set_variable = { nwb_ayes = 0 }
+    if = {
+        limit = {
+            check_variable = { nw_kpd > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_kpd }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_kpd } }
+                    OR = {
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 8 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_kpd
+        add_to_variable = { var = nwb_ayes value = nw_kpd }
+    }
+    else = { clr_country_flag = nwb_yes_kpd }
+    if = {
+        limit = {
+            check_variable = { nw_spd > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_spd }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_spd } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 8 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                        AND = { check_variable = { nwb_bill = 5 } has_country_flag = nwb_temporary }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_spd
+        add_to_variable = { var = nwb_ayes value = nw_spd }
+    }
+    else = { clr_country_flag = nwb_yes_spd }
+    if = {
+        limit = {
+            check_variable = { nw_fvp > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_fvp }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_fvp } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                        check_variable = { nwb_bill = 12 }
+                        AND = { check_variable = { nwb_bill = 9 } check_variable = { nw_tension > 59 } }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_fvp
+        add_to_variable = { var = nwb_ayes value = nw_fvp }
+    }
+    else = { clr_country_flag = nwb_yes_fvp }
+    if = {
+        limit = {
+            check_variable = { nw_centre > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_centre }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_centre } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                        check_variable = { nwb_bill = 12 }
+                        AND = { check_variable = { nwb_bill = 6 } has_country_flag = nwb_decree }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_centre
+        add_to_variable = { var = nwb_ayes value = nw_centre }
+    }
+    else = { clr_country_flag = nwb_yes_centre }
+    if = {
+        limit = {
+            check_variable = { nw_dnvp > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_dnvp }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_dnvp } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 12 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_dnvp
+        add_to_variable = { var = nwb_ayes value = nw_dnvp }
+    }
+    else = { clr_country_flag = nwb_yes_dnvp }
+    if = {
+        limit = {
+            check_variable = { nw_bvp > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_bvp }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_bvp } }
+                    OR = {
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 10 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_bvp
+        add_to_variable = { var = nwb_ayes value = nw_bvp }
+    }
+    else = { clr_country_flag = nwb_yes_bvp }
+    if = {
+        limit = {
+            check_variable = { nw_rhein > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_rhein }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_rhein } }
+                    OR = {
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 8 }
+                        check_variable = { nwb_bill = 10 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_rhein
+        add_to_variable = { var = nwb_ayes value = nw_rhein }
+    }
+    else = { clr_country_flag = nwb_yes_rhein }
+    if = {
+        limit = {
+            check_variable = { nw_farm > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_farm }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_farm } }
+                    OR = {
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                        check_variable = { nwb_bill = 12 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_farm
+        add_to_variable = { var = nwb_ayes value = nw_farm }
+    }
+    else = { clr_country_flag = nwb_yes_farm }
+    if = {
+        limit = {
+            check_variable = { nw_westarp > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_westarp }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_westarp } }
+                    OR = {
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 12 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_westarp
+        add_to_variable = { var = nwb_ayes value = nw_westarp }
+    }
+    else = { clr_country_flag = nwb_yes_westarp }
+    if = {
+        limit = {
+            check_variable = { nw_nlp > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_nlp }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_nlp } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 12 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_nlp
+        add_to_variable = { var = nwb_ayes value = nw_nlp }
+    }
+    else = { clr_country_flag = nwb_yes_nlp }
+    if = {
+        limit = {
+            check_variable = { nw_city > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_city }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_city } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 17 }
+                        check_variable = { nwb_bill = 18 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 10 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_city
+        add_to_variable = { var = nwb_ayes value = nw_city }
+    }
+    else = { clr_country_flag = nwb_yes_city }
+    if = {
+        limit = {
+            check_variable = { nw_christ > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_christ }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_christ } }
+                    OR = {
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 19 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 8 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_christ
+        add_to_variable = { var = nwb_ayes value = nw_christ }
+    }
+    else = { clr_country_flag = nwb_yes_christ }
+    if = {
+        limit = {
+            check_variable = { nw_council > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_council }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_council } }
+                    OR = {
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 8 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_council
+        add_to_variable = { var = nwb_ayes value = nw_council }
+    }
+    else = { clr_country_flag = nwb_yes_council }
+    if = {
+        limit = {
+            check_variable = { nw_peace > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_peace }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_peace } }
+                    OR = {
+                        check_variable = { nwb_bill = 15 }
+                        check_variable = { nwb_bill = 20 }
+                        check_variable = { nwb_bill = 3 }
+                        check_variable = { nwb_bill = 7 }
+                        check_variable = { nwb_bill = 8 }
+                        check_variable = { nwb_bill = 10 }
+                        check_variable = { nwb_bill = 11 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_peace
+        add_to_variable = { var = nwb_ayes value = nw_peace }
+    }
+    else = { clr_country_flag = nwb_yes_peace }
+    if = {
+        limit = {
+            check_variable = { nw_union > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_union }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_union } }
+                    OR = {
+                        check_variable = { nwb_bill = 13 }
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 2 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 9 }
+                        check_variable = { nwb_bill = 12 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_union
+        add_to_variable = { var = nwb_ayes value = nw_union }
+    }
+    else = { clr_country_flag = nwb_yes_union }
+    if = {
+        limit = {
+            check_variable = { nw_nation > 0 }
+            OR = {
+                AND = { has_country_flag = nwb_whip_for has_country_flag = nw_coal_nation }
+                AND = {
+                    NOT = { AND = { has_country_flag = nwb_whip_against has_country_flag = nw_coal_nation } }
+                    OR = {
+                        check_variable = { nwb_bill = 14 }
+                        check_variable = { nwb_bill = 16 }
+                        check_variable = { nwb_bill = 1 }
+                        check_variable = { nwb_bill = 4 }
+                        check_variable = { nwb_bill = 5 }
+                        check_variable = { nwb_bill = 6 }
+                        check_variable = { nwb_bill = 9 }
+                    }
+                }
+            }
+        }
+        set_country_flag = nwb_yes_nation
+        add_to_variable = { var = nwb_ayes value = nw_nation }
+    }
+    else = { clr_country_flag = nwb_yes_nation }
+    if = {
+        limit = { has_country_flag = nwb_absent has_country_flag = nwb_yes_spd check_variable = { nw_spd > 4 } }
+        subtract_from_variable = { var = nwb_ayes value = 5 }
+    }
+}
+nwb_begin_reading = {
+    set_country_flag = nwb_reading_open
+    set_variable = { nwb_days_left = 14 }
+    if = {
+        limit = { OR = { check_variable = { nwb_bill < 5 } check_variable = { nwb_bill = 13 } check_variable = { nwb_bill = 16 } check_variable = { nwb_bill = 10 } } }
+        set_country_flag = nwb_major_bill
+    }
+    nw14_recount = yes
+}
+nwb_close_reading = {
+    clr_country_flag = nwb_reading_open
+    clr_country_flag = nwb_whip_for
+    clr_country_flag = nwb_whip_against
+    clr_country_flag = nwb_reserved
+    clr_country_flag = nwb_major_bill
+}
+nwb_open_session = {
+    set_country_flag = nwb_first_bill
+    set_variable = { nwb_bill = 10 }
+    nwb_begin_reading = yes
+}
+nwb_agenda_tick = {
+    if = {
+        limit = {
+            has_country_flag = nw_parliament_active
+            NOT = { has_country_flag = nwb_belligerent }
+            NOT = { has_country_flag = nwb_emergency_vote }
+        }
+        nwb_petition_tick = yes
+        if = {
+            limit = { has_country_flag = nwb_reading_open }
+            subtract_from_variable = { var = nwb_days_left value = 1 }
+            if = { limit = { check_variable = { nwb_days_left < 1 } } nwb_finish_reading = yes }
+        }
+        else_if = {
+            limit = { check_variable = { nwb_pending_budget > 0 } }
+            set_variable = { nwb_bill = nwb_pending_budget }
+            set_variable = { nwb_pending_budget = 0 }
+            nwb_begin_reading = yes
+        }
+        else_if = {
+            limit = { has_country_flag = nwb_pending_tariff }
+            clr_country_flag = nwb_pending_tariff
+            set_variable = { nwb_bill = 4 }
+            nwb_begin_reading = yes
+        }
+        else_if = {
+            limit = { NOT = { has_country_flag = nwb_first_bill } }
+            nwb_open_session = yes
+        }
+        else_if = {
+            limit = { date > 1936.10.01 NOT = { has_country_flag = nwb_hospitals } }
+            set_country_flag = nwb_hospitals
+            set_variable = { nwb_bill = 6 }
+            nwb_begin_reading = yes
+        }
+        else_if = {
+            limit = { NOT = { has_country_flag = nwb_recess } }
+            random_list = {
+                5 = { modifier = { factor = 0 check_variable = { nwb_bill = 5 } } set_variable = { nwb_bill = 5 } }
+                5 = { modifier = { factor = 0 OR = { check_variable = { nwb_bill = 6 } NOT = { has_country_flag = nwb_hospitals } } } set_variable = { nwb_bill = 6 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 7 } } set_variable = { nwb_bill = 7 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 8 } } set_variable = { nwb_bill = 8 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 9 } } set_variable = { nwb_bill = 9 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 10 } } set_variable = { nwb_bill = 10 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 11 } } set_variable = { nwb_bill = 11 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 12 } } set_variable = { nwb_bill = 12 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 13 } } set_variable = { nwb_bill = 13 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 14 } } set_variable = { nwb_bill = 14 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 15 } } set_variable = { nwb_bill = 15 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 16 } } set_variable = { nwb_bill = 16 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 17 } } set_variable = { nwb_bill = 17 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 18 } } set_variable = { nwb_bill = 18 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 19 } } set_variable = { nwb_bill = 19 } }
+                15 = { modifier = { factor = 0 check_variable = { nwb_bill = 20 } } set_variable = { nwb_bill = 20 } }
+            }
+            nwb_begin_reading = yes
+        }
+    }
+}
+nwb_finish_reading = {
+    nw14_recount = yes
+    set_variable = { nwb_previous = nwb_bill }
+    set_variable = { nwb_previous_yes = nwb_ayes }
+    if = { limit = { has_country_flag = nwb_reserved } set_variable = { nwb_outcome = 4 } }
+    else_if = { limit = { check_variable = { nwb_ayes < 199 } } set_variable = { nwb_outcome = 2 } }
+    else_if = { limit = { has_country_flag = nwb_major_bill NOT = { nwb_pass = yes } } set_variable = { nwb_outcome = 3 } }
+    else = { set_variable = { nwb_outcome = 1 } }
+    if = { limit = { check_variable = { nwb_bill = 13 } OR = { check_variable = { nwb_outcome = 2 } check_variable = { nwb_outcome = 3 } } } add_to_variable = { var = nw_tension value = 6 } }
+    if = { limit = { check_variable = { nwb_bill = 16 } check_variable = { nwb_outcome = 3 } } add_to_variable = { var = nwb_land1 value = 10 } clamp_variable = { var = nwb_land1 min = 0 max = 100 } nw14_recount = yes }
+    nwb_close_reading = yes
+    if = {
+        limit = { NOT = { has_country_flag = nwb_all_lists } }
+        if = { limit = { check_variable = { nwb_bill = 14 } check_variable = { nwb_outcome = 1 } } random = { chance = 40 nwb_split_council = yes } }
+        if = { limit = { check_variable = { nwb_bill = 15 } check_variable = { nwb_outcome = 2 } } random = { chance = 35 nwb_split_christ = yes } }
+        if = { limit = { check_variable = { nwb_bill = 13 } check_variable = { nwb_outcome = 3 } } random = { chance = 40 nwb_split_rhein = yes } }
+    }
+    set_country_flag = { flag = nwb_recess days = 46 }
+    if = {
+        limit = { check_variable = { nwb_outcome = 1 } }
+        nwb_enact = yes
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill < 4 } }
+        add_to_variable = { var = nwb_fails value = 1 }
+        add_to_variable = { var = nw_tension value = 12 }
+        set_country_flag = nwb_temporary
+        if = {
+            limit = { has_country_flag = nwb_second_budget }
+            set_country_flag = nwb_decree
+            add_to_variable = { var = nwb_riots value = 1 }
+        }
+        else = {
+            set_variable = { nwb_failed_budget = nwb_bill }
+            country_event = { id = nwber.19 }
+        }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 4 } }
+        set_country_flag = nwb_revise
+        add_to_variable = { var = nw_tension value = 5 }
+    }
+    if = { limit = { check_variable = { nwb_bill < 4 } } clr_country_flag = nwb_second_budget }
+    clamp_variable = { var = nw_tension min = 0 max = 100 }
+    if = { limit = { is_ai = no } country_event = { id = nwbills.1 } }
+}
+nwb_enact = {
+    if = { limit = { check_variable = { nwb_bill < 4 } } nwb_paid = yes }
+    else_if = { limit = { check_variable = { nwb_bill = 4 } } set_country_flag = nwb_law clr_country_flag = nwb_revise add_political_power = 30 }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 5 } }
+        add_political_power = 35 add_stability = -0.02
+        add_to_variable = { var = nw_tension value = 8 }
+        random = { chance = 35 country_event = { id = nwbills.2 days = 3 } }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 6 } }
+        add_political_power = 25 add_to_variable = { var = nwb_land2 value = 10 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
+        nw14_recount = yes
+        add_to_variable = { var = nw_tension value = 12 }
+        random = { chance = 50 country_event = { id = nwbills.2 days = 3 } }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 7 } }
+        add_political_power = -20
+        random_owned_controlled_state = {
+            limit = { is_core_of = ROOT }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = { type = industrial_complex level = 1 instant_build = no }
+        }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 8 } }
+        add_political_power = -30 add_stability = 0.02
+        add_to_variable = { var = nw_tension value = -8 }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 9 } }
+        add_political_power = 20
+        add_to_variable = { var = nw_tension value = 10 }
+        random = { chance = 25 country_event = { id = nwbills.2 days = 3 } }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 10 } }
+        set_country_flag = nwb_land_mandate
+        add_political_power = -15
+        subtract_from_variable = { var = nwb_land1 value = 8 } clamp_variable = { var = nwb_land1 min = 0 max = 100 }
+        subtract_from_variable = { var = nwb_land2 value = 8 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
+        subtract_from_variable = { var = nwb_land3 value = 8 } clamp_variable = { var = nwb_land3 min = 0 max = 100 }
+        nw14_recount = yes
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 11 } }
+        add_political_power = -15 add_stability = 0.01
+        add_to_variable = { var = nw_tension value = -5 }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 12 } }
+        add_political_power = 15
+        add_to_variable = { var = nw_tension value = 4 }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 13 } }
+        set_country_flag = { flag = nwb_act_rail days = 180 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 180 }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 14 } }
+        set_country_flag = { flag = nwb_act_shift days = 90 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 90 } if = { limit = { check_variable = { nw_tension > 49 } } country_event = { id = nwbills.2 days = 3 } }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 15 } }
+        set_country_flag = { flag = nwb_act_mine days = 120 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 120 }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 16 } }
+        army_experience = 15
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 17 } }
+        set_country_flag = { flag = nwb_act_ports days = 120 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 120 } add_political_power = -20
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 18 } }
+        add_political_power = 25 add_to_variable = { var = nw_tension value = 7 } random = { chance = 40 country_event = { id = nwbills.2 days = 3 } }
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 19 } }
+        add_political_power = -15 subtract_from_variable = { var = nwb_land0 value = 10 } clamp_variable = { var = nwb_land0 min = 0 max = 100 } subtract_from_variable = { var = nw_tension value = 4 } nw14_recount = yes
+    }
+    else_if = {
+        limit = { check_variable = { nwb_bill = 20 } }
+        set_country_flag = { flag = nwb_act_post days = 90 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 90 } add_political_power = -10
+    }
+}
+
+nwb_update_laws = {
+    set_variable = { nwb_law_goods = 0 }
+    set_variable = { nwb_law_stability = 0 }
+    set_variable = { nwb_law_output = 0 }
+    set_variable = { nwb_law_speed = 0 }
+    set_variable = { nwb_law_ships = 0 }
+    set_variable = { nwb_law_power = 0 }
+    if = { limit = { has_country_flag = nwb_act_yards } add_to_variable = { var = nwb_law_goods value = 0.05 } }
+    if = { limit = { has_country_flag = nwb_act_insurance } add_to_variable = { var = nwb_law_stability value = 0.05 } }
+    if = { limit = { has_country_flag = nwb_act_strike } add_to_variable = { var = nwb_law_output value = -0.1 } }
+    if = { limit = { has_country_flag = nwb_act_rail } add_to_variable = { var = nwb_law_speed value = 0.05 } }
+    if = { limit = { has_country_flag = nwb_act_shift } add_to_variable = { var = nwb_law_output value = 0.08 } add_to_variable = { var = nwb_law_stability value = -0.03 } }
+    if = { limit = { has_country_flag = nwb_act_mine } add_to_variable = { var = nwb_law_stability value = 0.03 } add_to_variable = { var = nwb_law_goods value = 0.02 } }
+    if = { limit = { has_country_flag = nwb_act_ports } add_to_variable = { var = nwb_law_ships value = 0.07 } }
+    if = { limit = { has_country_flag = nwb_act_post } add_to_variable = { var = nwb_law_power value = 0.2 } }
+    if = {
+        limit = { OR = { has_country_flag = nwb_act_yards has_country_flag = nwb_act_insurance has_country_flag = nwb_act_strike has_country_flag = nwb_act_rail has_country_flag = nwb_act_shift has_country_flag = nwb_act_mine has_country_flag = nwb_act_ports has_country_flag = nwb_act_post } }
+        if = { limit = { NOT = { has_dynamic_modifier = { modifier = nwb_laws } } } add_dynamic_modifier = { modifier = nwb_laws } }
+    }
+    else_if = { limit = { has_dynamic_modifier = { modifier = nwb_laws } } remove_dynamic_modifier = { modifier = nwb_laws } }
+}

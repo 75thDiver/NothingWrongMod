@@ -1,8 +1,9 @@
 ---
 name: hoi4-focus-searcher
-version: 1.0.0
 description: Helper for searching and analyzing national focus trees in Hearts of Iron IV mods
-tags: [hoi4, modding, focus, national_focus, searcher]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, focus, national_focus, searcher]
 ---
 
 # HOI4 Focus Searcher

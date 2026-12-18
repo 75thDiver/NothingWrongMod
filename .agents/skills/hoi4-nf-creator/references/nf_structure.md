@@ -128,18 +128,15 @@ prerequisite = { focus = parent_focus }
 ### Multiple Prerequisites (OR logic)
 
 ```
-prerequisite = { focus = option_a }
-prerequisite = { focus = option_b }
+prerequisite = { focus = option_a focus = option_b }
 # Requires EITHER option_a OR option_b
 ```
 
 ### Multiple Prerequisites (AND logic)
 
 ```
-prerequisite = {
-    focus = required_1
-    focus = required_2
-}
+prerequisite = { focus = required_1 }
+prerequisite = { focus = required_2 }
 # Requires BOTH required_1 AND required_2
 ```
 

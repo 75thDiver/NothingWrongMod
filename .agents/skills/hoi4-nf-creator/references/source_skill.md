@@ -235,10 +235,8 @@ focus = {
 ```
 focus = {
     id = JAP_advanced_focus
-    prerequisite = {
-        focus = JAP_required_1
-        focus = JAP_required_2
-    }
+    prerequisite = { focus = JAP_required_1 }
+    prerequisite = { focus = JAP_required_2 }
     # Requires BOTH focuses
 }
 ```
@@ -248,8 +246,7 @@ focus = {
 ```
 focus = {
     id = JAP_flexible_focus
-    prerequisite = { focus = JAP_option_a }
-    prerequisite = { focus = JAP_option_b }
+    prerequisite = { focus = JAP_option_a focus = JAP_option_b }
     # Requires EITHER focus
 }
 ```

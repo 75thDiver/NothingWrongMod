@@ -1,55 +1,67 @@
 add_namespace = nw_alexei_route
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.1
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.1.t
 	desc = nw_alexei_route.1.d
-	picture = GFX_report_event_nw_alexei_inheritance
+	picture = GFX_news_event_nw_alexei_inheritance
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.1.a }
 }
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.2
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.2.t
 	desc = nw_alexei_route.2.d
-	picture = GFX_report_event_nw_alexei_home_readiness
+	picture = GFX_news_event_nw_alexei_home_readiness
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.2.a }
 }
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.3
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.3.t
 	desc = nw_alexei_route.3.d
-	picture = GFX_report_event_nw_alexei_peacekeeper
+	picture = GFX_news_event_nw_alexei_peacekeeper
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.3.a }
 }
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.4
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.4.t
 	desc = nw_alexei_route.4.d
-	picture = GFX_report_event_nw_alexei_restoration
+	picture = GFX_news_event_nw_alexei_restoration
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.4.a }
 }
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.5
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.5.t
 	desc = nw_alexei_route.5.d
-	picture = GFX_report_event_nw_alexei_gendarmes
+	picture = GFX_news_event_nw_alexei_gendarmes
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.5.a }
 }
 
-country_event = {
+news_event = {
 	id = nw_alexei_route.6
+	major = yes
+	fire_only_once = yes
 	title = nw_alexei_route.6.t
 	desc = nw_alexei_route.6.d
-	picture = GFX_report_event_nw_alexei_protected_peace
+	picture = GFX_news_event_nw_alexei_protected_peace
 	is_triggered_only = yes
 	option = { name = nw_alexei_route.6.a }
 }
@@ -58,7 +70,7 @@ country_event = {
 	id = nw_alexei_route.7
 	title = nw_alexei_route.7.t
 	desc = nw_alexei_route.7.d
-	picture = GFX_report_event_nw_alexei_bread_question
+	picture = GFX_report_event_generic_factory
 	is_triggered_only = yes
 
 	option = {
@@ -70,6 +82,7 @@ country_event = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
+			news_event = { id = nw_alexei_route.9 days = 1 }
 		}
 	}
 
@@ -83,11 +96,12 @@ country_event = {
 				add_building_construction = { type = arms_factory level = 6 instant_build = yes }
 			}
 			add_ideas = nw_alexei_chelyabinsk_rations
+			news_event = { id = nw_alexei_route.10 days = 1 }
 		}
 	}
 }
 
-# The domestic bulletin appears for Russia after the player dismisses the super event.
+# Human Russia publishes after closing the super event. AI Russia publishes the next day.
 country_event = {
 	id = nw_alexei_route.8
 	hidden = yes
@@ -95,10 +109,33 @@ country_event = {
 	fire_only_once = yes
 
 	immediate = {
+		if = { limit = { is_ai = yes } news_event = { id = nw_alexei_route.1 days = 1 } }
 		every_country = {
 			limit = { is_ai = no }
 			set_country_flag = nw_alexei_tsar_lives_visible
 			scoped_play_song = "nw_god_save_the_tsar"
 		}
 	}
+}
+
+
+news_event = {
+ id = nw_alexei_route.9
+ title = nw_alexei_route.9.t
+ desc = nw_alexei_route.9.d
+ picture = GFX_news_event_nw_alexei_bread_question
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = { name = nw_alexei_route.bread_read }
+}
+
+
+news_event = {
+ id = nw_alexei_route.10
+ title = nw_alexei_route.10.t
+ desc = nw_alexei_route.10.d
+ picture = GFX_news_event_nw_alexei_bread_question
+ is_triggered_only = yes
+ fire_only_once = yes
+ option = { name = nw_alexei_route.bread_read }
 }

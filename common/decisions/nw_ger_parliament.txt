@@ -1,0 +1,1119 @@
+nw14_reichstag = {
+    nwb_register = {
+        icon = generic_political_actions
+        cost = 0
+        visible = { is_ai = no }
+        complete_effect = { country_event = { id = nwregister.1 } }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_agenda = {
+        icon = generic_political_actions
+        cost = 0
+        visible = { has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent } }
+        complete_effect = { country_event = { id = nwbills.3 } }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_direct_for = {
+        icon = generic_political_actions
+        cost = 15
+        visible = {
+            nwb_cabinet_control = yes
+            has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent }
+            has_country_flag = nwb_talk
+            NOT = { has_country_flag = nwb_whip_for }
+            NOT = { has_country_flag = nwb_whip_against }
+            NOT = { has_country_flag = nwb_reserved }
+            check_variable = { nw_votes > 0 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = nwb_for_tt
+            hidden_effect = { set_country_flag = nwb_whip_for nwb_division = yes }
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { nwb_ayes > 198 } } }
+    }
+    nwb_direct_against = {
+        icon = generic_political_actions
+        cost = 15
+        visible = {
+            nwb_cabinet_control = yes
+            has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent }
+            has_country_flag = nwb_talk
+            NOT = { has_country_flag = nwb_whip_for }
+            NOT = { has_country_flag = nwb_whip_against }
+            NOT = { has_country_flag = nwb_reserved }
+            check_variable = { nw_votes > 0 }
+        }
+        complete_effect = {
+            custom_effect_tooltip = nwb_against_tt
+            hidden_effect = { set_country_flag = nwb_whip_against nwb_division = yes }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_invite_kpd = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_kpd > 0 }
+            NOT = { has_country_flag = nw_coal_kpd }
+        }
+        available = { NOT = { has_country_flag = nw_coal_dnvp } }
+        complete_effect = {
+            set_country_flag = nw_coal_kpd
+            nw14_recount = yes
+            add_to_variable = { var = nw_tension value = 4 }
+            clamp_variable = { var = nw_tension min = 0 max = 100 }
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_kpd = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_kpd > 0 }
+            has_country_flag = nw_coal_kpd
+        }
+        available = { NOT = { check_variable = { nwb_head = 1 } } }
+        complete_effect = { clr_country_flag = nw_coal_kpd nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_kpd = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_kpd > 0 }
+            has_country_flag = nw_coal_kpd
+            has_country_flag = nwb_soviet
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_soviet }
+        complete_effect = { country_event = { id = nwber.130 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_spd = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_spd > 0 }
+            NOT = { has_country_flag = nw_coal_spd }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_spd nw14_recount = yes add_stability = -0.01 }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_spd = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_spd > 0 }
+            has_country_flag = nw_coal_spd
+        }
+        available = { NOT = { check_variable = { nwb_head = 2 } } }
+        complete_effect = { clr_country_flag = nw_coal_spd nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_spd = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_spd > 0 }
+            has_country_flag = nw_coal_spd
+        }
+        available = { check_variable = { nw_votes > 198 } }
+        complete_effect = { country_event = { id = nwber.131 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_fvp = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_fvp > 0 }
+            NOT = { has_country_flag = nw_coal_fvp }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_fvp nw14_recount = yes set_country_flag = nwb_papers }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_fvp = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_fvp > 0 }
+            has_country_flag = nw_coal_fvp
+        }
+        available = { NOT = { check_variable = { nwb_head = 3 } } }
+        complete_effect = { clr_country_flag = nw_coal_fvp nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_fvp = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_fvp > 0 }
+            has_country_flag = nw_coal_fvp
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_amended }
+        complete_effect = { country_event = { id = nwber.132 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_centre = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_centre > 0 }
+            NOT = { has_country_flag = nw_coal_centre }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_centre
+            nw14_recount = yes
+            set_country_flag = nwb_rights
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_centre = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_centre > 0 }
+            has_country_flag = nw_coal_centre
+        }
+        available = { NOT = { check_variable = { nwb_head = 4 } } }
+        complete_effect = { clr_country_flag = nw_coal_centre nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_centre = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_centre > 0 }
+            has_country_flag = nw_coal_centre
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_amended }
+        complete_effect = { country_event = { id = nwber.133 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_dnvp = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_dnvp > 0 }
+            NOT = { has_country_flag = nw_coal_dnvp }
+        }
+        available = { NOT = { has_country_flag = nw_coal_kpd } }
+        complete_effect = { set_country_flag = nw_coal_dnvp nw14_recount = yes set_country_flag = nwb_tariff }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_dnvp = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_dnvp > 0 }
+            has_country_flag = nw_coal_dnvp
+        }
+        available = { NOT = { check_variable = { nwb_head = 5 } } }
+        complete_effect = { clr_country_flag = nw_coal_dnvp nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_dnvp = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_dnvp > 0 }
+            has_country_flag = nw_coal_dnvp
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_decree }
+        complete_effect = { country_event = { id = nwber.134 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_bvp = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_bvp > 0 }
+            NOT = { has_country_flag = nw_coal_bvp }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_bvp nw14_recount = yes set_country_flag = nwb_rights }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_bvp = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_bvp > 0 }
+            has_country_flag = nw_coal_bvp
+        }
+        available = { NOT = { check_variable = { nwb_head = 6 } } }
+        complete_effect = { clr_country_flag = nw_coal_bvp nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_invite_rhein = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_rhein > 0 }
+            NOT = { has_country_flag = nw_coal_rhein }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_rhein
+            nw14_recount = yes
+            set_country_flag = nwb_transit
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_rhein = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_rhein > 0 }
+            has_country_flag = nw_coal_rhein
+        }
+        available = { NOT = { check_variable = { nwb_head = 7 } } }
+        complete_effect = { clr_country_flag = nw_coal_rhein nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_invite_farm = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_farm > 0 }
+            NOT = { has_country_flag = nw_coal_farm }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_farm nw14_recount = yes set_country_flag = nwb_tariff }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_farm = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_farm > 0 }
+            has_country_flag = nw_coal_farm
+        }
+        available = { NOT = { check_variable = { nwb_head = 8 } } }
+        complete_effect = { clr_country_flag = nw_coal_farm nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_farm = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_farm > 0 }
+            has_country_flag = nw_coal_farm
+        }
+        available = {
+            check_variable = { nw_votes > 198 }
+            has_country_flag = nwb_budget
+            has_country_flag = nwb_signed
+            has_country_flag = nwb_appointment
+        }
+        complete_effect = { country_event = { id = nwber.137 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_westarp = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_westarp > 0 }
+            NOT = { has_country_flag = nw_coal_westarp }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_westarp
+            nw14_recount = yes
+            clr_country_flag = nwb_free
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_westarp = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_westarp > 0 }
+            has_country_flag = nw_coal_westarp
+        }
+        available = { NOT = { check_variable = { nwb_head = 9 } } }
+        complete_effect = { clr_country_flag = nw_coal_westarp nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_westarp = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_westarp > 0 }
+            has_country_flag = nw_coal_westarp
+        }
+        available = {
+            check_variable = { nw_votes > 198 }
+            has_country_flag = nwb_budget
+            has_country_flag = nwb_signed
+            has_country_flag = nwb_appointment
+        }
+        complete_effect = { country_event = { id = nwber.138 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_nlp = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_nlp > 0 }
+            NOT = { has_country_flag = nw_coal_nlp }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_nlp nw14_recount = yes add_political_power = -15 }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_nlp = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_nlp > 0 }
+            has_country_flag = nw_coal_nlp
+        }
+        available = { NOT = { check_variable = { nwb_head = 10 } } }
+        complete_effect = { clr_country_flag = nw_coal_nlp nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_nlp = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_nlp > 0 }
+            has_country_flag = nw_coal_nlp
+        }
+        available = {
+            check_variable = { nw_votes > 198 }
+            has_country_flag = nwb_budget
+            has_country_flag = nwb_signed
+            has_country_flag = nwb_appointment
+        }
+        complete_effect = { country_event = { id = nwber.139 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_city = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_city > 0 }
+            NOT = { has_country_flag = nw_coal_city }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_city nw14_recount = yes set_country_flag = nwb_jobs }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_city = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_city > 0 }
+            has_country_flag = nw_coal_city
+        }
+        available = { NOT = { check_variable = { nwb_head = 11 } } }
+        complete_effect = { clr_country_flag = nw_coal_city nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_invite_christ = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_christ > 0 }
+            NOT = { has_country_flag = nw_coal_christ }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_christ
+            nw14_recount = yes
+            set_country_flag = nwb_courts
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_christ = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_christ > 0 }
+            has_country_flag = nw_coal_christ
+        }
+        available = { NOT = { check_variable = { nwb_head = 12 } } }
+        complete_effect = { clr_country_flag = nw_coal_christ nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_christ = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_christ > 0 }
+            has_country_flag = nw_coal_christ
+        }
+        available = { check_variable = { nw_votes > 198 } }
+        complete_effect = { country_event = { id = nwber.141 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_council = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_council > 0 }
+            NOT = { has_country_flag = nw_coal_council }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_council
+            nw14_recount = yes
+            set_country_flag = nwb_delegates
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_council = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_council > 0 }
+            has_country_flag = nw_coal_council
+        }
+        available = { NOT = { check_variable = { nwb_head = 13 } } }
+        complete_effect = { clr_country_flag = nw_coal_council nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_council = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_council > 0 }
+            has_country_flag = nw_coal_council
+            has_country_flag = nwb_soviet
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_soviet }
+        complete_effect = { country_event = { id = nwber.142 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_peace = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_peace > 0 }
+            NOT = { has_country_flag = nw_coal_peace }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nw_coal_peace nw14_recount = yes clr_country_flag = nwb_free }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_peace = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_peace > 0 }
+            has_country_flag = nw_coal_peace
+        }
+        available = { NOT = { check_variable = { nwb_head = 14 } } }
+        complete_effect = { clr_country_flag = nw_coal_peace nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_peace = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_peace > 0 }
+            has_country_flag = nw_coal_peace
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_amended }
+        complete_effect = { country_event = { id = nwber.143 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_union = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_union > 0 }
+            NOT = { has_country_flag = nw_coal_union }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_union
+            nw14_recount = yes
+            add_to_variable = { var = nw_tension value = 8 }
+            clamp_variable = { var = nw_tension min = 0 max = 100 }
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_union = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_union > 0 }
+            has_country_flag = nw_coal_union
+        }
+        available = { NOT = { check_variable = { nwb_head = 15 } } }
+        complete_effect = { clr_country_flag = nw_coal_union nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_union = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_union > 0 }
+            has_country_flag = nw_coal_union
+        }
+        available = { check_variable = { nw_votes > 198 } }
+        complete_effect = { country_event = { id = nwber.144 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_invite_nation = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 45
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_nation > 0 }
+            NOT = { has_country_flag = nw_coal_nation }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nw_coal_nation
+            nw14_recount = yes
+            add_to_variable = { var = nw_tension value = 5 }
+            clamp_variable = { var = nw_tension min = 0 max = 100 }
+        }
+        ai_will_do = { factor = 4 }
+    }
+    nwb_release_nation = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 30
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            check_variable = { nw_nation > 0 }
+            has_country_flag = nw_coal_nation
+        }
+        available = { NOT = { check_variable = { nwb_head = 16 } } }
+        complete_effect = { clr_country_flag = nw_coal_nation nw14_recount = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_nominate_nation = {
+        icon = generic_political_actions
+        cost = 15
+        days_re_enable = 15
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_election
+            check_variable = { nw_nation > 0 }
+            has_country_flag = nw_coal_nation
+        }
+        available = { check_variable = { nw_votes > 198 } has_country_flag = nwb_amended }
+        complete_effect = { country_event = { id = nwber.145 } }
+        ai_will_do = { factor = 12 }
+    }
+    nwb_return = {
+        icon = generic_political_actions
+        cost = 45
+        days_re_enable = 60
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_budget
+            has_country_flag = nwb_signed
+            has_country_flag = nwb_appointment
+            has_country_flag = nwb_election
+        }
+        available = { check_variable = { nwb_support > 198 } }
+        complete_effect = { nwb_kaiser = yes }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_dispute = {
+        icon = generic_political_actions
+        cost = 40
+        days_re_enable = 180
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_budget
+            NOT = { check_variable = { nw_union > 0 } }
+        }
+        available = { always = yes }
+        complete_effect = { country_event = { id = nwber.11 } }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_republicans = {
+        icon = generic_political_actions
+        cost = 40
+        days_re_enable = 60
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_house
+            NOT = { has_country_flag = nwb_rejected }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nwb_rejected
+            nwb_split_nation = yes
+            set_country_flag = nwb_talk
+            set_country_flag = nwb_election
+            country_event = { id = nwber.27 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_elections = {
+        icon = generic_political_actions
+        cost = 60
+        days_re_enable = 180
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            has_country_flag = nwb_budget
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nwb_talk
+            set_country_flag = nwb_election
+            country_event = { id = nwber.27 }
+            add_to_variable = { var = nwb_ballots value = 1 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_submit_reform = {
+        icon = generic_political_actions
+        cost = 20
+        days_re_enable = 60
+        visible = {
+            nwb_cabinet_control = yes
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_talk
+            has_country_flag = nwb_budget
+            NOT = { has_country_flag = nwb_amended }
+        }
+        available = { always = yes }
+        complete_effect = { country_event = { id = nwber.23 } }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_peace = {
+        icon = generic_political_actions
+        cost = 25
+        days_re_enable = 60
+        visible = { NOT = { has_country_flag = nwb_emergency_vote } has_country_flag = nwb_absent }
+        available = { always = yes }
+        complete_effect = { clr_country_flag = nwb_absent nw14_recount = yes }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_session = {
+        icon = generic_political_actions
+        cost = 25
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            NOT = { has_country_flag = nwb_talk }
+            has_country_flag = nwb_budget
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nwb_talk }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_split = {
+        icon = generic_political_actions
+        cost = 45
+        days_re_enable = 365
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_crown
+            NOT = { has_country_flag = nwb_debt }
+        }
+        available = { always = yes }
+        complete_effect = {
+            random_owned_controlled_state = {
+                limit = { is_core_of = ROOT is_coastal = yes }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = dockyard level = 1 instant_build = yes }
+            }
+            set_country_flag = nwb_debt
+            add_timed_idea = { idea = nwb_yards days = 365 }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_edict = {
+        icon = generic_political_actions
+        cost = 70
+        days_re_enable = 180
+        visible = { NOT = { has_country_flag = nwb_emergency_vote } has_country_flag = nwb_emergency }
+        available = { always = yes }
+        complete_effect = {
+            random_owned_controlled_state = {
+                limit = { is_core_of = ROOT }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
+            if = {
+                limit = { has_country_flag = nwb_once }
+                add_timed_idea = { idea = nwb_strike days = 180 }
+                add_to_variable = { var = nwb_land1 value = 20 }
+                clamp_variable = { var = nwb_land1 min = 0 max = 100 }
+                country_event = { id = nwber.30 }
+            }
+            else = { set_country_flag = nwb_once }
+        }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_strike_congress = {
+        icon = generic_political_actions
+        cost = 45
+        days_re_enable = 180
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_budget
+            OR = { has_country_flag = nwb_delegates check_variable = { nw_tension > 49 } has_country_flag = nwb_late2 }
+        }
+        available = { always = yes }
+        complete_effect = { country_event = { id = nwber.30 } }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_reconvene = {
+        icon = generic_political_actions
+        cost = 25
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            OR = {
+                has_completed_focus = NW14_GER_labour5
+                has_completed_focus = NW14_GER_nation1
+                has_completed_focus = NW14_GER_republic5
+            }
+            NOT = { has_country_flag = nwb_confirmed }
+        }
+        available = { check_variable = { nw_votes > 198 } }
+        complete_effect = { country_event = { id = nwber.42 } }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_right = {
+        icon = generic_political_actions
+        cost = 65
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_decree
+            NOT = { has_country_flag = nwb_emergency }
+            has_country_flag = nwb_budget
+        }
+        available = { always = yes }
+        complete_effect = { nwb_form_dnvp = yes }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_aid = {
+        icon = generic_political_actions
+        cost = 30
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_budget
+            NOT = { has_country_flag = nwb_delegates }
+        }
+        available = { always = yes }
+        complete_effect = {
+            set_country_flag = nwb_delegates
+            add_to_variable = { var = nw_tension value = 6 }
+            clamp_variable = { var = nw_tension min = 0 max = 100 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_succession = {
+        icon = generic_political_actions
+        cost = 25
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            OR = { has_country_flag = nwb_crown has_country_flag = nwb_emergency has_country_flag = nwb_union }
+            NOT = { has_country_flag = nwb_succession }
+        }
+        available = { always = yes }
+        complete_effect = { country_event = { id = nwber.37 } }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_abdicate = {
+        icon = generic_political_actions
+        cost = 75
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_crown
+            has_country_flag = nwb_succession
+            NOT = { has_country_flag = nwb_abdication }
+        }
+        available = { always = yes }
+        complete_effect = { set_country_flag = nwb_abdication nwb_dynasty = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_article = {
+        icon = generic_political_actions
+        cost = 0
+        days_re_enable = 60
+        visible = { NOT = { has_country_flag = nwb_emergency_vote } has_country_flag = nwb_amendment }
+        available = { always = yes }
+        complete_effect = {
+            clr_country_flag = nwb_amendment
+            clr_country_flag = nwb_absent
+            set_country_flag = nwb_jobs
+            add_to_variable = { var = nwb_land2 value = -15 }
+            clamp_variable = { var = nwb_land2 min = 0 max = 100 }
+            nw14_recount = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_tariffs = {
+        icon = generic_political_actions
+        cost = 25
+        days_re_enable = 60
+        visible = { NOT = { has_country_flag = nwb_emergency_vote } has_country_flag = nwb_revise }
+        available = { NOT = { has_country_flag = nwb_reading_open } }
+        complete_effect = { clr_country_flag = nwb_revise set_country_flag = nwb_pending_tariff }
+        ai_will_do = { factor = 2 }
+    }
+}
+nwb_bundesrat = {
+    nwb_petition_mission = {
+        icon = generic_political_actions
+        activation = { always = no }
+        available = { always = yes }
+        days_mission_timeout = 75
+        selectable_mission = yes
+        is_good = yes
+        cancel_trigger = { OR = { NOT = { has_country_flag = nw_parliament_active } has_country_flag = nwb_belligerent has_country_flag = nwb_emergency_vote } }
+        cancel_effect = { clr_country_flag = nwb_petition_live }
+        complete_effect = { country_event = { id = nwbills.5 } }
+        timeout_effect = { country_event = { id = nwbills.6 } }
+        ai_will_do = { factor = 1 }
+    }
+    nwb_reserve = {
+        icon = generic_political_actions
+        cost = 25
+        visible = {
+            has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent }
+            has_country_flag = nwb_major_bill
+            has_government = neutrality
+            NOT = { has_country_flag = nwb_reserved }
+        }
+        complete_effect = {
+            custom_effect_tooltip = nwb_reserve_tt
+            set_country_flag = nwb_reserved
+        }
+        ai_will_do = { factor = 0 }
+    }
+    nwb_prfor = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 60
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            NOT = { has_country_flag = nwb_pryes }
+        }
+        available = { always = yes }
+        complete_effect = {
+            if = { limit = { check_variable = { nwb_land0 > 59 } } add_political_power = -15 }
+            set_country_flag = nwb_pryes
+            add_to_variable = { var = nwb_land0 value = 5 }
+            clamp_variable = { var = nwb_land0 min = 0 max = 100 }
+            nw14_recount = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
+    nwb_pragainst = {
+        icon = generic_political_actions
+        cost = 5
+        days_re_enable = 60
+        visible = { NOT = { has_country_flag = nwb_emergency_vote } has_country_flag = nwb_pryes }
+        available = { always = yes }
+        complete_effect = {
+            if = { limit = { check_variable = { nwb_land0 > 59 } } add_political_power = -15 }
+            clr_country_flag = nwb_pryes
+            add_to_variable = { var = nwb_land0 value = 5 }
+            clamp_variable = { var = nwb_land0 min = 0 max = 100 }
+            nw14_recount = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+}
+nw14_revolution = {
+    nwb_recall = {
+        icon = generic_political_actions
+        cost = 50
+        days_re_enable = 365
+        visible = {
+            NOT = { has_country_flag = nwb_emergency_vote }
+            has_country_flag = nwb_soviet
+            has_civil_war = no
+        }
+        available = { always = yes }
+        complete_effect = { country_event = { id = nwber.33 } }
+        ai_will_do = { factor = 0 }
+    }
+}

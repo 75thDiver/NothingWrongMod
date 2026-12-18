@@ -1,0 +1,173 @@
+add_namespace = nwsettle
+country_event = {
+ id = nwsettle.1
+ title = nwsettle.1.t
+ desc = nwsettle.1.d
+ is_triggered_only = yes
+ after = { clr_country_flag = nw_proposal_pending }
+ option = {
+  name = nwsettle.1.a
+  ai_chance = { factor = 85 }
+  trigger = { SOV = { nw_alexei_route_active = yes } NOR = { has_government = communism has_war_with = SOV is_subject_of = SOV } }
+  nw_alexei_accept_guarantee = yes
+  SOV = { country_event = { id = nwsettle.4 } }
+ }
+ option = {
+  name = nwsettle.1.b
+  ai_chance = { factor = 15 }
+  set_country_flag = { flag = nw_declined_protection days = 180 }
+  clr_country_flag = nw_alexei_package_enrolled
+  SOV = { country_event = { id = nwsettle.3 } }
+ }
+}
+country_event = {
+ id = nwsettle.2
+ title = nwsettle.2.t
+ desc = nwsettle.2.d
+ is_triggered_only = yes
+ trigger = {
+  event_target:nw_attacker = { has_war_with = event_target:nw_alexei_protected_government nw_alexei_russia_can_enter_against = yes NOT = { has_war_with = SOV } }
+  event_target:nw_alexei_protected_government = { nw_alexei_defence_in_force = yes has_capitulated = no }
+ }
+ option = {
+  name = nwsettle.2.a
+  ai_chance = { factor = 90 }
+  diplomatic_relation = { country = event_target:nw_attacker relation = guarantee active = no }
+  event_target:nw_attacker = { clr_country_flag = nw_alexei_conflict_protected nw_alexei_enter_protective_war = yes }
+ }
+ option = { name = nwsettle.2.b ai_chance = { factor = 10 } add_stability = -0.05 }
+}
+country_event = {
+ id = nwsettle.3
+ title = nwsettle.3.t
+ desc = nwsettle.3.d
+ is_triggered_only = yes
+ option = { name = nwsettle.3.a }
+}
+country_event = {
+ id = nwsettle.10
+ title = nwsettle.10.t
+ desc = nwsettle.10.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.10.a
+  trigger = { OR = { GER = { is_subject_of = SOV } AND = { NOT = { country_exists = GER } any_owned_state = { is_core_of = GER NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = GER } } release_puppet = GER }
+  add_stability = 0.04
+  GER = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.10.b
+  trigger = { GER = { is_subject_of = SOV } }
+  annex_country = { target = GER transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.10.c nw_econ_223_arms_factory_1 = yes }
+}
+country_event = {
+ id = nwsettle.11
+ title = nwsettle.11.t
+ desc = nwsettle.11.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.11.a
+  trigger = { OR = { AUS = { is_subject_of = SOV } AND = { NOT = { country_exists = AUS } any_owned_state = { is_core_of = AUS NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = AUS } } release_puppet = AUS }
+  add_stability = 0.04
+  AUS = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.11.b
+  trigger = { AUS = { is_subject_of = SOV } }
+  annex_country = { target = AUS transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.11.c nw_econ_251_industrial_complex_1 = yes }
+}
+country_event = {
+ id = nwsettle.12
+ title = nwsettle.12.t
+ desc = nwsettle.12.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.12.a
+  trigger = { OR = { TUR = { is_subject_of = SOV } AND = { NOT = { country_exists = TUR } any_owned_state = { is_core_of = TUR NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = TUR } } release_puppet = TUR }
+  add_stability = 0.04
+  TUR = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.12.b
+  trigger = { TUR = { is_subject_of = SOV } }
+  annex_country = { target = TUR transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.12.c army_experience = 25 }
+}
+country_event = {
+ id = nwsettle.13
+ title = nwsettle.13.t
+ desc = nwsettle.13.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.13.a
+  trigger = { OR = { PER = { is_subject_of = SOV } AND = { NOT = { country_exists = PER } any_owned_state = { is_core_of = PER NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = PER } } release_puppet = PER }
+  add_stability = 0.04
+  PER = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.13.b
+  trigger = { PER = { is_subject_of = SOV } }
+  annex_country = { target = PER transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.13.c add_political_power = 90 }
+}
+country_event = {
+ id = nwsettle.14
+ title = nwsettle.14.t
+ desc = nwsettle.14.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.14.a
+  trigger = { OR = { JAP = { is_subject_of = SOV } AND = { NOT = { country_exists = JAP } any_owned_state = { is_core_of = JAP NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = JAP } } release_puppet = JAP }
+  add_stability = 0.04
+  JAP = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.14.b
+  trigger = { JAP = { is_subject_of = SOV } }
+  annex_country = { target = JAP transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.14.c add_timed_idea = { idea = nw_bh_fleet days = 730 } }
+}
+country_event = {
+ id = nwsettle.15
+ title = nwsettle.15.t
+ desc = nwsettle.15.d
+ is_triggered_only = yes
+ option = {
+  name = nwsettle.15.a
+  trigger = { OR = { GRE = { is_subject_of = SOV } AND = { NOT = { country_exists = GRE } any_owned_state = { is_core_of = GRE NOT = { is_core_of = SOV } } } } }
+  if = { limit = { NOT = { country_exists = GRE } } release_puppet = GRE }
+  add_stability = 0.04
+  GRE = { add_stability = 0.08 }
+ }
+ option = {
+  name = nwsettle.15.b
+  trigger = { GRE = { is_subject_of = SOV } }
+  annex_country = { target = GRE transfer_troops = no }
+  add_stability = -0.05
+ }
+ option = { name = nwsettle.15.c add_equipment_to_stockpile = { type = convoy_1 amount = 35 producer = SOV } }
+}
+country_event = {
+ id = nwsettle.4
+ title = nwsettle.4.t
+ desc = nwsettle.4.d
+ is_triggered_only = yes
+ option = { name = nwsettle.4.a }
+}

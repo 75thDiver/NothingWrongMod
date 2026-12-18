@@ -1,8 +1,9 @@
 ---
 name: hoi4-decisions-searcher
-version: 1.0.0
 description: Helper for searching and analyzing decisions in Hearts of Iron IV mods
-tags: [hoi4, modding, decisions, searcher]
+metadata:
+  version: 1.0.0
+  tags: [hoi4, modding, decisions, searcher]
 ---
 
 # HOI4 Decisions Searcher

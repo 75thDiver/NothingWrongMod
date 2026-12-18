@@ -760,6 +760,13 @@ nw14_rus_civil_war_start = {
 			add_to_faction = AFS
 		}
 
+		SOV = {
+			every_allied_country = {
+				limit = { NOT = { tag = SOV } nw14_new_russia_joint_member = yes }
+				nw_refresh_joint_tree = yes
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
 		# Grant the shared idea to countries that actually entered the White faction.
 		event_target:nw14_rus_royal = { nw14_sync_white_faction_spirit = yes }
 		AFS = { nw14_sync_white_faction_spirit = yes }

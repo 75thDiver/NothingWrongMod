@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Четыре короны · Nothing Wrong</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:24px;background:#f4efe4;color:#172e35;font:16px/1.45 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:bold;font-size:12px;letter-spacing:2px;border-bottom:3px double;padding:10px 0}h1,h2,.big{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(35px,5vw,60px);margin:20px 0 8px}h2{font-size:24px;margin:0 0 10px}p{margin:8px 0 14px}small,footer{font-size:14px;color:#51605e}button,select{font:inherit;cursor:pointer;background:#fffcf6;color:inherit;padding:9px 13px;border:1px solid #aa9d84;border-radius:4px}button:hover,select:hover{border-color:#132f37;box-shadow:0 1px 3px #29404a30}button:disabled,select:disabled{opacity:.55;cursor:default}nav{justify-content:flex-start;margin:22px 0}nav button[aria-pressed=true]{color:white;background:#193943}section,article,.tile{padding:18px;border:1px solid #d7cebe;background:#fffcf7;border-radius:6px}section{margin-top:16px}.grid,.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cards{grid-template-columns:repeat(4,1fr);margin:12px 0}.tile{background:#f6f1e7;padding:12px;display:flex;flex-direction:column;gap:8px}.tile button{margin-top:auto}.tile strong{font: bold 20px Georgia}.big{font-size:42px;margin:8px 0}.sub{color:#657574;font-size:13px;font-weight:bold;letter-spacing:1.4px}article{display:flex;flex-direction:column}.line{margin:6px 0}article button{margin-top:auto}#result{color:#ffdc95;background:#17323a;font-size:18px;padding:14px 18px;border-radius:5px;margin:15px 0}#note{color:white;font-size:15px;margin-top:4px}.meter{height:8px;background:#ded7c9;border-radius:8px;overflow:hidden}.meter div{height:100%}select{max-width:100%}summary{cursor:pointer}footer{margin-top:22px}a{color:inherit}input{accent-color:#216b62;width:18px;height:18px;vertical-align:middle}@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:500px){body{padding:12px}.cards{grid-template-columns:1fr}}
+</style>
+<header><span>NOTHING WRONG　 /　 БЕРЛИН • 1936</span><button id="restart">Начать заново</button></header>
+<h1>Четыре короны</h1>
+<p>Вы играете за двор. Пруссия ждёт вашей инструкции. Остальные земли решают сами. Начните со сметы или попробуйте провести конституционную реформу.</p>
+<nav><button id="budget">Морская смета</button><button id="reform">Ответственное министерство</button><button id="example">Пример вето трёх королей</button></nav>
+<div class="grid">
+<article><div class="sub">01　 РЕЙХСТАГ</div><div class="big" id="lower"></div><div class="meter"><div id="bar"></div></div><p id="cabinet"></p>
+<label>Переговоры канцлера<br><select id="ally"><option value="0">Только левые • 203</option><option value="41">С прогрессистами • 244</option><option value="68">С Центром • 271</option></select></label><p id="price"></p>
+<label><input id="abstain" type="checkbox"> Пять депутатов Киля воздержались</label><button id="access">18 февраля · Принять посредника</button></article>
+<article><div class="sub">02　 БУНДЕСРАТ</div><div class="big" id="upper"></div><div id="veto"></div>
+<p><label>Инструкция Пруссии　<select id="order"><option value="yes">За</option><option value="no">Против</option></select></label></p>
+<details><summary>Как голосуют остальные земли</summary><p id="minor"></p><small>Для наглядности остальные делегации поддерживают реформу. При голосовании по смете их позиции заданы сценарием. Все делегации участвуют.</small></details>
+</article></div>
+<div id="result" aria-live="polite"><b id="outcome"></b><div id="note"></div></div>
+<section><div class="line"><h2>Петиции королевств</h2><button id="concede">Гарантировать права Баварии</button></div>
+<p>В учебном примере три южные и центральные делегации возражают против передачи полномочий канцлеру без гарантий. Уступка связывает кабинет до конца сессии. В протестующей земле сначала потребуются слушания.</p>
+<div id="cards" class="cards"></div>
+<div class="line"><b>Последние четыре подряда</b><span id="ledger"></span></div>
+<p id="log"></p>
+<small>Выдача заказа снижает недовольство получателя на 8. Если в четвёрке одному королевству досталось три заказа или больше, каждое оставшееся без подряда получает +8. Нажмите на Пруссию четыре раза. Прототип показывает одну сессию без просрочек и смены года.</small>
+</section>
+<footer>Интерактивный эскиз. Все решения можно проверить без запуска игры. В примере реформы 3 голоса Эльзаса-Лотарингии не участвуют. Для сметы используется обычное голосование по новой статье расходов. <a href="GERMANY_REICHSTAG_DEMO.html">Посмотреть Рейхстаг и партии</a></footer>
+<script>
+const el=k=>document.getElementById(k), names=['Пруссия','Бавария','Саксония','Вюртемберг'],weights=[17,6,4,4],causes=['Зерно и заказы Рура','Особые права армии','Занятость в Хемнице','Местные подрядчики'];
+let reform,access,rights,anger,recent,log;
+function reset(example=false){
+ el('abstain').checked=false;reform=example;access=example;rights=false;anger=[15,38,43,27];recent=[];log='Новых федеральных заказов пока нет.';
+ el('ally').value=example?'68':'0';el('order').value='yes';render()
+}
+function place(i){
+ recent.push(i);if(recent.length>4)recent.shift();
+ const bias=recent.length===4&&names.some((_,j)=>recent.filter(x=>x===j).length>=3);
+ const old=anger.slice();
+ anger=anger.map((a,j)=>Math.max(0,Math.min(100,a+(i===j?-8:bias&&!recent.includes(j)?8:0))));
+ log=names.map((n,j)=>[n,anger[j]-old[j]]).filter(x=>x[1]).map(([n,d])=>n+' '+(d>0?'+':'')+d).join(' · ')||'Недовольство не изменилось.';
+ render()
+}
+function status(a){return a<20?'Фабрики +5%':a<40?'Без штрафа':a<60?'Фабрики −5%':a<80?'Фабрики −10%, люди −10%':'Фабрики −15%, люди −20%'}
+function calculate(){
+ const deal=access?Number(el('ally').value):0,lo=203+deal-(el("abstain").checked?5:0),threshold=reform?265:199;
+ const pr=el('order').value==='yes';
+ const support=[pr,anger[1]<60&&(rights||(!reform&&anger[1]<40)),!reform&&anger[2]<40,!reform&&anger[3]<40];
+ // Budget support outside the four kingdoms: Baden 3, Hesse 3, Brunswick 2, cities 3, six one-vote monarchies.
+ const base=(reform?27:17)+weights.reduce((v,w,j)=>v+(support[j]?w:0),0);
+ const include=!reform&&!(pr&&base<29&&base+3>=31);
+ const total=include?61:58,yes=base+(include?3:0),no=total-yes;
+ const approved=(yes>no||yes===no&&pr)&&!(reform&&no>=14);
+ return {deal,lo,threshold,support,include,yes,no,approved,passed:approved&&lo>=threshold}
+}
+function render(){
+ const {deal,lo,threshold,support,include,yes,no,approved,passed}=calculate();
+ el('reform').setAttribute('aria-pressed',reform);el('budget').setAttribute('aria-pressed',!reform);
+ el('lower').textContent=lo+' из '+threshold+' требуемых';
+ el('bar').style.cssText='width:'+lo/397*100+'%;background:'+(lo>=threshold?'#277164':'#ae5030');
+ el('cabinet').textContent=access?'Посредник готов представить одну поправку от двора.':'Депутаты СДПГ и КПГ договорились между собой. Двор пока может лишь наблюдать.';
+ el('ally').disabled=!access;el('access').disabled=access;el('access').textContent=access?'Посредник принят':'18 февраля · Принять посредника';
+ el('price').textContent=deal===41?'Цена сделки — публикация контрактов двора.':deal===68?'Часть сборов останется в распоряжении земель.':'Дополнительных обязательств нет.';
+ el('upper').textContent=yes+' за · '+no+' против';
+ el('veto').textContent=reform?'Для вето достаточно 14 голосов против.':'Для одобрения нужна поддержка большинства.';
+ el('minor').textContent=reform?'Все 27 голосов остальных союзных государств за. Эльзас-Лотарингия не участвует.':'За выступили Баден, Гессен, Брауншвейг, три города и шесть малых монархий. Остальные десять голосов против. '+(include?'Эльзас-Лотарингия добавляет три голоса за.':'Три голоса Эльзаса-Лотарингии не учитываются по статье 6a.');
+ el('outcome').textContent=lo<threshold?'Рейхстаг не дал большинства':passed?'Обе палаты одобрили проект':reform&&no>=14?'Бундесрат наложил вето':'Совет отклонил смету';
+ el('note').textContent=lo<threshold?'Не хватает голосов — '+(threshold-lo)+'. Позиции земель пока предварительные.':passed?(reform?'Канцлер отвечает перед парламентом. '+(rights?'Мюнхен сохраняет особые права.':''):'Полная программа Киля доступна. Через полгода предстоит проверка занятости.'):!support[0]?'Проверьте инструкцию прусской делегации.':anger[1]>=60?'Мюнхен требует слушаний. Снизьте недовольство заказами до уровня ниже 60.':reform?'Бавария, Саксония и Вюртемберг выступили вместе. Попробуйте дать гарантии Мюнхену.':'Откроется согласительная комиссия.';
+ el('concede').disabled=rights;el('concede').textContent=rights?'Права Баварии закреплены':'Гарантировать права Баварии';
+ el('cards').innerHTML=names.map((n,j)=>'<div class="tile"><strong>'+n+'</strong><span style="color:'+(support[j]?'#12614d':'#9a3e30')+'">'+weights[j]+(support[j]?' за':' против')+'</span><small>'+causes[j]+'</small><b>Недовольство '+anger[j]+'</b><div class="meter"><div style="width:'+anger[j]+'%;background:'+(anger[j]>=40?'#ad5339':'#277164')+'"></div></div><small>'+status(anger[j])+'</small><button onclick="place('+j+')" aria-label="Подряд · '+n+'">Выдать подряд</button></div>').join('');
+ el('ledger').textContent=recent.map(i=>names[i]).join(' → ')||'Распределение не началось';el('log').textContent=log
+}
+el('abstain').onchange=render;el('restart').onclick=()=>reset();el('example').onclick=()=>reset(true);el('budget').onclick=()=>{reform=false;render()};el('reform').onclick=()=>{reform=true;render()};el('order').onchange=render;el('ally').onchange=render;el('access').onclick=()=>{access=true;render()};el('concede').onclick=()=>{rights=true;render()};reset()
+</script></html>

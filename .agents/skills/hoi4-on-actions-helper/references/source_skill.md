@@ -98,11 +98,11 @@ Ask the user which type of on_action they want to use:
 - `on_civil_war_end_before_annexation` - Before civil war loser is annexed
 
 #### State and Territory Events
-- `on_state_control_changed` - When state control changes (ROOT = state, FROM = new controller)
-- `on_annex` - When a country is annexed (ROOT = annexed, FROM = annexer)
+- `on_state_control_changed` - When state control changes (ROOT = new controller, FROM = previous controller, FROM.FROM = state)
+- `on_annex` - When a country is annexed (ROOT = annexer, FROM = annexed)
 
 #### Military Events
-- `on_nuke_drop` - When a nuke is dropped (ROOT = state, FROM = country that dropped)
+- `on_nuke_drop` - When a nuke is dropped (ROOT = country that dropped, FROM = state)
 - `on_naval_invasion` - When naval invasion lands
 - `on_paradrop` - When paratroopers drop
 - `on_units_paradropped_in_state` - When units paradrop into state
@@ -177,14 +177,14 @@ Ask user to confirm scope understanding:
 - `on_puppet`: ROOT = puppet, FROM = overlord
 - `on_join_faction`: ROOT = joiner, FROM = faction leader
 
-**Country Scope Only:**
-- `on_startup`: ROOT = each country
+**Startup and country pulses:**
+- `on_startup`: global initialization, select countries explicitly
 - `on_daily/weekly/monthly`: ROOT = each country
 - `on_war`: ROOT = country at war
 
-**State Scope:**
-- `on_state_control_changed`: ROOT = state, FROM = new controller
-- `on_nuke_drop`: ROOT = state, FROM = nuking country
+**Hooks with a state argument:**
+- `on_state_control_changed`: ROOT = new controller, FROM = previous controller, FROM.FROM = state
+- `on_nuke_drop`: ROOT = nuking country, FROM = state
 
 ### Step 1.4: Write the Effect/Event Trigger
 
@@ -309,8 +309,7 @@ Start a new game and check console logs or observe effects
 ```
 Use console command:
 tag GER
-declare_war_on FRA
-# Observe if on_declare_war fires
+# Declare war through diplomacy in a test save and inspect on_declare_war.
 ```
 
 **For time-based events:**
@@ -475,13 +474,8 @@ on_startup = {
 ```
 on_state_control_changed = {
     effect = {
-        # ROOT = state
-        # FROM = new controller (country)
-
-        FROM = {
-            # Country scope
-            log = "[This.GetName] took control of [ROOT.GetName]"
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
     }
 }
 ```
@@ -747,21 +741,9 @@ Track when states change hands.
 ```
 on_state_control_changed = {
     effect = {
-        # ROOT = state
-        # FROM = new controller
-
-        FROM = {
-            # New controller scope
-            country_event = {
-                id = state_captured.1
-                days = 1
-            }
-        }
-
-        # Set state flag
-        ROOT = {
-            set_state_flag = recently_captured
-        }
+        # ROOT is the new controller, FROM the previous one.
+        FROM.FROM = { set_state_flag = recently_captured }
+        country_event = { id = state_captured.1 days = 1 }
     }
 }
 ```

@@ -1,0 +1,463 @@
+add_namespace = nwoverseas
+
+country_event = {
+    id = nwoverseas.1
+    title = nwoverseas.1.t
+    desc = nwoverseas.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER nw_has_colonies = yes NOT = { has_country_flag = nw_overseas_war } }
+    option = {
+        name = nwoverseas.1.a
+        ai_chance = { factor = 55 }
+        add_political_power = -45
+        set_country_flag = nw_overseas_credit
+        if = { limit = { GEA = { exists = yes is_subject_of = GER } } GEA = { country_event = { id = nwoverseas.10 days = 3 } } }
+        if = { limit = { GWA = { exists = yes is_subject_of = GER } } GWA = { country_event = { id = nwoverseas.11 days = 4 } } }
+        if = { limit = { GSW = { exists = yes is_subject_of = GER } } GSW = { country_event = { id = nwoverseas.12 days = 5 } } }
+        if = { limit = { GKT = { exists = yes is_subject_of = GER } } GKT = { country_event = { id = nwoverseas.13 days = 6 } } }
+        if = { limit = { GPC = { exists = yes is_subject_of = GER } } GPC = { country_event = { id = nwoverseas.14 days = 7 } } }
+        country_event = { id = nwoverseas.31 days = 14 }
+    }
+    option = {
+        name = nwoverseas.1.b
+        ai_chance = { factor = 45 }
+        clr_country_flag = nw_overseas_credit
+        if = { limit = { GEA = { exists = yes is_subject_of = GER } } GEA = { country_event = { id = nwoverseas.10 days = 3 } } }
+        if = { limit = { GWA = { exists = yes is_subject_of = GER } } GWA = { country_event = { id = nwoverseas.11 days = 4 } } }
+        if = { limit = { GSW = { exists = yes is_subject_of = GER } } GSW = { country_event = { id = nwoverseas.12 days = 5 } } }
+        if = { limit = { GKT = { exists = yes is_subject_of = GER } } GKT = { country_event = { id = nwoverseas.13 days = 6 } } }
+        if = { limit = { GPC = { exists = yes is_subject_of = GER } } GPC = { country_event = { id = nwoverseas.14 days = 7 } } }
+        country_event = { id = nwoverseas.31 days = 14 }
+    }
+}
+
+country_event = {
+    id = nwoverseas.2
+    title = nwoverseas.2.t
+    desc = nwoverseas.2.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER nw_has_colonies = yes has_country_flag = nwb_belligerent }
+    option = {
+        name = nwoverseas.2.a
+        ai_chance = { factor = 55 }
+        add_political_power = -45
+        set_country_flag = nw_overseas_credit
+        if = { limit = { GEA = { exists = yes is_subject_of = GER } } GEA = { country_event = { id = nwoverseas.20 days = 3 } } }
+        if = { limit = { GWA = { exists = yes is_subject_of = GER } } GWA = { country_event = { id = nwoverseas.21 days = 4 } } }
+        if = { limit = { GSW = { exists = yes is_subject_of = GER } } GSW = { country_event = { id = nwoverseas.22 days = 5 } } }
+        if = { limit = { GKT = { exists = yes is_subject_of = GER } } GKT = { country_event = { id = nwoverseas.23 days = 6 } } }
+        if = { limit = { GPC = { exists = yes is_subject_of = GER } } GPC = { country_event = { id = nwoverseas.24 days = 7 } } }
+        country_event = { id = nwoverseas.32 days = 14 }
+    }
+    option = {
+        name = nwoverseas.2.b
+        ai_chance = { factor = 45 }
+        clr_country_flag = nw_overseas_credit
+        if = { limit = { GEA = { exists = yes is_subject_of = GER } } GEA = { country_event = { id = nwoverseas.20 days = 3 } } }
+        if = { limit = { GWA = { exists = yes is_subject_of = GER } } GWA = { country_event = { id = nwoverseas.21 days = 4 } } }
+        if = { limit = { GSW = { exists = yes is_subject_of = GER } } GSW = { country_event = { id = nwoverseas.22 days = 5 } } }
+        if = { limit = { GKT = { exists = yes is_subject_of = GER } } GKT = { country_event = { id = nwoverseas.23 days = 6 } } }
+        if = { limit = { GPC = { exists = yes is_subject_of = GER } } GPC = { country_event = { id = nwoverseas.24 days = 7 } } }
+        country_event = { id = nwoverseas.32 days = 14 }
+    }
+}
+
+country_event = {
+    id = nwoverseas.10
+    title = nwoverseas.10.t
+    desc = nwoverseas.10.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { NOT = { has_country_flag = nw_overseas_war } } }
+    option = {
+        name = nwoverseas.10.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.10.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 40 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.20
+    title = nwoverseas.20.t
+    desc = nwoverseas.20.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwoverseas.20.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.20.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 100 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.11
+    title = nwoverseas.11.t
+    desc = nwoverseas.11.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { NOT = { has_country_flag = nw_overseas_war } } }
+    option = {
+        name = nwoverseas.11.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.11.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 40 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.21
+    title = nwoverseas.21.t
+    desc = nwoverseas.21.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwoverseas.21.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.21.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 100 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.12
+    title = nwoverseas.12.t
+    desc = nwoverseas.12.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { NOT = { has_country_flag = nw_overseas_war } } }
+    option = {
+        name = nwoverseas.12.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.12.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 40 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.22
+    title = nwoverseas.22.t
+    desc = nwoverseas.22.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwoverseas.22.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.22.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 100 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.13
+    title = nwoverseas.13.t
+    desc = nwoverseas.13.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { NOT = { has_country_flag = nw_overseas_war } } }
+    option = {
+        name = nwoverseas.13.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.13.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 40 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.23
+    title = nwoverseas.23.t
+    desc = nwoverseas.23.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwoverseas.23.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.23.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 100 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.14
+    title = nwoverseas.14.t
+    desc = nwoverseas.14.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { NOT = { has_country_flag = nw_overseas_war } } }
+    option = {
+        name = nwoverseas.14.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.14.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 40 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.24
+    title = nwoverseas.24.t
+    desc = nwoverseas.24.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER GER = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwoverseas.24.a
+        ai_chance = { factor = 25 modifier = { factor = 5 GER = { has_country_flag = nw_overseas_credit } } }
+        if = {
+            limit = { GER = { has_country_flag = nw_overseas_credit } }
+            add_stability = 0.02
+        }
+        else = { add_timed_idea = { idea = nw_overseas_supply days = 90 } }
+        set_country_flag = nw_berlin_accounts
+        clr_country_flag = nw_local_accounts
+        GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.24.b
+        ai_chance = { factor = 60 }
+        add_autonomy_score = { value = 100 localization = nw_overseas_score }
+        add_timed_idea = { idea = nw_overseas_home days = 90 }
+        set_country_flag = nw_local_accounts
+        clr_country_flag = nw_berlin_accounts
+        GER = { add_political_power = -5 }
+        if = {
+            limit = { NOT = { has_country_flag = nw_review_pending } }
+            set_country_flag = nw_review_pending
+            country_event = { id = nwoverseas.30 days = 90 }
+        }
+    }
+}
+
+country_event = {
+    id = nwoverseas.30
+    title = nwoverseas.30.t
+    desc = nwoverseas.30.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { is_subject_of = GER }
+    immediate = { clr_country_flag = nw_review_pending }
+    option = {
+        name = nwoverseas.30.a
+        ai_chance = { factor = 60 modifier = { factor = 0.25 GER = { has_country_flag = nwb_belligerent } } }
+        add_autonomy_score = { value = -30 localization = nw_overseas_score } GER = { add_political_power = 5 }
+    }
+    option = {
+        name = nwoverseas.30.b
+        ai_chance = { factor = 40 }
+        add_political_power = -25 add_autonomy_score = { value = 35 localization = nw_overseas_score }
+    }
+}
+
+country_event = {
+    id = nwoverseas.31
+    title = nwoverseas.31.t
+    desc = nwoverseas.31.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER nw_has_colonies = yes NOT = { has_country_flag = nw_overseas_war } }
+    option = {
+        name = nwoverseas.31.a
+        ai_chance = { factor = 1 }
+        
+    }
+}
+
+country_event = {
+    id = nwoverseas.32
+    title = nwoverseas.32.t
+    desc = nwoverseas.32.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER nw_has_colonies = yes has_country_flag = nw_overseas_war }
+    option = {
+        name = nwoverseas.32.a
+        ai_chance = { factor = 1 }
+        
+    }
+}
