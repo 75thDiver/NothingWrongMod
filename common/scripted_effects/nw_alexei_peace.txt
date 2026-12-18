@@ -36,7 +36,7 @@ nw_alexei_enter_protective_war = {
 			event_target:nw_alexei_protected_government = {
 				exists = yes
 				has_capitulated = no
-				NOR = { tag = SOV has_war_with = SOV has_government = communism }
+				NOT = { OR = { tag = SOV has_war_with = SOV has_government = communism } }
 			}
 		}
 		if = {
@@ -63,7 +63,7 @@ nw_alexei_apply_defence_payment = {
 		limit = {
 			exists = yes
 			has_capitulated = no
-			NOR = { tag = SOV has_war_with = SOV has_idea = nw_alexei_price_of_defence }
+			NOT = { OR = { tag = SOV has_war_with = SOV has_idea = nw_alexei_price_of_defence } }
 			SOV = { nw_alexei_route_active = yes }
 		}
 		remove_ideas = nw_alexei_russian_influence
@@ -82,11 +82,11 @@ nw_alexei_offer_mediation_payment = {
 		limit = {
 			exists = yes
 			has_capitulated = no
-			NOR = {
+			NOT = { OR = {
 				has_war_with = SOV
 				has_idea = nw_alexei_price_of_defence
 				has_country_flag = nw_alexei_mediation_payment_pending
-			}
+			} }
 			SOV = { nw_alexei_route_active = yes }
 		}
 		set_country_flag = { flag = nw_alexei_mediation_payment_pending days = 20 }

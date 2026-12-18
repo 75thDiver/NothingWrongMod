@@ -1,5 +1,6 @@
 """Bounded source-model tests for recipient selection; not a HOI4 emulator."""
 import unittest
+import re
 from pathlib import Path
 from pdx_source import atom, parse, val, vals, walk
 
@@ -22,8 +23,17 @@ def find_nodes(nodes, key):
     return [node for node in walk(nodes) if node.key == key]
 
 
+FRONT = ROOT / 'common/scripted_triggers/nw_cw_eastern_front.txt'
+TRIGGERS = {n.key: n.value for n in parse(FRONT.read_text(encoding="utf-8-sig"))
+            if n.key in ('nw14_cw_border_partner', 'nw14_cw_aligned_with_republic')}
+
+
 class Model:
     def __init__(self, winner, overlords=None, eligible=(), participant=True, war=True, active=True, loser="LOS", existing=(), factions=None, enemies=(), capitulated=()):
+        self.global_flags = set()
+        self.ideas = {}
+        self.completed = set()
+        self.owned = set()
         self.winner = winner
         self.loser = loser
         self.existing = set(existing) | {winner, loser} | set(eligible) | set((overlords or {}).keys()) | set((overlords or {}).values())
@@ -49,12 +59,28 @@ class Model:
             if key in ('OR', 'AND', 'NOT'):
                 bits = [self.conditions([item], current) for item in value]
                 results.append(any(bits) if key == 'OR' else not any(bits) if key == 'NOT' else all(bits))
+            elif key in TRIGGERS and value in ('yes', 'no'):
+                results.append(self.conditions(TRIGGERS[key], current) == (value == 'yes'))
+            elif key == 'custom_trigger_tooltip':
+                results.append(self.conditions([item for item in value if item.key != 'tooltip'], current))
+            elif key == 'has_global_flag':
+                results.append(value in self.global_flags)
+            elif key == 'owns_state':
+                results.append((current, value) in self.owned)
+            elif key == 'has_completed_focus':
+                results.append((current, value) in self.completed)
+            elif key == 'is_in_faction':
+                results.append((current in self.factions) == (value == 'yes'))
+            elif key == 'is_ally_with':
+                other = self.scope(value, current)
+                results.append((current in self.factions and self.factions.get(current) == self.factions.get(other))
+                               or self.overlords.get(current) == other or self.overlords.get(other) == current)
             elif key == 'has_country_flag':
                 results.append(value in self.flags.get(current, set()))
             elif key == 'is_faction_leader':
                 results.append(False)
             elif key == 'exists':
-                results.append(current in self.existing)
+                results.append((current in self.existing) == (value == 'yes'))
             elif key == 'has_capitulated':
                 results.append((current in self.capitulated) == (value == 'yes'))
             elif key == 'any_enemy_country':
@@ -72,7 +98,8 @@ class Model:
                 results.append(current in self.factions and self.factions.get(current) == self.factions.get(other))
             elif key == 'tag':
                 results.append(current == self.scope(value, current))
-            elif isinstance(value, list):
+            elif isinstance(value, list) and (re.fullmatch(r'[A-Z0-9]{3}|ROOT|FROM|OVERLORD', key)
+                                              or key.startswith('event_target:')):
                 results.append(self.conditions(value, self.scope(key, current)))
             else:
                 raise AssertionError('Unsupported condition: ' + str(key))
@@ -93,11 +120,15 @@ class Model:
                 self.flags.setdefault(current, set()).add(n.value)
             elif n.key == 'clr_country_flag':
                 self.flags.setdefault(current, set()).discard(n.value)
+            elif n.key == 'remove_ideas':
+                self.ideas.setdefault(current, set()).discard(n.value)
+            elif n.key == 'add_ideas':
+                self.ideas.setdefault(current, set()).add(n.value)
             elif n.key == 'annex_country':
                 self.annexed.append((current, self.scope(val(n.value, 'target'), current)))
             elif n.key == 'log':
                 pass
-            elif isinstance(n.value, list):
+            elif isinstance(n.value, list) and re.fullmatch(r'[A-Z0-9]{3}|ROOT|FROM|OVERLORD', n.key):
                 self.effects(n.value, self.scope(n.key, current))
             else:
                 raise AssertionError('Unsupported effect: ' + str(n.key))
@@ -123,6 +154,13 @@ class RecipientTests(unittest.TestCase):
             expected = case.pop('expected')
             with self.subTest(case=case):
                 self.assertEqual(Model(**case).run(), [(expected, case['loser'])])
+
+    def test_united_don_spirit_goes_only_to_the_recipient(self):
+        for victor, defeated in [('DNR', 'DON'), ('DON', 'DNR')]:
+            model = Model('SOV', loser=defeated, existing=(victor,), factions={'SOV': 'NEW', victor: 'NEW'})
+            model.ideas[victor] = {'nw14_don_divided_' + victor.lower()}
+            self.assertEqual(model.run(), [(victor, defeated)])
+            self.assertEqual(model.ideas, {victor: {'nw14_don_united'}})
 
     def test_absent_or_hostile_claimant_falls_back_to_special_victor(self):
         self.assertEqual(Model('SOV', loser='BLF', eligible=('SOV',)).run(), [('SOV','BLF')])
@@ -156,14 +194,49 @@ class RecipientTests(unittest.TestCase):
 
     def test_daily_cleanup_preserves_active_front_and_excludes_later_war(self):
         hook = val(val(parse(HOOK.read_text()), 'on_actions'), 'on_daily')
+        # Model only the lifecycle rule. Other daily actions operate on missions, BOP and units.
+        cleanup, = [node for node in val(hook, 'effect') if node.key == 'if'
+                    and val(node.value, 'clr_country_flag') == 'nw14_cw_active']
         model = Model('SOV', eligible=('SOV',))
-        model.effects(val(hook, 'effect'))
+        model.effects([cleanup])
         self.assertIn('nw14_cw_active', model.flags['LOS'])
         model.war = False
-        model.effects(val(hook, 'effect'))
+        model.effects([cleanup])
         self.assertNotIn('nw14_cw_active', model.flags['LOS'])
         model.war = True
         self.assertEqual(model.run(), [])
+
+    def test_border_partner_uses_live_alliance_and_former_member_rules(self):
+        for member, faction, subject, enemy, fallen, expected in (
+                (False, 'NEW', None, False, False, True),
+                (False, None, 'SOV', False, False, True),
+                (True, None, None, False, False, True),
+                (True, 'OTHER', None, False, False, False),
+                (True, None, 'GER', False, False, False),
+                (False, 'NEW', None, False, True, False),
+                (True, None, None, True, False, False),
+                (False, None, None, False, False, False)):
+            with self.subTest(case=(member, faction, subject, enemy, fallen)):
+                model = Model('SOV', existing=('DNR',), factions={'SOV': 'NEW'},
+                              enemies=[('DNR','SOV')] if enemy else (),
+                              capitulated=['DNR'] if fallen else ())
+                if faction:
+                    model.factions['DNR'] = faction
+                if subject:
+                    model.overlords['DNR'] = subject
+                if member:
+                    model.flags['DNR'] = {'nw14_cw_former_new_russia_member'}
+                self.assertEqual(model.conditions(parse('nw14_cw_border_partner = yes'), 'DNR'), expected)
+
+    def test_global_end_flag_and_unknown_conditions(self):
+        model = Model('SOV')
+        end = parse('has_global_flag = nw14_russian_cw_ended')
+        self.assertFalse(model.conditions(end, 'SOV'))
+        model.global_flags.add('nw14_russian_cw_ended')
+        self.assertTrue(model.conditions(end, 'SOV'))
+        for test in ('unmodelled = yes', 'unmodelled = { tag = SOV }'):
+            with self.assertRaisesRegex(AssertionError, 'Unsupported condition'):
+                model.conditions(parse(test), 'SOV')
 
     def test_repeated_callback_is_idempotent(self):
         model = Model('RSB', eligible=('RSB',))
@@ -502,7 +575,21 @@ class SettlementRegressionTests(unittest.TestCase):
         sweep = val(integration, 'for_loop_effect')
         self.assertEqual(val(sweep, 'end'), '1')
         self.assertEqual(val(sweep, 'add'), '-1')
-        self.assertTrue(has_term(sweep, 'target', 'var:nw14_subject_tree^nw_rp_subject_index'))
+        self.assertEqual(val(sweep, 'start'), 'nw_rp_subject_last')
+        self.assertEqual(val(sweep, 'compare'), 'greater_than_or_equals')
+        self.assertEqual(val(sweep, 'value'), 'nw_rp_subject_index')
+        member = 'var:nw14_subject_tree^nw_rp_subject_index'
+        step = val(sweep, 'if')
+        self.assertEqual(val(val(val(step, 'limit'), member), 'exists'), 'yes')
+        scope = val(step, member)
+        self.assertEqual(val(scope, 'nw_nr_transfer_federal_command'), 'yes')
+        self.assertEqual(val(scope, 'save_event_target_as'), 'nw_rp_annex_subject')
+        self.assertLess([n.key for n in scope].index('nw_nr_transfer_federal_command'),
+                        [n.key for n in scope].index('save_event_target_as'))
+        self.assertLess([n.key for n in step].index(member), [n.key for n in step].index('annex_country'))
+        annex, = vals(step, 'annex_country')
+        self.assertEqual(val(annex, 'target'), 'event_target:' + val(scope, 'save_event_target_as'))
+        self.assertEqual(val(annex, 'transfer_troops'), 'yes')
         border = ROOT / 'common/scripted_effects/nw_cw_border_settlements.txt'
         dissolve = val(val(parse(border.read_text()), 'nw14_cw_dissolve_new_russia'), 'if')
         self.assertTrue(has_term(val(dissolve, 'limit'), 'has_country_flag', 'nw14_cw_leads_new_russia'))

@@ -2,7 +2,7 @@
 nw_nr_assign_don_mironov = {
  if = {
   limit = {
-   NOR = {
+   NOT = { OR = {
     has_character = nw_sr_mironov
     SOV = {
      OR = {
@@ -11,7 +11,7 @@ nw_nr_assign_don_mironov = {
       has_country_flag = nw_nr_mironov_reassigned
      }
     }
-   }
+   } }
   }
   recruit_character = nw_sr_mironov
  }
@@ -25,7 +25,7 @@ nw_nr_upgrade_command_roster = {
     NOT = { has_country_flag = nw_nr_command_roster_revised }
     AND = {
      NOT = { has_country_flag = nw_nr_command_roster_rechecked }
-     SOV = { NOR = { has_country_flag = nw_nr_event_4_resolved has_completed_focus = NW_RP_eagle } }
+     SOV = { NOT = { OR = { has_country_flag = nw_nr_event_4_resolved has_completed_focus = NW_RP_eagle } } }
     }
    }
   }
@@ -131,9 +131,9 @@ nw_nr_expand_regional_command = {
    NOT = { has_country_flag = nw_nr_mountain_command_opened }
   }
   set_country_flag = nw_nr_mountain_command_opened
-  if = { limit = { NOR = { has_character = nw_nr_officer_mikhail_levandovsky SOV = { has_character = nw_nr_officer_mikhail_levandovsky } } } recruit_character = nw_nr_officer_mikhail_levandovsky }
+  if = { limit = { NOT = { OR = { has_character = nw_nr_officer_mikhail_levandovsky SOV = { has_character = nw_nr_officer_mikhail_levandovsky } } } } recruit_character = nw_nr_officer_mikhail_levandovsky }
   if = { limit = { NOT = { has_character = nw_nr_officer_grigory_mironenko } } recruit_character = nw_nr_officer_grigory_mironenko }
-  if = { limit = { NOR = { has_character = nw_sr_sheripov CIN = { has_character = nw_sr_sheripov } } } recruit_character = nw_sr_sheripov }
+  if = { limit = { NOT = { OR = { has_character = nw_sr_sheripov CIN = { has_character = nw_sr_sheripov } } } } recruit_character = nw_sr_sheripov }
   if = { limit = { NOT = { has_character = nw_nr_officer_ivan_sorokin } } recruit_character = nw_nr_officer_ivan_sorokin }
  }
  if = {

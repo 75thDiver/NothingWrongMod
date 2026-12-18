@@ -2,7 +2,7 @@ nw_alexei_conflict_guarantee = {
  if = {
   limit = {
    exists = yes has_capitulated = no
-   NOR = { tag = SOV has_government = communism has_war_with = SOV is_subject_of = SOV has_country_flag = nw_proposal_pending has_country_flag = nw_declined_protection }
+   NOT = { OR = { tag = SOV has_government = communism has_war_with = SOV is_subject_of = SOV has_country_flag = nw_proposal_pending has_country_flag = nw_declined_protection } }
   }
   if = { limit = { has_country_flag = nw_alexei_conflict_protected } nw_alexei_accept_guarantee = yes }
   else = { hidden_effect = { set_country_flag = nw_proposal_pending } country_event = { id = nwsettle.1 } }
@@ -16,13 +16,13 @@ nw_alexei_accept_guarantee = {
 			NOT = { has_government = communism }
 			exists = yes
 			has_capitulated = no
-			NOR = { tag = SOV is_subject_of = SOV has_war_with = SOV }
+			NOT = { OR = { tag = SOV is_subject_of = SOV has_war_with = SOV } }
 		}
 		set_country_flag = nw_alexei_conflict_protected
 		if = {
 			limit = {
 				is_subject = no
-				NOR = { is_guaranteed_by = SOV is_in_faction_with = SOV }
+				NOT = { OR = { is_guaranteed_by = SOV is_in_faction_with = SOV } }
 			}
 			SOV = { give_guarantee = PREV }
 		}
@@ -99,12 +99,12 @@ nw_alexei_enable_italian_unification = {
 		limit = {
 			nw_alexei_italian_fragment = yes
 			exists = yes
-			NOR = {
+			NOT = { OR = {
 				tag = event_target:nw_alexei_italian_unifier
 				has_war_with = event_target:nw_alexei_italian_unifier
 				is_in_faction_with = event_target:nw_alexei_italian_unifier
 				is_subject_of = event_target:nw_alexei_italian_unifier
-			}
+			} }
 		}
 		event_target:nw_alexei_italian_unifier = {
 			if = {
@@ -161,7 +161,7 @@ nw_alexei_enact_chinese_settlement = {
 			is_controlled_by = SOV
 			is_core_of = CHI
 			OR = { is_core_of = GXC is_core_of = SHX is_core_of = XSM is_core_of = YUN is_core_of = PRC }
-			NOR = { is_core_of = SOV is_core_of = MAN is_core_of = SIK }
+			NOT = { OR = { is_core_of = SOV is_core_of = MAN is_core_of = SIK } }
 		}
 		transfer_state_to = CHI
 	}

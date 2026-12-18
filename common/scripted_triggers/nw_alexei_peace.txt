@@ -1,19 +1,19 @@
 nw_alexei_peace_policy_current = {
 	tag = SOV
 	has_government = neutrality
-	NOR = {
+	NOT = { OR = {
 		AND = { has_country_flag = nw_alexei_dead NOT = { has_completed_focus = NW14_SOV_recovery_bulletin } }
 		has_country_flag = nw_rus_kirill_path
 		has_country_flag = nw_rus_republic
 		has_country_flag = nw_rus_blackhundred_path
 		has_country_flag = nw_rus_war_started
-	}
+	} }
 }
 
 nw_alexei_route_active = {
  tag = SOV
  has_completed_focus = NW14_SOV_recovery_bulletin
- NOR = { has_country_flag = nw_rus_republic has_country_flag = nw_rus_kirill_path has_country_flag = nw_rus_blackhundred_path has_country_flag = nw_rus_war_started }
+ NOT = { OR = { has_country_flag = nw_rus_republic has_country_flag = nw_rus_kirill_path has_country_flag = nw_rus_blackhundred_path has_country_flag = nw_rus_war_started } }
 }
 
 # Scope: the original government selected by the intervention decision.
@@ -23,10 +23,10 @@ nw_alexei_intervention_target = {
 	has_civil_war = yes
 	is_dynamic_country = no
 	has_capitulated = no
-	NOR = {
+	NOT = { OR = {
 		original_tag = SOV
 		has_war_with = SOV
-	}
+	} }
 	any_enemy_country = {
 		nw_alexei_intervention_enemy = yes
 	}
@@ -38,14 +38,14 @@ nw_alexei_intervention_enemy = {
 	original_tag = PREV
 	has_civil_war = yes
 	has_capitulated = no
-	NOR = {
+	NOT = { OR = {
 		has_war_with = SOV
 		has_war_together_with = SOV
 		is_in_faction_with = SOV
 		is_subject_of = SOV
 		has_truce_with = SOV
 		has_non_aggression_pact_with = SOV
-	}
+	} }
 }
 
 # A previous Russian guarantee must have been honoured in a victorious defence.
@@ -60,7 +60,7 @@ nw_alexei_relief_recipient = {
 nw_alexei_defence_in_force = {
 	NOT = { has_government = communism }
 	exists = yes
-	NOR = { tag = SOV is_subject_of = SOV has_war_with = SOV }
+	NOT = { OR = { tag = SOV is_subject_of = SOV has_war_with = SOV } }
 	OR = {
 		is_guaranteed_by = SOV
 		AND = {
@@ -72,13 +72,13 @@ nw_alexei_defence_in_force = {
 
 # Scope: the aggressor. The Russian government can only intervene on the current route.
 nw_alexei_russia_can_enter_against = {
-	NOR = {
+	NOT = { OR = {
 		tag = SOV
 		is_in_faction_with = SOV
 		is_subject_of = SOV
 		has_truce_with = SOV
 		has_non_aggression_pact_with = SOV
-	}
+	} }
 	SOV = {
 		nw_alexei_route_active = yes
 		has_idea = nw_alexei_peacekeeper

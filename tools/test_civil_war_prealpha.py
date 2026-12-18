@@ -346,9 +346,16 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         conditions = val(commission, "limit")
         self.assertEqual(val(val(conditions, "NOT"), "has_global_flag"), "nw14_russian_cw_ended")
         self.assertEqual(val(val(conditions, "has_country_leader"), "character"), "nw_nr_officer_carl_mannerheim")
-        role = val(val(commission, "if"), "add_advisor_role")
-        self.assertEqual(val(role, "activate"), "yes")
-        self.assertEqual(val(val(role, "advisor"), "slot"), "army_chief")
+        # The engine rejects allowed/available inside a role created by an effect.
+        data = parse((ROOT / "common/characters/nw_republic_personnel.txt").read_text(encoding="utf-8-sig"))
+        marshal = val(val(data, "characters"), "nw_nr_officer_carl_mannerheim")
+        advisor, = vals(marshal, "advisor")
+        self.assertEqual(val(advisor, "slot"), "army_chief")
+        self.assertEqual(val(val(advisor, "allowed"), "original_tag"), "FIN")
+        self.assertEqual(val(val(val(advisor, "available"), "has_country_leader"), "character"),
+                         "nw_nr_officer_carl_mannerheim")
+        self.assertEqual(val(advisor, "idea_token"), "nw_fin_mannerheim_army_chief")
+        self.assertEqual(val(commission, "activate_advisor"), val(advisor, "idea_token"))
 
         loc = russian_localisation_text()
         self.assertNotRegex(loc, r'NW_FIN_neutrality_party(?:_long)?:0\s+"Династия Романовых"')

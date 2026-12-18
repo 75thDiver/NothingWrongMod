@@ -1601,7 +1601,7 @@ focus = {
 		cost = 5
 
 		prerequisite = { focus = NW14_SOV_alexei_external_mediation }
-		bypass = { NOR = { ITA = { exists = yes has_government = communism } SRI = { exists = yes has_government = communism } } }
+		bypass = { NOT = { OR = { ITA = { exists = yes has_government = communism } SRI = { exists = yes has_government = communism } } } }
 		available = {
 			nw_alexei_army_italian_question = yes
 			custom_trigger_tooltip = { tooltip = nw_alexei_italian_stock_tt has_equipment = { infantry_equipment > 5999 } }
@@ -4993,14 +4993,14 @@ focus = {
 		cost = 10
 		prerequisite = { focus = NW14_SOV_black_long_07 }
 		prerequisite = { focus = NW14_SOV_black_long_08 }
-		available = { NOR = { is_in_faction_with = GER is_in_faction_with = AUS } }
+		available = { NOT = { OR = { is_in_faction_with = GER is_in_faction_with = AUS } } }
 		completion_reward = { if = {
     limit = { GER = { exists = yes has_capitulated = no NOT = { is_subject_of = SOV } } AUS = { exists = yes has_capitulated = no NOT = { is_subject_of = SOV } } NOT = { has_global_flag = nw_war_bulletin_GER } }
     set_global_flag = nw_war_bulletin_GER
     every_country = { limit = { is_ai = no } set_country_flag = nw_kir_news_austria_pending nw_kir_show_next = yes }
    }
-   if = { limit = { GER = { exists = yes has_capitulated = no NOR = { is_subject_of = SOV has_war_with = SOV } } } declare_war_on = { type = puppet_wargoal_focus target = GER } }
-   if = { limit = { AUS = { exists = yes has_capitulated = no NOR = { is_subject_of = SOV has_war_with = SOV } } } declare_war_on = { type = puppet_wargoal_focus target = AUS } }
+   if = { limit = { GER = { exists = yes has_capitulated = no NOT = { OR = { is_subject_of = SOV has_war_with = SOV } } } } declare_war_on = { type = puppet_wargoal_focus target = GER } }
+   if = { limit = { AUS = { exists = yes has_capitulated = no NOT = { OR = { is_subject_of = SOV has_war_with = SOV } } } } declare_war_on = { type = puppet_wargoal_focus target = AUS } }
  }
 		ai_will_do = { factor = 6 }
 	}
@@ -5116,7 +5116,7 @@ focus = {
 		y = 10
 		cost = 10
 		prerequisite = { focus = NW14_SOV_black_long_09 }
-		available = { GRE = { exists = yes NOR = { is_subject_of = SOV is_in_faction_with = SOV } } }
+		available = { GRE = { exists = yes NOT = { OR = { is_subject_of = SOV is_in_faction_with = SOV } } } }
 		completion_reward = { create_wargoal = { type = puppet_wargoal_focus target = GRE }
    every_country = { limit = { is_subject_of = GRE NOT = { is_in_faction_with = SOV } } SOV = { create_wargoal = { type = puppet_wargoal_focus target = PREV } } } }
 		ai_will_do = { factor = 6 }
@@ -9913,7 +9913,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_administration_north }
 		bypass = {
 			has_completed_focus = NW_RP_lib_administration_north
-			NOR = { FIN = { nw_rpr_can_receive_cadet_union = yes } KAR = { nw_rpr_can_receive_cadet_union = yes } KOM = { nw_rpr_can_receive_cadet_union = yes } EST = { nw_rpr_can_receive_cadet_union = yes } }
+			NOT = { OR = { FIN = { nw_rpr_can_receive_cadet_union = yes } KAR = { nw_rpr_can_receive_cadet_union = yes } KOM = { nw_rpr_can_receive_cadet_union = yes } EST = { nw_rpr_can_receive_cadet_union = yes } } }
 		}
 		available = {
 			OR = { FIN = { nw_rpr_can_receive_cadet_union = yes } KAR = { nw_rpr_can_receive_cadet_union = yes } KOM = { nw_rpr_can_receive_cadet_union = yes } EST = { nw_rpr_can_receive_cadet_union = yes } }
@@ -9937,7 +9937,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_call_north }
 		bypass = {
 			has_completed_focus = NW_RP_lib_call_north
-			NOR = { FIN = { nw_rpr_cadet_enforcement_pending = yes } KAR = { nw_rpr_cadet_enforcement_pending = yes } KOM = { nw_rpr_cadet_enforcement_pending = yes } EST = { nw_rpr_cadet_enforcement_pending = yes } }
+			NOT = { OR = { FIN = { nw_rpr_cadet_enforcement_pending = yes } KAR = { nw_rpr_cadet_enforcement_pending = yes } KOM = { nw_rpr_cadet_enforcement_pending = yes } EST = { nw_rpr_cadet_enforcement_pending = yes } } }
 		}
 		available = {
 			OR = { FIN = { nw_rpr_can_enforce = yes } KAR = { nw_rpr_can_enforce = yes } KOM = { nw_rpr_can_enforce = yes } EST = { nw_rpr_can_enforce = yes } }
@@ -9975,7 +9975,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_administration_west }
 		bypass = {
 			has_completed_focus = NW_RP_lib_administration_west
-			NOR = { POL = { nw_rpr_can_receive_cadet_union = yes } BLF = { nw_rpr_can_receive_cadet_union = yes } BLW = { nw_rpr_can_receive_cadet_union = yes } LAT = { nw_rpr_can_receive_cadet_union = yes } LIT = { nw_rpr_can_receive_cadet_union = yes } BLR = { nw_rpr_can_receive_cadet_union = yes } UKR = { nw_rpr_can_receive_cadet_union = yes } }
+			NOT = { OR = { POL = { nw_rpr_can_receive_cadet_union = yes } BLF = { nw_rpr_can_receive_cadet_union = yes } BLW = { nw_rpr_can_receive_cadet_union = yes } LAT = { nw_rpr_can_receive_cadet_union = yes } LIT = { nw_rpr_can_receive_cadet_union = yes } BLR = { nw_rpr_can_receive_cadet_union = yes } UKR = { nw_rpr_can_receive_cadet_union = yes } } }
 		}
 		available = {
 			OR = { POL = { nw_rpr_can_receive_cadet_union = yes } BLF = { nw_rpr_can_receive_cadet_union = yes } BLW = { nw_rpr_can_receive_cadet_union = yes } LAT = { nw_rpr_can_receive_cadet_union = yes } LIT = { nw_rpr_can_receive_cadet_union = yes } BLR = { nw_rpr_can_receive_cadet_union = yes } UKR = { nw_rpr_can_receive_cadet_union = yes } }
@@ -10002,7 +10002,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_call_west }
 		bypass = {
 			has_completed_focus = NW_RP_lib_call_west
-			NOR = { POL = { nw_rpr_cadet_enforcement_pending = yes } BLF = { nw_rpr_cadet_enforcement_pending = yes } BLW = { nw_rpr_cadet_enforcement_pending = yes } LAT = { nw_rpr_cadet_enforcement_pending = yes } LIT = { nw_rpr_cadet_enforcement_pending = yes } BLR = { nw_rpr_cadet_enforcement_pending = yes } UKR = { nw_rpr_cadet_enforcement_pending = yes } }
+			NOT = { OR = { POL = { nw_rpr_cadet_enforcement_pending = yes } BLF = { nw_rpr_cadet_enforcement_pending = yes } BLW = { nw_rpr_cadet_enforcement_pending = yes } LAT = { nw_rpr_cadet_enforcement_pending = yes } LIT = { nw_rpr_cadet_enforcement_pending = yes } BLR = { nw_rpr_cadet_enforcement_pending = yes } UKR = { nw_rpr_cadet_enforcement_pending = yes } } }
 		}
 		available = {
 			OR = { POL = { nw_rpr_can_enforce = yes } BLF = { nw_rpr_can_enforce = yes } BLW = { nw_rpr_can_enforce = yes } LAT = { nw_rpr_can_enforce = yes } LIT = { nw_rpr_can_enforce = yes } BLR = { nw_rpr_can_enforce = yes } UKR = { nw_rpr_can_enforce = yes } }
@@ -10043,7 +10043,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_administration_south }
 		bypass = {
 			has_completed_focus = NW_RP_lib_administration_south
-			NOR = { CRI = { nw_rpr_can_receive_cadet_union = yes } DNR = { nw_rpr_can_receive_cadet_union = yes } DON = { nw_rpr_can_receive_cadet_union = yes } KUB = { nw_rpr_can_receive_cadet_union = yes } KAL = { nw_rpr_can_receive_cadet_union = yes } NCR = { nw_rpr_can_receive_cadet_union = yes } TCF = { nw_rpr_can_receive_cadet_union = yes } ARM = { nw_rpr_can_receive_cadet_union = yes } GEO = { nw_rpr_can_receive_cadet_union = yes } AZR = { nw_rpr_can_receive_cadet_union = yes } ABK = { nw_rpr_can_receive_cadet_union = yes } TAT = { nw_rpr_can_receive_cadet_union = yes } BSK = { nw_rpr_can_receive_cadet_union = yes } DAG = { nw_rpr_can_receive_cadet_union = yes } }
+			NOT = { OR = { CRI = { nw_rpr_can_receive_cadet_union = yes } DNR = { nw_rpr_can_receive_cadet_union = yes } DON = { nw_rpr_can_receive_cadet_union = yes } KUB = { nw_rpr_can_receive_cadet_union = yes } KAL = { nw_rpr_can_receive_cadet_union = yes } NCR = { nw_rpr_can_receive_cadet_union = yes } TCF = { nw_rpr_can_receive_cadet_union = yes } ARM = { nw_rpr_can_receive_cadet_union = yes } GEO = { nw_rpr_can_receive_cadet_union = yes } AZR = { nw_rpr_can_receive_cadet_union = yes } ABK = { nw_rpr_can_receive_cadet_union = yes } TAT = { nw_rpr_can_receive_cadet_union = yes } BSK = { nw_rpr_can_receive_cadet_union = yes } DAG = { nw_rpr_can_receive_cadet_union = yes } } }
 		}
 		available = {
 			OR = { CRI = { nw_rpr_can_receive_cadet_union = yes } DNR = { nw_rpr_can_receive_cadet_union = yes } DON = { nw_rpr_can_receive_cadet_union = yes } KUB = { nw_rpr_can_receive_cadet_union = yes } KAL = { nw_rpr_can_receive_cadet_union = yes } NCR = { nw_rpr_can_receive_cadet_union = yes } TCF = { nw_rpr_can_receive_cadet_union = yes } ARM = { nw_rpr_can_receive_cadet_union = yes } GEO = { nw_rpr_can_receive_cadet_union = yes } AZR = { nw_rpr_can_receive_cadet_union = yes } ABK = { nw_rpr_can_receive_cadet_union = yes } TAT = { nw_rpr_can_receive_cadet_union = yes } BSK = { nw_rpr_can_receive_cadet_union = yes } DAG = { nw_rpr_can_receive_cadet_union = yes } }
@@ -10077,7 +10077,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_call_south }
 		bypass = {
 			has_completed_focus = NW_RP_lib_call_south
-			NOR = { CRI = { nw_rpr_cadet_enforcement_pending = yes } DNR = { nw_rpr_cadet_enforcement_pending = yes } DON = { nw_rpr_cadet_enforcement_pending = yes } KUB = { nw_rpr_cadet_enforcement_pending = yes } KAL = { nw_rpr_cadet_enforcement_pending = yes } NCR = { nw_rpr_cadet_enforcement_pending = yes } TCF = { nw_rpr_cadet_enforcement_pending = yes } ARM = { nw_rpr_cadet_enforcement_pending = yes } GEO = { nw_rpr_cadet_enforcement_pending = yes } AZR = { nw_rpr_cadet_enforcement_pending = yes } ABK = { nw_rpr_cadet_enforcement_pending = yes } TAT = { nw_rpr_cadet_enforcement_pending = yes } BSK = { nw_rpr_cadet_enforcement_pending = yes } DAG = { nw_rpr_cadet_enforcement_pending = yes } }
+			NOT = { OR = { CRI = { nw_rpr_cadet_enforcement_pending = yes } DNR = { nw_rpr_cadet_enforcement_pending = yes } DON = { nw_rpr_cadet_enforcement_pending = yes } KUB = { nw_rpr_cadet_enforcement_pending = yes } KAL = { nw_rpr_cadet_enforcement_pending = yes } NCR = { nw_rpr_cadet_enforcement_pending = yes } TCF = { nw_rpr_cadet_enforcement_pending = yes } ARM = { nw_rpr_cadet_enforcement_pending = yes } GEO = { nw_rpr_cadet_enforcement_pending = yes } AZR = { nw_rpr_cadet_enforcement_pending = yes } ABK = { nw_rpr_cadet_enforcement_pending = yes } TAT = { nw_rpr_cadet_enforcement_pending = yes } BSK = { nw_rpr_cadet_enforcement_pending = yes } DAG = { nw_rpr_cadet_enforcement_pending = yes } } }
 		}
 		available = {
 			OR = { CRI = { nw_rpr_can_enforce = yes } DNR = { nw_rpr_can_enforce = yes } DON = { nw_rpr_can_enforce = yes } KUB = { nw_rpr_can_enforce = yes } KAL = { nw_rpr_can_enforce = yes } NCR = { nw_rpr_can_enforce = yes } TCF = { nw_rpr_can_enforce = yes } ARM = { nw_rpr_can_enforce = yes } GEO = { nw_rpr_can_enforce = yes } AZR = { nw_rpr_can_enforce = yes } ABK = { nw_rpr_can_enforce = yes } TAT = { nw_rpr_can_enforce = yes } BSK = { nw_rpr_can_enforce = yes } DAG = { nw_rpr_can_enforce = yes } }
@@ -10125,7 +10125,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_administration_east }
 		bypass = {
 			has_completed_focus = NW_RP_lib_administration_east
-			NOR = { RSB = { nw_rpr_can_receive_cadet_union = yes } FER = { nw_rpr_can_receive_cadet_union = yes } BYA = { nw_rpr_can_receive_cadet_union = yes } YAK = { nw_rpr_can_receive_cadet_union = yes } KAZ = { nw_rpr_can_receive_cadet_union = yes } KIR = { nw_rpr_can_receive_cadet_union = yes } KYR = { nw_rpr_can_receive_cadet_union = yes } UZB = { nw_rpr_can_receive_cadet_union = yes } TMS = { nw_rpr_can_receive_cadet_union = yes } TAJ = { nw_rpr_can_receive_cadet_union = yes } SIK = { nw_rpr_can_receive_cadet_union = yes } MON = { nw_rpr_can_receive_cadet_union = yes } }
+			NOT = { OR = { RSB = { nw_rpr_can_receive_cadet_union = yes } FER = { nw_rpr_can_receive_cadet_union = yes } BYA = { nw_rpr_can_receive_cadet_union = yes } YAK = { nw_rpr_can_receive_cadet_union = yes } KAZ = { nw_rpr_can_receive_cadet_union = yes } KIR = { nw_rpr_can_receive_cadet_union = yes } KYR = { nw_rpr_can_receive_cadet_union = yes } UZB = { nw_rpr_can_receive_cadet_union = yes } TMS = { nw_rpr_can_receive_cadet_union = yes } TAJ = { nw_rpr_can_receive_cadet_union = yes } SIK = { nw_rpr_can_receive_cadet_union = yes } MON = { nw_rpr_can_receive_cadet_union = yes } } }
 		}
 		available = {
 			OR = { RSB = { nw_rpr_can_receive_cadet_union = yes } FER = { nw_rpr_can_receive_cadet_union = yes } BYA = { nw_rpr_can_receive_cadet_union = yes } YAK = { nw_rpr_can_receive_cadet_union = yes } KAZ = { nw_rpr_can_receive_cadet_union = yes } KIR = { nw_rpr_can_receive_cadet_union = yes } KYR = { nw_rpr_can_receive_cadet_union = yes } UZB = { nw_rpr_can_receive_cadet_union = yes } TMS = { nw_rpr_can_receive_cadet_union = yes } TAJ = { nw_rpr_can_receive_cadet_union = yes } SIK = { nw_rpr_can_receive_cadet_union = yes } MON = { nw_rpr_can_receive_cadet_union = yes } }
@@ -10157,7 +10157,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_call_east }
 		bypass = {
 			has_completed_focus = NW_RP_lib_call_east
-			NOR = { RSB = { nw_rpr_cadet_enforcement_pending = yes } FER = { nw_rpr_cadet_enforcement_pending = yes } BYA = { nw_rpr_cadet_enforcement_pending = yes } YAK = { nw_rpr_cadet_enforcement_pending = yes } KAZ = { nw_rpr_cadet_enforcement_pending = yes } KIR = { nw_rpr_cadet_enforcement_pending = yes } KYR = { nw_rpr_cadet_enforcement_pending = yes } UZB = { nw_rpr_cadet_enforcement_pending = yes } TMS = { nw_rpr_cadet_enforcement_pending = yes } TAJ = { nw_rpr_cadet_enforcement_pending = yes } SIK = { nw_rpr_cadet_enforcement_pending = yes } MON = { nw_rpr_cadet_enforcement_pending = yes } }
+			NOT = { OR = { RSB = { nw_rpr_cadet_enforcement_pending = yes } FER = { nw_rpr_cadet_enforcement_pending = yes } BYA = { nw_rpr_cadet_enforcement_pending = yes } YAK = { nw_rpr_cadet_enforcement_pending = yes } KAZ = { nw_rpr_cadet_enforcement_pending = yes } KIR = { nw_rpr_cadet_enforcement_pending = yes } KYR = { nw_rpr_cadet_enforcement_pending = yes } UZB = { nw_rpr_cadet_enforcement_pending = yes } TMS = { nw_rpr_cadet_enforcement_pending = yes } TAJ = { nw_rpr_cadet_enforcement_pending = yes } SIK = { nw_rpr_cadet_enforcement_pending = yes } MON = { nw_rpr_cadet_enforcement_pending = yes } } }
 		}
 		available = {
 			OR = { RSB = { nw_rpr_can_enforce = yes } FER = { nw_rpr_can_enforce = yes } BYA = { nw_rpr_can_enforce = yes } YAK = { nw_rpr_can_enforce = yes } KAZ = { nw_rpr_can_enforce = yes } KIR = { nw_rpr_can_enforce = yes } KYR = { nw_rpr_can_enforce = yes } UZB = { nw_rpr_can_enforce = yes } TMS = { nw_rpr_can_enforce = yes } TAJ = { nw_rpr_can_enforce = yes } SIK = { nw_rpr_can_enforce = yes } MON = { nw_rpr_can_enforce = yes } }
@@ -11116,7 +11116,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_india }
 		bypass = {
 			has_completed_focus = NW_RP_lib_india
-			RAJ = { OR = { nw_cadet_trade_partner = no NOR = { custom_trigger_tooltip = { tooltip = nw_rpr_indian_offer_pending has_country_flag = nw_rpr_indian_offer_pending } custom_trigger_tooltip = { tooltip = nw_rpr_commercial_contract has_country_flag = nw_rpr_commercial_contract } } } }
+			RAJ = { OR = { nw_cadet_trade_partner = no NOT = { OR = { custom_trigger_tooltip = { tooltip = nw_rpr_indian_offer_pending has_country_flag = nw_rpr_indian_offer_pending } custom_trigger_tooltip = { tooltip = nw_rpr_commercial_contract has_country_flag = nw_rpr_commercial_contract } } } } }
 		}
 		available = { RAJ = { nw_cadet_trade_partner = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } } }
 		completion_reward = {
@@ -11136,7 +11136,7 @@ focus = {
 		prerequisite = { focus = NW_RP_lib_india_shipping }
 		bypass = {
 			has_completed_focus = NW_RP_lib_india_shipping
-			RAJ = { OR = { nw_cadet_trade_partner = no NOR = { custom_trigger_tooltip = { tooltip = nw_rpr_indian_offer_pending has_country_flag = nw_rpr_indian_offer_pending } custom_trigger_tooltip = { tooltip = nw_rpr_commercial_contract has_country_flag = nw_rpr_commercial_contract } } } }
+			RAJ = { OR = { nw_cadet_trade_partner = no NOT = { OR = { custom_trigger_tooltip = { tooltip = nw_rpr_indian_offer_pending has_country_flag = nw_rpr_indian_offer_pending } custom_trigger_tooltip = { tooltip = nw_rpr_commercial_contract has_country_flag = nw_rpr_commercial_contract } } } } }
 		}
 		available = { RAJ = { nw_cadet_trade_partner = yes custom_trigger_tooltip = { tooltip = nw_tt_russian_commercial_contract has_country_flag = nw_rpr_commercial_contract } } }
 		completion_reward = {

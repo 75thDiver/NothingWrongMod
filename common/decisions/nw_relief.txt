@@ -2,8 +2,8 @@ nw_relief = {
  nw_relief_1000 = {
   icon = GFX_decision_generic_trucks
   target_root_trigger = { original_tag = SOV }
-  target_trigger = { FROM = { exists = yes has_capitulated = no NOR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
-  available = { has_equipment = { infantry_equipment > 999 } FROM = { exists = yes has_capitulated = no NOR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
+  target_trigger = { FROM = { exists = yes has_capitulated = no NOT = { OR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
+  available = { has_equipment = { infantry_equipment > 999 } FROM = { exists = yes has_capitulated = no NOT = { OR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
   cost = 15
   complete_effect = { send_equipment = { target = FROM type = infantry_equipment amount = 1000 old_prioritised = yes } FROM = { set_country_flag = { flag = nw_received_supplies days = 60 } } }
   ai_will_do = { factor = 1 }
@@ -11,8 +11,8 @@ nw_relief = {
  nw_relief_3000 = {
   icon = GFX_decision_generic_trucks
   target_root_trigger = { original_tag = SOV }
-  target_trigger = { FROM = { exists = yes has_capitulated = no NOR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
-  available = { has_equipment = { infantry_equipment > 2999 } FROM = { exists = yes has_capitulated = no NOR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
+  target_trigger = { FROM = { exists = yes has_capitulated = no NOT = { OR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
+  available = { has_equipment = { infantry_equipment > 2999 } FROM = { exists = yes has_capitulated = no NOT = { OR = { tag = SOV has_war_with = SOV has_government = communism has_government = fascism has_country_flag = nw_received_supplies } } any_enemy_country = { OR = { has_government = communism has_government = fascism } } } }
   cost = 35
   complete_effect = { send_equipment = { target = FROM type = infantry_equipment amount = 3000 old_prioritised = yes } FROM = { set_country_flag = { flag = nw_received_supplies days = 60 } } }
   ai_will_do = { factor = 0 }
