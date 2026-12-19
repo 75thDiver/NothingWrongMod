@@ -1,37 +1,950 @@
 focus_tree = {
-	# Pixel coordinates; keep palette below the full regular tree.
-	continuous_focus_position = { x = 50 y = 1000 }
-	id = NW_MAN_commission_tree
-	country = {
-		factor = 0
-		modifier = {
-			add = 1000
-			tag = MAN
-		}
-	}
-	default = no
+ id = NW_MAN_commission_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = MAN } }
+ continuous_focus_position = { x = 50 y = 2860 }
 
-	focus = {
-		id = NW_MAN_commission_mandate
-		icon = GFX_focus_generic_conference
-		x = 5
-		y = 0
-		cost = 10
+ focus = {
+  id = NW_MAN_commission_mandate
+  icon = GFX_goal_nw_scene_reichstag_gold
+  x = 28 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
 
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = NW_MAN_COMMISSION_NO_POLICY
-				NOT = {
-					has_country_flag = nw_man_condominium
-				}
-			}
-		}
+ focus = {
+  id = NW_MAN_tariff
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_MAN_commission_mandate
+  x = -6 y = 1
+  prerequisite = { focus = NW_MAN_commission_mandate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
 
-		completion_reward = {
-		}
+ focus = {
+  id = NW_MAN_uniform
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_MAN_commission_mandate
+  x = 6 y = 1
+  prerequisite = { focus = NW_MAN_commission_mandate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
 
-		ai_will_do = {
-			factor = 0
-		}
-	}
+ focus = {
+  id = NW_MAN_seal
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_MAN_tariff
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_tariff }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_watch
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_MAN_uniform
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_uniform }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_incident
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_MAN_seal
+  x = 6 y = 1
+  prerequisite = { focus = NW_MAN_seal }
+  prerequisite = { focus = NW_MAN_watch }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_east.50 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_north
+  icon = GFX_goal_nw_scene_rhine_green
+  relative_position_id = NW_MAN_incident
+  x = -22 y = 1
+  prerequisite = { focus = NW_MAN_incident }
+  available = { nw_man_can_negotiate = yes }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   custom_effect_tooltip = nw_east_hint_ru nw_man_ask_ru = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_cell
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_MAN_incident
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_incident }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_south
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_MAN_incident
+  x = 22 y = 1
+  prerequisite = { focus = NW_MAN_incident }
+  available = { nw_man_can_negotiate = yes }
+  bypass = { has_country_flag = nw_man_south_only }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   custom_effect_tooltip = nw_east_hint_jp nw_man_ask_jp = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru
+  icon = GFX_goal_nw_scene_helmet_green
+  relative_position_id = NW_MAN_north
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_north }
+  available = { nw_man_can_negotiate = yes custom_trigger_tooltip = { tooltip = nw_east_tt_ru has_country_flag = nw_man_ok_ru } }
+  mutually_exclusive = { focus = NW_MAN_break }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   nw_man_start_ru = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_break
+  icon = GFX_goal_nw_scene_fist_black
+  relative_position_id = NW_MAN_cell
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_cell }
+  available = { nw_man_can_rise = yes }
+  bypass = { has_country_flag = nw_man_sovereign }
+  mutually_exclusive = { focus = NW_MAN_ru focus = NW_MAN_jp }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   custom_effect_tooltip = nw_east_hint_rise nw_man_rise = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_MAN_south
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_south }
+  available = { OR = { AND = { is_subject_of = JAP has_country_flag = nw_man_south_only } AND = { nw_man_can_negotiate = yes custom_trigger_tooltip = { tooltip = nw_east_tt_jp has_country_flag = nw_man_ok_jp } } } }
+  mutually_exclusive = { focus = NW_MAN_break }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { has_country_flag = nw_man_south_only } clr_country_flag = nw_man_south_only set_country_flag = nw_man_with_jp add_political_power = 60 }
+   else = { nw_man_start_jp = yes }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_school
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_MAN_ru
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_ru }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_ru_school bonus = 1 uses = 1 category = support_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_horse
+  icon = GFX_goal_nw_scene_rider_green
+  relative_position_id = NW_MAN_ru
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_ru }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_bridge
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_MAN_ru_school
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_ru_school }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_corps
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_MAN_ru_horse
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_ru_horse }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_ru_corps bonus = 1 uses = 1 category = artillery }
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_bank
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_MAN_ru_bridge
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_ru_bridge }
+  prerequisite = { focus = NW_MAN_ru_corps }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_industrial_complex_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_grain
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_MAN_ru_bank
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_ru_bank }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_armor
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_MAN_ru_bank
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_ru_bank }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+   add_tech_bonus = { name = NW_MAN_ru_armor bonus = 1 uses = 1 category = armor }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_ru_end
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_MAN_ru_grain
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_ru_grain }
+  prerequisite = { focus = NW_MAN_ru_armor }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_ma_north
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_dock
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_MAN_jp
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_jp }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_plant
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_MAN_jp
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_jp }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_boat
+  icon = GFX_goal_nw_scene_rhine_blue
+  relative_position_id = NW_MAN_jp_dock
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_jp_dock }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_jp_boat bonus = 1 uses = 1 category = naval_equipment }
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_motor
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_MAN_jp_plant
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_jp_plant }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+   add_tech_bonus = { name = NW_MAN_jp_motor bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_board
+  icon = GFX_goal_nw_scene_mill_gold
+  relative_position_id = NW_MAN_jp_boat
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_jp_boat }
+  prerequisite = { focus = NW_MAN_jp_motor }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_pilot
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_MAN_jp_board
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_jp_board }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_jp_pilot bonus = 1 uses = 1 category = light_air }
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_cell
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_MAN_jp_board
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_jp_board }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_jp_cell bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_jp_end
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_MAN_jp_pilot
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_jp_pilot }
+  prerequisite = { focus = NW_MAN_jp_cell }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_ma_south
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_hold
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_MAN_break
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_break }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT } add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_free
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_MAN_hold
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_hold }
+  available = { custom_trigger_tooltip = { tooltip = nw_east_tt_free has_country_flag = nw_man_sovereign } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_red
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_MAN_free
+  x = -10 y = 1
+  prerequisite = { focus = NW_MAN_free }
+  mutually_exclusive = { focus = NW_MAN_pu }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   set_politics = { ruling_party = communism elections_allowed = no } set_popularities = { communism = 70 democratic = 12 neutrality = 13 fascism = 5 }
+   add_country_leader_role = { character = nw_east_zhao promote_leader = yes country_leader = { ideology = nw_council_communism expire = "2000.1.1" } }
+   nw_sync_subideology_effects = yes
+   set_cosmetic_tag = NW_MAN_WORKERS set_party_name = { ideology = communism name = nw_east_workers long_name = nw_east_workers_long }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_pu
+  icon = GFX_goal_nw_scene_crown
+  relative_position_id = NW_MAN_free
+  x = 10 y = 1
+  prerequisite = { focus = NW_MAN_free }
+  mutually_exclusive = { focus = NW_MAN_red }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   set_politics = { ruling_party = neutrality elections_allowed = no } set_popularities = { neutrality = 72 democratic = 15 communism = 8 fascism = 5 }
+   add_country_leader_role = { character = nw_east_puyi promote_leader = yes country_leader = { ideology = nw_absolutism expire = "2000.1.1" } }
+   nw_sync_subideology_effects = yes
+   set_cosmetic_tag = NW_MAN_EMPIRE set_party_name = { ideology = neutrality name = nw_east_din long_name = nw_east_din_long }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_land
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_MAN_red
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_red }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_brigade
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_MAN_red
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_red }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_grain
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_MAN_land
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_land }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_press
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_MAN_brigade
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_brigade }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_red_army
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_MAN_grain
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_grain }
+  prerequisite = { focus = NW_MAN_press }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_ma_red
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_court
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_MAN_pu
+  x = -3 y = 1
+  prerequisite = { focus = NW_MAN_pu }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_banner
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_MAN_pu
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_pu }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_exam
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_MAN_court
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_court }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_exam bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_school
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_MAN_banner
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_banner }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_school bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_restore
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_MAN_exam
+  x = 3 y = 1
+  prerequisite = { focus = NW_MAN_exam }
+  prerequisite = { focus = NW_MAN_school }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_ma_banner
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_pass
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_MAN_red_army
+  x = 10 y = 1
+  prerequisite = { focus = NW_MAN_red_army focus = NW_MAN_restore }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { CHI = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = CHI type = annex_everything } } if = { limit = { SHX = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = SHX type = annex_everything } } if = { limit = { XSM = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = XSM type = annex_everything } } if = { limit = { YUN = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = YUN type = annex_everything } } if = { limit = { GXC = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = GXC type = annex_everything } } if = { limit = { PRC = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = PRC type = annex_everything } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_rail
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_MAN_pass
+  x = -4 y = 1
+  prerequisite = { focus = NW_MAN_pass }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_store
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_MAN_pass
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_pass }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_united
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_MAN_rail
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_rail }
+  prerequisite = { focus = NW_MAN_store }
+  available = { custom_trigger_tooltip = { tooltip = nw_east_tt_united nw_man_china_united = yes } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_stability = 0.08 add_political_power = 120
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_china_red
+  icon = GFX_goal_nw_scene_fist_gold
+  relative_position_id = NW_MAN_united
+  x = -8 y = 1
+  prerequisite = { focus = NW_MAN_united }
+  available = { has_completed_focus = NW_MAN_red_army }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   set_cosmetic_tag = MAN_peoples_republic_of_china add_political_power = 100 add_stability = 0.08
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_qing
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_MAN_united
+  x = 8 y = 1
+  prerequisite = { focus = NW_MAN_united }
+  available = { has_completed_focus = NW_MAN_restore }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   set_cosmetic_tag = MAN_restored add_political_power = 100 add_stability = 0.08
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_west
+  icon = GFX_goal_nw_scene_rider_red
+  relative_position_id = NW_MAN_qing
+  x = -4 y = 1
+  prerequisite = { focus = NW_MAN_qing }
+  bypass = { OR = { NOT = { country_exists = SIK } has_war_with = SIK SIK = { is_subject_of = MAN } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { SIK = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = SIK type = annex_everything } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_steppe
+  icon = GFX_goal_nw_scene_rider_green
+  relative_position_id = NW_MAN_qing
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_qing }
+  bypass = { OR = { NOT = { country_exists = MON } has_war_with = MON MON = { is_subject_of = MAN } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { MON = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = MON type = annex_everything } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_southroad
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_MAN_west
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_west }
+  prerequisite = { focus = NW_MAN_steppe }
+  bypass = { OR = { NOT = { country_exists = SIA } has_war_with = SIA SIA = { is_subject_of = MAN } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { SIA = { exists = yes NOT = { has_war_with = ROOT is_subject_of = ROOT is_in_faction_with = ROOT } } } create_wargoal = { target = SIA type = annex_everything } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_coops
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_MAN_china_red
+  x = -4 y = 1
+  prerequisite = { focus = NW_MAN_china_red }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_industrial_complex_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_league
+  icon = GFX_goal_nw_scene_ballot_red
+  relative_position_id = NW_MAN_china_red
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_china_red }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_ma_league
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_plan
+  icon = GFX_goal_nw_scene_guild_black
+  relative_position_id = NW_MAN_coops
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_coops }
+  prerequisite = { focus = NW_MAN_league }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_depot
+  icon = GFX_goal_nw_scene_express_green
+  x = 68 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_bean
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_MAN_depot
+  x = -4 y = 1
+  prerequisite = { focus = NW_MAN_depot }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_iron
+  icon = GFX_focus_generic_coal_mining
+  relative_position_id = NW_MAN_depot
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_depot }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_mill
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_MAN_bean
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_bean }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_gun
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_MAN_iron
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_iron }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_MAN_gun bonus = 1 uses = 1 category = artillery }
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_engineers
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_MAN_mill
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_mill }
+  prerequisite = { focus = NW_MAN_gun }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_guard
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_MAN_engineers
+  x = 0 y = 1
+  prerequisite = { focus = NW_MAN_engineers }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_mounted
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_MAN_guard
+  x = -4 y = 1
+  prerequisite = { focus = NW_MAN_guard }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_tech_bonus = { name = NW_MAN_mounted bonus = 1 uses = 1 category = recon_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_bridges
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_MAN_guard
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_guard }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_MAN_reserve
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_MAN_mounted
+  x = 4 y = 1
+  prerequisite = { focus = NW_MAN_mounted }
+  prerequisite = { focus = NW_MAN_bridges }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 6 }
+ }
 }

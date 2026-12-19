@@ -22,7 +22,8 @@ FOCUS_LINKS = {
     "relative_position_id",
 }
 OOB = {"set_oob", "set_naval_oob", "set_air_oob", "load_oob", "oob"}
-PREFIX = re.compile(r"(?i)^nw(?:\d+)?_")
+PREFIX = re.compile(r"(?i)^nw(?:b|\d+)?_")
+NUMBERED = re.compile(r"(?i)(?:^|[^A-Za-z0-9])(?:nw\d+|\d+_nw)(?=_|\.|\b)")
 EVENT_ID = re.compile(r"^[A-Za-z0-9_]+\.\d+$")
 
 
@@ -130,17 +131,34 @@ class Scan:
                 for key in ("allow_branch", "available", "joint_trigger"):
                     blocks = vals(f, key)
                     ok = any(
-                        n.key == "nw14_new_russia_joint_member" and n.value == "yes"
+                        n.key == "nw_new_russia_joint_member" and n.value == "yes"
                         for group in blocks
                         if isinstance(group, list)
                         for n in walk(group)
                     )
                     self.check(where, ok, f"{name} missing member gate in {key}")
 
+    def naming(self, path, source):
+        rel = path.relative_to(self.root).as_posix()
+        self.check(rel, not NUMBERED.search(rel), "versioned NW path")
+        if rel.startswith(
+            ("events/", "common/", "localisation/", "interface/")
+        ) and not path.name.startswith("nw_"):
+            if self.game:
+                self.check(
+                    rel,
+                    (self.game / rel).is_file(),
+                    "custom files require nw_ unless replacing vanilla",
+                )
+        for i, line in enumerate(source.splitlines(), 1):
+            if NUMBERED.search(line.split("#", 1)[0]):
+                self.errors.append(f"{rel}:{i}: versioned NW identifier")
+
     def file(self, path):
         rel = path.relative_to(self.root).as_posix()
         try:
             src = path.read_text(encoding="utf-8-sig")
+            self.naming(path, src)
             nodes = parse(src)
         except (OSError, ValueError, RecursionError) as exc:
             self.errors.append(f"{rel}:{exc}")
@@ -154,6 +172,10 @@ class Scan:
             return f"{rel}:{bisect_left(endings,n.begin)+1}"
 
         for i, n in enumerate(nodes):
+            if rel.startswith("common/synchronized_dynamic_tokens/"):
+                if n.key or not isinstance(n.value, str) or not re.fullmatch(r"[a-zA-Z0-9_]+", n.value):
+                    self.errors.append(f"{at(n)}: expected one synchronized token name")
+                continue
             if not n.key and not (
                 i
                 and isinstance(n.value, list)
@@ -427,3 +449,71 @@ def reference_scan(game):
             "diagnostics": failures,
         }
     return result
+
+
+def scenario_views(tid, tree, joint, positions):
+    """Project scenarios with known gates. Keep unknown gates potentially visible."""
+    base = {atom(val(f, "id")): f for f in vals(tree, "focus")}
+    eagle = "NW_RP_eagle"
+    if tid == "NW_SOV_tree":
+        cases = ("imperial", "civil_war", "republic", "communes")
+    else:
+        cases = ("default", "civil_war")
+    for mode in cases:
+        republic = mode in ("republic", "communes")
+        members = dict(base)
+        if mode == "civil_war":
+            members.update(joint)
+        hidden = set()
+        shifts = {}
+        for key, f in members.items():
+            allow = val(f, "allow_branch", [])
+            if val(allow, "has_completed_focus") == eagle and not republic:
+                hidden.add(key)
+            if val(val(allow, "NOT", []), "has_completed_focus") == eagle and republic:
+                hidden.add(key)
+            gate = val(allow, "OR", [])
+            if (
+                val(gate, "has_country_flag") == "nw_free_mandates"
+                and val(gate, "has_completed_focus") == "NW_RP_anarchists"
+                and mode != "communes"
+            ):
+                hidden.add(key)
+            for offset in vals(f, "offset"):
+                trigger = val(offset, "trigger", [])
+                if (
+                    val(trigger, "has_focus_tree") == tid
+                    or republic
+                    and val(trigger, "has_completed_focus") == eagle
+                ):
+                    shifts[key] = tuple(
+                        float(val(offset, axis, "0")) for axis in ("x", "y")
+                    )
+        dependencies = {key: prerequisites(f) for key, f in members.items()}
+        while True:
+            invisible = {
+                key
+                for key, groups in dependencies.items()
+                if any(
+                    group and all(parent in hidden for parent in group)
+                    for group in groups
+                )
+            }
+            if invisible <= hidden:
+                break
+            hidden.update(invisible)
+        view = {}
+        for key in members:
+            if key in hidden:
+                continue
+            x, y = positions[key]
+            parent = key
+            path = set()
+            while parent in members and parent not in path:
+                path.add(parent)
+                dx, dy = shifts.get(parent, (0, 0))
+                x += dx
+                y += dy
+                parent = atom(val(members[parent], "relative_position_id"))
+            view[key] = (x, y)
+        yield mode, view

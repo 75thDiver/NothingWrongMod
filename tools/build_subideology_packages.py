@@ -55,6 +55,7 @@ PACKAGES = {
     "nw_social_nationalism": dict(mobilization_speed=.10, improve_relations_maintain_cost_factor=.14),
     "nw_revolutionary_narodnichestvo": dict(compliance_growth=.08, production_factory_max_efficiency_factor=-.03),
     "nw_council_communism": dict(production_factory_efficiency_gain_factor=.10, political_power_factor=-.05),
+    "nw_maximalism": dict(mobilization_speed=.12, political_power_factor=-.06),
     "nw_social_syndicalism": dict(equipment_conversion_speed=.15, production_factory_max_efficiency_factor=-.03),
     "nazism": dict(mobilization_speed=.12, resistance_target=.04),
     "gen_nazism": dict(enemy_operative_detection_chance_factor=.12, improve_relations_maintain_cost_factor=.15),

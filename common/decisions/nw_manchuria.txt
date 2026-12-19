@@ -1,0 +1,32 @@
+nw_man_statute = {
+ nw_man_ninety_days = {
+  icon = generic_civil_war
+  activation = { always = no }
+  available = { always = no }
+  selectable_mission = no
+  fire_only_once = yes
+  days_mission_timeout = 90
+  is_good = yes
+  cancel_trigger = { OR = { has_capitulated = yes is_subject = yes NOT = { has_country_flag = nw_man_rising } } }
+  cancel_effect = { nw_man_lay_down_arms = yes }
+  timeout_effect = { nw_man_recognition = yes }
+ }
+
+ nw_man_retry_ru = {
+  icon = generic_political_action
+  cost = 35
+  visible = { has_country_flag = nw_man_condominium has_completed_focus = NW_MAN_north NOT = { has_country_flag = nw_man_ok_ru } }
+  available = { nw_man_can_negotiate = yes NOT = { has_country_flag = nw_man_refused_ru } }
+  complete_effect = { nw_man_ask_ru = yes }
+  ai_will_do = { factor = 1 }
+ }
+
+ nw_man_retry_jp = {
+  icon = generic_political_action
+  cost = 35
+  visible = { has_country_flag = nw_man_condominium has_completed_focus = NW_MAN_south NOT = { has_country_flag = nw_man_ok_jp } }
+  available = { nw_man_can_negotiate = yes NOT = { has_country_flag = nw_man_refused_jp } }
+  complete_effect = { nw_man_ask_jp = yes }
+  ai_will_do = { factor = 1 }
+ }
+}

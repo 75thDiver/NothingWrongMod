@@ -5,6 +5,8 @@ description: Use when working on the Nothing Wrong Hearts of Iron IV mod and dec
 
 # Nothing Wrong project router
 
+For leader, commander or advisor portraits, use `hoi4-portrait-creator/SKILL.md` before the general graphics workflow.
+
 Use this router for every change to Nothing Wrong. Project instructions and the owner's latest direct request have priority over all imported references.
 
 ## Required context

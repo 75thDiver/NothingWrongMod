@@ -1,0 +1,695 @@
+add_namespace = nw_congress
+
+country_event = {
+ id = nw_congress.1
+ title = nw_congress.1.t
+ desc = nw_congress.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.1.a
+  ai_chance = { factor = 55 }
+  add_stability = 0.025 add_political_power = -15
+ }
+ option = {
+  name = nw_congress.1.b
+  ai_chance = { factor = 45 }
+  add_political_power = 50 add_stability = -0.015
+ }
+}
+
+country_event = {
+ id = nw_congress.2
+ title = nw_congress.2.t
+ desc = nw_congress.2.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.2.a
+  ai_chance = { factor = 52 }
+  add_stability = 0.035 add_war_support = -0.01
+ }
+ option = {
+  name = nw_congress.2.b
+  ai_chance = { factor = 48 }
+  add_war_support = 0.04 add_political_power = -15
+ }
+}
+
+country_event = {
+ id = nw_congress.3
+ title = nw_congress.3.t
+ desc = nw_congress.3.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.3.a
+  ai_chance = { factor = 60 }
+  add_political_power = 25 if = { limit = { country_exists = SPM } SPM = { add_stability = 0.02 } }
+ }
+ option = {
+  name = nw_congress.3.b
+  ai_chance = { factor = 40 }
+  army_experience = 15 if = { limit = { country_exists = SPM NOT = { has_war_with = SPM } } SPM = { country_event = { id = nw_congress.4 } } }
+ }
+}
+
+country_event = {
+ id = nw_congress.4
+ title = nw_congress.4.t
+ desc = nw_congress.4.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.4.a
+  ai_chance = { factor = 65 }
+  add_political_power = 35 FRA = { add_political_power = -10 }
+ }
+ option = {
+  name = nw_congress.4.b
+  ai_chance = { factor = 35 }
+  nw_econ_build_arms_factory_1 = yes add_stability = -0.025 FRA = { add_political_power = -25 }
+ }
+}
+
+country_event = {
+ id = nw_congress.10
+ title = nw_congress.10.t
+ desc = nw_congress.10.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.10.a
+  ai_chance = { factor = 65 }
+  add_stability = 0.02 add_political_power = -10
+ }
+ option = {
+  name = nw_congress.10.b
+  ai_chance = { factor = 35 }
+  add_political_power = 35
+ }
+}
+
+country_event = {
+ id = nw_congress.11
+ title = nw_congress.11.t
+ desc = nw_congress.11.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.11.a
+  ai_chance = { factor = 60 }
+  add_political_power = -25 navy_experience = 30 if = { limit = { country_exists = EGY } EGY = { add_political_power = 15 } }
+ }
+ option = {
+  name = nw_congress.11.b
+  ai_chance = { factor = 40 }
+  add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT } add_political_power = -20
+ }
+}
+
+country_event = {
+ id = nw_congress.20
+ title = nw_congress.20.t
+ desc = nw_congress.20.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.20.a
+  ai_chance = { factor = 60 }
+  add_stability = 0.03 add_political_power = -15
+ }
+ option = {
+  name = nw_congress.20.b
+  ai_chance = { factor = 40 }
+  add_political_power = 35 add_stability = -0.01
+ }
+}
+
+country_event = {
+ id = nw_congress.21
+ title = nw_congress.21.t
+ desc = nw_congress.21.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.21.a
+  ai_chance = { factor = 60 }
+  add_political_power = -35 add_stability = 0.045
+ }
+ option = {
+  name = nw_congress.21.b
+  ai_chance = { factor = 40 }
+  add_political_power = 25 add_stability = -0.01 nw_econ_other_roads = yes
+ }
+}
+
+country_event = {
+ id = nw_congress.30
+ title = nw_congress.30.t
+ desc = nw_congress.30.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.30.a
+  ai_chance = { factor = 70 }
+  add_political_power = 35
+ }
+ option = {
+  name = nw_congress.30.b
+  ai_chance = { factor = 30 }
+  add_stability = 0.025 add_war_support = 0.015
+ }
+}
+
+country_event = {
+ id = nw_congress.31
+ title = nw_congress.31.t
+ desc = nw_congress.31.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.31.a
+  ai_chance = { factor = 45 }
+  add_timed_idea = { idea = nw_story_inspection days = 365 } nw_econ_build_arms_factory_1 = yes
+ }
+ option = {
+  name = nw_congress.31.b
+  ai_chance = { factor = 55 }
+  if = { limit = { country_exists = FRA NOT = { has_war_with = FRA } } FRA = { country_event = { id = nw_congress.35 } } } else = { add_political_power = 25 }
+ }
+}
+
+country_event = {
+ id = nw_congress.32
+ title = nw_congress.32.t
+ desc = nw_congress.32.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.32.a
+  ai_chance = { factor = 70 }
+  add_stability = 0.02 army_experience = 10
+ }
+ option = {
+  name = nw_congress.32.b
+  ai_chance = { factor = 30 }
+  remove_ideas = nw_spm_french_shelter if = { limit = { is_guaranteed_by = FRA } FRA = { diplomatic_relation = { country = SPM relation = guarantee active = no } } } add_political_power = 70 add_war_support = 0.03
+ }
+}
+
+country_event = {
+ id = nw_congress.33
+ title = nw_congress.33.t
+ desc = nw_congress.33.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.33.a
+  ai_chance = { factor = 65 }
+  add_popularity = { ideology = neutrality popularity = 0.03 } add_war_support = 0.025
+ }
+ option = {
+  name = nw_congress.33.b
+  ai_chance = { factor = 35 }
+  add_popularity = { ideology = democratic popularity = 0.03 } add_stability = 0.015
+ }
+}
+
+country_event = {
+ id = nw_congress.34
+ title = nw_congress.34.t
+ desc = nw_congress.34.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.34.a
+  ai_chance = { factor = 70 }
+  add_stability = 0.035
+ }
+ option = {
+  name = nw_congress.34.b
+  ai_chance = { factor = 30 }
+  add_political_power = 45
+ }
+}
+
+country_event = {
+ id = nw_congress.35
+ title = nw_congress.35.t
+ desc = nw_congress.35.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.35.a
+  ai_chance = { factor = 65 }
+  add_political_power = -25 if = { limit = { country_exists = SPM } SPM = { nw_econ_build_industrial_complex_1 = yes } }
+ }
+ option = {
+  name = nw_congress.35.b
+  ai_chance = { factor = 35 }
+  add_political_power = 20 if = { limit = { country_exists = SPM } SPM = { add_war_support = 0.025 } }
+ }
+}
+
+country_event = {
+ id = nw_congress.40
+ title = nw_congress.40.t
+ desc = nw_congress.40.d
+ picture = GFX_report_event_usa_election_generic
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { tag = USA has_government = democratic date > 1936.10.31 date < 1937.1.1 NOT = { has_country_flag = nw_story_counted } }
+ option = {
+  name = nw_congress.40.a
+  ai_chance = { factor = 45 }
+  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_fdr add_political_power = 55
+ }
+ option = {
+  name = nw_congress.40.b
+  ai_chance = { factor = 24 }
+  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_landon set_party_name = { ideology = democratic name = USA_republican_party long_name = USA_republican_party } create_country_leader = { name = "Alf Landon" picture = "gfx/leaders/NW/nw_landon.dds" expire = "1965.1.1" ideology = conservatism traits = { staunch_constitutionalist } } nw_sync_subideology_effects = yes
+ }
+ option = {
+  name = nw_congress.40.c
+  ai_chance = { factor = 31 }
+  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_long set_party_name = { ideology = democratic name = nw_long_short long_name = nw_long_full } add_country_leader_role = { character = nw_people_long promote_leader = yes country_leader = { ideology = populism expire = "2000.1.1" } } nw_sync_subideology_effects = yes
+ }
+}
+
+country_event = {
+ id = nw_congress.41
+ title = nw_congress.41.t
+ desc = nw_congress.41.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.41.a
+  ai_chance = { factor = 50 }
+  add_political_power = -40 if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+ }
+ option = {
+  name = nw_congress.41.b
+  ai_chance = { factor = 50 }
+  add_stability = 0.035 navy_experience = 10
+ }
+}
+
+country_event = {
+ id = nw_congress.42
+ title = nw_congress.42.t
+ desc = nw_congress.42.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.42.a
+  ai_chance = { factor = 65 }
+  add_political_power = -20 if = { limit = { country_exists = PHI } PHI = { nw_econ_build_industrial_complex_1 = yes add_stability = 0.03 } }
+ }
+ option = {
+  name = nw_congress.42.b
+  ai_chance = { factor = 35 }
+  navy_experience = 20 add_political_power = -15
+ }
+}
+
+country_event = {
+ id = nw_congress.50
+ title = nw_congress.50.t
+ desc = nw_congress.50.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.50.a
+  ai_chance = { factor = 55 }
+  add_ideas = nw_story_arrears add_political_power = -30 add_to_variable = { var = nw_federal_trust value = 6 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.50.b
+  ai_chance = { factor = 45 }
+  add_ideas = nw_story_arrears add_political_power = 25 add_to_variable = { var = nw_federal_trust value = -5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+}
+
+country_event = {
+ id = nw_congress.51
+ title = nw_congress.51.t
+ desc = nw_congress.51.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.51.a
+  ai_chance = { factor = 60 }
+  add_political_power = -20 set_country_flag = nw_prague_heard add_to_variable = { var = nw_federal_trust value = 5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.51.b
+  ai_chance = { factor = 40 }
+  add_stability = 0.02 add_political_power = -10
+ }
+}
+
+country_event = {
+ id = nw_congress.52
+ title = nw_congress.52.t
+ desc = nw_congress.52.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.52.a
+  ai_chance = { factor = 55 }
+  add_political_power = -40 set_country_flag = nw_bills_paid add_to_variable = { var = nw_federal_trust value = 7 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.52.b
+  ai_chance = { factor = 45 }
+  add_political_power = -10 add_stability = 0.015
+ }
+}
+
+country_event = {
+ id = nw_congress.53
+ title = nw_congress.53.t
+ desc = nw_congress.53.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ trigger = { is_subject_of = AUS }
+ option = {
+  name = nw_congress.53.a
+  ai_chance = { factor = 60 modifier = { factor = 2 AUS = { has_country_flag = nw_bills_paid } } }
+  army_experience = 20 AUS = { set_country_flag = nw_answer_HUN set_country_flag = nw_assent_HUN add_to_variable = { var = nw_federal_trust value = 5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+ option = {
+  name = nw_congress.53.b
+  ai_chance = { factor = 40 }
+  add_political_power = 40 AUS = { set_country_flag = nw_answer_HUN add_to_variable = { var = nw_federal_trust value = -4 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+}
+
+country_event = {
+ id = nw_congress.54
+ title = nw_congress.54.t
+ desc = nw_congress.54.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ trigger = { is_subject_of = AUS }
+ option = {
+  name = nw_congress.54.a
+  ai_chance = { factor = 60 modifier = { factor = 2 AUS = { has_country_flag = nw_prague_heard } } }
+  navy_experience = 25 AUS = { set_country_flag = nw_answer_CRO set_country_flag = nw_assent_CRO add_to_variable = { var = nw_federal_trust value = 5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+ option = {
+  name = nw_congress.54.b
+  ai_chance = { factor = 40 }
+  add_political_power = 40 AUS = { set_country_flag = nw_answer_CRO add_to_variable = { var = nw_federal_trust value = -4 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+}
+
+country_event = {
+ id = nw_congress.55
+ title = nw_congress.55.t
+ desc = nw_congress.55.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ trigger = { is_subject_of = AUS }
+ option = {
+  name = nw_congress.55.a
+  ai_chance = { factor = 60 modifier = { factor = 2 AUS = { has_country_flag = nw_bills_paid } } }
+  add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT } AUS = { set_country_flag = nw_answer_GAL set_country_flag = nw_assent_GAL add_to_variable = { var = nw_federal_trust value = 5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+ option = {
+  name = nw_congress.55.b
+  ai_chance = { factor = 40 }
+  add_political_power = 40 AUS = { set_country_flag = nw_answer_GAL add_to_variable = { var = nw_federal_trust value = -4 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+}
+
+country_event = {
+ id = nw_congress.56
+ title = nw_congress.56.t
+ desc = nw_congress.56.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.56.a
+  ai_chance = { factor = 60 }
+  add_stability = 0.02 add_political_power = -25 add_to_variable = { var = nw_federal_trust value = 4 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.56.b
+  ai_chance = { factor = 40 }
+  add_political_power = 30 add_to_variable = { var = nw_federal_trust value = -4 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+}
+
+country_event = {
+ id = nw_congress.57
+ title = nw_congress.57.t
+ desc = nw_congress.57.d
+ picture = GFX_report_event_generic_sign_treaty1
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.57.a
+  ai_chance = { factor = 65 }
+  add_political_power = -20 add_to_variable = { var = nw_federal_trust value = 6 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.57.b
+  ai_chance = { factor = 35 }
+  add_political_power = 20 add_to_variable = { var = nw_federal_trust value = -2 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+}
+
+country_event = {
+ id = nw_congress.58
+ title = nw_congress.58.t
+ desc = nw_congress.58.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.58.a
+  ai_chance = { factor = 55 }
+  add_political_power = -25 add_to_variable = { var = nw_federal_trust value = 7 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.58.b
+  ai_chance = { factor = 45 }
+  add_war_support = 0.025 add_to_variable = { var = nw_federal_trust value = -5 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+}
+
+country_event = {
+ id = nw_congress.59
+ title = nw_congress.59.t
+ desc = nw_congress.59.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.59.a
+  ai_chance = { factor = 55 }
+  add_political_power = -45 add_to_variable = { var = nw_federal_trust value = 8 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 }
+ }
+ option = {
+  name = nw_congress.59.b
+  ai_chance = { factor = 45 }
+  add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+ }
+}
+
+country_event = {
+ id = nw_congress.60
+ title = nw_congress.60.t
+ desc = nw_congress.60.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.60.a
+  ai_chance = { factor = 55 }
+  add_political_power = 30 AUS = { add_to_variable = { var = nw_federal_trust value = -2 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+ option = {
+  name = nw_congress.60.b
+  ai_chance = { factor = 45 }
+  add_stability = 0.02 AUS = { add_to_variable = { var = nw_federal_trust value = 3 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } }
+ }
+}
+
+country_event = {
+ id = nw_congress.5
+ title = nw_congress.5.t
+ desc = nw_congress.5.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.5.a
+  ai_chance = { factor = 60 }
+  add_political_power = -25 add_stability = 0.025
+ }
+ option = {
+  name = nw_congress.5.b
+  ai_chance = { factor = 40 }
+  add_stability = -0.02 add_command_power = 20
+ }
+}
+
+country_event = {
+ id = nw_congress.6
+ title = nw_congress.6.t
+ desc = nw_congress.6.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.6.a
+  ai_chance = { factor = 55 }
+  add_stability = 0.025 add_political_power = -15
+ }
+ option = {
+  name = nw_congress.6.b
+  ai_chance = { factor = 45 }
+  add_political_power = 25 add_stability = -0.01
+ }
+}
+
+country_event = {
+ id = nw_congress.12
+ title = nw_congress.12.t
+ desc = nw_congress.12.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.12.a
+  ai_chance = { factor = 60 }
+  add_political_power = -25 add_tech_bonus = { name = NW_ENG_looms bonus = 0.5 uses = 1 category = industry }
+ }
+ option = {
+  name = nw_congress.12.b
+  ai_chance = { factor = 40 }
+  add_political_power = 25
+ }
+}
+
+country_event = {
+ id = nw_congress.13
+ title = nw_congress.13.t
+ desc = nw_congress.13.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.13.a
+  ai_chance = { factor = 70 }
+  add_political_power = -20 subtract_from_variable = { var = nw_eng_sailor_grievances value = 8 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_congress.13.b
+  ai_chance = { factor = 30 }
+  navy_experience = 20 add_to_variable = { var = nw_eng_sailor_grievances value = 5 } nw_eng_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_congress.22
+ title = nw_congress.22.t
+ desc = nw_congress.22.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.22.a
+  ai_chance = { factor = 60 }
+  add_political_power = -25 add_to_variable = { var = nw_sri_council_cohesion value = 10 } nw_sri_refresh = yes
+ }
+ option = {
+  name = nw_congress.22.b
+  ai_chance = { factor = 40 }
+  add_political_power = 25 subtract_from_variable = { var = nw_sri_council_cohesion value = 5 } nw_sri_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_congress.23
+ title = nw_congress.23.t
+ desc = nw_congress.23.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.23.a
+  ai_chance = { factor = 50 }
+  add_stability = 0.02
+ }
+ option = {
+  name = nw_congress.23.b
+  ai_chance = { factor = 50 }
+  add_war_support = 0.025
+ }
+}
+
+country_event = {
+ id = nw_congress.36
+ title = nw_congress.36.t
+ desc = nw_congress.36.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.36.a
+  ai_chance = { factor = 55 }
+  add_political_power = -25 add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT }
+ }
+ option = {
+  name = nw_congress.36.b
+  ai_chance = { factor = 45 }
+  add_political_power = 20
+ }
+}
+
+country_event = {
+ id = nw_congress.37
+ title = nw_congress.37.t
+ desc = nw_congress.37.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.37.a
+  ai_chance = { factor = 70 }
+  add_political_power = -20 add_stability = 0.025
+ }
+ option = {
+  name = nw_congress.37.b
+  ai_chance = { factor = 30 }
+  add_political_power = 30 add_stability = -0.015
+ }
+}
+
+country_event = {
+ id = nw_congress.43
+ title = nw_congress.43.t
+ desc = nw_congress.43.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.43.a
+  ai_chance = { factor = 60 }
+  add_political_power = -20 add_stability = 0.025
+ }
+ option = {
+  name = nw_congress.43.b
+  ai_chance = { factor = 40 }
+  add_political_power = 25
+ }
+}
+
+country_event = {
+ id = nw_congress.44
+ title = nw_congress.44.t
+ desc = nw_congress.44.d
+ picture = GFX_report_event_generic_conference
+ is_triggered_only = yes
+ option = {
+  name = nw_congress.44.a
+  ai_chance = { factor = 55 }
+  navy_experience = 15
+ }
+ option = {
+  name = nw_congress.44.b
+  ai_chance = { factor = 45 }
+  add_political_power = 25
+ }
+}

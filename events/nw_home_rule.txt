@@ -1,0 +1,108 @@
+add_namespace = nw_home_rule
+
+country_event = {
+ id = nw_home_rule.41
+ title = nw_home_rule.41.t
+ desc = nw_home_rule.41.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_home_rule.41.a
+  ai_chance = { factor = 55 }
+  add_stability = 0.03
+ }
+ option = {
+  name = nw_home_rule.41.b
+  ai_chance = { factor = 45 }
+  army_experience = 20
+ }
+}
+
+country_event = {
+ id = nw_home_rule.42
+ title = nw_home_rule.42.t
+ desc = nw_home_rule.42.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_home_rule.42.a
+  ai_chance = { factor = 55 }
+  add_political_power = 55
+ }
+ option = {
+  name = nw_home_rule.42.b
+  ai_chance = { factor = 45 }
+  add_stability = 0.03
+ }
+}
+
+country_event = {
+ id = nw_home_rule.1
+ title = nw_home_rule.1.t
+ desc = nw_home_rule.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { tag = SOV POL = { is_subject_of = SOV } NOT = { has_country_flag = nw_rus_war_started } }
+ option = {
+  name = nw_home_rule.1.a
+  ai_chance = { factor = 25 }
+  add_political_power = 35 end_puppet = POL POL = { nw_crown_treaty = yes }
+ }
+ option = {
+  name = nw_home_rule.1.b
+  ai_chance = { factor = 75 }
+  add_political_power = 15 POL = { country_event = { id = nw_home_rule.3 } }
+ }
+}
+
+country_event = {
+ id = nw_home_rule.2
+ title = nw_home_rule.2.t
+ desc = nw_home_rule.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { tag = SOV FIN = { is_subject_of = SOV } NOT = { has_country_flag = nw_rus_war_started } }
+ option = {
+  name = nw_home_rule.2.a
+  ai_chance = { factor = 25 }
+  add_political_power = 35 end_puppet = FIN FIN = { nw_crown_treaty = yes }
+ }
+ option = {
+  name = nw_home_rule.2.b
+  ai_chance = { factor = 75 }
+  add_political_power = 15 FIN = { country_event = { id = nw_home_rule.3 } }
+ }
+}
+
+country_event = {
+ id = nw_home_rule.3
+ title = nw_home_rule.3.t
+ desc = nw_home_rule.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_home_rule.3.a
+  ai_chance = { factor = 1 }
+  add_stability = -0.015 add_political_power = 35
+ }
+}
+
+country_event = {
+ id = nw_home_rule.4
+ title = nw_home_rule.4.t
+ desc = nw_home_rule.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nw_home_rule.4.a }
+}
+
+country_event = {
+ id = nw_home_rule.5
+ is_triggered_only = yes
+ hidden = yes
+ trigger = {
+  is_subject = no
+  OR = { has_focus_tree = NW_POL_tree has_focus_tree = NW_FIN_tree }
+ }
+ immediate = { drop_cosmetic_tag = yes nw_crown_switch_tree = yes }
+}

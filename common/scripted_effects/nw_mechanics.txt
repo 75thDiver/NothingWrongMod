@@ -1,19 +1,19 @@
-nw14_ger_fragmentation = {
+nw_ger_fragmentation = {
     nwb_record_movements = yes
     set_country_flag = nw_ger_revolution_committed
     set_country_flag = nwb_army
     set_variable = { nwb_allegiance = 1 }
     nwb_breakup = yes
 }
-nw14_rus_fragmentation_legacy_disabled = {
+nw_rus_fragmentation_legacy_disabled = {
 set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 fascism = 5 communism = 5 }
 if = { limit = { is_in_faction = yes } leave_faction = yes }
 drop_cosmetic_tag = yes remove_ideas = nw_sov_fragile_sovereign remove_ideas = nw_sov_court_government
 create_country_leader = { name = "Временное коалиционное правительство" ideology = socialism expire = "2000.1.1" traits = { } }
-set_cosmetic_tag = NW_RUS_REPUBLIC set_party_name = { ideology = democratic name = NW14_rus_provisional_party long_name = NW14_rus_provisional_party_long }
-if = { limit = { has_country_flag = nw_rus_garrisons } start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_rus_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.35 } } else = { start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw14_rus_royal set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.45 } }
-set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no }
-event_target:nw14_rus_royal = { set_capital = { state = 219 } set_cosmetic_tag = NW_RUS_CROWN create_country_leader = { name = "Кирилл Владимирович" ideology = nw_absolutism expire = "2000.1.1" traits = { } } }
+set_cosmetic_tag = NW_RUS_REPUBLIC set_party_name = { ideology = democratic name = NW_rus_provisional_party long_name = NW_rus_provisional_party_long }
+if = { limit = { has_country_flag = nw_rus_garrisons } start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw_rus_royal set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.35 } } else = { start_civil_war = { ideology = neutrality size = 0.45 states = { 219 222 223 224 250 251 252 253 } states_filter = { is_owned_by = SOV } keep_all_characters = no keep_political_leader = no save_global_event_target_as = nw_rus_royal set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } army_ratio = 0.45 } }
+set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no }
+event_target:nw_rus_royal = { set_capital = { state = 219 } set_cosmetic_tag = NW_RUS_CROWN create_country_leader = { name = "Кирилл Владимирович" ideology = nw_absolutism expire = "2000.1.1" traits = { } } }
 if = { limit = { SOV = { owns_state = 560 } } 560 = { add_core_of = RSB } RSB = { transfer_state = 560 } }
 if = { limit = { SOV = { owns_state = 561 } } 561 = { add_core_of = RSB } RSB = { transfer_state = 561 } }
 if = { limit = { SOV = { owns_state = 562 } } 562 = { add_core_of = RSB } RSB = { transfer_state = 562 } }
@@ -35,11 +35,11 @@ if = { limit = { SOV = { owns_state = 577 } } 577 = { add_core_of = RSB } RSB = 
 if = { limit = { SOV = { owns_state = 578 } } 578 = { add_core_of = RSB } RSB = { transfer_state = 578 } }
 if = { limit = { SOV = { owns_state = 579 } } 579 = { add_core_of = RSB } RSB = { transfer_state = 579 } }
 if = { limit = { SOV = { owns_state = 580 } } 580 = { add_core_of = RSB } RSB = { transfer_state = 580 } }
-RSB = { if = { limit = { owns_state = 570 } set_capital = { state = 570 } } set_politics = { ruling_party = democratic elections_allowed = yes } set_popularities = { democratic = 100 } create_country_leader = { name = "Сибирская областная дума" ideology = liberalism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW14_RSB set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+RSB = { if = { limit = { owns_state = 570 } set_capital = { state = 570 } } set_politics = { ruling_party = democratic elections_allowed = yes } set_popularities = { democratic = 100 } create_country_leader = { name = "Сибирская областная дума" ideology = liberalism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW_RSB set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
 if = { limit = { SOV = { owns_state = 218 } } 218 = { add_core_of = RDN } RDN = { transfer_state = 218 } }
 if = { limit = { SOV = { owns_state = 228 } } 228 = { add_core_of = RDN } RDN = { transfer_state = 228 } }
 if = { limit = { SOV = { owns_state = 234 } } 234 = { add_core_of = RDN } RDN = { transfer_state = 234 } }
-RDN = { if = { limit = { owns_state = 218 } set_capital = { state = 218 } } set_politics = { ruling_party = neutrality elections_allowed = no } set_popularities = { neutrality = 100 } create_country_leader = { name = "Донское войсковое правительство" ideology = despotism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW14_RDN set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+RDN = { if = { limit = { owns_state = 218 } set_capital = { state = 218 } } set_politics = { ruling_party = neutrality elections_allowed = no } set_popularities = { neutrality = 100 } create_country_leader = { name = "Донское войсковое правительство" ideology = despotism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW_RDN set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
 if = { limit = { SOV = { owns_state = 200 } } 200 = { add_core_of = UKR } UKR = { transfer_state = 200 } }
 if = { limit = { SOV = { owns_state = 201 } } 201 = { add_core_of = UKR } UKR = { transfer_state = 201 } }
 if = { limit = { SOV = { owns_state = 202 } } 202 = { add_core_of = UKR } UKR = { transfer_state = 202 } }
@@ -47,32 +47,32 @@ if = { limit = { SOV = { owns_state = 203 } } 203 = { add_core_of = UKR } UKR = 
 if = { limit = { SOV = { owns_state = 221 } } 221 = { add_core_of = UKR } UKR = { transfer_state = 221 } }
 if = { limit = { SOV = { owns_state = 226 } } 226 = { add_core_of = UKR } UKR = { transfer_state = 226 } }
 if = { limit = { SOV = { owns_state = 227 } } 227 = { add_core_of = UKR } UKR = { transfer_state = 227 } }
-UKR = { if = { limit = { owns_state = 202 } set_capital = { state = 202 } } add_ideas = nw14_ukr_socialism set_politics = { ruling_party = democratic elections_allowed = yes } set_popularities = { democratic = 36 communism = 18 neutrality = 32 fascism = 14 } set_party_name = { ideology = democratic name = nw14_ukr_party_democratic long_name = nw14_ukr_party_democratic_long } set_party_name = { ideology = communism name = nw14_ukr_party_communist long_name = nw14_ukr_party_communist_long } create_country_leader = { name = "Украинская рада" ideology = liberalism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW14_UKR set_country_flag = nw14_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
-SOV = { if = { limit = { event_target:nw14_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw14_rus_royal } } declare_war_on = { target = event_target:nw14_rus_royal type = annex_everything } } }
+UKR = { if = { limit = { owns_state = 202 } set_capital = { state = 202 } } add_ideas = nw_ukr_socialism set_politics = { ruling_party = democratic elections_allowed = yes } set_popularities = { democratic = 36 communism = 18 neutrality = 32 fascism = 14 } set_party_name = { ideology = democratic name = nw_ukr_party_democratic long_name = nw_ukr_party_democratic_long } set_party_name = { ideology = communism name = nw_ukr_party_communist long_name = nw_ukr_party_communist_long } create_country_leader = { name = "Украинская рада" ideology = liberalism expire = "2000.1.1" traits = { } } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 35000 load_oob = NW_UKR set_country_flag = nw_fragment set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+SOV = { if = { limit = { event_target:nw_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw_rus_royal } } declare_war_on = { target = event_target:nw_rus_royal type = annex_everything } } }
 SOV = { if = { limit = { RSB = { exists = yes } NOT = { has_war_with = RSB } } declare_war_on = { target = RSB type = annex_everything } } }
 SOV = { if = { limit = { RDN = { exists = yes } NOT = { has_war_with = RDN } } declare_war_on = { target = RDN type = annex_everything } } }
 SOV = { if = { limit = { UKR = { exists = yes } NOT = { has_war_with = UKR } } declare_war_on = { target = UKR type = annex_everything } } }
-event_target:nw14_rus_royal = { if = { limit = { RSB = { exists = yes } NOT = { has_war_with = RSB } } declare_war_on = { target = RSB type = annex_everything } } }
-event_target:nw14_rus_royal = { if = { limit = { RDN = { exists = yes } NOT = { has_war_with = RDN } } declare_war_on = { target = RDN type = annex_everything } } }
-event_target:nw14_rus_royal = { if = { limit = { UKR = { exists = yes } NOT = { has_war_with = UKR } } declare_war_on = { target = UKR type = annex_everything } } }
+event_target:nw_rus_royal = { if = { limit = { RSB = { exists = yes } NOT = { has_war_with = RSB } } declare_war_on = { target = RSB type = annex_everything } } }
+event_target:nw_rus_royal = { if = { limit = { RDN = { exists = yes } NOT = { has_war_with = RDN } } declare_war_on = { target = RDN type = annex_everything } } }
+event_target:nw_rus_royal = { if = { limit = { UKR = { exists = yes } NOT = { has_war_with = UKR } } declare_war_on = { target = UKR type = annex_everything } } }
 RSB = { if = { limit = { RDN = { exists = yes } NOT = { has_war_with = RDN } } declare_war_on = { target = RDN type = annex_everything } } }
 RSB = { if = { limit = { UKR = { exists = yes } NOT = { has_war_with = UKR } } declare_war_on = { target = UKR type = annex_everything } } }
 RDN = { if = { limit = { UKR = { exists = yes } NOT = { has_war_with = UKR } } declare_war_on = { target = UKR type = annex_everything } } }
 set_country_flag = nw_rus_war_started set_country_flag = nw_alexei_dead
 }
-nw14_rus_fragmentation = {
-nw14_rus_civil_war_start = yes
+nw_rus_fragmentation = {
+nw_rus_civil_war_start = yes
 }
-nw14_monthly = {
- nw25_monthly = yes
-if = { limit = { tag = GER NOT = { has_country_flag = nw_parliament_active } } remove_ideas = nw14_deadlock }
-if = { limit = { tag = GER has_country_flag = nw_parliament_active } if = { limit = { NOT = { has_country_flag = nw_ger_settled } } add_to_variable = { var = nw_tension value = 2 } clamp_variable = { var = nw_tension min = 0 max = 100 } } if = { limit = { check_variable = { nw_tension > 69 } } if = { limit = { NOT = { has_idea = nw14_deadlock } } add_ideas = nw14_deadlock } } else = { remove_ideas = nw14_deadlock } }
+nw_political_monthly = {
+ nw_three_powers_monthly = yes
+if = { limit = { tag = GER NOT = { has_country_flag = nw_parliament_active } } remove_ideas = nw_deadlock }
+if = { limit = { tag = GER has_country_flag = nw_parliament_active } if = { limit = { NOT = { has_country_flag = nw_ger_settled } } add_to_variable = { var = nw_tension value = 2 } clamp_variable = { var = nw_tension min = 0 max = 100 } } if = { limit = { check_variable = { nw_tension > 69 } } if = { limit = { NOT = { has_idea = nw_deadlock } } add_ideas = nw_deadlock } } else = { remove_ideas = nw_deadlock } }
 if = { limit = { tag = GER has_country_flag = nw_network_income } add_to_variable = { var = nw_network value = 4 } clamp_variable = { var = nw_network min = 0 max = 100 } }
-if = { limit = { tag = SOV } if = { limit = { NOT = { has_country_flag = nw_alexei_dead } NOT = { has_country_flag = nw_rus_recovered } } add_to_variable = { var = nw_health value = -1 } clamp_variable = { var = nw_health min = 0 max = 100 } } if = { limit = { check_variable = { nw_trust < 25 } } if = { limit = { NOT = { has_idea = nw14_provincial_distrust } } add_ideas = nw14_provincial_distrust } } else = { remove_ideas = nw14_provincial_distrust } }
-if = { limit = { tag = AUS } if = { limit = { check_variable = { nw_federal_trust < 30 } } if = { limit = { NOT = { has_idea = nw14_federal_deadlock } } add_ideas = nw14_federal_deadlock } } else = { remove_ideas = nw14_federal_deadlock } }
-if = { limit = { tag = HUN } if = { limit = { check_variable = { nw_hungarian_trust < 25 } } if = { limit = { NOT = { has_idea = nw14_hungarian_deadlock } } add_ideas = nw14_hungarian_deadlock } } else = { remove_ideas = nw14_hungarian_deadlock } }
-if = { limit = { has_country_flag = nw14_fragment has_war = no } set_rule = { can_join_factions = yes can_create_factions = yes } clr_country_flag = nw14_fragment }
+if = { limit = { tag = SOV } if = { limit = { NOT = { has_country_flag = nw_alexei_dead } NOT = { has_country_flag = nw_rus_recovered } } add_to_variable = { var = nw_health value = -1 } clamp_variable = { var = nw_health min = 0 max = 100 } } if = { limit = { check_variable = { nw_trust < 25 } } if = { limit = { NOT = { has_idea = nw_provincial_distrust } } add_ideas = nw_provincial_distrust } } else = { remove_ideas = nw_provincial_distrust } }
+if = { limit = { tag = AUS } if = { limit = { check_variable = { nw_federal_trust < 30 } } if = { limit = { NOT = { has_idea = nw_federal_deadlock } } add_ideas = nw_federal_deadlock } } else = { remove_ideas = nw_federal_deadlock } }
+if = { limit = { tag = HUN } if = { limit = { check_variable = { nw_hungarian_trust < 25 } } if = { limit = { NOT = { has_idea = nw_hungarian_deadlock } } add_ideas = nw_hungarian_deadlock } } else = { remove_ideas = nw_hungarian_deadlock } }
+if = { limit = { has_country_flag = nw_fragment has_war = no } set_rule = { can_join_factions = yes can_create_factions = yes } clr_country_flag = nw_fragment }
 
-if = { limit = { tag = SOV has_country_flag = nw24_alexei_settled } nw24_refresh_compact = yes }
+if = { limit = { tag = SOV has_country_flag = nw_alexei_settled } nw_alexei_refresh_compact = yes }
 
 }

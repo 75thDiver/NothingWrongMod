@@ -3,8 +3,8 @@ nw_rp_release_radical_subjects = {
  if = {
   limit = { NOT = { has_country_flag = nw_rp_radical_subject_break_applied } }
   set_country_flag = nw_rp_radical_subject_break_applied
-  nw14_cw_collect_subject_tree = yes
-  set_temp_variable = { nw_rp_radical_subject_last = nw14_subject_tree^num }
+  nw_cw_collect_subject_tree = yes
+  set_temp_variable = { nw_rp_radical_subject_last = nw_subject_tree^num }
   subtract_from_temp_variable = { nw_rp_radical_subject_last = 1 }
   for_loop_effect = {
    start = nw_rp_radical_subject_last
@@ -12,7 +12,7 @@ nw_rp_release_radical_subjects = {
    compare = greater_than_or_equals
    add = -1
    value = nw_rp_radical_subject_index
-   var:nw14_subject_tree^nw_rp_radical_subject_index = {
+   var:nw_subject_tree^nw_rp_radical_subject_index = {
     if = {
      limit = { exists = yes is_subject = yes }
      set_country_flag = nw_rp_radical_departed
@@ -1379,12 +1379,12 @@ nw_rp_appoint_regional_sr_leader = {
  set_country_flag = nw_rp_regional_sr_leader_appointed
   if = {
    limit = { tag = UKR }
-   if = { limit = { NOT = { has_character = nw_rp_oleksandr_shumskyi } } recruit_character = nw_rp_oleksandr_shumskyi }
+   if = { limit = { NOT = { has_country_leader = { character = nw_rp_oleksandr_shumskyi ruling_only = no } } } add_country_leader_role = { character = nw_rp_oleksandr_shumskyi country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_rp_oleksandr_shumskyi
   }
   else_if = {
    limit = { tag = RMR }
-   if = { limit = { NOT = { has_character = nw_rp_lucretiu_patrascanu } } recruit_character = nw_rp_lucretiu_patrascanu }
+   if = { limit = { NOT = { has_country_leader = { character = nw_rp_lucretiu_patrascanu ruling_only = no } } } add_country_leader_role = { character = nw_rp_lucretiu_patrascanu country_leader = { ideology = marxism expire = "2000.1.1" } } }
    promote_character = nw_rp_lucretiu_patrascanu
   }
 }

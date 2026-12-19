@@ -1,0 +1,754 @@
+focus_tree = {
+ id = NW_GRE_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = GRE } }
+ continuous_focus_position = { x = 50 y = 1750 }
+
+ focus = {
+  id = NW_GRE_council
+  icon = GFX_goal_nw_scene_reichstag_blue
+  x = 9 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.31 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_chamber
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council
+  x = -5 y = 1
+  prerequisite = { focus = NW_GRE_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_envoys
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_GRE_council
+  x = 5 y = 1
+  prerequisite = { focus = NW_GRE_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_palace
+  icon = GFX_goal_nw_scene_crown
+  relative_position_id = NW_GRE_chamber
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_chamber }
+  mutually_exclusive = { focus = NW_GRE_cabinet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_gr_palace
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_cabinet
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_GRE_chamber
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_chamber }
+  mutually_exclusive = { focus = NW_GRE_palace }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_gr_house
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_ion
+  icon = GFX_goal_nw_scene_beacon_green
+  relative_position_id = NW_GRE_envoys
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   if = { limit = { ION = { exists = yes is_subject_of = GRE } } ION = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 800 producer = GRE } } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_straits
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_GRE_envoys
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   if = { limit = { STR = { exists = yes is_subject_of = GRE } } STR = { navy_experience = 15 } } navy_experience = 15
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_audit
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_palace
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_palace focus = NW_GRE_cabinet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.32 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_joint
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_ion
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_ion }
+  prerequisite = { focus = NW_GRE_straits }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_crowns.33 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_balance
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_joint
+  x = -5 y = 1
+  prerequisite = { focus = NW_GRE_joint }
+  prerequisite = { focus = NW_GRE_audit }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_gre_overextended_victory
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_station
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_balance
+  x = -4 y = 1
+  prerequisite = { focus = NW_GRE_balance }
+  mutually_exclusive = { focus = NW_GRE_treaty }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_gr_guard
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_treaty
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_GRE_balance
+  x = 4 y = 1
+  prerequisite = { focus = NW_GRE_balance }
+  mutually_exclusive = { focus = NW_GRE_station }
+  available = { country_exists = TUR NOT = { has_war_with = TUR } }
+  bypass = { OR = { has_idea = nw_crown_passage NOT = { country_exists = TUR } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   TUR = { country_event = { id = nw_crowns.34 days = 2 } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_net
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_GRE_station
+  x = 0 y = 1
+  prerequisite = { focus = NW_GRE_station }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_net bonus = 1 uses = 1 category = recon_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_charter
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_GRE_treaty
+  x = 0 y = 1
+  prerequisite = { focus = NW_GRE_treaty }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_sea
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_GRE_net
+  x = 4 y = 1
+  prerequisite = { focus = NW_GRE_net focus = NW_GRE_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_gre_island_lifelines
+   add_ideas = nw_crown_gr_sea
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_money
+  icon = GFX_focus_generic_currency_reforms
+  x = 27 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_farm
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_GRE_money
+  x = -5 y = 1
+  prerequisite = { focus = NW_GRE_money }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_port
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_GRE_money
+  x = 5 y = 1
+  prerequisite = { focus = NW_GRE_money }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_tin
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_GRE_farm
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_farm }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_tin bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_water
+  icon = GFX_focus_generic_hydroelectric_energy
+  relative_position_id = NW_GRE_farm
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_farm }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_coal
+  icon = GFX_focus_generic_coal_mining
+  relative_position_id = NW_GRE_port
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_port }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_fuel_silo_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_stores
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_GRE_port
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_port }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_town
+  icon = GFX_focus_generic_low_cost_housing
+  relative_position_id = NW_GRE_tin
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_tin }
+  prerequisite = { focus = NW_GRE_water }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_yards
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_GRE_coal
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_coal }
+  prerequisite = { focus = NW_GRE_stores }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_bank
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_town
+  x = 5 y = 1
+  prerequisite = { focus = NW_GRE_town }
+  prerequisite = { focus = NW_GRE_yards }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_chem
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_GRE_bank
+  x = -3 y = 1
+  prerequisite = { focus = NW_GRE_bank }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_chem bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_shell
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_GRE_bank
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_bank }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_college
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_GRE_chem
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_chem }
+  prerequisite = { focus = NW_GRE_shell }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_army
+  icon = GFX_goal_nw_scene_helmet_gold
+  x = 44 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_ridge
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_GRE_army
+  x = -4 y = 1
+  prerequisite = { focus = NW_GRE_army }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_depots
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_GRE_army
+  x = 4 y = 1
+  prerequisite = { focus = NW_GRE_army }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_train
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_GRE_ridge
+  x = 0 y = 1
+  prerequisite = { focus = NW_GRE_ridge }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_gun
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_GRE_depots
+  x = 0 y = 1
+  prerequisite = { focus = NW_GRE_depots }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_gun bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_mount
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_GRE_train
+  x = 1 y = 1
+  prerequisite = { focus = NW_GRE_train }
+  prerequisite = { focus = NW_GRE_gun }
+  mutually_exclusive = { focus = NW_GRE_landing }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_gr_mountain
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_landing
+  icon = GFX_goal_nw_scene_battle_black
+  relative_position_id = NW_GRE_train
+  x = 7 y = 1
+  prerequisite = { focus = NW_GRE_train }
+  prerequisite = { focus = NW_GRE_gun }
+  mutually_exclusive = { focus = NW_GRE_mount }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_landing bonus = 1 uses = 1 category = marine_tech }
+   add_ideas = nw_crown_gr_landing
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_school
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_GRE_mount
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_mount focus = NW_GRE_landing }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_truck
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_GRE_school
+  x = -3 y = 1
+  prerequisite = { focus = NW_GRE_school }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_field
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_GRE_school
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_school }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_field bonus = 1 uses = 1 category = support_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_staff
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_GRE_truck
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_truck }
+  prerequisite = { focus = NW_GRE_field }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   army_experience = 20
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_admiral
+  icon = GFX_goal_nw_scene_battle_blue
+  x = 62 y = 0
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_dock
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_GRE_admiral
+  x = -5 y = 1
+  prerequisite = { focus = NW_GRE_admiral }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_wings
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_GRE_admiral
+  x = 5 y = 1
+  prerequisite = { focus = NW_GRE_admiral }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_screen
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_GRE_dock
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_dock }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_screen bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_sub
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_GRE_dock
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_dock }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_sub bonus = 1 uses = 1 category = ss_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_spot
+  icon = GFX_focus_generic_long_range_aircraft
+  relative_position_id = NW_GRE_wings
+  x = -2 y = 1
+  prerequisite = { focus = NW_GRE_wings }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_spot bonus = 1 uses = 1 category = naval_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_fighters
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_GRE_wings
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_wings }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_fighters bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_radio
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_GRE_screen
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_screen }
+  prerequisite = { focus = NW_GRE_sub }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_GRE_radio bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_beacons
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_GRE_spot
+  x = 2 y = 1
+  prerequisite = { focus = NW_GRE_spot }
+  prerequisite = { focus = NW_GRE_fighters }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_watch
+  icon = GFX_goal_nw_scene_battle_green
+  relative_position_id = NW_GRE_radio
+  x = 5 y = 1
+  prerequisite = { focus = NW_GRE_radio }
+  prerequisite = { focus = NW_GRE_beacons }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   navy_experience = 25
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_repair
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_GRE_watch
+  x = -3 y = 1
+  prerequisite = { focus = NW_GRE_watch }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_tanker
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_GRE_watch
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_watch }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+   nw_econ_build_fuel_silo_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_GRE_flag
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_GRE_repair
+  x = 3 y = 1
+  prerequisite = { focus = NW_GRE_repair }
+  prerequisite = { focus = NW_GRE_tanker }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_gr_watch
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

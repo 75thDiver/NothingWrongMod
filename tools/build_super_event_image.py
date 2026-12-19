@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'DESIGN/previews/russian_civil_war/source_petrograd_1917.jpeg'
-TARGET = ROOT / 'gfx/interface/nw14_super_events/russia_on_fire.png'
+TARGET = ROOT / 'gfx/interface/nw_super_events/russia_on_fire.png'
 
 
 def build():
@@ -37,7 +37,7 @@ def build():
         return re.search(r'^\s*' + re.escape(key) + r':\d+ "(.*)"', loc, re.M).group(1)
     title_font = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 32)
     body_font = ImageFont.truetype('C:/Windows/Fonts/cour.ttf', 22)
-    canvas.text((449, 33), text('nw14cw.1.t'), font=title_font, fill='white', anchor='mt')
+    canvas.text((449, 33), text('nw_russian_cw.1.t'), font=title_font, fill='white', anchor='mt')
     def wrapped(value, width):
         lines = []
         line = ''
@@ -49,11 +49,11 @@ def build():
             else:
                 line = candidate
         return lines + [line]
-    lines = wrapped(text('nw14cw.1.d'), 330)
+    lines = wrapped(text('nw_russian_cw.1.d'), 330)
     if len(lines) * 25 > 370:
         raise ValueError('Description exceeds GUI height')
     canvas.multiline_text((38, 116), '\n'.join(lines), font=body_font, fill=(30, 27, 22), spacing=3)
-    canvas.multiline_text((421, 472), '\n'.join(wrapped(text('nw14cw.1.a'), 429)), font=body_font, fill=(30, 27, 22), spacing=3)
+    canvas.multiline_text((421, 472), '\n'.join(wrapped(text('nw_russian_cw.1.a'), 429)), font=body_font, fill=(30, 27, 22), spacing=3)
     canvas.rectangle((38, 518, 368, 558), outline=(90, 79, 60), width=1)
     canvas.text((203, 525), 'Продолжить', font=body_font, fill=(30, 27, 22), anchor='mt')
     preview.save(ROOT / 'DESIGN/previews/russian_civil_war/super_event_preview.png')

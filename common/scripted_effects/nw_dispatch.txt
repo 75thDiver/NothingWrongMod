@@ -1,0 +1,90 @@
+nw_dispatch_next = {
+ if = {
+  limit = { NOT = { has_country_flag = nw_dispatch_open } }
+  if = {
+   limit = { has_country_flag = nw_wait_fra }
+   clr_country_flag = nw_wait_fra
+   set_country_flag = nw_plate_fra
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_fra"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_eng }
+   clr_country_flag = nw_wait_eng
+   set_country_flag = nw_plate_eng
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_eng"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_ita }
+   clr_country_flag = nw_wait_ita
+   set_country_flag = nw_plate_ita
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_ita"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_spm }
+   clr_country_flag = nw_wait_spm
+   set_country_flag = nw_plate_spm
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_spm"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_aus }
+   clr_country_flag = nw_wait_aus
+   set_country_flag = nw_plate_aus
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_aus"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_usa }
+   clr_country_flag = nw_wait_usa
+   set_country_flag = nw_plate_usa
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_usa"
+  }
+ }
+}
+
+nw_bulletin_fra = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_fra
+  nw_dispatch_next = yes
+ }
+}
+nw_bulletin_eng = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_eng
+  nw_dispatch_next = yes
+ }
+}
+nw_bulletin_ita = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_ita
+  nw_dispatch_next = yes
+ }
+}
+nw_bulletin_spm = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_spm
+  nw_dispatch_next = yes
+ }
+}
+nw_bulletin_aus = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_aus
+  nw_dispatch_next = yes
+ }
+}
+nw_bulletin_usa = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_usa
+  nw_dispatch_next = yes
+ }
+}

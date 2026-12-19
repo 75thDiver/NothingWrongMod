@@ -1,10 +1,10 @@
 # Scope is SOV. Organise the rising before sending the note to Minsk.
-nw14_cw_open_polish_union = {
+nw_cw_open_polish_union = {
  if = {
   limit = { POL = { exists = yes OR = { is_subject_of = SOV is_in_faction_with = SOV } } }
   POL = {
-   nw14_cw_set_up_polish_union = yes
-   save_global_event_target_as = nw14_cw_polish_union
+   nw_cw_set_up_polish_union = yes
+   save_global_event_target_as = nw_cw_polish_union
   }
  }
  else_if = {
@@ -17,8 +17,8 @@ nw14_cw_open_polish_union = {
    }
   }
   POL = {
-   set_country_flag = nw14_cw_participant
-   set_country_flag = nw14_cw_active
+   set_country_flag = nw_cw_participant
+   set_country_flag = nw_cw_active
    start_civil_war = {
     ideology = communism
     size = 0.22
@@ -26,14 +26,14 @@ nw14_cw_open_polish_union = {
     states = { 87 90 92 }
     states_filter = { is_owned_by = POL is_fully_controlled_by = POL is_capital = no }
     keep_all_characters = yes
-    save_global_event_target_as = nw14_cw_polish_union
+    save_global_event_target_as = nw_cw_polish_union
    }
   }
   if = {
-   limit = { event_target:nw14_cw_polish_union = { exists = yes } }
-   event_target:nw14_cw_polish_union = {
-    nw14_cw_set_up_polish_union = yes
-    nw14_cw_make_republican_dominion = yes
+   limit = { event_target:nw_cw_polish_union = { exists = yes } }
+   event_target:nw_cw_polish_union = {
+    nw_cw_set_up_polish_union = yes
+    nw_cw_make_republican_dominion = yes
    }
   }
  }
@@ -48,33 +48,33 @@ nw14_cw_open_polish_union = {
   if = { limit = { 92 = { is_owned_by = SOV is_fully_controlled_by = SOV } } POL = { transfer_state = 92 set_capital = { state = 92 } } }
   else = { POL = { transfer_state = 87 set_capital = { state = 87 } } }
   POL = {
-   nw14_cw_set_up_polish_union = yes
-   nw14_cw_make_republican_dominion = yes
-   save_global_event_target_as = nw14_cw_polish_union
+   nw_cw_set_up_polish_union = yes
+   nw_cw_make_republican_dominion = yes
+   save_global_event_target_as = nw_cw_polish_union
   }
  }
  if = {
-  limit = { BLR = { nw14_cw_border_partner = yes } }
+  limit = { BLR = { nw_cw_border_partner = yes } }
   BLR = {
-   set_country_flag = { flag = nw14_cw_polish_offer_pending days = 15 }
+   set_country_flag = { flag = nw_cw_polish_offer_pending days = 15 }
    country_event = { id = nw_theatres.33 hours = 1 }
   }
  }
  country_event = { id = nw_theatres.57 }
 }
 
-nw14_cw_set_up_polish_union = {
- nw14_cw_join_new_republic = yes
- set_country_flag = nw14_cw_peasant_union_actor
+nw_cw_set_up_polish_union = {
+ nw_cw_join_new_republic = yes
+ set_country_flag = nw_cw_peasant_union_actor
  nw_nr_appoint_polish_republican_command = yes
- clr_country_flag = nw14_cw_capitulation_annexed
- set_country_flag = nw14_cw_independence_disabled
- set_cosmetic_tag = NW14_POLISH_PEASANT_UNION
- set_party_name = { ideology = democratic name = nw14_cw_polish_peasant_party long_name = nw14_cw_polish_peasant_party }
- create_country_leader = { name = nw14_cw_polish_peasant_council picture = GFX_NW14_CW_Collective_POL ideology = nw_democratic_narodnichestvo expire = "2000.1.1" traits = { } }
+ clr_country_flag = nw_cw_capitulation_annexed
+ set_country_flag = nw_cw_independence_disabled
+ set_cosmetic_tag = NW_POLISH_PEASANT_UNION
+ set_party_name = { ideology = democratic name = nw_cw_polish_peasant_party long_name = nw_cw_polish_peasant_party }
+ create_country_leader = { name = nw_cw_polish_peasant_council picture = GFX_NW_CW_Collective_POL ideology = nw_democratic_narodnichestvo expire = "2000.1.1" traits = { } }
  random_character = {
   limit = { is_country_leader = yes }
-  set_character_name = nw14_cw_polish_peasant_council
+  set_character_name = nw_cw_polish_peasant_council
  }
  set_technology = { infantry_weapons = 1 }
  add_manpower = 9000
@@ -85,19 +85,19 @@ nw14_cw_set_up_polish_union = {
 }
 
 # Scope is Belarus, after the agreement. Never transfer the region from an unrelated owner.
-nw14_cw_belarus_renounces_bialystok = {
- remove_ideas = nw14_blr_battle_bialystok
+nw_cw_belarus_renounces_bialystok = {
+ remove_ideas = nw_blr_battle_bialystok
  SOV = {
-  clr_country_flag = nw14_cw_bialystok_belarus
-  set_country_flag = nw14_cw_bialystok_no_recognition
+  clr_country_flag = nw_cw_bialystok_belarus
+  set_country_flag = nw_cw_bialystok_no_recognition
  }
  97 = {
   remove_claim_by = BLR
   if = {
    limit = { is_owned_by = BLR }
    if = {
-    limit = { event_target:nw14_cw_polish_union = { exists = yes has_capitulated = no } }
-    transfer_state_to = event_target:nw14_cw_polish_union
+    limit = { event_target:nw_cw_polish_union = { exists = yes has_capitulated = no } }
+    transfer_state_to = event_target:nw_cw_polish_union
    }
    else_if = { limit = { POL = { exists = yes } } transfer_state_to = POL }
    else = { transfer_state_to = SOV }
@@ -107,11 +107,11 @@ nw14_cw_belarus_renounces_bialystok = {
 
 
 # Scope is the side that capitulated in the Polish rising.
-nw14_cw_finish_polish_rising = {
- set_country_flag = nw14_cw_capitulation_annexed
+nw_cw_finish_polish_rising = {
+ set_country_flag = nw_cw_capitulation_annexed
  if = {
   limit = { tag = POL }
-  event_target:nw14_cw_polish_union = { annex_country = { target = ROOT transfer_troops = yes } }
+  event_target:nw_cw_polish_union = { annex_country = { target = ROOT transfer_troops = yes } }
   SOV = { country_event = { id = nw_theatres.58 hours = 1 } }
  }
  else = {

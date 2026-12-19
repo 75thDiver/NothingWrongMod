@@ -60,6 +60,12 @@ class ScriptTests(unittest.TestCase):
             scan.finish(loc)
             return "\n".join(scan.errors)
 
+    def test_synchronized_tokens_are_bare_names_only(self):
+        path = "common/synchronized_dynamic_tokens/nw_rail.txt"
+        self.assertFalse(self.inspect_file(path, "train_equipment\ncoal"))
+        self.assertIn("synchronized token", self.inspect_file(path, "coal = yes"))
+        self.assertIn("top-level", self.inspect_file("common/ideas/nw_sample.txt", "coal"))
+
     def test_valid_colour_and_state_trigger(self):
         self.assertFalse(
             self.inspect_file("common/countries/nw_a.txt", "color = rgb { 1 2 3 }")
@@ -98,6 +104,43 @@ class ScriptTests(unittest.TestCase):
         result = self.inspect_file("common/scripted_effects/nw_test.txt", src)
         for kind in ("asset", "call", "idea", "character", "decision"):
             self.assertIn("unknown " + kind, result)
+
+    def test_versioned_names_are_diagnostics_but_dates_are_not(self):
+        for path, data in (
+            ("events/91_nw_example.txt", "add_namespace = nw_test"),
+            ("events/nw_test.txt", "add_namespace = nw91_test"),
+            (
+                "interface/nw_test.gfx",
+                'spriteType = { name = "GFX_goal_nw91_example" }',
+            ),
+        ):
+            with self.subTest(path=path):
+                self.assertIn("versioned NW", self.inspect_file(path, data))
+        self.assertFalse(
+            self.inspect_file("history/units/NW_SOV_1936.txt", "units = {}")
+        )
+
+    def test_scenario_visibility_and_offset(self):
+        from hoi4_checks import scenario_views
+
+        tree = parse("""
+        focus = { id = first allow_branch = { NOT = { has_completed_focus = NW_RP_eagle } } }
+        focus = { id = second prerequisite = { focus = first } }
+        focus = {
+          id = third allow_branch = { has_completed_focus = NW_RP_eagle }
+          offset = { x = 2 y = -1 trigger = { has_completed_focus = NW_RP_eagle } }
+        }
+        focus = { id = fourth relative_position_id = third prerequisite = { focus = third } }
+        """)
+        positions = {
+            "first": (0, 0),
+            "second": (1, 1),
+            "third": (3, 3),
+            "fourth": (4, 4),
+        }
+        cases = dict(scenario_views("NW_SOV_tree", tree, {}, positions))
+        self.assertEqual(set(cases["imperial"]), {"first", "second"})
+        self.assertEqual(cases["republic"], {"third": (5, 2), "fourth": (6, 3)})
 
     def test_engine_diagnostics(self):
         for rel, text, kind in (

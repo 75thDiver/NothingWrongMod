@@ -1,0 +1,759 @@
+focus_tree = {
+ id = NW_TUR_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = TUR } }
+ continuous_focus_position = { x = 50 y = 1750 }
+
+ focus = {
+  id = NW_TUR_divan
+  icon = GFX_goal_nw_scene_imperial_gold
+  x = 9 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.21 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_register
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TUR_divan
+  x = -4 y = 1
+  prerequisite = { focus = NW_TUR_divan }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_guard
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_TUR_divan
+  x = 4 y = 1
+  prerequisite = { focus = NW_TUR_divan }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_deeds
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_TUR_register
+  x = -2 y = 1
+  prerequisite = { focus = NW_TUR_register }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_lodge
+  icon = GFX_focus_generic_low_cost_housing
+  relative_position_id = NW_TUR_register
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_register }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_court
+  icon = GFX_goal_nw_scene_crown
+  relative_position_id = NW_TUR_guard
+  x = -2 y = 1
+  prerequisite = { focus = NW_TUR_guard }
+  mutually_exclusive = { focus = NW_TUR_staff }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_court
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_staff
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_TUR_guard
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_guard }
+  mutually_exclusive = { focus = NW_TUR_court }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_staff
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_land
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_TUR_deeds
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_deeds }
+  prerequisite = { focus = NW_TUR_lodge }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_crowns.22 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_posts
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TUR_court
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_court focus = NW_TUR_staff }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   remove_ideas = nw_tur_palace_and_army
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_oath
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_TUR_land
+  x = 4 y = 1
+  prerequisite = { focus = NW_TUR_land }
+  prerequisite = { focus = NW_TUR_posts }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_tur_lost_provinces
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_coast
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_TUR_oath
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_oath }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.23 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_pilots
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_TUR_coast
+  x = -4 y = 1
+  prerequisite = { focus = NW_TUR_coast }
+  mutually_exclusive = { focus = NW_TUR_march }
+  available = { country_exists = GRE NOT = { has_war_with = GRE } }
+  bypass = { OR = { has_idea = nw_crown_passage NOT = { country_exists = GRE } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   GRE = { country_event = { id = nw_crowns.24 days = 2 } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_march
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_TUR_coast
+  x = 4 y = 1
+  prerequisite = { focus = NW_TUR_coast }
+  mutually_exclusive = { focus = NW_TUR_pilots }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_war_support = 0.035
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_smyrna
+  icon = GFX_goal_nw_scene_beacon_black
+  relative_position_id = NW_TUR_march
+  x = -2 y = 1
+  prerequisite = { focus = NW_TUR_march }
+  available = { ION = { exists = yes NOT = { is_in_faction_with = ROOT is_subject_of = ROOT has_war_with = ROOT } } }
+  bypass = { OR = { NOT = { country_exists = ION } has_war_with = ION ION = { is_subject_of = ROOT } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   create_wargoal = { type = annex_everything target = ION }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_bursa
+  icon = GFX_goal_nw_scene_battle_black
+  relative_position_id = NW_TUR_march
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_march }
+  available = { STR = { exists = yes NOT = { is_in_faction_with = ROOT is_subject_of = ROOT has_war_with = ROOT } } }
+  bypass = { OR = { NOT = { country_exists = STR } has_war_with = STR STR = { is_subject_of = ROOT } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   create_wargoal = { type = annex_everything target = STR }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_broker
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_TUR_pilots
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_pilots }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_west
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_TUR_broker
+  x = 4 y = 1
+  prerequisite = { focus = NW_TUR_broker focus = NW_TUR_smyrna }
+  prerequisite = { focus = NW_TUR_broker focus = NW_TUR_bursa }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_sea
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_credit
+  icon = GFX_focus_generic_currency_reforms
+  x = 27 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_coal
+  icon = GFX_focus_generic_coal_mining
+  relative_position_id = NW_TUR_credit
+  x = -5 y = 1
+  prerequisite = { focus = NW_TUR_credit }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_loom
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_TUR_credit
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_credit }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_lathe
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_TUR_credit
+  x = 5 y = 1
+  prerequisite = { focus = NW_TUR_credit }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_lathe bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_steel
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_TUR_coal
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_coal }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_dyes
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_TUR_loom
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_loom }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_dyes bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_parts
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_TUR_lathe
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_lathe }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_goods
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_TUR_steel
+  x = 5 y = 1
+  prerequisite = { focus = NW_TUR_steel }
+  prerequisite = { focus = NW_TUR_dyes }
+  prerequisite = { focus = NW_TUR_parts }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_renew
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_TUR_goods
+  x = -3 y = 1
+  prerequisite = { focus = NW_TUR_goods }
+  mutually_exclusive = { focus = NW_TUR_repay }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_credit
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_repay
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TUR_goods
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_goods }
+  mutually_exclusive = { focus = NW_TUR_renew }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_tur_german_machinery
+   add_ideas = nw_crown_tu_tools
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_school
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TUR_renew
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_renew focus = NW_TUR_repay }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_wagon
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_TUR_school
+  x = -3 y = 1
+  prerequisite = { focus = NW_TUR_school }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_powder
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_TUR_school
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_school }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_arsenal
+  icon = GFX_goal_nw_scene_mill_gold
+  relative_position_id = NW_TUR_wagon
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_wagon }
+  prerequisite = { focus = NW_TUR_powder }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_ranks
+  icon = GFX_goal_nw_scene_helmet_gold
+  x = 44 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_baggage
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_TUR_ranks
+  x = -4 y = 1
+  prerequisite = { focus = NW_TUR_ranks }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_cadets
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TUR_ranks
+  x = 4 y = 1
+  prerequisite = { focus = NW_TUR_ranks }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_wire
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_TUR_baggage
+  x = -2 y = 1
+  prerequisite = { focus = NW_TUR_baggage }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_wire bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_well
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_TUR_baggage
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_baggage }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_gun
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_TUR_cadets
+  x = -2 y = 1
+  prerequisite = { focus = NW_TUR_cadets }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_gun bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_rifle
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_TUR_cadets
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_cadets }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_rifle bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_route
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_TUR_wire
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_wire }
+  prerequisite = { focus = NW_TUR_well }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_fire
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_TUR_gun
+  x = 2 y = 1
+  prerequisite = { focus = NW_TUR_gun }
+  prerequisite = { focus = NW_TUR_rifle }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_depth
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_TUR_route
+  x = 1 y = 1
+  prerequisite = { focus = NW_TUR_route }
+  prerequisite = { focus = NW_TUR_fire }
+  mutually_exclusive = { focus = NW_TUR_wing }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_depth
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_wing
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_TUR_route
+  x = 7 y = 1
+  prerequisite = { focus = NW_TUR_route }
+  prerequisite = { focus = NW_TUR_fire }
+  mutually_exclusive = { focus = NW_TUR_depth }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_tu_wing
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_exercise
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_TUR_depth
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_depth focus = NW_TUR_wing }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_airfield
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_TUR_exercise
+  x = -3 y = 1
+  prerequisite = { focus = NW_TUR_exercise }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_observer
+  icon = GFX_focus_generic_cas_aircraft
+  relative_position_id = NW_TUR_exercise
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_exercise }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_observer bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_signal
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_TUR_airfield
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_airfield }
+  prerequisite = { focus = NW_TUR_observer }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_signal bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_sea
+  icon = GFX_goal_nw_scene_battle_blue
+  x = 60 y = 0
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_black
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_TUR_sea
+  x = -3 y = 1
+  prerequisite = { focus = NW_TUR_sea }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_south
+  icon = GFX_goal_nw_scene_beacon_green
+  relative_position_id = NW_TUR_sea
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_sea }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_escort
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_TUR_black
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_black }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_escort bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_torpedo
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_TUR_south
+  x = 0 y = 1
+  prerequisite = { focus = NW_TUR_south }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TUR_torpedo bonus = 1 uses = 1 category = ss_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TUR_pool
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_TUR_escort
+  x = 3 y = 1
+  prerequisite = { focus = NW_TUR_escort }
+  prerequisite = { focus = NW_TUR_torpedo }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   navy_experience = 15 add_war_support = 0.015
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

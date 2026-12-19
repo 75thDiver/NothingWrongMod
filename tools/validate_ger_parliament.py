@@ -36,7 +36,7 @@ def ballot(nodes, values, combine=all):
 
 def check_seats():
     effects = parse(read("common/scripted_effects/nw_ger_parliament.txt"))
-    initial = assignments(val(effects, "nw14_ger_init"), "nw_seat_")
+    initial = assignments(val(effects, "nw_ger_init"), "nw_seat_")
     assert set(initial) == {f"nw_seat_{n}" for n in range(1, 398)}
     assert Counter(initial.values()) == {1: 56, 2: 147, 3: 41, 4: 68, 5: 85}
     splits = [assignments(n.value, "nw_seat_") for n in effects if n.key.startswith("nwb_split_")]
@@ -127,7 +127,7 @@ def german_views(tree):
                 break
             visible = remaining
         if case in ("start", "budget"):
-            assert not set(visible).intersection({"NW14_GER_world", "NW14_GER_vienna", "NW14_GER_sea", "NW14_GER_vosges", "NW14_GER_house"})
+            assert not set(visible).intersection({"NW_GER_world", "NW_GER_vienna", "NW_GER_sea", "NW_GER_vosges", "NW_GER_house"})
         views[case] = sorted(visible)
     assert set.union(*(set(v) for v in views.values())) == set(fs), "Unreachable German focus"
     return views
@@ -157,7 +157,7 @@ def check_bills():
                     flags["nw_coal_" + party] = False
                     flags["nwb_whip_" + whip] = False
                     assert result == ballot(val(rule, "limit"), flags)
-    init = val(parse(read("common/scripted_effects/nw_ger_parliament.txt")), "nw14_ger_init")
+    init = val(parse(read("common/scripted_effects/nw_ger_parliament.txt")), "nw_ger_init")
     assert val(init, "nwb_open_session") == "yes"
     flags = Counter(assignments(init, "nw_"))
     flags.update(vals(init, "set_country_flag"))
@@ -171,9 +171,15 @@ def check_bills():
         assert "nwb_commission" not in read(path)
 
 
+# Political modules share a country prefix with the opening and development focuses.
+POLITICAL = tuple(f"NW_GER_{kind}_" for kind in (
+    "campaign", "emergency", "front", "land", "muster", "policy", "program", "relief",
+))
+
+
 def check_path_choices(fs, case, visible, position):
     """Count only playable programme nodes, excluding the common constitutional tree."""
-    active = {k for k in visible if k.startswith("NW_GER_")}
+    active = {k for k in visible if k.startswith(POLITICAL)}
     if case in {"start", "budget"}:
         assert not active
         return
@@ -213,7 +219,7 @@ def check_development(fs, position, views):
     loc = read("localisation/russian/nw_focus_ger_l_russian.yml")
     for branch, count, last in (("works", 34, "finish"), ("heer", 30, "command"),
                                 ("marine", 26, "finish"), ("luft", 25, "finish")):
-        prefix = f"NW14_GER_{branch}_"
+        prefix = f"NW_GER_{branch}_"
         keys = {k for k in fs if k.startswith(prefix)}
         assert len(keys) == count
         for case, visible in views.items():
@@ -253,12 +259,12 @@ def check_programmes():
 
     for key in fs:
         coordinates(key)
-        if key.startswith("NW_GER_"):
+        if key.startswith(POLITICAL):
             assert f" {key}:0 " in loc and f" {key}_desc:0 " in loc
     governments = parse(read("common/scripted_effects/nw_ger_parliament.txt"))
     debug = read("common/decisions/nw_ger_debug.txt")
-    normal = [k for k in fs if not k.startswith("NW_GER_") and
-              not re.fullmatch(r"NW14_GER_(crown|emergency|house|republic|labour|soviet|union|nation)\d?", k)]
+    normal = [k for k in fs if not k.startswith(POLITICAL) and
+              not re.fullmatch(r"NW_GER_(crown|emergency|house|republic|labour|soviet|union|nation)\d?", k)]
     def check_layout(visible):
         cells = sorted((position[k][1], position[k][0], k) for k in visible)
         for (y, x, a), (v, u, b) in zip(cells, cells[1:]):
@@ -271,7 +277,7 @@ def check_programmes():
         check_layout(visible)
         check_path_choices(fs, case, visible, position)
         if case not in {"start", "budget"} and not case.startswith("front_"):
-            layout = frozenset(position[k] for k in visible if k.startswith("NW_GER_"))
+            layout = frozenset(position[k] for k in visible if k.startswith(POLITICAL))
             assert len(layout) == 33 and layout not in layouts, case
             layouts.add(layout)
         occupied = {position[k] for k in visible}
@@ -292,7 +298,7 @@ def check_programmes():
         party = effect.key.removeprefix("nwb_form_")
         course = next(e.key.removeprefix("nwb_course_") for e in effect.value if e.key.startswith("nwb_course_"))
         assert f"nwb_test_{party} =" in debug
-        active = [k for k in fs if k.startswith(f"NW_GER_program_{party}_") or re.fullmatch(rf"NW14_GER_{course}\d?", k)]
+        active = [k for k in fs if k.startswith(f"NW_GER_program_{party}_") or re.fullmatch(rf"NW_GER_{course}\d?", k)]
         assert len(active) == 12, party
         check_layout(normal + active)
     regions = {"bvp", "rhein", "city", "polish", "saxony", "wur"}
@@ -318,7 +324,7 @@ def check_programmes():
     assert "id = nwlands.10 days = 1" in read("common/scripted_effects/nw_ger_kingdoms.txt")
     assert "transfer_units_fraction" not in read("common/scripted_effects/nw_ger_kingdoms.txt")
     assert re.findall(r"army_ratio = (0[.]\d+)", muster) == [f"{i/100:.2f}" for i in range(25, 0, -1)]
-    gui = read("interface/14_nw_parliament.gui")
+    gui = read("interface/nw_ger_parliament.gui")
     actions = read("common/scripted_guis/nw_parliament.txt")
     for row in re.findall(r'buttonType = \{ name = "((?:landpick|pick)\w+)"', gui):
         assert row + "_click =" in actions and row + "_visible =" in actions

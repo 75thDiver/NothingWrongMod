@@ -3,9 +3,10 @@ nw_rus_debug_fragment = {
     set_country_flag = nw_rus_republic
     set_country_flag = nw_alexei_dead
     set_country_flag = nw_rus_war_started
-    set_country_flag = nw14_cw_roles_initialized
-    set_country_flag = nw14_cw_new_russia_dissolved
-    set_global_flag = nw14_russian_cw_ended
+    MAN = { nw_man_north_withdraws = yes }
+    set_country_flag = nw_cw_roles_initialized
+    set_country_flag = nw_cw_new_russia_dissolved
+    set_global_flag = nw_russian_cw_ended
     set_global_flag = nw_republic_victory_announced
     remove_ideas = nw_sov_fragile_sovereign
     remove_ideas = nw_sov_court_government
@@ -15,16 +16,16 @@ nw_rus_debug_fragment = {
     clr_country_flag = nw_rp_radical_subject_break_applied
     set_politics = { ruling_party = democratic elections_allowed = no }
     set_popularities = { democratic = 65 neutrality = 25 fascism = 5 communism = 5 }
-    create_country_leader = { name = "Временное коалиционное правительство" picture = GFX_NW14_CW_Collective_SOV ideology = socialism expire = "2000.1.1" traits = { } }
+    create_country_leader = { name = "Временное коалиционное правительство" picture = GFX_NW_CW_Collective_SOV ideology = socialism expire = "2000.1.1" traits = { } }
     set_cosmetic_tag = NW_RUS_REPUBLIC
     nw_rp_install_republic_parties = yes
     nw_rp_roll_trotsky_return = yes
-    FIN = { remove_ideas = nw_fin_imperial_autonomy drop_cosmetic_tag = yes nw_fin_install_mannerheim = yes }
-    POL = { remove_ideas = nw_pol_imperial_autonomy drop_cosmetic_tag = yes }
+    FIN = { nw_crown_switch_tree = yes drop_cosmetic_tag = yes nw_fin_install_mannerheim = yes }
+    POL = { nw_crown_switch_tree = yes drop_cosmetic_tag = yes }
     MON = { remove_ideas = nw_mon_russian_resident }
     SIK = { remove_ideas = nw_sik_sponsored_independence }
-    set_country_flag = nw14_cw_crimea_independent
-    nw14_cw_apply_crimea = yes
+    set_country_flag = nw_cw_crimea_independent
+    nw_cw_apply_crimea = yes
     CRI = { set_country_flag = nw_rus_debug_recipient }
     every_owned_state = {
         limit = { is_capital = no is_fully_controlled_by = SOV OR = { state = 94 state = 95 state = 96 state = 194 state = 204 state = 206 state = 207 state = 241 } }
@@ -360,7 +361,7 @@ nw_rus_debug_fragment = {
         }
         if = {
             limit = { OR = { tag = BLR tag = UKR tag = BLW tag = FER tag = KIR tag = DNR tag = KAL tag = ABK } }
-            set_country_flag = nw14_cw_former_new_russia_member
+            set_country_flag = nw_cw_former_new_russia_member
         }
         if = {
             limit = { num_divisions < 1 }
@@ -368,7 +369,7 @@ nw_rus_debug_fragment = {
             load_oob = nw_rus_debug_guard
             capital_scope = {
                 create_unit = {
-                    division = "division_template = \"NW14 Territorial Guard\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
+                    division = "division_template = \"NW Territorial Guard\" start_experience_factor = 0.1 start_equipment_factor = 0.7"
                     owner = PREV
                 }
             }

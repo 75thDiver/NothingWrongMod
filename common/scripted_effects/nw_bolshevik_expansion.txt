@@ -53,8 +53,8 @@ nw_bol_union_invite_landholders = {
 }
 
 nw_bol_union_absorb_subjects = {
- nw14_cw_collect_subject_tree = yes
- set_temp_variable = { nw_bol_last_subject = nw14_subject_tree^num }
+ nw_cw_collect_subject_tree = yes
+ set_temp_variable = { nw_bol_last_subject = nw_subject_tree^num }
  subtract_from_temp_variable = { nw_bol_last_subject = 1 }
  for_loop_effect = {
   start = nw_bol_last_subject
@@ -62,7 +62,7 @@ nw_bol_union_absorb_subjects = {
   compare = greater_than_or_equals
   add = -1
   value = nw_bol_subject_index
-  var:nw14_subject_tree^nw_bol_subject_index = {
+  var:nw_subject_tree^nw_bol_subject_index = {
    if = {
     limit = {
      exists = yes is_subject = yes
@@ -84,9 +84,9 @@ nw_bol_refresh_union_subjects = {
   limit = { has_country_flag = nw_bol_union_subject }
   clr_country_flag = nw_bol_union_subject
  }
- nw14_cw_collect_subject_tree = yes
+ nw_cw_collect_subject_tree = yes
  for_each_scope_loop = {
-  array = nw14_subject_tree
+  array = nw_subject_tree
   if = { limit = { is_subject = yes } set_country_flag = nw_bol_union_subject }
  }
 }
@@ -185,10 +185,10 @@ nw_bol_update_berlin_operation = {
  }
  if = {
   limit = { NOT = { has_country_flag = nw_bol_monarchs_settled } }
-  GER = { nw14_cw_collect_subject_tree = yes }
-  for_each_scope_loop = { array = nw14_subject_tree set_country_flag = nw_bol_berlin_camp_member }
-  AUS = { nw14_cw_collect_subject_tree = yes }
-  for_each_scope_loop = { array = nw14_subject_tree set_country_flag = nw_bol_berlin_camp_member }
+  GER = { nw_cw_collect_subject_tree = yes }
+  for_each_scope_loop = { array = nw_subject_tree set_country_flag = nw_bol_berlin_camp_member }
+  AUS = { nw_cw_collect_subject_tree = yes }
+  for_each_scope_loop = { array = nw_subject_tree set_country_flag = nw_bol_berlin_camp_member }
   every_country = {
    limit = { exists = yes nw_bol_european_camp = yes has_war_with = SOV }
    set_country_flag = nw_bol_european_opponent

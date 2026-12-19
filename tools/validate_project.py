@@ -88,11 +88,10 @@ def validate(scan):
             f"{key}: New Russia joint dependencies",
             contracts.get(key) == actual.get(key),
         )
-    for tid in ("NW14_SOV_tree", "NW_generic_development"):
+    for tid in ("NW_SOV_tree", "NW_generic_development", "NW_POL_free_tree", "NW_FIN_free_tree"):
         check(
             f"{tid}: New Russia entry point",
-            vals(trees.get(tid, []), "shared_focus").count("NW14_joint_cooperation")
-            == 1,
+            vals(trees.get(tid, []), "shared_focus").count("NW_NR_cooperation") == 1,
         )
     for focus_id, focus in focuses.items():
         for prerequisite in vals(focus, "prerequisite"):
@@ -133,17 +132,51 @@ def validate(scan):
         position(focus_id)
 
     for tree_id, tree in trees.items():
-        if tree_id == "NW14_GER_tree":
+        if tree_id == "NW_GER_tree":
             from validate_ger_parliament import german_views
 
-            layouts = german_views(tree).values()
+            layouts = (
+                (case, {k: positions[k] for k in visible})
+                for case, visible in german_views(tree).items()
+            )
+        elif tree_id in ("NW_SOV_tree", "NW_generic_development", "NW_POL_free_tree", "NW_FIN_free_tree"):
+            from hoi4_checks import scenario_views
+
+            layouts = scenario_views(
+                tree_id, tree, {k: focuses[k] for k in actual}, positions
+            )
         else:
-            layouts = [[atom(val(f, "id")) for f in vals(tree, "focus")]]
+            layouts = [
+                (
+                    "default",
+                    {
+                        atom(val(f, "id")): positions[atom(val(f, "id"))]
+                        for f in vals(tree, "focus")
+                    },
+                )
+            ]
         reported = set()
-        for layout in layouts:
+        for case, layout in layouts:
+            scan.seen["layouts"] += 1
+            if tree_id in ("NW_SOV_tree", "NW_generic_development", "NW_POL_free_tree", "NW_FIN_free_tree"):
+                check(
+                    f"{tree_id} {case}: New Russia visibility",
+                    set(actual).intersection(layout)
+                    == (set(contracts) if case == "civil_war" else set()),
+                )
+                if tree_id == "NW_SOV_tree":
+                    post = case in ("republic", "communes")
+                    check(
+                        f"{case}: Russia route roots",
+                        ("NW_RP_recovery" in layout) == post
+                        and ("NW_SOV_winter_palace" in layout) != post,
+                    )
+                    check(
+                        f"{case}: hidden communes",
+                        ("NW_RP_rad_ana_mandates" in layout) == (case == "communes"),
+                    )
             occupied = {}
-            for focus_id in layout:
-                coordinates = positions[focus_id]
+            for focus_id, coordinates in layout.items():
                 other = occupied.get(coordinates)
                 if other and (other, focus_id) not in reported:
                     reported.add((other, focus_id))
@@ -151,6 +184,7 @@ def validate(scan):
                         {
                             "tree": tree_id,
                             "kind": "same resolved position",
+                            "view": case,
                             "focuses": [other, focus_id],
                             "position": coordinates,
                         }
@@ -168,13 +202,13 @@ def validate(scan):
     )
 
     protected = {
-        "NW14_SOV_succession_memorandum": "NW14_SOV_medical_council",
-        "NW14_SOV_russian_crossroads": "NW14_SOV_succession_memorandum",
-        "NW14_SOV_mobilisation_depots": "NW14_SOV_eastern_audit",
+        "NW_SOV_succession_memorandum": "NW_SOV_medical_council",
+        "NW_SOV_russian_crossroads": "NW_SOV_succession_memorandum",
+        "NW_SOV_mobilisation_depots": "NW_SOV_eastern_audit",
     }
     protected.update(
         {
-            "NW14_SOV_" + branch + "_long_final": "NW14_SOV_" + branch + "_long_17"
+            "NW_SOV_" + branch + "_long_final": "NW_SOV_" + branch + "_long_17"
             for branch in ("kirill", "black")
         }
     )
@@ -183,11 +217,11 @@ def validate(scan):
         check(
             "obsolete republican political chain removed: " + branch,
             not any(
-                focus_id.startswith("NW14_SOV_" + branch + "_long_")
+                focus_id.startswith("NW_SOV_" + branch + "_long_")
                 for focus_id in focuses
             ),
         )
-    for obsolete in ("NW14_SOV_constituent_rolls", "NW14_SOV_republican_congress"):
+    for obsolete in ("NW_SOV_constituent_rolls", "NW_SOV_republican_congress"):
         check("obsolete republican focus removed: " + obsolete, obsolete not in focuses)
 
     for focus_id, expected in protected.items():
@@ -224,6 +258,7 @@ def validate(scan):
             raw.startswith(b"\xef\xbb\xbf"),
         )
         text = raw.decode("utf-8-sig")
+        scan.naming(path, text)
         language = "english" if "english" in path.parts else "russian"
         check(
             path.relative_to(MOD).as_posix() + ": language header",
@@ -288,6 +323,7 @@ def regression_suites(scan):
     for name in (
         "test_cw_annexation",
         "test_civil_war_prealpha",
+        "test_crowns",
         "validate_ger_parliament",
         "test_validator",
     ):

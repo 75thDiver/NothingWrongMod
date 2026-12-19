@@ -1,0 +1,38 @@
+scripted_gui = {
+ nw_dispatch = {
+  context_type = player_context
+  window_name = "nw_dispatch_window"
+  visible = {
+   has_country_flag = nw_dispatch_open
+   NOT = {
+    OR = {
+     has_country_flag = nw_cw_super_event_visible
+     has_country_flag = nw_kir_showing
+     has_country_flag = nw_republic_victory_visible
+     has_country_flag = nw_alexei_tsar_lives_visible
+    }
+   }
+  }
+  ai_enabled = { always = no }
+  triggers = {
+   nw_plate_fra_visible = { has_country_flag = nw_plate_fra }
+   nw_plate_eng_visible = { has_country_flag = nw_plate_eng }
+   nw_plate_ita_visible = { has_country_flag = nw_plate_ita }
+   nw_plate_spm_visible = { has_country_flag = nw_plate_spm }
+   nw_plate_aus_visible = { has_country_flag = nw_plate_aus }
+   nw_plate_usa_visible = { has_country_flag = nw_plate_usa }
+  }
+  effects = {
+   nw_dispatch_close_click = {
+    clr_country_flag = nw_dispatch_open
+    clr_country_flag = nw_plate_fra
+    clr_country_flag = nw_plate_eng
+    clr_country_flag = nw_plate_ita
+    clr_country_flag = nw_plate_spm
+    clr_country_flag = nw_plate_aus
+    clr_country_flag = nw_plate_usa
+    nw_dispatch_next = yes
+   }
+  }
+ }
+}

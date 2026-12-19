@@ -12,14 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = ROOT / "DESIGN" / "previews" / "russian_civil_war" / "preview_territories.csv"
 EFFECT = ROOT / "common" / "scripted_effects" / "nw_russian_civil_war.txt"
 LEGACY_EFFECTS = ROOT / "common" / "scripted_effects" / "nw_mechanics.txt"
-EVENTS = ROOT / "events" / "14_nw_politics.txt"
-SUPEREVENT = ROOT / "events" / "14_nw_russian_civil_war_super_event.txt"
-SUPEREVENT_GFX = ROOT / "interface" / "nw14_russian_civil_war.gfx"
+EVENTS = ROOT / "events" / "nw_sov_politics.txt"
+SUPEREVENT = ROOT / "events" / "nw_sov_civil_war_super_event.txt"
+SUPEREVENT_GFX = ROOT / "interface" / "nw_russian_civil_war.gfx"
 SUPEREVENT_ASSET = ROOT / "music" / "nw_civil_war_music.asset"
 SUPEREVENT_PLAYLIST = ROOT / "music" / "nw_civil_war_songs.txt"
-SUPEREVENT_IMAGE = ROOT / "gfx" / "interface" / "nw14_super_events" / "russia_on_fire.png"
+SUPEREVENT_IMAGE = ROOT / "gfx" / "interface" / "nw_super_events" / "russia_on_fire.png"
 SUPEREVENT_TRACKS = ("nw_workers_marseillaise", "nw_hymn_of_free_russia")
-SUPEREVENT_GUI = ROOT / "interface" / "nw14_super_events.gui"
+SUPEREVENT_GUI = ROOT / "interface" / "nw_super_events.gui"
 SUPEREVENT_SGUI = ROOT / "common" / "scripted_guis" / "nw_super_events.txt"
 LOCALISATION_ROOT = ROOT / "localisation" / "russian"
 
@@ -29,7 +29,7 @@ def russian_localisation_text() -> str:
 
 
 CAPITULATION = ROOT / "common" / "on_actions" / "nw_russian_civil_war_capitulation.txt"
-LEADER_GFX = ROOT / "interface" / "nw14_russian_civil_war_leaders.gfx"
+LEADER_GFX = ROOT / "interface" / "nw_russian_civil_war_leaders.gfx"
 PARTY_LOCALISATION = ROOT / "localisation" / "russian" / "nw_parties_l_russian.yml"
 COUNTRY_LOCALISATION = ROOT / "localisation" / "russian" / "nw_countries_l_russian.yml"
 
@@ -163,8 +163,8 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         cls.events = EVENTS.read_text(encoding="utf-8-sig")
 
     def test_existing_event_routes_into_single_new_initializer(self) -> None:
-        self.assertRegex(self.legacy, r"(?s)nw14_rus_fragmentation\s*=\s*\{\s*nw14_rus_civil_war_start\s*=\s*yes\s*\}")
-        self.assertIn("nw14_rus_civil_war_start = {", self.effect)
+        self.assertRegex(self.legacy, r"(?s)nw_rus_fragmentation\s*=\s*\{\s*nw_rus_civil_war_start\s*=\s*yes\s*\}")
+        self.assertIn("nw_rus_civil_war_start = {", self.effect)
         self.assertIn("has_country_flag = nw_rus_war_started", self.effect)
 
     def test_only_approved_or_probability_approved_states_are_transferred(self) -> None:
@@ -197,14 +197,14 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
 
     def test_russian_state_label_and_old_five_way_don_tag_do_not_run(self) -> None:
         self.assertRegex(self.effect, r"(?s)RSB\s*=\s*\{.*?set_capital\s*=\s*\{\s*state\s*=\s*570")
-        self.assertIn("load_oob = NW14_RSB", self.effect)
+        self.assertIn("load_oob = NW_RSB", self.effect)
         for state in (561, 570, 571, 574, 580, 40, 329, 516, 637, 644, 654, 822, 824, 874, 876, 877, 878):
             with self.subTest(state=state):
                 self.assertIn(f"transfer_state = {state}", self.effect)
         self.assertNotRegex(self.effect, r"\btransfer_state\s*=\s*(?:572|573)\b")
         self.assertNotRegex(self.effect, r"\bRDN\b")
-        self.assertIn("nw14_rus_fragmentation_legacy_disabled = {", self.legacy)
-        self.assertNotRegex(self.legacy, r"(?m)^\s*nw14_rus_fragmentation_legacy_disabled\s*=\s*yes")
+        self.assertIn("nw_rus_fragmentation_legacy_disabled = {", self.legacy)
+        self.assertNotRegex(self.legacy, r"(?m)^\s*nw_rus_fragmentation_legacy_disabled\s*=\s*yes")
 
     def test_only_the_four_author_named_states_are_randomized(self) -> None:
         self.assertEqual(len(re.findall(r"\brandom_list\s*=\s*\{", self.effect)), 4)
@@ -215,15 +215,15 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertNotIn("change_tag", self.effect)
         self.assertIn("nw_rus_war_started", self.effect)
         self.assertIn("nw_alexei_dead", self.effect)
-        option = re.search(r"(?s)id\s*=\s*nw14\.20\b(?P<body>.*?)\n\}", self.events)
+        option = re.search(r"(?s)id\s*=\s*nw_politics\.20\b(?P<body>.*?)\n\}", self.events)
         self.assertIsNotNone(option)
-        self.assertIn("nw14_rus_fragmentation = yes", self.events)
+        self.assertIn("nw_rus_fragmentation = yes", self.events)
 
     def test_new_script_has_balanced_blocks_and_startup_guard_contains_setup(self) -> None:
         self.assertEqual(brace_errors(self.effect), [])
         guard = self.effect.find("if = {\n\t\tlimit = { NOT = { has_country_flag = nw_rus_war_started }")
         civil_war = self.effect.find("start_civil_war = {")
-        setup_tail = self.effect.find("country_event = { id = nw14cw.1 hours = 1 }")
+        setup_tail = self.effect.find("country_event = { id = nw_russian_cw.1 hours = 1 }")
         self.assertGreaterEqual(guard, 0)
         self.assertGreater(civil_war, guard)
         self.assertGreater(setup_tail, civil_war)
@@ -250,27 +250,27 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertNotRegex(self.effect, rf"\btransfer_state\s*=\s*{tag}\b")
 
     def test_turkish_republic_fights_both_russian_blocs_turkey_and_armenia(self) -> None:
-        trp = re.search(r"(?s)\n\s*TRP\s*=\s*\{\s*if\s*=\s*\{\s*limit\s*=\s*\{\s*event_target:nw14_rus_royal.*?(?P<body>.*?)\n\s*\}", self.effect)
+        trp = re.search(r"(?s)\n\s*TRP\s*=\s*\{\s*if\s*=\s*\{\s*limit\s*=\s*\{\s*event_target:nw_rus_royal.*?(?P<body>.*?)\n\s*\}", self.effect)
         self.assertIsNotNone(trp)
         if trp:
             for target in ("TUR", "SOV", "ARM"):
                 with self.subTest(target=target):
                     self.assertIn(f"target = {target} type = annex_everything", trp.group("body"))
-            self.assertIn("target = event_target:nw14_rus_royal type = annex_everything", trp.group("body"))
+            self.assertIn("target = event_target:nw_rus_royal type = annex_everything", trp.group("body"))
 
     def test_approved_southern_leadership_and_cossack_parties_are_configured(self) -> None:
         for expected in (
             'name = "Антон Деникин"',
             'name = "Алексей Каледин"',
             'name = "Сергей Георгиевич Улагай"',
-            "nw14_cw_don_party_long",
-            "nw14_cw_kub_party_long",
+            "nw_cw_don_party_long",
+            "nw_cw_kub_party_long",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, self.effect)
         self.assertNotIn('create_country_leader = { name = "Лука Быч"', self.effect)
         loc = russian_localisation_text()
-        for key in ("nw14_cw_don_party", "nw14_cw_don_party_long", "nw14_cw_kub_party", "nw14_cw_kub_party_long"):
+        for key in ("nw_cw_don_party", "nw_cw_don_party_long", "nw_cw_kub_party", "nw_cw_kub_party_long"):
             with self.subTest(key=key):
                 self.assertRegex(loc, rf"(?m)^\s{{1,2}}{re.escape(key)}:")
 
@@ -278,23 +278,23 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         rsb = next((b for b in blocks_for_scope(self.effect, "RSB") if "set_capital = { state = 570 }" in b), "")
         self.assertIn("set_politics = { ruling_party = neutrality elections_allowed = no }", rsb)
         self.assertIn('name = "Адмирал Александр Колчак"', rsb)
-        self.assertIn("picture = GFX_NW14_CW_Kolchak_Leader", rsb)
+        self.assertIn("picture = GFX_NW_CW_Kolchak_Leader", rsb)
         for leader, portrait_gfx in (
-            ("Кирилл Владимирович", "GFX_NW14_CW_Kyril_Leader"),
-            ("Антон Деникин", "GFX_NW14_CW_Denikin_Leader"),
-            ("Адмирал Александр Колчак", "GFX_NW14_CW_Kolchak_Leader"),
-            ("Алексей Каледин", "GFX_NW14_CW_Kaledin_Leader"),
-            ("Сергей Георгиевич Улагай", "GFX_NW14_CW_Ulagay_Leader"),
-            ("Сеид Алим-хан", "GFX_NW14_CW_Alim_Khan_Leader"),
-            ("Михаил Грушевский", "GFX_NW14_CW_Hrushevsky_Leader"),
-            ("Алихан Букейханов", "GFX_NW14_CW_Bukeikhanov_Leader"),
+            ("Кирилл Владимирович", "GFX_NW_CW_Kyril_Leader"),
+            ("Антон Деникин", "GFX_NW_CW_Denikin_Leader"),
+            ("Адмирал Александр Колчак", "GFX_NW_CW_Kolchak_Leader"),
+            ("Алексей Каледин", "GFX_NW_CW_Kaledin_Leader"),
+            ("Сергей Георгиевич Улагай", "GFX_NW_CW_Ulagay_Leader"),
+            ("Сеид Алим-хан", "GFX_NW_CW_Alim_Khan_Leader"),
+            ("Михаил Грушевский", "GFX_NW_CW_Hrushevsky_Leader"),
+            ("Алихан Букейханов", "GFX_NW_CW_Bukeikhanov_Leader"),
         ):
             with self.subTest(leader=leader):
                 self.assertIn(f'name = "{leader}" picture = {portrait_gfx}', self.effect)
                 self.assertIn(f"name = {portrait_gfx} ", LEADER_GFX.read_text(encoding="utf-8-sig"))
 
     def test_new_russia_members_have_mixed_party_support_at_fragmentation(self) -> None:
-        self.assertRegex(self.effect, r"(?s)set_politics\s*=\s*\{\s*ruling_party\s*=\s*democratic.*?set_country_flag\s*=\s*nw14_fragment")
+        self.assertRegex(self.effect, r"(?s)set_politics\s*=\s*\{\s*ruling_party\s*=\s*democratic.*?set_country_flag\s*=\s*nw_fragment")
         expected_popularity = {
             "UKR": "set_popularities = { democratic = 36 communism = 18 neutrality = 32 fascism = 14 }",
             "FER": "set_popularities = { democratic = 43 communism = 18 neutrality = 28 fascism = 11 }",
@@ -310,7 +310,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         for tag, expected in expected_popularity.items():
             with self.subTest(tag=tag):
                 blocks = blocks_for_scope(self.effect, tag)
-                political_blocks = [block for block in blocks if "set_country_flag = nw14_fragment" in block and "set_politics" in block]
+                political_blocks = [block for block in blocks if "set_country_flag = nw_fragment" in block and "set_politics" in block]
                 self.assertTrue(political_blocks, f"{tag} has no explicit civil-war political setup")
                 self.assertTrue(any("ruling_party = democratic" in block for block in political_blocks), tag)
                 self.assertTrue(any(expected in block for block in political_blocks), tag)
@@ -344,7 +344,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                             for branch in install))
         commission = val(val(effects, "nw_fin_mannerheim_wartime_command"), "if")
         conditions = val(commission, "limit")
-        self.assertEqual(val(val(conditions, "NOT"), "has_global_flag"), "nw14_russian_cw_ended")
+        self.assertEqual(val(val(conditions, "NOT"), "has_global_flag"), "nw_russian_cw_ended")
         self.assertEqual(val(val(conditions, "has_country_leader"), "character"), "nw_nr_officer_carl_mannerheim")
         # The engine rejects allowed/available inside a role created by an effect.
         data = parse((ROOT / "common/characters/nw_republic_personnel.txt").read_text(encoding="utf-8-sig"))
@@ -373,14 +373,14 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertTrue(CAPITULATION.is_file())
         text = CAPITULATION.read_text(encoding="utf-8-sig")
         self.assertEqual(brace_errors(text), [])
-        self.assertIn("has_country_flag = nw14_cw_participant", text)
+        self.assertIn("has_country_flag = nw_cw_participant", text)
         self.assertNotIn("is_faction_leader", text)
-        self.assertIn("has_country_flag = nw14_cw_annex_victor", text)
+        self.assertIn("has_country_flag = nw_cw_annex_victor", text)
         self.assertIn("has_war_with = ROOT", text)
         self.assertIn("annex_country = {", text)
         self.assertIn("target = ROOT", text)
         self.assertIn("transfer_troops = yes", text)
-        self.assertIn("set_country_flag = nw14_cw_capitulation_annexed", text)
+        self.assertIn("set_country_flag = nw_cw_capitulation_annexed", text)
 
     def test_persistent_cw_markers_cover_participants_and_four_victors(self) -> None:
         from pdx_source import parse, val
@@ -392,12 +392,12 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 if n.key == "set_country_flag":
                     found.setdefault(n.value, set()).add(scope)
                 elif isinstance(n.value, list):
-                    child = n.key if (n.key and re.fullmatch(r"[A-Z]{3}|event_target:nw14_rus_royal", n.key)) else scope
+                    child = n.key if (n.key and re.fullmatch(r"[A-Z]{3}|event_target:nw_rus_royal", n.key)) else scope
                     visit(n.value, child)
-        visit(val(parse(self.effect), "nw14_rus_civil_war_start"))
-        self.assertEqual(found["nw14_cw_annex_victor"], {"SOV", "AFS", "RSB", "event_target:nw14_rus_royal"})
-        self.assertEqual(found["nw14_cw_active"], found["nw14_cw_participant"])
-        self.assertEqual(found["nw14_cw_participant"], {"SOV", "AFS", "RSB", "event_target:nw14_rus_royal", "DON", "KUB", "AKV", "UKR", "FER", "ABK", "NCR", "TCF", "ARM", "TRP", "BLF", "BLW", "BLR", "KIR", "KAZ", "TMS", "DNR", "KAL", "FIN", "POL"})
+        visit(val(parse(self.effect), "nw_rus_civil_war_start"))
+        self.assertEqual(found["nw_cw_annex_victor"], {"SOV", "AFS", "RSB", "event_target:nw_rus_royal"})
+        self.assertEqual(found["nw_cw_active"], found["nw_cw_participant"])
+        self.assertEqual(found["nw_cw_participant"], {"SOV", "AFS", "RSB", "event_target:nw_rus_royal", "DON", "KUB", "AKV", "UKR", "FER", "ABK", "NCR", "TCF", "ARM", "TRP", "BLF", "BLW", "BLR", "KIR", "KAZ", "TMS", "DNR", "KAL", "FIN", "POL"})
 
     def test_cw_flags_exist_at_all_three_sizes(self) -> None:
         for tag in ("KAZ", "TMS", "NCR", "TCF", "DNR", "KIR", "BLF", "BLW", "TRP"):
@@ -417,7 +417,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
     def test_ataman_portraits_have_game_dimensions(self) -> None:
         gfx = LEADER_GFX.read_text()
         for name in ("Kaledin", "Ulagay", "Alim_Khan"):
-            path = re.search(rf'name = GFX_NW14_CW_{name}_Leader texturefile = "([^"]+)"', gfx).group(1)
+            path = re.search(rf'name = GFX_NW_CW_{name}_Leader texturefile = "([^"]+)"', gfx).group(1)
             raw = (ROOT / path).read_bytes()
             self.assertEqual(raw[:8], b"\x89PNG\r\n\x1a\n")
             self.assertEqual(struct.unpack(">II", raw[16:24]), (156, 210), name)
@@ -428,19 +428,19 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         for path in re.findall(r'texturefile\s*=\s*"([^"]+)"', gfx):
             with self.subTest(asset=path):
                 self.assertTrue((ROOT / path).is_file())
-        for path in re.findall(r'texturefile\s*=\s*"(gfx/leaders/NW14/[^"]+)"', gfx):
+        for path in re.findall(r'texturefile\s*=\s*"(gfx/leaders/NW/civil_war/[^"]+)"', gfx):
             with self.subTest(asset=path):
                 self.assertTrue((ROOT / path).is_file())
-        for portrait_gfx in re.findall(r"\bpicture\s*=\s*(GFX_NW14_CW_[A-Za-z0-9_]+)", self.effect):
+        for portrait_gfx in re.findall(r"\bpicture\s*=\s*(GFX_NW_CW_[A-Za-z0-9_]+)", self.effect):
             with self.subTest(portrait=portrait_gfx):
                 self.assertIn(f"name = {portrait_gfx} ", gfx)
-        for sprite in re.findall(r'\b(?:gfx|portrait_path)\s*=\s*(GFX_NW14_CW_[A-Za-z0-9_]+)', self.effect):
+        for sprite in re.findall(r'\b(?:gfx|portrait_path)\s*=\s*(GFX_NW_CW_[A-Za-z0-9_]+)', self.effect):
             with self.subTest(sprite=sprite):
                 self.assertIn(f"name = {sprite} ", gfx)
 
     def test_faction_membership_and_subject_chain_match_the_overview(self) -> None:
-        self.assertIn("create_faction = nw14_new_russia_faction", self.effect)
-        self.assertIn("create_faction = nw14_white_movement_faction", self.effect)
+        self.assertIn("create_faction = nw_new_russia_faction", self.effect)
+        self.assertIn("create_faction = nw_white_movement_faction", self.effect)
 
         def extract_scope(marker: str) -> str:
             start = self.effect.index(marker) + len(marker)
@@ -462,7 +462,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             with self.subTest(optional_tag=tag):
                 self.assertRegex(new_russia, rf"(?s)limit\s*=\s*\{{\s*{tag}\s*=\s*\{{\s*exists\s*=\s*yes\s*\}}\s*\}}.*?add_to_faction\s*=\s*{tag}")
 
-        white_movement = extract_scope("event_target:nw14_rus_royal = {\n\t\t\tset_rule = { can_create_factions = yes can_join_factions = yes }")
+        white_movement = extract_scope("event_target:nw_rus_royal = {\n\t\t\tset_rule = { can_create_factions = yes can_join_factions = yes }")
         for tag in ("AFS",):
             with self.subTest(white_member=tag):
                 self.assertIn(f"{tag} = {{", white_movement)
@@ -481,32 +481,32 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertIn("puppet = KUB", self.effect)
         self.assertNotIn("target = AKV type = annex_everything", self.effect)
         loc = russian_localisation_text()
-        self.assertRegex(loc, r'(?m)^\s*nw14_white_movement_faction:0\s+"Белое движение"')
+        self.assertRegex(loc, r'(?m)^\s*nw_white_movement_faction:0\s+"Белое движение"')
 
     def test_white_leadership_also_opens_separatist_fronts(self) -> None:
         from pdx_source import parse, val, walk
-        wrapper = val(parse(self.effect), "nw14_rus_civil_war_declare_external_wars")
-        for tag in ("event_target:nw14_rus_royal", "AFS"):
+        wrapper = val(parse(self.effect), "nw_rus_civil_war_declare_external_wars")
+        for tag in ("event_target:nw_rus_royal", "AFS"):
             entries = [n for n in walk(wrapper) if n.key == tag and isinstance(n.value, list)
-                       and val(n.value, "nw14_rus_civil_war_declare_separatist_wars") == "yes"]
+                       and val(n.value, "nw_rus_civil_war_declare_separatist_wars") == "yes"]
             self.assertEqual(len(entries), 1, tag)
 
     def test_all_fronts_open_in_initializer_and_subjects_are_called(self) -> None:
         from pdx_source import parse, val, walk
-        initializer = val(parse(self.effect), "nw14_rus_civil_war_start")
+        initializer = val(parse(self.effect), "nw_rus_civil_war_start")
         calls = [n for n in walk(initializer)
-                 if n.key == "nw14_rus_civil_war_declare_external_wars"]
+                 if n.key == "nw_rus_civil_war_declare_external_wars"]
         self.assertEqual(len(calls), 1, "All fronts must open during initial setup")
-        self.assertIn("nw14_rus_civil_war_join_white_subjects", self.effect)
+        self.assertIn("nw_rus_civil_war_join_white_subjects", self.effect)
         for tag in ("UKR", "FER", "ABK", "NCR", "TCF", "BLW", "BLR", "KIR", "DNR", "KAL"):
-            wrapper = val(parse(self.effect), "nw14_rus_civil_war_declare_external_wars")
+            wrapper = val(parse(self.effect), "nw_rus_civil_war_declare_external_wars")
             scopes = [n for n in walk(wrapper) if n.key == tag and isinstance(n.value, list)
-                      and val(n.value, "nw14_rus_civil_war_declare_new_russia_wars") == "yes"]
+                      and val(n.value, "nw_rus_civil_war_declare_new_russia_wars") == "yes"]
             self.assertEqual(len(scopes), 1, tag)
 
     def test_white_subjects_join_only_existing_afs_fronts(self) -> None:
         from pdx_source import parse, val
-        helper = val(parse(self.effect), "nw14_rus_civil_war_join_white_subjects")
+        helper = val(parse(self.effect), "nw_rus_civil_war_join_white_subjects")
         countries = val(helper, "every_country")
         self.assertEqual(val(val(countries, "limit"), "has_war_with"), "AFS")
         for tag, ally in (("DON", "AFS"), ("KUB", "AFS"), ("AKV", "DON")):
@@ -519,47 +519,47 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             self.assertEqual(val(join, "enemy"), "PREV")
 
     def test_external_wars_open_immediately_with_bounded_retry(self) -> None:
-        initializer = self.effect.split("nw14_rus_civil_war_start = {", 1)[1].split(
-            "\nnw14_rus_civil_war_declare_separatist_wars = {", 1
+        initializer = self.effect.split("nw_rus_civil_war_start = {", 1)[1].split(
+            "\nnw_rus_civil_war_declare_separatist_wars = {", 1
         )[0]
-        self.assertIn("nw14_rus_civil_war_declare_external_wars = yes", initializer)
-        self.assertIn("country_event = { id = nw14cw.2 hours = 1 }", initializer)
-        self.assertIn("country_event = { id = nw14cw.3 days = 1 }", initializer)
-        self.assertNotIn("nw14_cw_external_fronts_started", self.effect)
+        self.assertIn("nw_rus_civil_war_declare_external_wars = yes", initializer)
+        self.assertIn("country_event = { id = nw_russian_cw.2 hours = 1 }", initializer)
+        self.assertIn("country_event = { id = nw_russian_cw.3 days = 1 }", initializer)
+        self.assertNotIn("nw_cw_external_fronts_started", self.effect)
 
-        separatists = self.effect.split("nw14_rus_civil_war_declare_separatist_wars = {", 1)[1].split(
-            "\nnw14_rus_civil_war_declare_new_russia_wars = {", 1
+        separatists = self.effect.split("nw_rus_civil_war_declare_separatist_wars = {", 1)[1].split(
+            "\nnw_rus_civil_war_declare_new_russia_wars = {", 1
         )[0]
         for enemy in ("FIN", "POL", "ARM", "BLF", "TRP", "KAZ", "TMS"):
             with self.subTest(declared_enemy=enemy):
                 self.assertIn(f"target = {enemy} type = annex_everything", separatists)
 
-        targets = self.effect.split("nw14_rus_civil_war_declare_new_russia_wars = {", 1)[1].split(
-            "\nnw14_rus_civil_war_declare_external_wars = {", 1
+        targets = self.effect.split("nw_rus_civil_war_declare_new_russia_wars = {", 1)[1].split(
+            "\nnw_rus_civil_war_declare_external_wars = {", 1
         )[0]
-        for enemy in ("event_target:nw14_rus_royal", "AFS", "RSB"):
+        for enemy in ("event_target:nw_rus_royal", "AFS", "RSB"):
             with self.subTest(declared_enemy=enemy):
                 self.assertIn(f"target = {enemy} type = annex_everything", targets)
         for puppet in ("DON", "KUB", "AKV"):
             with self.subTest(white_puppet=puppet):
                 self.assertNotIn(f"target = {puppet} type = annex_everything", targets)
-        wrapper = self.effect.split("nw14_rus_civil_war_declare_external_wars = {", 1)[1]
-        self.assertIn("nw14_rus_civil_war_join_white_subjects = yes", wrapper)
-        self.assertIn("KAL = { nw14_rus_civil_war_declare_new_russia_wars = yes }", wrapper)
+        wrapper = self.effect.split("nw_rus_civil_war_declare_external_wars = {", 1)[1]
+        self.assertIn("nw_rus_civil_war_join_white_subjects = yes", wrapper)
+        self.assertIn("KAL = { nw_rus_civil_war_declare_new_russia_wars = yes }", wrapper)
         self.assertRegex(
             wrapper,
-            r"(?s)RSB\s*=\s*\{\s*nw14_rus_civil_war_declare_separatist_wars\s*=\s*yes.*?target\s*=\s*SOV\s+type\s*=\s*annex_everything.*?\n\s*\}",
+            r"(?s)RSB\s*=\s*\{\s*nw_rus_civil_war_declare_separatist_wars\s*=\s*yes.*?target\s*=\s*SOV\s+type\s*=\s*annex_everything.*?\n\s*\}",
         )
         rsb_wars = wrapper.split("RSB = {", 1)[1].split("\n\t\tTRP = {", 1)[0]
-        for white_target in ("event_target:nw14_rus_royal", "AFS", "DON", "KUB", "AKV"):
+        for white_target in ("event_target:nw_rus_royal", "AFS", "DON", "KUB", "AKV"):
             with self.subTest(rsb_white_target=white_target):
                 self.assertNotIn(f"target = {white_target} type = annex_everything", rsb_wars)
         self.assertIn("add_to_war =", self.effect)
         self.assertRegex(self.effect, r"(?s)delete_unit\s*=\s*\{\s*disband\s*=\s*no\s*\}.*?start_civil_war\s*=")
 
         events = SUPEREVENT.read_text(encoding="utf-8-sig")
-        self.assertIn("id = nw14cw.1", events)
-        for event_id in ("nw14cw.2", "nw14cw.3"):
+        self.assertIn("id = nw_russian_cw.1", events)
+        for event_id in ("nw_russian_cw.2", "nw_russian_cw.3"):
             with self.subTest(dispatch_event=event_id):
                 block = re.search(rf"(?s)country_event\s*=\s*\{{\s*id\s*=\s*{event_id}\b(?P<body>.*?)\n\}}", events)
                 self.assertIsNotNone(block)
@@ -568,9 +568,9 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
                 self.assertIn("is_triggered_only = yes", body)
                 self.assertIn("fire_only_once = yes", body)
                 self.assertIn("has_country_flag = nw_rus_war_started", body)
-                self.assertIn("nw14_rus_civil_war_declare_external_wars = yes", body)
+                self.assertIn("nw_rus_civil_war_declare_external_wars = yes", body)
         loc = russian_localisation_text()
-        self.assertIn("nw14cw.1.t", loc)
+        self.assertIn("nw_russian_cw.1.t", loc)
 
     def test_fixed_country_names_and_fer_democratic_setup_are_present(self) -> None:
         effect = self.effect
@@ -582,8 +582,8 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         for expected in ("Область Войска Донского", "Кубанская область", "Российское Государство", "Киргизская Народная Республика", "Белорусская Народная Республика", "Алаш-Орда", "Туркестанское ханство"):
             with self.subTest(name=expected):
                 self.assertIn(f'"{expected}"', loc)
-        self.assertIn('nw14_cw_rsb_party:0 "Сибирское национальное правительство"', loc)
-        self.assertIn('nw14_cw_rsb_party_long:0 "Правительство Российского Государства в Сибири"', loc)
+        self.assertIn('nw_cw_rsb_party:0 "Сибирское национальное правительство"', loc)
+        self.assertIn('nw_cw_rsb_party_long:0 "Правительство Российского Государства в Сибири"', loc)
         game = Path(os.environ.get("HOI4_GAME_PATH", "E:/SteamLibrary/steamapps/common/Hearts of Iron IV"))
         for relative in ("gfx/flags/FER_democratic.tga", "gfx/flags/medium/FER_democratic.tga", "gfx/flags/small/FER_democratic.tga"):
             with self.subTest(flag=relative):
@@ -592,34 +592,34 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
     def test_oob_locations_belong_to_the_approved_starting_states(self) -> None:
         _, province_to_state = state_data()
         allowed = {
-            "NW14_SOV_CW.txt": {195, 209, 242, 210, 247, 248, 249},
-            "NW14_ROYAL_CW.txt": {224, 239, 219, 252, 222},
-            "NW14_AFS.txt": {137},
-            "NW14_DON_CW.txt": {218, 227, 228, 238, 245, 265},
-            "NW14_KUB_CW.txt": {233, 234, 235},
-            "NW14_UKR_CW.txt": {192, 226, 834, 202, 203},
-            "NW14_RSB.txt": {329, 566, 569, 570, 571},
-            "NW14_FER_CW.txt": {408, 409},
-            "NW14_ABK_CW.txt": {826},
-            "NW14_NCR_CW.txt": {232, 821},
-            "NW14_TCF_CW.txt": {229, 231},
-            "NW14_ARM_CW.txt": {800, 230},
-            "NW14_TRP_CW.txt": {353, 354},
-            "NW14_BLF_CW.txt": {808, 11, 812, 189, 190},
-            "NW14_BLW_CW.txt": {813},
-            "NW14_BLR_CW.txt": {204, 206, 207, 241, 95},
-            "NW14_DNR_217.txt": {217},
-            "NW14_DNR_265.txt": {265},
-            "NW14_AKV_217.txt": {217},
-            "NW14_AKV_236.txt": {236},
-            "NW14_AKV_237.txt": {237},
-            "NW14_KAL_236.txt": {236},
-            "NW14_KAL_237.txt": {237},
-            "NW14_KIR_CW.txt": {588, 590},
-            "NW14_ALA_CW.txt": {586, 881, 402, 404, 407},
-            "NW14_TRK_CW.txt": {584, 405, 732, 830, 831},
-            "NW14_FIN_CW.txt": {929, 148, 111},
-            "NW14_POL_CW.txt": {97, 98, 10, 87, 90},
+            "NW_SOV_CW.txt": {195, 209, 242, 210, 247, 248, 249},
+            "NW_ROYAL_CW.txt": {224, 239, 219, 252, 222},
+            "NW_AFS.txt": {137},
+            "NW_DON_CW.txt": {218, 227, 228, 238, 245, 265},
+            "NW_KUB_CW.txt": {233, 234, 235},
+            "NW_UKR_CW.txt": {192, 226, 834, 202, 203},
+            "NW_RSB.txt": {329, 566, 569, 570, 571},
+            "NW_FER_CW.txt": {408, 409},
+            "NW_ABK_CW.txt": {826},
+            "NW_NCR_CW.txt": {232, 821},
+            "NW_TCF_CW.txt": {229, 231},
+            "NW_ARM_CW.txt": {800, 230},
+            "NW_TRP_CW.txt": {353, 354},
+            "NW_BLF_CW.txt": {808, 11, 812, 189, 190},
+            "NW_BLW_CW.txt": {813},
+            "NW_BLR_CW.txt": {204, 206, 207, 241, 95},
+            "NW_DNR_217.txt": {217},
+            "NW_DNR_265.txt": {265},
+            "NW_AKV_217.txt": {217},
+            "NW_AKV_236.txt": {236},
+            "NW_AKV_237.txt": {237},
+            "NW_KAL_236.txt": {236},
+            "NW_KAL_237.txt": {237},
+            "NW_KIR_CW.txt": {588, 590},
+            "NW_ALA_CW.txt": {586, 881, 402, 404, 407},
+            "NW_TRK_CW.txt": {584, 405, 732, 830, 831},
+            "NW_FIN_CW.txt": {929, 148, 111},
+            "NW_POL_CW.txt": {97, 98, 10, 87, 90},
         }
         for filename, allowed_states in allowed.items():
             text = (ROOT / "history" / "units" / filename).read_text(encoding="utf-8-sig")
@@ -643,21 +643,26 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         for tag, idea in expected.items():
             with self.subTest(tag=tag):
                 blocks = blocks_for_scope(self.effect, tag)
+                if tag in {"POL", "FIN"}:
+                    self.assertTrue(any("nw_crown_switch_tree = yes" in b for b in blocks))
+                    switch = (EFFECT.parent / "nw_home_rule.txt").read_text()
+                    blocks = [b for b in blocks_for_scope(switch, "nw_crown_switch_tree")
+                              if f"tree = NW_{tag}_free_tree" in b]
                 detached = next((block for block in blocks if f"remove_ideas = {idea}" in block), "")
                 self.assertTrue(detached, f"{tag} does not remove {idea}")
 
     def test_civil_war_oob_counts_and_explicit_stockpiles_match_tiers(self) -> None:
         oob_counts = {
-            "NW14_SOV_CW": 40, "NW14_ROYAL_CW": 40, "NW14_AFS": 40, "NW14_RSB": 40,
-            "NW14_UKR_CW": 25,
-            "NW14_BLR_CW": 20, "NW14_BLF_CW": 20, "NW14_FER_CW": 20,
-            "NW14_ALA_CW": 20, "NW14_TRK_CW": 20,
-            "NW14_DON_CW": 5, "NW14_KUB_CW": 5, "NW14_BLW_CW": 5,
-            "NW14_ABK_CW": 5, "NW14_NCR_CW": 5, "NW14_TCF_CW": 5,
-            "NW14_ARM_CW": 5, "NW14_TRP_CW": 5, "NW14_KIR_CW": 5,
-            "NW14_DNR_217": 5, "NW14_DNR_265": 5,
-            "NW14_AKV_217": 5, "NW14_AKV_236": 5, "NW14_AKV_237": 5,
-            "NW14_KAL_236": 5, "NW14_KAL_237": 5,
+            "NW_SOV_CW": 40, "NW_ROYAL_CW": 40, "NW_AFS": 40, "NW_RSB": 40,
+            "NW_UKR_CW": 25,
+            "NW_BLR_CW": 20, "NW_BLF_CW": 20, "NW_FER_CW": 20,
+            "NW_ALA_CW": 20, "NW_TRK_CW": 20,
+            "NW_DON_CW": 5, "NW_KUB_CW": 5, "NW_BLW_CW": 5,
+            "NW_ABK_CW": 5, "NW_NCR_CW": 5, "NW_TCF_CW": 5,
+            "NW_ARM_CW": 5, "NW_TRP_CW": 5, "NW_KIR_CW": 5,
+            "NW_DNR_217": 5, "NW_DNR_265": 5,
+            "NW_AKV_217": 5, "NW_AKV_236": 5, "NW_AKV_237": 5,
+            "NW_KAL_236": 5, "NW_KAL_237": 5,
         }
         for name, expected in oob_counts.items():
             path = ROOT / "history" / "units" / f"{name}.txt"
@@ -665,12 +670,12 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             with self.subTest(oob=name):
                 self.assertEqual(len(re.findall(r"\bdivision\s*=\s*\{", text)), expected)
         for tag, manpower, rifles, oob in (
-            ("SOV", 264000, 18480, "NW14_SOV_CW"),
-            ("event_target:nw14_rus_royal", 229000, 18480, "NW14_ROYAL_CW"),
-            ("AFS", 164000, 14800, "NW14_AFS"), ("RSB", 229000, 18480, "NW14_RSB"),
-            ("UKR", 130000, 8250, "NW14_UKR_CW"), ("BLR", 132000, 9240, "NW14_BLR_CW"),
-            ("BLF", 97000, 9240, "NW14_BLF_CW"), ("FER", 132000, 9240, "NW14_FER_CW"),
-            ("KAZ", 132000, 9240, "NW14_ALA_CW"), ("TMS", 132000, 9240, "NW14_TRK_CW"),
+            ("SOV", 264000, 18480, "NW_SOV_CW"),
+            ("event_target:nw_rus_royal", 229000, 18480, "NW_ROYAL_CW"),
+            ("AFS", 164000, 14800, "NW_AFS"), ("RSB", 229000, 18480, "NW_RSB"),
+            ("UKR", 130000, 8250, "NW_UKR_CW"), ("BLR", 132000, 9240, "NW_BLR_CW"),
+            ("BLF", 97000, 9240, "NW_BLF_CW"), ("FER", 132000, 9240, "NW_FER_CW"),
+            ("KAZ", 132000, 9240, "NW_ALA_CW"), ("TMS", 132000, 9240, "NW_TRK_CW"),
         ):
             with self.subTest(stockpile_tag=tag):
                 line = next((line for line in self.effect.splitlines() if f"{tag} = {{" in line and f"load_oob = {oob}" in line), "")
@@ -694,12 +699,12 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         self.assertIn("hidden = yes", event)
         self.assertIn("fire_only_once = yes", event)
         self.assertNotIn("news_event =", event)
-        self.assertNotIn("play_song = nw14_russia_on_fire", self.effect)
-        self.assertIn("gfx/interface/nw14_super_events/russia_on_fire.png", gfx)
+        self.assertNotIn("play_song = nw_russia_on_fire", self.effect)
+        self.assertIn("gfx/interface/nw_super_events/russia_on_fire.png", gfx)
         for track in SUPEREVENT_TRACKS:
             self.assertIn(f'file = "{track}.ogg"', asset)
             self.assertTrue((ROOT / "music" / f"{track}.ogg").is_file())
-        for key in ("nw14cw.1.t", "nw14cw.1.d", "nw14cw.1.a"):
+        for key in ("nw_russian_cw.1.t", "nw_russian_cw.1.d", "nw_russian_cw.1.a"):
             self.assertRegex(loc, rf"(?m)^\s{{1,2}}{re.escape(key)}:")
 
     def test_super_event_gui_binding_broadcast_and_local_close(self) -> None:
@@ -712,15 +717,15 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
         window = re.search(r'window_name\s*=\s*"([^"]+)"', sgui).group(1)
         self.assertIn(f'name = "{window}"', gui)
         self.assertIn("context_type = player_context", sgui)
-        self.assertIn("NOT = { has_global_flag = nw14_cw_super_event_announced }", event)
-        self.assertIn("set_global_flag = nw14_cw_super_event_announced", event)
+        self.assertIn("NOT = { has_global_flag = nw_cw_super_event_announced }", event)
+        self.assertIn("set_global_flag = nw_cw_super_event_announced", event)
         self.assertIn("every_country =", event)
         self.assertIn("limit = { is_ai = no }", event)
-        self.assertIn("set_country_flag = nw14_cw_super_event_visible", event)
-        self.assertIn("has_country_flag = nw14_cw_super_event_visible", sgui)
-        self.assertIn('name = "nw14_super_event_close"', gui)
-        self.assertIn("nw14_super_event_close_click =", sgui)
-        self.assertIn("clr_country_flag = nw14_cw_super_event_visible", sgui)
+        self.assertIn("set_country_flag = nw_cw_super_event_visible", event)
+        self.assertIn("has_country_flag = nw_cw_super_event_visible", sgui)
+        self.assertIn('name = "nw_super_event_close"', gui)
+        self.assertIn("nw_super_event_close_click =", sgui)
+        self.assertIn("clr_country_flag = nw_cw_super_event_visible", sgui)
         self.assertNotIn("clr_global_flag", sgui)
         self.assertNotIn("scoped_play_song", sgui)  # No playback on visibility ticks.
         self.assertNotIn("scoped_sound_effect", event)
@@ -728,7 +733,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             self.assertEqual(event.count(f'scoped_play_song = "{track}"'), 1)
         loc = ROOT / "localisation/russian/nw_civil_war_l_russian.yml"
         self.assertTrue(loc.read_bytes().startswith(b"\xef\xbb\xbf"))
-        self.assertIn("nw14cw.close:", loc.read_text(encoding="utf-8-sig"))
+        self.assertIn("nw_russian_cw.close:", loc.read_text(encoding="utf-8-sig"))
 
     def test_super_event_png_and_ogg_are_real_engine_resources(self) -> None:
         image = SUPEREVENT_IMAGE.read_bytes()
@@ -753,7 +758,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             self.skipTest("Set HOI4_GAME_PATH to check installed font atlases")
         records = audit(game)
         self.assertEqual({r["element"] for r in records},
-                         {"title", "description", "quote_heading", "remark", "quote_author", "nw14_super_event_close"})
+                         {"title", "description", "quote_heading", "remark", "quote_author", "nw_super_event_close"})
         for record in records:
             with self.subTest(element=record["element"]):
                 self.assertEqual(record["missing_glyphs"], 0)
@@ -767,7 +772,7 @@ class RussianCivilWarPrealphaTests(unittest.TestCase):
             with self.subTest(tag=tag):
                 self.assertRegex(tag_file, rf"(?m)^{tag}\s*=")
                 self.assertTrue((ROOT / "common" / "countries" / f"nw_{tag.lower()}.txt").is_file())
-                self.assertTrue((ROOT / "history" / "countries" / f"{tag} - NW14.txt").is_file())
+                self.assertEqual(len(list((ROOT / "history" / "countries").glob(f"{tag} - *.txt"))), 1)
                 self.assertRegex(loc, rf"(?m)^\s{{1,2}}{tag}:")
         for tag, country in (("KAZ", "Kazakhstan"), ("TMS", "Turkmenistan")):
             with self.subTest(tag=tag):

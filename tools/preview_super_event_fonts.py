@@ -11,14 +11,14 @@ import re
 from pdx_source import atom, parse, val, vals
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / 'gfx/interface/nw14_super_events/russia_on_fire.png'
+ART = ROOT / 'gfx/interface/nw_super_events/russia_on_fire.png'
 PREVIEW = ROOT / 'DESIGN/previews/russian_civil_war/super_event_preview.png'
 
 
 def font_registration(name, game):
     # Prefer this feature's isolated registrations; fall back to the actual
     # game's core.gfx for the same logical font IDs used by Kaiserredux.
-    paths = (ROOT / 'interface/nw14_super_event_fonts.gfx', game / 'interface/core.gfx')
+    paths = (ROOT / 'interface/nw_super_event_fonts.gfx', game / 'interface/core.gfx')
     for path in paths:
         if not path.is_file():
             continue
@@ -119,7 +119,7 @@ def audit(game, render=False):
     for file in (ROOT / 'localisation').rglob('*_l_russian.yml'):
         pairs = re.findall(r'^\s*([\w.]+):\d*\s+"(.*)"', file.read_text(encoding='utf-8-sig'), re.M)
         localisation.update((key, value.replace('\\n', '\n')) for key, value in pairs)
-    gui = ROOT / 'interface/nw14_super_events.gui'
+    gui = ROOT / 'interface/nw_super_events.gui'
     window = val(val(parse(gui.read_text(encoding='utf-8-sig')), 'guiTypes'), 'containerWindowType')
     panel = None
     if render:

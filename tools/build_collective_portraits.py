@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "DESIGN/source_assets/collective_portraits/accepted_kir_council_base.png"
-OUT = ROOT / "gfx/leaders/NW14/collective"
+OUT = ROOT / "gfx/leaders/NW/civil_war/collective"
 SIZE = (156, 210)
 FLAG_SIZE = (742, 465)
 

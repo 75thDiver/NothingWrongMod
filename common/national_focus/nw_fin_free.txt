@@ -1,0 +1,510 @@
+focus_tree = {
+ id = NW_FIN_free_tree
+ default = no
+ country = { factor = 0 }
+ shared_focus = NW_NR_cooperation
+ continuous_focus_position = { x = 50 y = 2600 }
+
+ focus = {
+  id = NW_FIN_free_senate
+  icon = GFX_goal_nw_scene_reichstag_blue
+  x = 9 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45 if = { limit = { has_war = yes } add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT } } else = { add_political_power = 30 add_stability = 0.015 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_house
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_free_senate
+  x = -4 y = 1
+  prerequisite = { focus = NW_FIN_free_senate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.42 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_council
+  icon = GFX_goal_nw_scene_mandate_black
+  relative_position_id = NW_FIN_free_senate
+  x = 4 y = 1
+  prerequisite = { focus = NW_FIN_free_senate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_counties
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_FIN_free_house
+  x = -3 y = 1
+  prerequisite = { focus = NW_FIN_free_house }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_chamber
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_free_house
+  x = 1 y = 1
+  prerequisite = { focus = NW_FIN_free_house }
+  mutually_exclusive = { focus = NW_FIN_free_president }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_crown_fi_house
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_president
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_free_house
+  x = 5 y = 1
+  prerequisite = { focus = NW_FIN_free_house }
+  mutually_exclusive = { focus = NW_FIN_free_chamber }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_crown_fi_head
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_guard
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_free_council
+  x = 1 y = 1
+  prerequisite = { focus = NW_FIN_free_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_depots
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_FIN_free_council
+  x = 5 y = 1
+  prerequisite = { focus = NW_FIN_free_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_rights
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_free_counties
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_counties }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_free_chamber
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_chamber focus = NW_FIN_free_president }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_army
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_FIN_free_guard
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_guard }
+  prerequisite = { focus = NW_FIN_free_depots }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_settle
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_FIN_free_rights
+  x = 3 y = 1
+  prerequisite = { focus = NW_FIN_free_rights }
+  prerequisite = { focus = NW_FIN_free_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   set_rule = { can_join_factions = yes } add_political_power = 50
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_truce
+  icon = GFX_goal_nw_scene_rhine_blue
+  relative_position_id = NW_FIN_free_army
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_army }
+  available = { has_war = no }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   remove_ideas = nw_crown_new_duties add_stability = 0.045
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_free
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_FIN_free_settle
+  x = 5 y = 1
+  prerequisite = { focus = NW_FIN_free_settle }
+  prerequisite = { focus = NW_FIN_free_truce }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_political_power = 80 add_war_support = 0.025
+   add_ideas = nw_crown_fi_free
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_ports
+  icon = GFX_goal_nw_scene_beacon_gold
+  x = 30 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   navy_experience = 15 add_war_support = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_flour
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_FIN_free_ports
+  x = -6 y = 1
+  prerequisite = { focus = NW_FIN_free_ports }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_pilots
+  icon = GFX_goal_nw_scene_rhine_green
+  relative_position_id = NW_FIN_free_ports
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_ports }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_wood
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_FIN_free_ports
+  x = 6 y = 1
+  prerequisite = { focus = NW_FIN_free_ports }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_granary
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_FIN_free_flour
+  x = 0 y = 2
+  prerequisite = { focus = NW_FIN_free_flour }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_ice
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_FIN_free_pilots
+  x = -2 y = 1
+  prerequisite = { focus = NW_FIN_free_pilots }
+  mutually_exclusive = { focus = NW_FIN_free_boats }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_boats
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_FIN_free_pilots
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_pilots }
+  mutually_exclusive = { focus = NW_FIN_free_ice }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   navy_experience = 25
+   add_tech_bonus = { name = NW_FIN_free_boats bonus = 1 uses = 1 category = naval_equipment }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_pulp
+  icon = GFX_focus_generic_electrification
+  relative_position_id = NW_FIN_free_wood
+  x = 0 y = 2
+  prerequisite = { focus = NW_FIN_free_wood }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_sail
+  icon = GFX_goal_nw_scene_beacon_green
+  relative_position_id = NW_FIN_free_ice
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_ice focus = NW_FIN_free_boats }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   navy_experience = 25
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_trade
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_FIN_free_granary
+  x = 6 y = 1
+  prerequisite = { focus = NW_FIN_free_granary }
+  prerequisite = { focus = NW_FIN_free_sail }
+  prerequisite = { focus = NW_FIN_free_pulp }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_fi_cargo
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_forest
+  icon = GFX_focus_generic_winter_warfare
+  x = 49 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_skis
+  icon = GFX_goal_nw_scene_rider_green
+  relative_position_id = NW_FIN_free_forest
+  x = -5 y = 1
+  prerequisite = { focus = NW_FIN_free_forest }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_wire
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_FIN_free_forest
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_forest }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_FIN_free_wire bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_iron
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_FIN_free_forest
+  x = 5 y = 1
+  prerequisite = { focus = NW_FIN_free_forest }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_tracks
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_FIN_free_skis
+  x = -2 y = 1
+  prerequisite = { focus = NW_FIN_free_skis }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_rifles
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_FIN_free_skis
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_skis }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FIN_free_rifles bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_spotter
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_FIN_free_wire
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_wire }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_shell
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_FIN_free_iron
+  x = 0 y = 1
+  prerequisite = { focus = NW_FIN_free_iron }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FIN_free_shell bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_course
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_FIN_free_tracks
+  x = 2 y = 1
+  prerequisite = { focus = NW_FIN_free_tracks }
+  prerequisite = { focus = NW_FIN_free_rifles }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_lab
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_free_spotter
+  x = 3 y = 1
+  prerequisite = { focus = NW_FIN_free_spotter }
+  prerequisite = { focus = NW_FIN_free_shell }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { has_country_flag = nw_crown_university } add_tech_bonus = { name = nw_crown_grant bonus = 1 uses = 2 category = industry } } else = { add_research_slot = 1 set_country_flag = nw_crown_university }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_FIN_free_exercise
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_free_course
+  x = 4 y = 1
+  prerequisite = { focus = NW_FIN_free_course }
+  prerequisite = { focus = NW_FIN_free_lab }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_command_power = 25
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

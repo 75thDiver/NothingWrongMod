@@ -1,0 +1,45 @@
+# Triggered on release. The civil war and treaty perform their own political setup.
+nw_crown_switch_tree = {
+ if = {
+  limit = { tag = POL NOT = { has_focus_tree = NW_POL_free_tree } }
+  remove_ideas = nw_pol_imperial_autonomy
+  remove_ideas = nw_crown_pl_crown
+  remove_ideas = nw_crown_pl_local
+  remove_ideas = nw_crown_pl_statute
+  add_ideas = nw_crown_new_duties
+  load_focus_tree = { tree = NW_POL_free_tree keep_completed = no }
+ }
+ else_if = {
+  limit = { tag = FIN NOT = { has_focus_tree = NW_FIN_free_tree } }
+  remove_ideas = nw_fin_imperial_autonomy
+  remove_ideas = nw_crown_fi_crown
+  remove_ideas = nw_crown_fi_bench
+  remove_ideas = nw_crown_fi_mark
+  add_ideas = nw_crown_new_duties
+  load_focus_tree = { tree = NW_FIN_free_tree keep_completed = no }
+ }
+}
+nw_crown_treaty = {
+ if = {
+  limit = { is_subject = no OR = { tag = FIN tag = POL } }
+  drop_cosmetic_tag = yes
+  set_country_flag = nw_crown_treaty_signed
+  nw_crown_switch_tree = yes
+  set_politics = { ruling_party = democratic elections_allowed = yes }
+  if = {
+   limit = { tag = FIN }
+   nw_fin_install_mannerheim = yes
+   set_party_name = { ideology = democratic name = NW_FIN_democratic_party long_name = NW_FIN_democratic_party_long }
+  }
+  else = {
+   if = {
+    limit = { NOT = { has_country_leader = { character = nw_pol_pilsudski ruling_only = no } } }
+    add_country_leader_role = { character = nw_pol_pilsudski country_leader = { ideology = liberalism expire = "2000.1.1" } }
+   }
+   promote_character = nw_pol_pilsudski
+   set_party_name = { ideology = democratic name = NW_POL_democratic_party long_name = NW_POL_democratic_party_long }
+  }
+  add_stability = 0.05
+  country_event = { id = nw_home_rule.4 }
+ }
+}

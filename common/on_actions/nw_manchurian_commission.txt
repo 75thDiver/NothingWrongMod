@@ -1,10 +1,13 @@
 on_actions = {
-	on_weekly = {
-		effect = {
-			if = {
-				limit = { tag = MAN has_country_flag = nw_man_condominium }
-				nw_maintain_manchurian_commission = yes
-			}
-		}
-	}
+ # Other histories can dissolve a puppet relationship and reset its access.
+ on_startup = { effect = { MAN = { if = { limit = { has_country_flag = nw_man_condominium } nw_man_maintain_access = yes } } } }
+ on_weekly_MAN = { effect = { nw_maintain_manchurian_commission = yes } }
+ on_annex = {
+  effect = {
+   if = {
+    limit = { FROM = { tag = MAN has_country_flag = nw_man_condominium } }
+    FROM = { nw_man_end_statute = yes }
+   }
+  }
+ }
 }

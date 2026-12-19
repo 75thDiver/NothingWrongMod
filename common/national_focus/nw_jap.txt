@@ -1,0 +1,876 @@
+focus_tree = {
+ id = NW_JAP_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = JAP } }
+ continuous_focus_position = { x = 50 y = 1650 }
+
+ focus = {
+  id = NW_JAP_snow
+  icon = GFX_focus_JAP_okadas_military_purge_speech
+  x = 9 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_guard
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_snow
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_snow }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_court
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_guard
+  x = -5 y = 1
+  prerequisite = { focus = NW_JAP_guard }
+  available = { custom_trigger_tooltip = { tooltip = nw_east_tt_feb_court has_country_flag = nw_jap_court } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_east_jp_court
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_young
+  icon = GFX_focus_JAP_revere_the_emperor_destroy_the_traitors
+  relative_position_id = NW_JAP_guard
+  x = 5 y = 1
+  prerequisite = { focus = NW_JAP_guard }
+  available = { custom_trigger_tooltip = { tooltip = nw_east_tt_feb_young has_country_flag = nw_jap_young } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_east_jp_young
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_trial
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_JAP_court
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_court }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_cabinet
+  icon = GFX_goal_nw_scene_reichstag_gold
+  relative_position_id = NW_JAP_court
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_court }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_lists
+  icon = GFX_focus_JAP_oppose_zaibatsus
+  relative_position_id = NW_JAP_young
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_young }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_rural
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_JAP_young
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_young }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_rules
+  icon = GFX_goal_nw_scene_mandate_black
+  relative_position_id = NW_JAP_trial
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_trial }
+  prerequisite = { focus = NW_JAP_cabinet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_council
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_lists
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_lists }
+  prerequisite = { focus = NW_JAP_rural }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_settle
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_rules
+  x = 5 y = 1
+  prerequisite = { focus = NW_JAP_rules focus = NW_JAP_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_jap_officers_politics
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_treaty
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_JAP_settle
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_settle }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_east.64 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_rail
+  icon = GFX_goal_nw_scene_express_green
+  x = 27 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_pier
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_JAP_rail
+  x = -4 y = 1
+  prerequisite = { focus = NW_JAP_rail }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_bureau
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_rail
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_rail }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_conference
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_JAP_pier
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_pier }
+  prerequisite = { focus = NW_JAP_bureau }
+  mutually_exclusive = { focus = NW_JAP_border }
+  available = { MAN = { has_country_flag = nw_man_condominium } SOV = { exists = yes } NOT = { has_war_with = SOV } }
+  bypass = { MAN = { NOT = { has_country_flag = nw_man_condominium } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   SOV = { country_event = { id = nw_east.61 days = 1 } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_border
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_pier
+  x = 8 y = 1
+  prerequisite = { focus = NW_JAP_pier }
+  prerequisite = { focus = NW_JAP_bureau }
+  mutually_exclusive = { focus = NW_JAP_conference }
+  available = { MAN = { has_country_flag = nw_man_condominium } SOV = { exists = yes } NOT = { has_war_with = SOV } }
+  bypass = { MAN = { NOT = { has_country_flag = nw_man_condominium } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_war_support = 0.04 army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_merchant
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_JAP_conference
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_conference }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_clash
+  icon = GFX_focus_JAP_supremacy_of_will
+  relative_position_id = NW_JAP_border
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_border }
+  available = { MAN = { has_country_flag = nw_man_condominium } SOV = { exists = yes } NOT = { has_war_with = SOV } }
+  bypass = { MAN = { NOT = { has_country_flag = nw_man_condominium } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   SOV = { country_event = { id = nw_east.62 days = 1 } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_statute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_merchant
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_merchant focus = NW_JAP_clash }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_jap_railway_foothold
+   add_ideas = nw_east_jp_rail
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_post
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_JAP_statute
+  x = -3 y = 1
+  prerequisite = { focus = NW_JAP_statute }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_post bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_warehouse
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_JAP_statute
+  x = 3 y = 1
+  prerequisite = { focus = NW_JAP_statute }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_link
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_JAP_post
+  x = 3 y = 1
+  prerequisite = { focus = NW_JAP_post }
+  prerequisite = { focus = NW_JAP_warehouse }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   navy_experience = 15 add_war_support = 0.015
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_cocoon
+  icon = GFX_focus_generic_farmland
+  x = 45 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_east.65 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_bank
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_JAP_cocoon
+  x = -5 y = 1
+  prerequisite = { focus = NW_JAP_cocoon }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_rayon
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_JAP_cocoon
+  x = 5 y = 1
+  prerequisite = { focus = NW_JAP_cocoon }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_rayon bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_rice
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_JAP_bank
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_bank }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_debt
+  icon = GFX_goal_nw_scene_code_black
+  relative_position_id = NW_JAP_bank
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_bank }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_loom
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_JAP_rayon
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_rayon }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_export
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_JAP_rayon
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_rayon }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_market
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_rice
+  x = 7 y = 1
+  prerequisite = { focus = NW_JAP_rice }
+  prerequisite = { focus = NW_JAP_debt }
+  prerequisite = { focus = NW_JAP_loom }
+  prerequisite = { focus = NW_JAP_export }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_jap_silk_crisis
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_steel
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_JAP_market
+  x = -4 y = 1
+  prerequisite = { focus = NW_JAP_market }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_lab
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_JAP_market
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_market }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_lab bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_shipyard
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_JAP_steel
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_steel }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_tool
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_JAP_steel
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_steel }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_chem
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_JAP_lab
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_lab }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_synthetic_refinery_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_optics
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_JAP_lab
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_lab }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_optics bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_institute
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_JAP_shipyard
+  x = 6 y = 1
+  prerequisite = { focus = NW_JAP_shipyard }
+  prerequisite = { focus = NW_JAP_tool }
+  prerequisite = { focus = NW_JAP_chem }
+  prerequisite = { focus = NW_JAP_optics }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_army
+  icon = GFX_focus_generic_soldier_salute
+  x = 65 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_boots
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_JAP_army
+  x = -4 y = 1
+  prerequisite = { focus = NW_JAP_army }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_boots bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_horse
+  icon = GFX_goal_nw_scene_rider_red
+  relative_position_id = NW_JAP_army
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_army }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_fire
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_JAP_boots
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_boots }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_fire bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_wheels
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_JAP_horse
+  x = 0 y = 1
+  prerequisite = { focus = NW_JAP_horse }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_north
+  icon = GFX_focus_generic_winter_warfare
+  relative_position_id = NW_JAP_fire
+  x = 1 y = 1
+  prerequisite = { focus = NW_JAP_fire }
+  prerequisite = { focus = NW_JAP_wheels }
+  mutually_exclusive = { focus = NW_JAP_sea }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_jp_north
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_sea
+  icon = GFX_goal_nw_scene_battle_red
+  relative_position_id = NW_JAP_fire
+  x = 7 y = 1
+  prerequisite = { focus = NW_JAP_fire }
+  prerequisite = { focus = NW_JAP_wheels }
+  mutually_exclusive = { focus = NW_JAP_north }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_sea bonus = 1 uses = 1 category = marine_tech }
+   add_ideas = nw_east_jp_sea
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_joint
+  icon = GFX_focus_JAP_end_the_interservice_rivalry
+  relative_position_id = NW_JAP_north
+  x = 3 y = 1
+  prerequisite = { focus = NW_JAP_north focus = NW_JAP_sea }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_planes
+  icon = GFX_focus_generic_cas_aircraft
+  relative_position_id = NW_JAP_joint
+  x = -3 y = 1
+  prerequisite = { focus = NW_JAP_joint }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_planes bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_bombers
+  icon = GFX_focus_generic_long_range_aircraft
+  relative_position_id = NW_JAP_joint
+  x = 3 y = 1
+  prerequisite = { focus = NW_JAP_joint }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_bombers bonus = 1 uses = 1 category = medium_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_service
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_JAP_planes
+  x = 3 y = 1
+  prerequisite = { focus = NW_JAP_planes }
+  prerequisite = { focus = NW_JAP_bombers }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   air_experience = 25
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_fleet
+  icon = GFX_focus_JAP_naval_armaments_program
+  x = 85 y = 0
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_keel
+  icon = GFX_focus_JAP_assure_superior_naval_quality
+  relative_position_id = NW_JAP_fleet
+  x = -5 y = 1
+  prerequisite = { focus = NW_JAP_fleet }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_pilot
+  icon = GFX_focus_JAP_strengthen_the_kido_butai
+  relative_position_id = NW_JAP_fleet
+  x = 5 y = 1
+  prerequisite = { focus = NW_JAP_fleet }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_guns
+  icon = GFX_focus_generic_battleship_guns
+  relative_position_id = NW_JAP_keel
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_keel }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_guns bonus = 1 uses = 1 category = naval_equipment }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_screen
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_JAP_keel
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_keel }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_screen bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_deck
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_JAP_pilot
+  x = -2 y = 1
+  prerequisite = { focus = NW_JAP_pilot }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_deck bonus = 1 uses = 1 category = naval_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_radio
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_JAP_pilot
+  x = 2 y = 1
+  prerequisite = { focus = NW_JAP_pilot }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_radio bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_admiral
+  icon = GFX_focus_JAP_balanced_naval_approach
+  relative_position_id = NW_JAP_guns
+  x = 7 y = 1
+  prerequisite = { focus = NW_JAP_guns }
+  prerequisite = { focus = NW_JAP_screen }
+  prerequisite = { focus = NW_JAP_deck }
+  prerequisite = { focus = NW_JAP_radio }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   navy_experience = 25
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_mines
+  icon = GFX_focus_JAP_mine_warfare_force
+  relative_position_id = NW_JAP_admiral
+  x = -4 y = 1
+  prerequisite = { focus = NW_JAP_admiral }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_JAP_mines bonus = 1 uses = 1 category = ss_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_supply
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_JAP_admiral
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_admiral }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+   nw_econ_build_fuel_silo_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_JAP_line
+  icon = GFX_goal_nw_scene_battle_black
+  relative_position_id = NW_JAP_mines
+  x = 4 y = 1
+  prerequisite = { focus = NW_JAP_mines }
+  prerequisite = { focus = NW_JAP_supply }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_east_jp_fleet
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

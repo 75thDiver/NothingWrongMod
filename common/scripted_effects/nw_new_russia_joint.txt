@@ -3,7 +3,7 @@ nw_nr_first_mobilization = {
 	if = {
 		limit = {
 			OR = { tag = SOV tag = UKR tag = DNR }
-			NOT = { has_global_flag = nw14_russian_cw_ended }
+			NOT = { has_global_flag = nw_russian_cw_ended }
 			NOT = { has_country_flag = nw_nr_first_mobilization_granted }
 		}
 		set_country_flag = nw_nr_first_mobilization_granted
@@ -25,7 +25,7 @@ nw_nr_second_mobilization = {
 	if = {
 		limit = {
 			OR = { tag = SOV tag = UKR tag = DNR tag = BLR }
-			NOT = { has_global_flag = nw14_russian_cw_ended }
+			NOT = { has_global_flag = nw_russian_cw_ended }
 			NOT = { has_country_flag = nw_nr_second_mobilization_granted }
 		}
 		set_country_flag = nw_nr_second_mobilization_granted
@@ -161,7 +161,7 @@ nw_nr_spawn_don_cavalry = {
 nw_nr_reinforce_middle = {
 	if = {
 		limit = {
-			NOT = { has_global_flag = nw14_russian_cw_ended }
+			NOT = { has_global_flag = nw_russian_cw_ended }
 			NOT = { has_country_flag = nw_nr_reinforcements_middle_granted }
 		}
 		set_country_flag = nw_nr_reinforcements_middle_granted
@@ -192,7 +192,7 @@ nw_nr_reinforce_middle = {
 nw_nr_reinforce_late = {
 	if = {
 		limit = {
-			NOT = { has_global_flag = nw14_russian_cw_ended }
+			NOT = { has_global_flag = nw_russian_cw_ended }
 			NOT = { has_country_flag = nw_nr_reinforcements_late_granted }
 		}
 		set_country_flag = nw_nr_reinforcements_late_granted
@@ -281,7 +281,7 @@ nw_nr_reorganize_sov_militia = {
 			}
 			set_temp_variable = { nw_nr_militia_to_mark = nw_nr_militia_to_transfer }
 			division_template = {
-				name = "NW14 Militia Handover"
+				name = "NW Militia Handover"
 				priority = 1
 				regiments = {
 					militia = { x = 0 y = 0 }
@@ -293,7 +293,7 @@ nw_nr_reorganize_sov_militia = {
 				}
 			}
 			division_template = {
-				name = "NW14 Militia Demobilization"
+				name = "NW Militia Demobilization"
 				priority = 1
 				regiments = {
 					militia = { x = 0 y = 0 }
@@ -308,19 +308,19 @@ nw_nr_reorganize_sov_militia = {
 				limit = { division_has_majority_template = militia }
 				if = {
 					limit = { check_variable = { nw_nr_militia_to_mark > 0 } }
-					change_division_template = { division_template = "NW14 Militia Handover" }
+					change_division_template = { division_template = "NW Militia Handover" }
 					subtract_from_temp_variable = { nw_nr_militia_to_mark = 1 }
 				}
 				else = {
-					change_division_template = { division_template = "NW14 Militia Demobilization" }
+					change_division_template = { division_template = "NW Militia Demobilization" }
 				}
 			}
 			delete_unit_template_and_units = {
-				division_template = "NW14 Militia Demobilization"
+				division_template = "NW Militia Demobilization"
 				disband = yes
 			}
 			delete_unit_template_and_units = {
-				division_template = "NW14 Militia Handover"
+				division_template = "NW Militia Handover"
 				disband = no
 			}
 			if = {

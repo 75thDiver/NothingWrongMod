@@ -1,0 +1,760 @@
+focus_tree = {
+ id = NW_POL_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = POL } }
+ continuous_focus_position = { x = 50 y = 1500 }
+
+ focus = {
+  id = NW_POL_sejm
+  icon = GFX_goal_nw_scene_reichstag_gold
+  x = 9 y = 0
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.1 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_school
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_POL_sejm
+  x = -5 y = 1
+  prerequisite = { focus = NW_POL_sejm }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_oath
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_POL_sejm
+  x = 5 y = 1
+  prerequisite = { focus = NW_POL_sejm }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.2 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_normal
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_POL_school
+  x = -2 y = 1
+  prerequisite = { focus = NW_POL_school }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_normal bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_county
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_POL_school
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_school }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_crown
+  icon = GFX_goal_nw_scene_crown
+  relative_position_id = NW_POL_oath
+  x = -2 y = 1
+  prerequisite = { focus = NW_POL_oath }
+  mutually_exclusive = { focus = NW_POL_local }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_pl_crown
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_local
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_POL_oath
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_oath }
+  mutually_exclusive = { focus = NW_POL_crown }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_pl_local
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_classes
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_POL_normal
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_normal }
+  prerequisite = { focus = NW_POL_county }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_files
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_POL_crown
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_crown focus = NW_POL_local }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_crowns.3 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_compact
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_POL_classes
+  x = 5 y = 1
+  prerequisite = { focus = NW_POL_classes }
+  prerequisite = { focus = NW_POL_files }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_customs
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_POL_compact
+  x = -3 y = 1
+  prerequisite = { focus = NW_POL_compact }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   if = { limit = { is_subject_of = SOV } SOV = { add_political_power = 15 } add_political_power = 35 } else = { add_political_power = 25 } add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_levy
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_POL_compact
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_compact }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10 if = { limit = { is_subject_of = SOV } SOV = { army_experience = 5 } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_statute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_POL_customs
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_customs }
+  prerequisite = { focus = NW_POL_levy }
+  available = { is_subject_of = SOV }
+  bypass = { NOT = { is_subject_of = SOV } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_pl_statute
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_mills
+  icon = GFX_goal_nw_scene_mill_green
+  x = 25 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_textile
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_POL_mills
+  x = -3 y = 1
+  prerequisite = { focus = NW_POL_mills }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_ore
+  icon = GFX_goal_nw_scene_guild_black
+  relative_position_id = NW_POL_mills
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_mills }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_ore bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_bank
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_POL_textile
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_textile }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_ideas = nw_crown_pl_bank
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_press
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_POL_ore
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_ore }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_junction
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_POL_bank
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_bank }
+  prerequisite = { focus = NW_POL_press }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_roads
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_POL_junction
+  x = -4 y = 1
+  prerequisite = { focus = NW_POL_junction }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_cars
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_POL_junction
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_junction }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_lab
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_POL_junction
+  x = 4 y = 1
+  prerequisite = { focus = NW_POL_junction }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_lab bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_land
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_POL_roads
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_roads }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_optics
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_POL_lab
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_lab }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_district
+  icon = GFX_goal_nw_scene_mill_gold
+  relative_position_id = NW_POL_land
+  x = 4 y = 1
+  prerequisite = { focus = NW_POL_land }
+  prerequisite = { focus = NW_POL_cars }
+  prerequisite = { focus = NW_POL_optics }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_2 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_chairs
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_POL_district
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_district }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+   set_country_flag = nw_crown_university
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_roll
+  icon = GFX_goal_nw_scene_helmet_gold
+  x = 40 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_horse
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_POL_roll
+  x = -5 y = 1
+  prerequisite = { focus = NW_POL_roll }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_orders
+  icon = GFX_goal_nw_scene_code_black
+  relative_position_id = NW_POL_roll
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_roll }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_fort
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_POL_roll
+  x = 5 y = 1
+  prerequisite = { focus = NW_POL_roll }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_fort bonus = 1 uses = 1 category = engineers_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_harness
+  icon = GFX_goal_nw_scene_rider_green
+  relative_position_id = NW_POL_horse
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_horse }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_reserve
+  icon = GFX_goal_nw_scene_ballot_green
+  relative_position_id = NW_POL_orders
+  x = -2 y = 1
+  prerequisite = { focus = NW_POL_orders }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_guns
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_POL_orders
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_orders }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_guns bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_bridge
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_POL_fort
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_fort }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_mobile
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_POL_harness
+  x = 2 y = 1
+  prerequisite = { focus = NW_POL_harness }
+  prerequisite = { focus = NW_POL_reserve }
+  mutually_exclusive = { focus = NW_POL_line }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_pl_mobile
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_line
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_POL_bridge
+  x = -2 y = 1
+  prerequisite = { focus = NW_POL_bridge }
+  prerequisite = { focus = NW_POL_guns }
+  mutually_exclusive = { focus = NW_POL_mobile }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_crown_pl_line
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_plan
+  icon = GFX_goal_nw_scene_mandate_black
+  relative_position_id = NW_POL_mobile
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_mobile focus = NW_POL_line }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_rifles
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_POL_plan
+  x = -3 y = 1
+  prerequisite = { focus = NW_POL_plan }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_signals
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_POL_plan
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_plan }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_signals bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_guard
+  available = { is_subject_of = SOV }
+  icon = GFX_goal_nw_scene_imperial_green
+  relative_position_id = NW_POL_rifles
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_rifles }
+  prerequisite = { focus = NW_POL_signals }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   army_experience = 20
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_hangar
+  icon = GFX_focus_generic_air_research_boost
+  x = 54 y = 0
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 5
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_frame
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_POL_hangar
+  x = -3 y = 1
+  prerequisite = { focus = NW_POL_hangar }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_frame bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_schoolair
+  icon = GFX_goal_nw_scene_code_red
+  relative_position_id = NW_POL_hangar
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_hangar }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_engine
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_POL_frame
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_frame }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_spot
+  icon = GFX_focus_generic_cas_aircraft
+  relative_position_id = NW_POL_schoolair
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_schoolair }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_POL_spot bonus = 1 uses = 1 category = medium_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_pair
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_POL_engine
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_engine }
+  prerequisite = { focus = NW_POL_spot }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 10
+  completion_reward = {
+   air_experience = 25
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_river
+  icon = GFX_goal_nw_scene_rhine_blue
+  relative_position_id = NW_POL_pair
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_pair }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_launch
+  icon = GFX_goal_nw_scene_battle_green
+  relative_position_id = NW_POL_river
+  x = -3 y = 1
+  prerequisite = { focus = NW_POL_river }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_lights
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_POL_river
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_river }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 5
+  completion_reward = {
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_vistula
+  icon = GFX_goal_nw_scene_rhine_gold
+  relative_position_id = NW_POL_launch
+  x = 3 y = 1
+  prerequisite = { focus = NW_POL_launch }
+  prerequisite = { focus = NW_POL_lights }
+  search_filters = { FOCUS_FILTER_AIR_XP }
+  cost = 7
+  completion_reward = {
+   navy_experience = 25
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_POL_petition
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_POL_statute
+  x = 0 y = 1
+  prerequisite = { focus = NW_POL_statute }
+  available = { is_subject_of = SOV has_war = no SOV = { has_war = no NOT = { has_country_flag = nw_rus_war_started } } }
+  cost = 10
+  completion_reward = {
+   custom_effect_tooltip = nw_crown_treaty_hint
+   SOV = { country_event = { id = nw_home_rule.1 days = 1 } }
+  }
+  ai_will_do = { factor = 1 }
+ }
+}

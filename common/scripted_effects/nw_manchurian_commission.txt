@@ -1,7 +1,146 @@
-# Startup setup is in MAN history.
+# All effects in this file run in MAN scope.
+nw_man_end_statute = {
+ nw_condominium_close = yes
+ clr_country_flag = nw_man_condominium
+ clr_country_flag = nw_man_wait_ru
+ clr_country_flag = nw_man_wait_jp
+ clr_country_flag = nw_man_ok_ru
+ clr_country_flag = nw_man_ok_jp
+ clr_country_flag = nw_man_south_only
+ remove_ideas = nw_man_two_railways
+ remove_ideas = nw_man_guarded_peace
+ remove_ideas = nw_man_commission_statute
+ set_rule = { can_not_declare_war = no can_create_factions = yes can_join_factions = yes can_send_volunteers = yes }
+ mark_focus_tree_layout_dirty = yes
+}
+
+nw_man_maintain_access = {
+ if = {
+  limit = { JAP = { exists = yes } NOT = { has_war_with = JAP gives_military_access_to = JAP } }
+  JAP = { diplomatic_relation = { country = MAN relation = military_access active = yes } }
+ }
+ if = {
+  limit = { has_country_flag = nw_man_condominium SOV = { exists = yes } NOT = { has_war_with = SOV gives_military_access_to = SOV } }
+  SOV = { diplomatic_relation = { country = MAN relation = military_access active = yes } }
+ }
+}
+
+# The civil war closes the northern consulate, even during a pending petition.
+nw_man_north_withdraws = {
+ if = {
+  limit = { exists = yes has_country_flag = nw_man_condominium }
+  nw_man_end_statute = yes
+  SOV = { diplomatic_relation = { country = MAN relation = military_access active = no } }
+  if = {
+   limit = { JAP = { exists = yes has_capitulated = no } is_subject = no NOT = { has_war_with = JAP } }
+   if = { limit = { is_in_faction = yes } leave_faction = yes }
+   JAP = { set_autonomy = { target = MAN autonomy_state = autonomy_integrated_puppet freedom_level = 0.2 } }
+   set_country_flag = nw_man_south_only
+   nw_man_maintain_access = yes
+   country_event = { id = nw_east.55 }
+  }
+  else_if = { limit = { is_subject = no } set_country_flag = nw_man_sovereign }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_man_rising has_war_with = SOV }
+  white_peace = SOV
+ }
+}
+
+nw_man_rise = {
+ if = {
+  limit = { nw_man_can_rise = yes }
+  if = { limit = { has_country_flag = nw_man_condominium } set_country_flag = nw_man_two_fronts }
+  if = { limit = { is_subject_of = JAP } JAP = { end_puppet = MAN } }
+  if = { limit = { is_in_faction = yes } leave_faction = yes }
+  nw_man_end_statute = yes
+  set_country_flag = nw_man_rising
+  add_ideas = nw_east_resistance
+  add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4500 producer = MAN }
+  add_manpower = 35000
+  JAP = { diplomatic_relation = { country = MAN relation = military_access active = no } }
+  if = {
+   limit = { has_country_flag = nw_man_two_fronts }
+   SOV = { diplomatic_relation = { country = MAN relation = military_access active = no } }
+   if = { limit = { SOV = { exists = yes has_capitulated = no } NOT = { has_war_with = SOV } } declare_war_on = { target = SOV type = annex_everything } }
+  }
+  if = { limit = { JAP = { exists = yes has_capitulated = no } NOT = { has_war_with = JAP } } declare_war_on = { target = JAP type = annex_everything } }
+  activate_mission = nw_man_ninety_days
+ }
+}
+
+nw_man_lay_down_arms = {
+ clr_country_flag = nw_man_rising
+ clr_country_flag = nw_man_two_fronts
+ remove_ideas = nw_east_resistance
+}
+nw_man_recognition = {
+ if = {
+  limit = { has_country_flag = nw_man_rising has_capitulated = no is_subject = no }
+  if = { limit = { has_country_flag = nw_man_two_fronts has_war_with = SOV } white_peace = SOV }
+  if = { limit = { has_war_with = JAP } white_peace = JAP }
+  nw_man_lay_down_arms = yes
+  set_country_flag = nw_man_sovereign
+  add_stability = 0.05
+  mark_focus_tree_layout_dirty = yes
+  country_event = { id = nw_east.56 }
+ }
+}
+
+nw_man_ask_ru = {
+ if = { limit = { nw_man_can_negotiate = yes } set_country_flag = nw_man_wait_ru SOV = { country_event = { id = nw_east.51 days = 1 } } }
+}
+
+nw_man_start_ru = {
+ if = {
+  limit = { nw_man_can_negotiate = yes has_country_flag = nw_man_ok_ru }
+  nw_man_end_statute = yes
+  set_country_flag = nw_man_with_ru
+  JAP = { diplomatic_relation = { country = MAN relation = military_access active = no } }
+  SOV = { set_autonomy = { target = MAN autonomy_state = autonomy_puppet freedom_level = 0.5 } if = { limit = { NOT = { has_war_with = JAP } } declare_war_on = { target = JAP type = annex_everything } } }
+  if = { limit = { NOT = { has_war_with = JAP } } add_to_war = { targeted_alliance = SOV enemy = JAP } }
+ }
+}
+
+nw_man_ask_jp = {
+ if = { limit = { nw_man_can_negotiate = yes } set_country_flag = nw_man_wait_jp JAP = { country_event = { id = nw_east.52 days = 1 } } }
+}
+
+nw_man_start_jp = {
+ if = {
+  limit = { nw_man_can_negotiate = yes has_country_flag = nw_man_ok_jp }
+  nw_man_end_statute = yes
+  set_country_flag = nw_man_with_jp
+  SOV = { diplomatic_relation = { country = MAN relation = military_access active = no } }
+  JAP = { set_autonomy = { target = MAN autonomy_state = autonomy_puppet freedom_level = 0.5 } if = { limit = { NOT = { has_war_with = SOV } } declare_war_on = { target = SOV type = annex_everything } } }
+  if = { limit = { NOT = { has_war_with = SOV } } add_to_war = { targeted_alliance = JAP enemy = SOV } }
+ }
+}
+
 nw_maintain_manchurian_commission = {
- set_rule = { can_not_declare_war = yes can_create_factions = no can_join_factions = no can_send_volunteers = no }
- if = { limit = { is_in_faction = yes } leave_faction = yes }
- set_political_power = 0
- add_manpower = -10000000
+ if = {
+  limit = { has_country_flag = nw_man_condominium }
+  if = {
+   limit = { OR = { is_subject = yes has_capitulated = yes } }
+   nw_man_end_statute = yes
+  }
+  else_if = {
+   limit = { OR = { NOT = { country_exists = SOV } SOV = { has_country_flag = nw_rus_war_started } } }
+   nw_man_north_withdraws = yes
+  }
+  else_if = {
+   limit = { NOT = { country_exists = JAP } }
+   nw_man_end_statute = yes
+   set_country_flag = nw_man_sovereign
+  }
+  else = { nw_man_maintain_access = yes }
+ }
+ else_if = {
+  limit = { has_country_flag = nw_man_south_only }
+  if = { limit = { is_subject_of = JAP } nw_man_maintain_access = yes }
+  else = {
+   clr_country_flag = nw_man_south_only
+   if = { limit = { is_subject = no } set_country_flag = nw_man_sovereign }
+  }
+ }
 }

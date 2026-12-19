@@ -1,0 +1,1003 @@
+focus_tree = {
+ id = NW_SPM_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = SPM } }
+ continuous_focus_position = { x = 50 y = 1750 }
+
+ focus = {
+  id = NW_SPM_chamber
+  icon = GFX_goal_nw_scene_ballot_blue
+  x = 8 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.30 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_commiss
+  icon = GFX_focus_generic_commission
+  relative_position_id = NW_SPM_chamber
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_chamber }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_island
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_SPM_chamber
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_chamber }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_debate
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPM_commiss
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_commiss }
+  prerequisite = { focus = NW_SPM_island }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_paris
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPM_debate
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPM_debate }
+  mutually_exclusive = { focus = NW_SPM_distance }
+  available = { country_exists = FRA NOT = { has_war_with = FRA } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   country_event = { id = nw_congress.31 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_distance
+  icon = GFX_goal_nw_scene_oak_green
+  relative_position_id = NW_SPM_debate
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_debate }
+  mutually_exclusive = { focus = NW_SPM_paris }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_congress.32 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_liaison
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_SPM_paris
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_paris }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_reserve
+  icon = GFX_goal_nw_scene_express_blue
+  relative_position_id = NW_SPM_paris
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_paris }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_patrol
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_SPM_distance
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_distance }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_bern
+  icon = GFX_goal_nw_scene_dove_green
+  relative_position_id = NW_SPM_distance
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_distance }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_charter
+  icon = GFX_goal_nw_scene_union_blue
+  relative_position_id = NW_SPM_liaison
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_liaison }
+  prerequisite = { focus = NW_SPM_reserve }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_charter
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_guard
+  icon = GFX_goal_nw_scene_justice
+  relative_position_id = NW_SPM_patrol
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_patrol }
+  prerequisite = { focus = NW_SPM_bern }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_guard
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_verdict
+  icon = GFX_goal_nw_scene_alpine
+  relative_position_id = NW_SPM_charter
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_charter focus = NW_SPM_guard }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   hidden_effect = { nw_bulletin_spm = yes }
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_savoy
+  icon = GFX_focus_generic_monarchy_1
+  relative_position_id = NW_SPM_verdict
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_verdict }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.33 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_oath
+  icon = GFX_focus_generic_election
+  relative_position_id = NW_SPM_verdict
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_verdict }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_house
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPM_savoy
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_savoy }
+  prerequisite = { focus = NW_SPM_oath }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_chamber
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_north
+  icon = GFX_goal_nw_scene_mill_blue
+  x = 22 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_bank
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_SPM_north
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPM_north }
+  available = { owns_state = 159 controls_state = 159 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   159 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_po
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_SPM_north
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_north }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_loom
+  icon = GFX_focus_generic_full_employment
+  relative_position_id = NW_SPM_bank
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_bank }
+  available = { owns_state = 158 controls_state = 158 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   158 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_auto
+  icon = GFX_focus_generic_industrialists
+  relative_position_id = NW_SPM_bank
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_bank }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_auto bonus = 1 uses = 1 category = motorized_equipment }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_bologna
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_SPM_po
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_po }
+  available = { owns_state = 161 controls_state = 161 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   161 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_rice
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_SPM_po
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_po }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 5
+  completion_reward = {
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_road
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_SPM_loom
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_loom }
+  prerequisite = { focus = NW_SPM_auto }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_turbine
+  icon = GFX_focus_generic_hydroelectric_energy
+  relative_position_id = NW_SPM_bologna
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_bologna }
+  prerequisite = { focus = NW_SPM_rice }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_turbine bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_power
+  icon = GFX_focus_generic_electrification
+  relative_position_id = NW_SPM_road
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_road }
+  prerequisite = { focus = NW_SPM_turbine }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_power
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_arm
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_SPM_power
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_power }
+  available = { owns_state = 158 controls_state = 158 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   158 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_chem
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_SPM_power
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_power }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_chem bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_poly
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_SPM_arm
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_arm }
+  prerequisite = { focus = NW_SPM_chem }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_sea
+  icon = GFX_focus_generic_merchant_fleet
+  x = 35 y = 0
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_cagliari
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_SPM_sea
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_sea }
+  available = { owns_state = 114 controls_state = 114 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   114 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_genoa
+  icon = GFX_goal_nw_scene_battle_green
+  relative_position_id = NW_SPM_sea
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_sea }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_mines
+  icon = GFX_focus_generic_coal_mining
+  relative_position_id = NW_SPM_cagliari
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_cagliari }
+  available = { owns_state = 114 controls_state = 114 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   114 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_bases
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_SPM_cagliari
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_cagliari }
+  prerequisite = { focus = NW_SPM_genoa }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_fast
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_SPM_genoa
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_genoa }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_fast bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_stores
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_SPM_mines
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_mines }
+  prerequisite = { focus = NW_SPM_bases }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_fuel_silo_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_radio
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_SPM_bases
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_bases }
+  prerequisite = { focus = NW_SPM_fast }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_radio bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_lifeline
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_SPM_stores
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_stores }
+  prerequisite = { focus = NW_SPM_radio }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_crossing
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_italy
+  icon = GFX_goal_nw_scene_mandate_green
+  relative_position_id = NW_SPM_lifeline
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPM_lifeline }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.34 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_roma
+  icon = GFX_focus_generic_catholic_dominion
+  relative_position_id = NW_SPM_italy
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_italy }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_naples
+  icon = GFX_goal_nw_scene_accord_red
+  relative_position_id = NW_SPM_italy
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_italy }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_passport
+  icon = GFX_goal_nw_scene_dove
+  relative_position_id = NW_SPM_roma
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_roma }
+  prerequisite = { focus = NW_SPM_naples }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_alps
+  icon = GFX_focus_generic_home_defense
+  x = 48 y = 0
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_west
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_SPM_alps
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPM_alps }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_east
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_SPM_alps
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_alps }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 5
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_climb
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_SPM_west
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_west }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_climb bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_cable
+  icon = GFX_goal_nw_scene_guild_green
+  relative_position_id = NW_SPM_west
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_west }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_cable bonus = 1 uses = 1 category = support_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_force
+  icon = GFX_focus_generic_combined_arms
+  relative_position_id = NW_SPM_east
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_east }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_art
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_SPM_east
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_east }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_art bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPM_snow
+  icon = GFX_focus_generic_winter_warfare
+  relative_position_id = NW_SPM_climb
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_climb }
+  prerequisite = { focus = NW_SPM_cable }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_snow
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_tank
+  icon = GFX_focus_generic_heavy_tank
+  relative_position_id = NW_SPM_force
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_force }
+  prerequisite = { focus = NW_SPM_art }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_tank bonus = 1 uses = 1 category = armor }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_field
+  icon = GFX_goal_nw_scene_rider_blue
+  relative_position_id = NW_SPM_snow
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_snow }
+  prerequisite = { focus = NW_SPM_tank }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_air
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_SPM_field
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPM_field }
+  cost = 5
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_plane
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_SPM_air
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_air }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_plane bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_plant
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_SPM_air
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_air }
+  available = { owns_state = 159 controls_state = 159 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   159 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_cover
+  icon = GFX_focus_generic_long_range_aircraft
+  relative_position_id = NW_SPM_plane
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_plane }
+  prerequisite = { focus = NW_SPM_plant }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_census
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPM_house
+  x = 7 y = 1
+  prerequisite = { focus = NW_SPM_house }
+  prerequisite = { focus = NW_SPM_poly }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.36 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_tender
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPM_census
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPM_census }
+  mutually_exclusive = { focus = NW_SPM_buyout }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_banks if = { limit = { has_completed_focus = NW_SPM_paris FRA = { exists = yes NOT = { has_war_with = ROOT } } } add_political_power = 35 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_buyout
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_SPM_census
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_census }
+  mutually_exclusive = { focus = NW_SPM_tender }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = -30
+   add_ideas = nw_story_bonds
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_proviso
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPM_tender
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPM_tender }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_rates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPM_tender
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_tender }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_rates bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_savings
+  icon = GFX_focus_generic_low_cost_housing
+  relative_position_id = NW_SPM_buyout
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPM_buyout }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_orders
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_SPM_buyout
+  x = 4 y = 1
+  prerequisite = { focus = NW_SPM_buyout }
+  available = { owns_state = 158 controls_state = 158 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   158 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_patents
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPM_proviso
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_proviso }
+  prerequisite = { focus = NW_SPM_rates }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_patents bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_workers
+  icon = GFX_goal_nw_scene_guild_green
+  relative_position_id = NW_SPM_savings
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPM_savings }
+  prerequisite = { focus = NW_SPM_orders }
+  available = { owns_state = 161 controls_state = 161 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   161 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_owner
+  icon = GFX_goal_nw_scene_justice
+  relative_position_id = NW_SPM_patents
+  x = 4 y = 1
+  prerequisite = { focus = NW_SPM_patents focus = NW_SPM_workers }
+  search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+   add_tech_bonus = { name = NW_SPM_owner bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_islanders
+  icon = GFX_goal_nw_scene_anchor_green
+  relative_position_id = NW_SPM_passport
+  x = 6 y = 1
+  prerequisite = { focus = NW_SPM_passport }
+  prerequisite = { focus = NW_SPM_cover }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.37 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_wireless
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_SPM_islanders
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPM_islanders }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_wireless bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_mail
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_SPM_islanders
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_islanders }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPM_mail bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_SPM_roll
+  icon = GFX_goal_nw_scene_reichstag
+  relative_position_id = NW_SPM_wireless
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPM_wireless }
+  prerequisite = { focus = NW_SPM_mail }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+}

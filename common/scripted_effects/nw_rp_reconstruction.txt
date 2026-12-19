@@ -137,8 +137,8 @@ nw_rpr_send_confederation_invitation = {
 
 nw_rpr_invite_core_confederates = {
  set_country_flag = nw_rp_subject_policy_applied
- nw14_cw_collect_subject_tree = yes
- set_temp_variable = { nw_rpr_nominee_last = nw14_subject_tree^num }
+ nw_cw_collect_subject_tree = yes
+ set_temp_variable = { nw_rpr_nominee_last = nw_subject_tree^num }
  subtract_from_temp_variable = { nw_rpr_nominee_last = 1 }
  for_loop_effect = {
   start = 1
@@ -146,7 +146,7 @@ nw_rpr_invite_core_confederates = {
   compare = less_than_or_equals
   add = 1
   value = nw_rpr_nominee_index
-  var:nw14_subject_tree^nw_rpr_nominee_index = {
+  var:nw_subject_tree^nw_rpr_nominee_index = {
    set_country_flag = nw_rpr_confederate_nominee
    nw_rpr_send_confederation_invitation = yes
   }

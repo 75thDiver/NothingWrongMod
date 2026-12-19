@@ -92,7 +92,7 @@ AUS = { set_autonomy = { target = GAL autonomy_state = autonomy_nw_federal_part 
 FIN = {
  if = { limit = { is_subject = yes NOT = { is_subject_of = SOV } } OVERLORD = { end_puppet = FIN } }
 }
-SOV = { set_autonomy = { target = FIN autonomy_state = autonomy_dominion freedom_level = 0.8 } }
+SOV = { set_autonomy = { target = FIN autonomy_state = autonomy_nw_imperial_land freedom_level = 0.8 } }
 GAM = {
  if = { limit = { is_subject = yes NOT = { is_subject_of = FRA } } OVERLORD = { end_puppet = GAM } }
 }
@@ -160,7 +160,7 @@ USA = { set_autonomy = { target = PHI autonomy_state = autonomy_puppet freedom_l
 POL = {
  if = { limit = { is_subject = yes NOT = { is_subject_of = SOV } } OVERLORD = { end_puppet = POL } }
 }
-SOV = { set_autonomy = { target = POL autonomy_state = autonomy_dominion freedom_level = 0.8 } }
+SOV = { set_autonomy = { target = POL autonomy_state = autonomy_nw_imperial_land freedom_level = 0.8 } }
 SER = {
  if = { limit = { is_subject = yes NOT = { is_subject_of = AUS } } OVERLORD = { end_puppet = SER } }
 }
@@ -689,16 +689,16 @@ FIN = { set_cosmetic_tag = NW_FINNISH_DUCHY }
 every_country = { limit = { NOT = { tag = MAN } } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
 
 # Nothing Wrong 0.25: authorial trees take precedence over the common tree.
-FRA = { set_country_flag = nw25_fra_initialized set_variable = { nw25_fra_credit_influence = 55 } set_variable = { nw25_fra_russian_exposure = 60 } load_focus_tree = { tree = NW25_FRA_tree keep_completed = no } nw25_fra_refresh = yes }
+FRA = { set_country_flag = nw_fra_initialized set_variable = { nw_fra_credit_influence = 55 } set_variable = { nw_fra_russian_exposure = 60 } load_focus_tree = { tree = NW_FRA_tree keep_completed = no } nw_fra_refresh = yes }
 ITA = {
- set_country_flag = nw25_sri_initialized
+ set_country_flag = nw_sri_initialized
  # The BBA Ethiopian war and Greater Italy formable belong to vanilla ITA.
  # Disable their start-only gates while keeping their scripted IDs intact.
  clr_global_flag = second_italo_ethiopian_war_flag
  set_global_flag = greater_italy_flag
- set_variable = { nw25_sri_council_cohesion = 55 }
- set_variable = { nw25_sri_rural_support = 50 }
- load_focus_tree = { tree = NW25_SRI_tree keep_completed = no }
- nw25_sri_refresh = yes
+ set_variable = { nw_sri_council_cohesion = 55 }
+ set_variable = { nw_sri_rural_support = 50 }
+ load_focus_tree = { tree = NW_SRI_tree keep_completed = no }
+ nw_sri_refresh = yes
 }
-ENG = { set_country_flag = nw25_eng_initialized set_variable = { nw25_eng_fiscal_pressure = 60 } set_variable = { nw25_eng_sailor_grievances = 45 } load_focus_tree = { tree = NW25_ENG_tree keep_completed = no } nw25_eng_refresh = yes }
+ENG = { set_country_flag = nw_eng_initialized set_variable = { nw_eng_fiscal_pressure = 60 } set_variable = { nw_eng_sailor_grievances = 45 } load_focus_tree = { tree = NW_ENG_tree keep_completed = no } nw_eng_refresh = yes }

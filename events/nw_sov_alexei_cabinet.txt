@@ -1,0 +1,173 @@
+add_namespace = nw_alexei_cabinet
+
+country_event = {
+	id = nw_alexei_cabinet.1
+	title = nw_alexei_cabinet.1.t
+	desc = nw_alexei_cabinet.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = nw_alexei_cabinet.1.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				check_variable = {
+					nw_health > 69
+				}
+			}
+		}
+		clr_country_flag = nw_alexei_cabinet_delegated
+		set_country_flag = nw_alexei_cabinet_personal
+		remove_ideas = nw_alexei_cabinet_basic
+		add_ideas = nw_crown_admin
+	}
+
+	option = {
+		name = nw_alexei_cabinet.1.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				check_variable = {
+					nw_health < 70
+				}
+			}
+		}
+		clr_country_flag = nw_alexei_cabinet_personal
+		set_country_flag = nw_alexei_cabinet_delegated
+		remove_ideas = nw_crown_admin
+		add_ideas = nw_alexei_cabinet_basic
+	}
+}
+
+country_event = {
+	id = nw_alexei_cabinet.2
+	title = nw_alexei_cabinet.2.t
+	desc = {
+		trigger = {
+			has_country_flag = nw_alexei_outcome_personal
+		}
+		text = nw_alexei_cabinet.2.d.personal
+	}
+	desc = {
+		trigger = {
+			has_country_flag = nw_alexei_outcome_cabinet
+		}
+		text = nw_alexei_cabinet.2.d.cabinet
+	}
+	desc = {
+		trigger = {
+			has_country_flag = nw_alexei_outcome_limited
+		}
+		text = nw_alexei_cabinet.2.d.limited
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = nw_alexei_cabinet.2.a
+	}
+}
+
+# ROOT is the dominion. SOV is deliberately explicit for the fixed Russian route.
+
+country_event = {
+	id = nw_alexei_cabinet.3
+	title = nw_alexei_cabinet.3.t
+	desc = nw_alexei_cabinet.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = nw_alexei_cabinet.3.a
+		trigger = {
+			is_subject_of = SOV
+		}
+		ai_chance = {
+			factor = 70
+		}
+		clr_country_flag = nw_alexei_charter_pending
+		set_country_flag = nw_alexei_charter_signed
+		add_stability = 0.03
+		add_political_power = 25
+		SOV = {
+			add_to_variable = {
+				var = nw_trust
+				value = 5
+			}
+			clamp_variable = {
+				var = nw_trust
+				min = 0
+				max = 100
+			}
+			nw_alexei_refresh_compact = yes
+			country_event = {
+				id = nw_alexei_cabinet.4
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = nw_alexei_cabinet.3.b
+		trigger = {
+			is_subject_of = SOV
+		}
+		ai_chance = {
+			factor = 30
+		}
+		clr_country_flag = nw_alexei_charter_pending
+		SOV = {
+			add_to_variable = {
+				var = nw_trust
+				value = -5
+			}
+			clamp_variable = {
+				var = nw_trust
+				min = 0
+				max = 100
+			}
+			country_event = {
+				id = nw_alexei_cabinet.4
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = nw_alexei_cabinet.3.c
+		trigger = {
+			NOT = {
+				is_subject_of = SOV
+			}
+		}
+		clr_country_flag = nw_alexei_charter_pending
+	}
+}
+
+country_event = {
+	id = nw_alexei_cabinet.4
+	title = nw_alexei_cabinet.4.t
+	desc = {
+		trigger = {
+			FROM = {
+				has_country_flag = nw_alexei_charter_signed
+			}
+		}
+		text = nw_alexei_cabinet.4.d.signed
+	}
+	desc = {
+		trigger = {
+			FROM = {
+				NOT = {
+					has_country_flag = nw_alexei_charter_signed
+				}
+			}
+		}
+		text = nw_alexei_cabinet.4.d.deferred
+	}
+	is_triggered_only = yes
+
+	option = {
+		name = nw_alexei_cabinet.4.a
+	}
+}

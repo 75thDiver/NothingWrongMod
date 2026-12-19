@@ -1,29 +1,6 @@
-# Each character is recruited once per side. The general is moved by set_nationality.
+# Ukraine already has its staff in scenario history.
 nw_nr_appoint_ukrainian_left_officers_once = {
- if = {
-  limit = { NOT = { has_country_flag = nw_nr_ukrainian_left_staff_registered } }
-  set_country_flag = nw_nr_ukrainian_left_staff_registered
-  nw_nr_appoint_ukrainian_left_officers = yes
- }
-}
-
-nw_nr_appoint_ukrainian_left_officers = {
- if = {
-  limit = { NOT = { OR = { has_character = nw_nr_officer_mykola_shchors SOV = { has_character = nw_nr_officer_mykola_shchors } } } }
-  recruit_character = nw_nr_officer_mykola_shchors
- }
- if = {
-  limit = { NOT = { OR = { has_character = nw_nr_officer_vitaly_primakov SOV = { has_character = nw_nr_officer_vitaly_primakov } } } }
-  recruit_character = nw_nr_officer_vitaly_primakov
- }
- if = {
-  limit = { NOT = { OR = { has_character = nw_nr_officer_vasyl_shakhrai SOV = { has_character = nw_nr_officer_vasyl_shakhrai } } } }
-  recruit_character = nw_nr_officer_vasyl_shakhrai
- }
- if = {
-  limit = { NOT = { OR = { has_character = nw_nr_officer_viktor_bilash SOV = { has_character = nw_nr_officer_viktor_bilash } } } }
-  recruit_character = nw_nr_officer_viktor_bilash
- }
+ set_country_flag = nw_nr_ukrainian_left_staff_registered
 }
 
 # Only independent Ukraine sends an officer on the change of Russian government.
@@ -31,7 +8,7 @@ nw_rp_offer_ukrainian_staff = {
  if = {
   limit = {
    nw_rp_staff_radical_government = yes
-   UKR = { exists = yes has_capitulated = no has_country_flag = nw14_cw_participant }
+   UKR = { exists = yes has_capitulated = no has_country_flag = nw_cw_participant }
    NOT = { has_country_flag = nw_rp_staff_ukraine_resolved }
   }
   set_country_flag = nw_rp_staff_ukraine_resolved
@@ -61,28 +38,21 @@ nw_rp_offer_ukrainian_staff = {
 
 nw_rp_install_staff = {
  if = {
-  limit = {
-   has_country_flag = nw_rus_war_started
-   NOT = { OR = { has_completed_focus = NW_RP_eagle has_character = nw_rp_staff_nikolai_nekrasov } }
-  }
-  recruit_character = nw_rp_staff_nikolai_nekrasov
- }
- if = {
   limit = { has_completed_focus = NW_RP_eagle has_character = nw_rp_staff_nikolai_nekrasov }
   retire_character = nw_rp_staff_nikolai_nekrasov
  }
  if = {
   limit = { has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nw_rp_staff_installed } }
   set_country_flag = nw_rp_staff_installed
-  recruit_character = nw_rp_staff_irakli_tsereteli
-  recruit_character = nw_rp_staff_nikolai_avksentiev
-  recruit_character = nw_rp_staff_pavel_milyukov
-  recruit_character = nw_rp_staff_leonid_serebryakov
-  recruit_character = nw_rp_staff_nikolay_kuznetsov
-  recruit_character = nw_rp_staff_alexander_novikov
   if = {
-   limit = { NOT = { OR = { has_character = nw_sr_kamkov MOL = { has_character = nw_sr_kamkov } } } }
-   recruit_character = nw_sr_kamkov
+   limit = {
+    has_character = nw_sr_kamkov
+    NOT = { has_country_leader = { character = nw_sr_kamkov ruling_only = no } }
+   }
+   add_country_leader_role = {
+    character = nw_sr_kamkov
+    country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" }
+   }
   }
  }
 }
@@ -133,7 +103,7 @@ nw_rp_update_staff_review = {
   clr_country_flag = nw_rp_staff_regional_case
   nw_rp_staff_review_one = yes
   every_subject_country = {
-   limit = { exists = yes has_country_flag = nw14_cw_participant }
+   limit = { exists = yes has_country_flag = nw_cw_participant }
    nw_rp_staff_review_one = yes
   }
   if = {
@@ -196,7 +166,7 @@ nw_rp_apply_command_camp_badges = {
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_wladyslaw_korczyc }
+   limit = { has_character = nw_nr_officer_wladyslaw_korczyc nw_nr_officer_wladyslaw_korczyc = { is_unit_leader = yes } }
    nw_nr_officer_wladyslaw_korczyc = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
    }
@@ -214,13 +184,13 @@ nw_rp_apply_command_camp_badges = {
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_mikhail_frunze }
+   limit = { has_character = nw_nr_officer_mikhail_frunze nw_nr_officer_mikhail_frunze = { is_unit_leader = yes } }
    nw_nr_officer_mikhail_frunze = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_grigory_maslakov }
+   limit = { has_character = nw_nr_officer_grigory_maslakov nw_nr_officer_grigory_maslakov = { is_unit_leader = yes } }
    nw_nr_officer_grigory_maslakov = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
    }
@@ -286,13 +256,13 @@ nw_rp_apply_command_camp_badges = {
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_nestor_makhno }
+   limit = { has_character = nw_nr_officer_nestor_makhno nw_nr_officer_nestor_makhno = { is_unit_leader = yes } }
    nw_nr_officer_nestor_makhno = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_semen_karetnyk }
+   limit = { has_character = nw_nr_officer_semen_karetnyk nw_nr_officer_semen_karetnyk = { is_unit_leader = yes } }
    nw_nr_officer_semen_karetnyk = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_anarchist } } add_unit_leader_trait = nw_rp_camp_anarchist }
    }
@@ -326,13 +296,13 @@ nw_rp_apply_command_camp_badges = {
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_alexander_avtonomov }
+   limit = { has_character = nw_nr_officer_alexander_avtonomov nw_nr_officer_alexander_avtonomov = { is_unit_leader = yes } }
    nw_nr_officer_alexander_avtonomov = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
    }
   }
   if = {
-   limit = { has_character = nw_nr_officer_ivan_kochubey }
+   limit = { has_character = nw_nr_officer_ivan_kochubey nw_nr_officer_ivan_kochubey = { is_unit_leader = yes } }
    nw_nr_officer_ivan_kochubey = {
     if = { limit = { NOT = { has_trait = nw_rp_camp_bolshevik } } add_unit_leader_trait = nw_rp_camp_bolshevik }
    }

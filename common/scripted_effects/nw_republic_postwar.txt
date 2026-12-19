@@ -1,8 +1,8 @@
 # Scope is SOV. Snapshot descendants and integrate from the leaves up.
 nw_rp_integrate_subjects = {
  set_country_flag = nw_rp_subject_policy_applied
- nw14_cw_collect_subject_tree = yes
- set_temp_variable = { nw_rp_subject_last = nw14_subject_tree^num }
+ nw_cw_collect_subject_tree = yes
+ set_temp_variable = { nw_rp_subject_last = nw_subject_tree^num }
  subtract_from_temp_variable = { nw_rp_subject_last = 1 }
  for_loop_effect = {
   start = nw_rp_subject_last
@@ -11,8 +11,8 @@ nw_rp_integrate_subjects = {
   add = -1
   value = nw_rp_subject_index
   if = {
-   limit = { var:nw14_subject_tree^nw_rp_subject_index = { exists = yes } }
-   var:nw14_subject_tree^nw_rp_subject_index = {
+   limit = { var:nw_subject_tree^nw_rp_subject_index = { exists = yes } }
+   var:nw_subject_tree^nw_rp_subject_index = {
     nw_nr_transfer_federal_command = yes
     save_event_target_as = nw_rp_annex_subject
    }
@@ -25,8 +25,8 @@ nw_rp_invite_former_republics = {
  every_country = {
   limit = {
    OR = {
-    has_country_flag = nw14_cw_participant
-    has_country_flag = nw14_cw_independence_secured
+    has_country_flag = nw_cw_participant
+    has_country_flag = nw_cw_independence_secured
     tag = LIT tag = EST tag = LAT
    }
    is_subject = no

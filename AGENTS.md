@@ -29,9 +29,9 @@
 
 Не возвращать старые обязательные цепочки:
 
-- `NW14_SOV_succession_memorandum` требует только `NW14_SOV_medical_council`;
-- `NW14_SOV_russian_crossroads` требует только `NW14_SOV_succession_memorandum`;
-- `NW14_SOV_mobilisation_depots` требует только `NW14_SOV_eastern_audit`;
+- `NW_SOV_succession_memorandum` требует только `NW_SOV_medical_council`;
+- `NW_SOV_russian_crossroads` требует только `NW_SOV_succession_memorandum`;
+- `NW_SOV_mobilisation_depots` требует только `NW_SOV_eastern_audit`;
 - финалы `kirill/sr/menshevik/bolshevik/black_long_final` требуют только соответствующий `_long_17`;
 - `_long_16` и `_long_18` дают условные дополнительные награды, но не блокируют финал.
 

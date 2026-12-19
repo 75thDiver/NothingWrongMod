@@ -1,0 +1,30 @@
+scripted_gui = {
+ nw_cond_joint_row = {
+  context_type = diplomacy_target_context
+  parent_window_name = "nw_relations_heading"
+  window_name = "nw_cond_joint_window"
+  visible = { has_variable = nw_cond_land }
+  properties = {
+   nw_cond_joint_flag_land = { image = "[?nw_cond_land.GetFlag]" }
+  }
+  ai_enabled = { always = no }
+ }
+ nw_cond_land_row = {
+  context_type = diplomacy_target_context
+  parent_window_name = "nw_relations_heading"
+  window_name = "nw_cond_land_window"
+  visible = { has_variable = nw_cond_admin_a }
+  properties = {
+   nw_cond_land_flag_admin_a = { image = "[?nw_cond_admin_a.GetFlag]" }
+   nw_cond_land_flag_admin_b = { image = "[?nw_cond_admin_b.GetFlag]" }
+  }
+  ai_enabled = { always = no }
+ }
+ nw_cond_normal_row = {
+  context_type = diplomacy_target_context
+  parent_window_name = "nw_relations_heading"
+  window_name = "nw_cond_normal_window"
+  visible = { NOT = { has_variable = nw_cond_admin_a has_variable = nw_cond_land } }
+  ai_enabled = { always = no }
+ }
+}

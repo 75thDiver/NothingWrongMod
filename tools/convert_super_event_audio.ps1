@@ -1,6 +1,6 @@
 param(
     [string]$Source = "$PSScriptRoot/../DESIGN/previews/russian_civil_war/source_super_event.mp3",
-    [string]$Destination = "$PSScriptRoot/../sound/super_events/nw14_russia_on_fire.wav"
+    [string]$Destination = "$PSScriptRoot/../sound/super_events/nw_russia_on_fire.wav"
 )
 # Run with Windows PowerShell 5.1: uses the installed Windows media codecs.
 $ErrorActionPreference = 'Stop'

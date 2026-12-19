@@ -6,7 +6,7 @@ from pdx_source import atom, parse, val, vals, walk
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / 'common/on_actions/nw_russian_civil_war_capitulation.txt'
-EVENTS = ROOT / 'events/14_nw_russian_civil_war_super_event.txt'
+EVENTS = ROOT / 'events/nw_sov_civil_war_super_event.txt'
 CW_START = ROOT / 'common/scripted_effects/nw_russian_civil_war.txt'
 JOINT_TRIGGERS = ROOT / 'common/scripted_triggers/nw_new_russia_joint.txt'
 INDEPENDENCE_MISSIONS = ROOT / 'common/decisions/nw_cw_independence.txt'
@@ -25,7 +25,7 @@ def find_nodes(nodes, key):
 
 FRONT = ROOT / 'common/scripted_triggers/nw_cw_eastern_front.txt'
 TRIGGERS = {n.key: n.value for n in parse(FRONT.read_text(encoding="utf-8-sig"))
-            if n.key in ('nw14_cw_border_partner', 'nw14_cw_aligned_with_republic')}
+            if n.key in ('nw_cw_border_partner', 'nw_cw_aligned_with_republic')}
 
 
 class Model:
@@ -41,10 +41,10 @@ class Model:
         self.enemies = {frozenset(pair) for pair in enemies}
         self.overlords = overlords or {}
         self.capitulated = set(capitulated)
-        self.flags = {loser: ({'nw14_cw_participant', 'nw14_cw_active'} if active else {'nw14_cw_participant'}) if participant else set()}
+        self.flags = {loser: ({'nw_cw_participant', 'nw_cw_active'} if active else {'nw_cw_participant'}) if participant else set()}
         for tag in eligible:
-            self.flags.setdefault(tag, set()).update({'nw14_cw_annex_victor', 'nw14_cw_active', 'nw14_cw_participant'})
-        self.flags.setdefault(winner, set()).add('nw14_cw_active')
+            self.flags.setdefault(tag, set()).update({'nw_cw_annex_victor', 'nw_cw_active', 'nw_cw_participant'})
+        self.flags.setdefault(winner, set()).add('nw_cw_active')
         self.war = war
         self.annexed = []
 
@@ -158,9 +158,9 @@ class RecipientTests(unittest.TestCase):
     def test_united_don_spirit_goes_only_to_the_recipient(self):
         for victor, defeated in [('DNR', 'DON'), ('DON', 'DNR')]:
             model = Model('SOV', loser=defeated, existing=(victor,), factions={'SOV': 'NEW', victor: 'NEW'})
-            model.ideas[victor] = {'nw14_don_divided_' + victor.lower()}
+            model.ideas[victor] = {'nw_don_divided_' + victor.lower()}
             self.assertEqual(model.run(), [(victor, defeated)])
-            self.assertEqual(model.ideas, {victor: {'nw14_don_united'}})
+            self.assertEqual(model.ideas, {victor: {'nw_don_united'}})
 
     def test_absent_or_hostile_claimant_falls_back_to_special_victor(self):
         self.assertEqual(Model('SOV', loser='BLF', eligible=('SOV',)).run(), [('SOV','BLF')])
@@ -196,13 +196,13 @@ class RecipientTests(unittest.TestCase):
         hook = val(val(parse(HOOK.read_text()), 'on_actions'), 'on_daily')
         # Model only the lifecycle rule. Other daily actions operate on missions, BOP and units.
         cleanup, = [node for node in val(hook, 'effect') if node.key == 'if'
-                    and val(node.value, 'clr_country_flag') == 'nw14_cw_active']
+                    and val(node.value, 'clr_country_flag') == 'nw_cw_active']
         model = Model('SOV', eligible=('SOV',))
         model.effects([cleanup])
-        self.assertIn('nw14_cw_active', model.flags['LOS'])
+        self.assertIn('nw_cw_active', model.flags['LOS'])
         model.war = False
         model.effects([cleanup])
-        self.assertNotIn('nw14_cw_active', model.flags['LOS'])
+        self.assertNotIn('nw_cw_active', model.flags['LOS'])
         model.war = True
         self.assertEqual(model.run(), [])
 
@@ -225,14 +225,14 @@ class RecipientTests(unittest.TestCase):
                 if subject:
                     model.overlords['DNR'] = subject
                 if member:
-                    model.flags['DNR'] = {'nw14_cw_former_new_russia_member'}
-                self.assertEqual(model.conditions(parse('nw14_cw_border_partner = yes'), 'DNR'), expected)
+                    model.flags['DNR'] = {'nw_cw_former_new_russia_member'}
+                self.assertEqual(model.conditions(parse('nw_cw_border_partner = yes'), 'DNR'), expected)
 
     def test_global_end_flag_and_unknown_conditions(self):
         model = Model('SOV')
-        end = parse('has_global_flag = nw14_russian_cw_ended')
+        end = parse('has_global_flag = nw_russian_cw_ended')
         self.assertFalse(model.conditions(end, 'SOV'))
-        model.global_flags.add('nw14_russian_cw_ended')
+        model.global_flags.add('nw_russian_cw_ended')
         self.assertTrue(model.conditions(end, 'SOV'))
         for test in ('unmodelled = yes', 'unmodelled = { tag = SOV }'):
             with self.assertRaisesRegex(AssertionError, 'Unsupported condition'):
@@ -255,7 +255,7 @@ class PolandFinlandTests(unittest.TestCase):
             if node.key in ('if', 'else_if')
             and atom(val(val(node.value, 'limit', []), 'tag')) == tag
             and has_term(val(node.value, 'limit', []), 'has_country_flag', 'nw_rus_war_started')
-            and has_term(node.value, 'set_country_flag', 'nw14_cw_capitulation_annexed')
+            and has_term(node.value, 'set_country_flag', 'nw_cw_capitulation_annexed')
         )
 
     def test_poland_and_finland_share_new_russia_victory_conditions(self):
@@ -271,28 +271,40 @@ class PolandFinlandTests(unittest.TestCase):
         self.assertEqual(val(val(poland, 'SOV'), 'puppet'), 'ROOT')
 
     def test_polish_territorial_uprising_and_puppet_have_separate_leaders(self):
-        initializer = val(parse(CW_START.read_text(encoding='utf-8')), 'nw14_rus_civil_war_start')
-        uprising = val(val(initializer, 'if'), 'POL')
-        self.assertEqual(val(uprising, 'recruit_character'), 'nw_pol_pilsudski')
+        initializer = val(parse(CW_START.read_text(encoding='utf-8')), 'nw_rus_civil_war_start')
+        uprising = val(val(val(initializer, 'if'), 'POL'), 'if')
+        self.assertTrue(has_term(val(uprising, 'limit'), 'has_country_flag', 'nw_crown_treaty_signed'))
+        self.assertEqual(val(uprising, 'nw_crown_switch_tree'), 'yes')
+        roster = val(parse((ROOT / 'history/general/nw_civilian_roster.txt').read_text()), 'POL')
+        for person in ('nw_pol_pilsudski', 'nw_pol_provisional_committee'):
+            self.assertIn(person, vals(roster, 'recruit_character'))
+        self.assertTrue(has_term(uprising, 'character', 'nw_pol_pilsudski'))
+        self.assertTrue(has_term(uprising, 'add_country_leader_role'))
         self.assertEqual(val(uprising, 'promote_character'), 'nw_pol_pilsudski')
 
         settlement = self.settlement_branch('POL')
-        self.assertEqual(val(settlement, 'recruit_character'), 'nw_pol_provisional_committee')
+        self.assertTrue(has_term(settlement, 'character', 'nw_pol_provisional_committee'))
+        role_index, role = next(
+            (i, val(n.value, 'add_country_leader_role'))
+            for i, n in enumerate(settlement)
+            if n.key == 'if' and val(n.value, 'add_country_leader_role')
+        )
+        self.assertEqual(val(role, 'character'), 'nw_pol_provisional_committee')
         self.assertEqual(val(settlement, 'promote_character'), 'nw_pol_provisional_committee')
         order = [node.key for node in settlement]
-        self.assertLess(order.index('SOV'), order.index('recruit_character'))
-        self.assertLess(order.index('recruit_character'), order.index('promote_character'))
+        self.assertLess(order.index('SOV'), role_index)
+        self.assertLess(role_index, order.index('promote_character'))
 
     def test_finland_queues_one_settlement_after_the_capitulation_tick(self):
         finland = self.settlement_branch('FIN')
         soviet = val(finland, 'SOV')
         event = val(soviet, 'country_event')
-        self.assertEqual(val(event, 'id'), 'nw14cw.6')
+        self.assertEqual(val(event, 'id'), 'nw_russian_cw.6')
         self.assertEqual(val(event, 'hours'), '1')
-        self.assertEqual(val(val(finland, 'every_owned_state'), 'set_state_flag'), 'nw14_fin_settlement_state')
-        self.assertEqual(val(soviet, 'set_country_flag'), 'nw14_fin_settlement_pending')
+        self.assertEqual(val(val(finland, 'every_owned_state'), 'set_state_flag'), 'nw_fin_settlement_state')
+        self.assertEqual(val(soviet, 'set_country_flag'), 'nw_fin_settlement_pending')
         self.assertFalse(has_term(finland, 'puppet'))
-        self.assertTrue(has_term(self.hook_effect, 'has_country_flag', 'nw14_cw_capitulation_annexed'))
+        self.assertTrue(has_term(self.hook_effect, 'has_country_flag', 'nw_cw_capitulation_annexed'))
         self.assertLess(
             [node.key for node in finland].index('set_country_flag'),
             [node.key for node in finland].index('SOV'),
@@ -306,20 +318,20 @@ class PolandFinlandTests(unittest.TestCase):
         self.assertEqual(val(val(finland, 'FROM'), 'white_peace'), 'FIN')
         enemies = val(finland, 'every_enemy_country')
         self.assertEqual(val(val(enemies, 'limit'), 'has_war_with'), 'FIN')
-        self.assertEqual(val(val(enemies, 'limit'), 'has_country_flag'), 'nw14_cw_participant')
+        self.assertEqual(val(val(enemies, 'limit'), 'has_country_flag'), 'nw_cw_participant')
         self.assertEqual(val(enemies, 'white_peace'), 'FIN')
 
     def test_finnish_settlement_recovers_only_marked_states_before_puppeting(self):
         events = parse(EVENTS.read_text(encoding='utf-8'))
-        event = next(node.value for node in events if node.key == 'country_event' and val(node.value, 'id') == 'nw14cw.6')
+        event = next(node.value for node in events if node.key == 'country_event' and val(node.value, 'id') == 'nw_russian_cw.6')
         self.assertEqual(val(event, 'hidden'), 'yes')
-        self.assertEqual(val(val(event, 'trigger'), 'has_country_flag'), 'nw14_fin_settlement_pending')
+        self.assertEqual(val(val(event, 'trigger'), 'has_country_flag'), 'nw_fin_settlement_pending')
         actions = val(event, 'immediate')
         self.assertEqual([node.key for node in actions], ['clr_country_flag', 'every_state', 'if'])
-        self.assertEqual(val(actions, 'clr_country_flag'), 'nw14_fin_settlement_pending')
+        self.assertEqual(val(actions, 'clr_country_flag'), 'nw_fin_settlement_pending')
         states = val(actions, 'every_state')
-        self.assertEqual(val(val(states, 'limit'), 'has_state_flag'), 'nw14_fin_settlement_state')
-        self.assertEqual(val(states, 'clr_state_flag'), 'nw14_fin_settlement_state')
+        self.assertEqual(val(val(states, 'limit'), 'has_state_flag'), 'nw_fin_settlement_state')
+        self.assertEqual(val(states, 'clr_state_flag'), 'nw_fin_settlement_state')
         recover_owner, recover_control = [node.value for node in states if node.key == 'if']
         self.assertEqual(val(val(recover_owner, 'limit'), 'is_owned_by'), 'ROOT')
         self.assertEqual(val(recover_owner, 'set_state_owner_to'), 'FIN')
@@ -340,20 +352,20 @@ class PolandFinlandTests(unittest.TestCase):
         ]
         self.assertTrue(candidates, 'missing Poland capitulation dispatch')
         fin_scope = val(candidates[0].value, 'FIN', [])
-        self.assertTrue(has_term(fin_scope, 'set_country_flag', 'nw14_fin_white_offer_fired'))
+        self.assertTrue(has_term(fin_scope, 'set_country_flag', 'nw_fin_white_offer_fired'))
         event_nodes = find_nodes(fin_scope, 'country_event')
-        self.assertTrue(any(atom(val(node.value, 'id')) == 'nw14cw.4' for node in event_nodes))
+        self.assertTrue(any(atom(val(node.value, 'id')) == 'nw_russian_cw.4' for node in event_nodes))
 
     def test_finland_offer_can_make_white_peace_and_join_white_movement(self):
         events = parse(EVENTS.read_text(encoding='utf-8'))
         event = next(
             node for node in find_nodes(events, 'country_event')
-            if atom(val(node.value, 'id')) == 'nw14cw.4'
+            if atom(val(node.value, 'id')) == 'nw_russian_cw.4'
         )
         options = find_nodes(event.value, 'option')
         self.assertTrue(has_term(event.value, 'is_triggered_only', 'yes'))
-        accept = next(node for node in options if atom(val(node.value, 'name')) == 'nw14cw.4.a')
-        decline = next(node for node in options if atom(val(node.value, 'name')) == 'nw14cw.4.b')
+        accept = next(node for node in options if atom(val(node.value, 'name')) == 'nw_russian_cw.4.a')
+        decline = next(node for node in options if atom(val(node.value, 'name')) == 'nw_russian_cw.4.b')
         self.assertTrue(has_term(accept.value, 'white_peace'))
         self.assertTrue(has_term(accept.value, 'add_to_faction'))
         self.assertFalse(has_term(decline.value, 'white_peace'))
@@ -385,26 +397,26 @@ class SettlementRegressionTests(unittest.TestCase):
                 self.assertEqual(model.annexed, [(recipient, 'AKV')] if recipient else [])
 
     def test_republican_victory_requires_peace_and_no_independent_white_remnant(self):
-        gate = val(parse(JOINT_TRIGGERS.read_text()), 'nw14_cw_republic_can_conclude')
+        gate = val(parse(JOINT_TRIGGERS.read_text()), 'nw_cw_republic_can_conclude')
         displays = {val(block, 'tooltip'): block for block in vals(gate, 'custom_trigger_tooltip')}
-        self.assertEqual(val(displays['nw14_cw_republic_at_peace_tt'], 'has_war'), 'no')
+        self.assertEqual(val(displays['nw_cw_republic_at_peace_tt'], 'has_war'), 'no')
         self.assertEqual(val(gate, 'has_capitulated'), 'no')
-        remnants = val(val(displays['nw14_cw_white_defeated_tt'], 'NOT'), 'any_country')
+        remnants = val(val(displays['nw_cw_white_defeated_tt'], 'NOT'), 'any_country')
         self.assertEqual(val(remnants, 'exists'), 'yes')
-        self.assertEqual(val(remnants, 'has_country_flag'), 'nw14_cw_white')
+        self.assertEqual(val(remnants, 'has_country_flag'), 'nw_cw_white')
         self.assertEqual(val(val(remnants, 'NOT'), 'is_subject_of'), 'SOV')
         self.assertFalse(has_term(remnants, 'has_capitulated'))
         hook = val(parse(HOOK.read_text()), 'on_actions')
         daily = val(val(hook, 'on_daily_SOV'), 'effect')
-        victory = next(block for block in vals(daily, 'if') if has_term(block, 'nw14_cw_republic_can_conclude', 'yes'))
-        self.assertEqual(val(victory, 'set_global_flag'), 'nw14_russian_cw_ended')
+        victory = next(block for block in vals(daily, 'if') if has_term(block, 'nw_cw_republic_can_conclude', 'yes'))
+        self.assertEqual(val(victory, 'set_global_flag'), 'nw_russian_cw_ended')
         self.assertTrue(has_term(victory, 'set_global_flag', 'nw_republic_victory_announced'))
 
     def test_independence_timeout_preserves_the_ottoman_and_armenian_turkish_wars(self):
         triggers = parse(JOINT_TRIGGERS.read_text())
-        opponent = val(triggers, 'nw14_cw_independence_opponent')
+        opponent = val(triggers, 'nw_cw_independence_opponent')
         self.assertEqual(val(opponent, 'has_war_with'), 'PREV')
-        self.assertEqual(val(opponent, 'has_country_flag'), 'nw14_cw_participant')
+        self.assertEqual(val(opponent, 'has_country_flag'), 'nw_cw_participant')
         self.assertEqual(val(val(opponent, 'NOT'), 'tag'), 'TUR')
         anatolia = val(opponent, 'if')
         separatists = val(val(val(anatolia, 'limit'), 'PREV'), 'OR')
@@ -412,22 +424,22 @@ class SettlementRegressionTests(unittest.TestCase):
         self.assertEqual(set(vals(val(anatolia, 'NOT'), 'tag')), {'ARM', 'TRP'})
         russian_side = val(anatolia, 'OR')
         self.assertEqual(val(russian_side, 'tag'), 'SOV')
-        self.assertEqual(val(russian_side, 'has_country_flag'), 'nw14_cw_white')
+        self.assertEqual(val(russian_side, 'has_country_flag'), 'nw_cw_white')
         self.assertEqual(val(russian_side, 'is_ally_with'), 'SOV')
-        mission = val(val(parse(INDEPENDENCE_MISSIONS.read_text()), 'nw14_cw_independence_category'),
-                      'nw14_cw_hold_for_independence')
+        mission = val(val(parse(INDEPENDENCE_MISSIONS.read_text()), 'nw_cw_independence_category'),
+                      'nw_cw_hold_for_independence')
         self.assertEqual(val(mission, 'days_mission_timeout'), '365')
         self.assertEqual(val(mission, 'fire_only_once'), 'yes')
         timeout = next(block for block in vals(val(mission, 'timeout_effect'), 'if')
-                       if val(val(block, 'limit'), 'nw14_cw_can_fight_for_independence') == 'yes')
-        self.assertEqual(val(val(timeout, 'limit'), 'nw14_cw_can_fight_for_independence'), 'yes')
+                       if val(val(block, 'limit'), 'nw_cw_can_fight_for_independence') == 'yes')
+        self.assertEqual(val(val(timeout, 'limit'), 'nw_cw_can_fight_for_independence'), 'yes')
         enemies = val(timeout, 'every_enemy_country')
-        self.assertEqual(val(val(enemies, 'limit'), 'nw14_cw_independence_opponent'), 'yes')
+        self.assertEqual(val(val(enemies, 'limit'), 'nw_cw_independence_opponent'), 'yes')
         self.assertEqual(val(val(enemies, 'ROOT'), 'white_peace'), 'PREV')
 
         hook = val(parse(HOOK.read_text()), 'on_actions')
         daily = val(val(hook, 'on_daily_SOV'), 'effect')
-        migration = next(block for block in vals(daily, 'if') if has_term(block, 'nw14_cw_mark_roles', 'yes'))
+        migration = next(block for block in vals(daily, 'if') if has_term(block, 'nw_cw_mark_roles', 'yes'))
         already_fighting = val(val(migration, 'if'), 'every_country')
         rules = val(already_fighting, 'limit')
         self.assertEqual(val(val(rules, 'has_country_flag'), 'days'), '365')
@@ -436,26 +448,26 @@ class SettlementRegressionTests(unittest.TestCase):
 
     def test_white_camp_annexes_descendants_before_overlords(self):
         effects = parse(CW_START.read_text())
-        snapshot = val(effects, 'nw14_cw_collect_subject_tree')
+        snapshot = val(effects, 'nw_cw_collect_subject_tree')
         expand = val(snapshot, 'while_loop_effect')
         self.assertTrue(has_term(expand, 'is_subject_of', 'PREV'))
         self.assertTrue(has_term(expand, 'add_to_temp_variable'))
-        settlement = val(effects, 'nw14_cw_annex_afs_camp')
-        self.assertEqual(val(val(settlement, 'AFS'), 'nw14_cw_collect_subject_tree'), 'yes')
+        settlement = val(effects, 'nw_cw_annex_afs_camp')
+        self.assertEqual(val(val(settlement, 'AFS'), 'nw_cw_collect_subject_tree'), 'yes')
         consume = val(settlement, 'for_loop_effect')
-        self.assertEqual(val(consume, 'start'), 'nw14_subject_last')
+        self.assertEqual(val(consume, 'start'), 'nw_subject_last')
         self.assertEqual(val(consume, 'end'), '0')
         self.assertEqual(val(consume, 'add'), '-1')
-        self.assertTrue(has_term(consume, 'target', 'event_target:nw14_cw_annex_subject'))
+        self.assertTrue(has_term(consume, 'target', 'event_target:nw_cw_annex_subject'))
         hook = val(val(parse(HOOK.read_text()), 'on_actions'), 'on_capitulation')
-        self.assertTrue(has_term(val(hook, 'effect'), 'nw14_cw_annex_afs_camp', 'yes'))
+        self.assertTrue(has_term(val(hook, 'effect'), 'nw_cw_annex_afs_camp', 'yes'))
 
     def test_ottoman_settlement_precedes_generic_annexation_rules_and_limits_van(self):
         hook = val(val(parse(HOOK.read_text()), 'on_actions'), 'on_capitulation')
         first = val(val(hook, 'effect'), 'if')
         self.assertEqual(val(val(first, 'limit'), 'tag'), 'TRP')
         self.assertEqual(val(val(val(first, 'limit'), 'FROM'), 'tag'), 'TUR')
-        self.assertFalse(has_term(val(first, 'limit'), 'has_country_flag', 'nw14_cw_independence_secured'))
+        self.assertFalse(has_term(val(first, 'limit'), 'has_country_flag', 'nw_cw_independence_secured'))
         van = val(val(first, '800'), 'if')
         self.assertEqual(val(val(van, 'TUR'), 'transfer_state'), '800')
         self.assertTrue(has_term(val(van, 'limit'), 'is_fully_controlled_by', 'TUR'))
@@ -474,8 +486,8 @@ class SettlementRegressionTests(unittest.TestCase):
             ('sakha', '574', 'YAK', 'RSB'),
         ):
             with self.subTest(name=name):
-                focus = by_id[f'NW14_SOV_{name}_uprising']
-                condition = f'nw14_cw_can_raise_{name}'
+                focus = by_id[f'NW_SOV_{name}_uprising']
+                condition = f'nw_cw_can_raise_{name}'
                 self.assertEqual(val(val(focus, 'available'), condition), 'yes')
                 reward = val(val(focus, 'completion_reward'), 'if')
                 self.assertEqual(val(val(reward, 'limit'), condition), 'yes')
@@ -488,8 +500,8 @@ class SettlementRegressionTests(unittest.TestCase):
                 self.assertEqual(val(val(rules, province), 'is_fully_controlled_by'), enemy)
                 self.assertEqual(val(val(rules, province), 'is_capital'), 'no')
         self.assertTrue(all(
-            has_term(val(by_id[f'NW14_SOV_{name}_uprising'], 'completion_reward'),
-                     'nw14_cw_make_republican_dominion', 'yes')
+            has_term(val(by_id[f'NW_SOV_{name}_uprising'], 'completion_reward'),
+                     'nw_cw_make_republican_dominion', 'yes')
             for name in ('turkestan', 'baikal', 'sakha')
         ))
 
@@ -499,12 +511,12 @@ class SettlementRegressionTests(unittest.TestCase):
 
         def requirements(focus_id):
             return {
-                frozenset(value.removeprefix('NW14_SOV_') for value in vals(group, 'focus'))
+                frozenset(value.removeprefix('NW_SOV_') for value in vals(group, 'focus'))
                 for group in vals(by_id[focus_id], 'prerequisite')
             }
 
         self.assertEqual(requirements('NW_RP_eagle'), {frozenset(('revolutionary_congress',))})
-        self.assertEqual(requirements('NW14_SOV_revolutionary_congress'), {
+        self.assertEqual(requirements('NW_SOV_revolutionary_congress'), {
             frozenset(('turkestan_uprising', 'central_partition', 'central_union')),
             frozenset(('sakha_uprising', 'baikal_uprising', 'mongolian_talks')),
             frozenset(('karelian_republic', 'finnish_common_cause', 'finnish_sea')),
@@ -514,9 +526,9 @@ class SettlementRegressionTests(unittest.TestCase):
             frozenset(('bialystok_belarus', 'bialystok_nonrecognition')),
             frozenset(('ukrainian_crimea', 'independent_crimea', 'russian_harbour')),
         })
-        self.assertNotIn('NW14_SOV_front_delegates', by_id)
-        self.assertEqual(requirements('NW14_SOV_eastern_reserves'), {frozenset(('funeral_uprising',))})
-        for focus_id in ('NW14_SOV_don_kuban', 'NW14_SOV_two_southern_peoples'):
+        self.assertNotIn('NW_SOV_front_delegates', by_id)
+        self.assertEqual(requirements('NW_SOV_eastern_reserves'), {frozenset(('funeral_uprising',))})
+        for focus_id in ('NW_SOV_don_kuban', 'NW_SOV_two_southern_peoples'):
             self.assertEqual(requirements(focus_id), {frozenset(('steppe_republics',))})
 
     def test_ataturk_treaty_sends_both_replies_and_keeps_the_ottomans_out(self):
@@ -529,7 +541,7 @@ class SettlementRegressionTests(unittest.TestCase):
         self.assertEqual(val(val(val(accept, 'TCF'), 'annex_country'), 'target'), 'ARM')
         self.assertTrue(has_term(val(accept, '800'), 'transfer_state_to', 'TRP'))
         peace = val(accept, 'every_enemy_country')
-        self.assertEqual(val(val(peace, 'limit'), 'nw14_cw_aligned_with_republic'), 'yes')
+        self.assertEqual(val(val(peace, 'limit'), 'nw_cw_aligned_with_republic'), 'yes')
         self.assertFalse(has_term(accept, 'white_peace', 'TUR'))
         self.assertTrue(has_term(options['nw_theatres.11.b'], 'id', 'nw_theatres.21'))
         for request, accepted, declined in (
@@ -542,43 +554,43 @@ class SettlementRegressionTests(unittest.TestCase):
 
     def test_named_proposals_dispatch_and_timeout_from_the_russian_daily_hook(self):
         file = ROOT / 'common/scripted_effects/nw_cw_territorial_offers.txt'
-        offers = val(parse(file.read_text()), 'nw14_cw_update_territorial_offers')
+        offers = val(parse(file.read_text()), 'nw_cw_update_territorial_offers')
         sov_daily = val(val(parse(HOOK.read_text()), 'on_actions'), 'on_daily_SOV')
-        self.assertTrue(has_term(sov_daily, 'nw14_cw_update_territorial_offers', 'yes'))
+        self.assertTrue(has_term(sov_daily, 'nw_cw_update_territorial_offers', 'yes'))
         for tag, flag, focus, request, fallback in (
-            ('KIR', 'kir', 'NW14_SOV_central_union', 9, 13),
-            ('BLW', 'baltic', 'NW14_SOV_united_baltics', 10, 12),
+            ('KIR', 'kir', 'NW_SOV_central_union', 9, 13),
+            ('BLW', 'baltic', 'NW_SOV_united_baltics', 10, 12),
         ):
             with self.subTest(tag=tag):
                 self.assertTrue(has_term(offers, 'has_completed_focus', focus))
-                self.assertTrue(has_term(offers, 'set_country_flag', f'nw14_cw_{flag}_offer_waiting'))
+                self.assertTrue(has_term(offers, 'set_country_flag', f'nw_cw_{flag}_offer_waiting'))
                 self.assertTrue(has_term(offers, 'id', f'nw_theatres.{request}'))
                 self.assertTrue(has_term(offers, 'id', f'nw_theatres.{fallback}'))
 
     def test_border_treaties_keep_abkhazia_out_of_the_don_union(self):
         border_effects = ROOT / 'common/scripted_effects/nw_cw_border_settlements.txt'
         effects = parse(border_effects.read_text())
-        accession = val(effects, 'nw14_cw_caucasus_accession')
+        accession = val(effects, 'nw_cw_caucasus_accession')
         don = val(accession, 'if')
         self.assertEqual(val(val(don, 'limit'), 'tag'), 'NCR')
-        self.assertEqual(val(val(don, 'DNR'), 'set_cosmetic_tag'), 'NW14_DON_CAUCASUS_UNION')
+        self.assertEqual(val(val(don, 'DNR'), 'set_cosmetic_tag'), 'NW_DON_CAUCASUS_UNION')
         federal = val(val(accession, 'else'), 'TCF')
-        self.assertEqual(val(federal, 'set_cosmetic_tag'), 'NW14_CAUCASUS_FEDERATION')
-        refusal = val(val(effects, 'nw14_cw_caucasus_refusal'), 'if')
+        self.assertEqual(val(federal, 'set_cosmetic_tag'), 'NW_CAUCASUS_FEDERATION')
+        refusal = val(val(effects, 'nw_cw_caucasus_refusal'), 'if')
         self.assertTrue(any(has_term(branch, 'target', 'NCR') for branch in vals(refusal, 'if')))
         self.assertTrue(has_term(val(refusal, 'else'), 'target', 'ABK'))
 
     def test_postwar_formation_integrates_nested_subjects_without_dissolving_later_alliances(self):
         postwar = ROOT / 'common/scripted_effects/nw_republic_postwar.txt'
         integration = val(parse(postwar.read_text()), 'nw_rp_integrate_subjects')
-        self.assertEqual(val(integration, 'nw14_cw_collect_subject_tree'), 'yes')
+        self.assertEqual(val(integration, 'nw_cw_collect_subject_tree'), 'yes')
         sweep = val(integration, 'for_loop_effect')
         self.assertEqual(val(sweep, 'end'), '1')
         self.assertEqual(val(sweep, 'add'), '-1')
         self.assertEqual(val(sweep, 'start'), 'nw_rp_subject_last')
         self.assertEqual(val(sweep, 'compare'), 'greater_than_or_equals')
         self.assertEqual(val(sweep, 'value'), 'nw_rp_subject_index')
-        member = 'var:nw14_subject_tree^nw_rp_subject_index'
+        member = 'var:nw_subject_tree^nw_rp_subject_index'
         step = val(sweep, 'if')
         self.assertEqual(val(val(val(step, 'limit'), member), 'exists'), 'yes')
         scope = val(step, member)
@@ -591,27 +603,27 @@ class SettlementRegressionTests(unittest.TestCase):
         self.assertEqual(val(annex, 'target'), 'event_target:' + val(scope, 'save_event_target_as'))
         self.assertEqual(val(annex, 'transfer_troops'), 'yes')
         border = ROOT / 'common/scripted_effects/nw_cw_border_settlements.txt'
-        dissolve = val(val(parse(border.read_text()), 'nw14_cw_dissolve_new_russia'), 'if')
-        self.assertTrue(has_term(val(dissolve, 'limit'), 'has_country_flag', 'nw14_cw_leads_new_russia'))
+        dissolve = val(val(parse(border.read_text()), 'nw_cw_dissolve_new_russia'), 'if')
+        self.assertTrue(has_term(val(dissolve, 'limit'), 'has_country_flag', 'nw_cw_leads_new_russia'))
         self.assertEqual(val(dissolve, 'dismantle_faction'), 'yes')
 
     def test_bialystok_agreement_only_disables_transfer_on_belarusian_acceptance(self):
         file = ROOT / 'common/scripted_effects/nw_cw_polish_peasant_union.txt'
         effects = parse(file.read_text())
-        rising = val(effects, 'nw14_cw_open_polish_union')
-        self.assertTrue(has_term(rising, 'save_global_event_target_as', 'nw14_cw_polish_union'))
-        self.assertFalse(has_term(rising, 'set_country_flag', 'nw14_cw_bialystok_no_recognition'))
-        treaty = val(effects, 'nw14_cw_belarus_renounces_bialystok')
-        self.assertEqual(val(treaty, 'remove_ideas'), 'nw14_blr_battle_bialystok')
-        self.assertTrue(has_term(treaty, 'set_country_flag', 'nw14_cw_bialystok_no_recognition'))
+        rising = val(effects, 'nw_cw_open_polish_union')
+        self.assertTrue(has_term(rising, 'save_global_event_target_as', 'nw_cw_polish_union'))
+        self.assertFalse(has_term(rising, 'set_country_flag', 'nw_cw_bialystok_no_recognition'))
+        treaty = val(effects, 'nw_cw_belarus_renounces_bialystok')
+        self.assertEqual(val(treaty, 'remove_ideas'), 'nw_blr_battle_bialystok')
+        self.assertTrue(has_term(treaty, 'set_country_flag', 'nw_cw_bialystok_no_recognition'))
         events = vals(parse((ROOT / 'events/nw_cw_theatres.txt').read_text()), 'country_event')
         decision = next(event for event in events if val(event, 'id') == 'nw_theatres.33')
         accept, reject = vals(decision, 'option')
-        self.assertEqual(val(accept, 'nw14_cw_belarus_renounces_bialystok'), 'yes')
-        self.assertIsNone(val(reject, 'nw14_cw_belarus_renounces_bialystok'))
+        self.assertEqual(val(accept, 'nw_cw_belarus_renounces_bialystok'), 'yes')
+        self.assertIsNone(val(reject, 'nw_cw_belarus_renounces_bialystok'))
         hook = val(val(val(parse(HOOK.read_text()), 'on_actions'), 'on_capitulation'), 'effect')
         transfer = next(node.value for node in walk(hook) if node.key == 'if' and has_term(node.value, 'transfer_state', '97'))
-        self.assertTrue(has_term(val(val(transfer, 'limit'), 'SOV'), 'has_country_flag', 'nw14_cw_bialystok_no_recognition'))
+        self.assertTrue(has_term(val(val(transfer, 'limit'), 'SOV'), 'has_country_flag', 'nw_cw_bialystok_no_recognition'))
 
 
 if __name__ == '__main__':

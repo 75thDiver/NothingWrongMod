@@ -1,0 +1,377 @@
+joint_focus = {
+  id = NW_DA_pact
+  icon = GFX_goal_nw_scene_union_gold
+  dynamic = yes
+  x = 68 y = 0
+  allow_branch = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  offset = { x = -37 y = 10 trigger = { has_focus_tree = NW_generic_development } }
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_freight
+  icon = GFX_goal_nw_scene_express_green
+  dynamic = yes
+  relative_position_id = NW_DA_pact
+  x = -3 y = 1
+  prerequisite = { focus = NW_DA_pact }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_rules
+  icon = GFX_goal_nw_scene_code_blue
+  dynamic = yes
+  relative_position_id = NW_DA_pact
+  x = 3 y = 1
+  prerequisite = { focus = NW_DA_pact }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_river
+  icon = GFX_goal_nw_scene_rhine_blue
+  dynamic = yes
+  relative_position_id = NW_DA_freight
+  x = -2 y = 1
+  prerequisite = { focus = NW_DA_freight }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_wagons
+  icon = GFX_goal_nw_scene_mill_gold
+  dynamic = yes
+  relative_position_id = NW_DA_freight
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_freight }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_draw
+  icon = GFX_focus_generic_industrial_experts
+  dynamic = yes
+  relative_position_id = NW_DA_rules
+  x = -2 y = 1
+  prerequisite = { focus = NW_DA_rules }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_DA_draw bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_apprentice
+  icon = GFX_focus_generic_education
+  dynamic = yes
+  relative_position_id = NW_DA_rules
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_rules }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ joint_focus = {
+  id = NW_DA_axles
+  icon = GFX_goal_nw_scene_guild_green
+  dynamic = yes
+  relative_position_id = NW_DA_river
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_river }
+  prerequisite = { focus = NW_DA_wagons }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_DA_axles bonus = 1 uses = 1 category = motorized_equipment }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ joint_focus = {
+  id = NW_DA_radio
+  icon = GFX_focus_generic_radio_communication
+  dynamic = yes
+  relative_position_id = NW_DA_draw
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_draw }
+  prerequisite = { focus = NW_DA_apprentice }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_DA_radio bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ joint_focus = {
+  id = NW_DA_union
+  icon = GFX_goal_nw_scene_express
+  dynamic = yes
+  relative_position_id = NW_DA_axles
+  x = 3 y = 1
+  prerequisite = { focus = NW_DA_axles }
+  prerequisite = { focus = NW_DA_radio }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_rail
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ joint_focus = {
+  id = NW_DA_sappers
+  icon = GFX_focus_generic_improve_roads
+  dynamic = yes
+  relative_position_id = NW_DA_union
+  x = -2 y = 1
+  prerequisite = { focus = NW_DA_union }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ joint_focus = {
+  id = NW_DA_orders
+  icon = GFX_goal_generic_construct_mil_factory
+  dynamic = yes
+  relative_position_id = NW_DA_union
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_union }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ joint_focus = {
+  id = NW_DA_drill
+  icon = GFX_goal_nw_scene_accord_blue
+  dynamic = yes
+  relative_position_id = NW_DA_sappers
+  x = 2 y = 1
+  prerequisite = { focus = NW_DA_sappers }
+  prerequisite = { focus = NW_DA_orders }
+  joint_trigger = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_member = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  cost = 7
+  completion_reward = {
+   army_experience = 20
+   add_war_support = 0.035
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ shared_focus = {
+  id = NW_DL_landtag
+  icon = GFX_goal_nw_scene_ballot_gold
+  x = 83 y = 0
+  allow_branch = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  offset = { x = -25 y = 10 trigger = { has_focus_tree = NW_generic_development } }
+  completion_reward = {
+   country_event = { id = nw_congress.60 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ shared_focus = {
+  id = NW_DL_local
+  icon = GFX_goal_nw_scene_justice_green
+  relative_position_id = NW_DL_landtag
+  x = -3 y = 1
+  prerequisite = { focus = NW_DL_landtag }
+  mutually_exclusive = { focus = NW_DL_court }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_mandate
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ shared_focus = {
+  id = NW_DL_court
+  icon = GFX_focus_generic_monarchy_1
+  relative_position_id = NW_DL_landtag
+  x = 3 y = 1
+  prerequisite = { focus = NW_DL_landtag }
+  mutually_exclusive = { focus = NW_DL_local }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_legate
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ shared_focus = {
+  id = NW_DL_budget
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_DL_local
+  x = 0 y = 1
+  prerequisite = { focus = NW_DL_local }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ shared_focus = {
+  id = NW_DL_college
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_DL_court
+  x = 0 y = 1
+  prerequisite = { focus = NW_DL_court }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_DL_college bonus = 1 uses = 1 category = support_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ shared_focus = {
+  id = NW_DL_ministry
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_DL_budget
+  x = 3 y = 1
+  prerequisite = { focus = NW_DL_budget focus = NW_DL_college }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no }  }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ shared_focus = {
+  id = NW_DL_honved
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_DL_ministry
+  x = 0 y = 1
+  prerequisite = { focus = NW_DL_ministry }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } tag = HUN }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 7
+  allow_branch = { tag = HUN }
+  completion_reward = {
+   army_experience = 20
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ shared_focus = {
+  id = NW_DL_adriatic
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_DL_ministry
+  x = 0 y = 1
+  prerequisite = { focus = NW_DL_ministry }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } tag = CRO }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  allow_branch = { tag = CRO }
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ shared_focus = {
+  id = NW_DL_east
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_DL_ministry
+  x = 0 y = 1
+  prerequisite = { focus = NW_DL_ministry }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } tag = GAL }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  allow_branch = { tag = GAL }
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ shared_focus = {
+  id = NW_DL_rights
+  icon = GFX_goal_nw_scene_union_green
+  relative_position_id = NW_DL_ministry
+  x = 0 y = 2
+  prerequisite = { focus = NW_DL_honved focus = NW_DL_adriatic focus = NW_DL_east }
+  available = { if = { limit = { country_exists = THIS } nw_danube_land = yes } else = { always = no } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_land
+  }
+  ai_will_do = { factor = 2 }
+ }

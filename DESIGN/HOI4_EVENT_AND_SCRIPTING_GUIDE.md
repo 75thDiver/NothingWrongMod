@@ -106,7 +106,7 @@ nw_example_grant = yes
 ```hoi4
 # common/dynamic_modifiers/nw_example.txt
 nw_example_program = {
-    icon = GFX_idea_nw14_russian_republic_emblem
+    icon = GFX_idea_nw_russian_republic_emblem
     enable = { has_country_flag = nw_example_program_active }
     remove_trigger = { has_country_flag = nw_example_program_ended }
     industrial_capacity_factory = nw_example_factory_output

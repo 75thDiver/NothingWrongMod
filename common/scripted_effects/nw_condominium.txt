@@ -1,0 +1,20 @@
+# Execute in the territory. Each party can appear in one bilateral commission.
+nw_condominium_register = {
+ var:nw_cond_admin_a = {
+  set_variable = { nw_cond_land = PREV }
+  set_variable = { nw_cond_partner = PREV.nw_cond_admin_b }
+ }
+ var:nw_cond_admin_b = {
+  set_variable = { nw_cond_land = PREV }
+  set_variable = { nw_cond_partner = PREV.nw_cond_admin_a }
+ }
+}
+nw_condominium_close = {
+ if = {
+  limit = { has_variable = nw_cond_admin_a has_variable = nw_cond_admin_b }
+  var:nw_cond_admin_a = { clear_variable = nw_cond_land clear_variable = nw_cond_partner }
+  var:nw_cond_admin_b = { clear_variable = nw_cond_land clear_variable = nw_cond_partner }
+  clear_variable = nw_cond_admin_a
+  clear_variable = nw_cond_admin_b
+ }
+}

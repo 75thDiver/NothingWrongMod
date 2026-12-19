@@ -23,26 +23,26 @@ country_event = {
  desc = nw_theatres.2.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = KAL exists = yes SOV = { exists = yes has_country_flag = nw14_cw_don_kuban } }
+ trigger = { tag = KAL exists = yes SOV = { exists = yes has_country_flag = nw_cw_don_kuban } }
  option = {
   name = nw_theatres.2.a
   ai_chance = { factor = 65 }
-  SOV = { clr_country_flag = nw14_cw_don_offer_pending }
+  SOV = { clr_country_flag = nw_cw_don_offer_pending }
   SOV = { country_event = { id = nw_theatres.20 } }
-  nw14_cw_settle_for_dnr = yes
+  nw_cw_settle_for_dnr = yes
  }
  option = {
   name = nw_theatres.2.b
   ai_chance = { factor = 35 }
   SOV = { country_event = { id = nw_theatres.21 } }
-  SOV = { clr_country_flag = nw14_cw_don_offer_pending }
+  SOV = { clr_country_flag = nw_cw_don_offer_pending }
   if = { limit = { is_subject_of = SOV } SOV = { end_puppet = KAL } }
-  clr_country_flag = nw14_cw_republican_dominion
+  clr_country_flag = nw_cw_republican_dominion
   if = { limit = { is_in_faction_with = SOV } leave_faction = yes }
-  set_country_flag = nw14_cw_independence_disabled
-  set_country_flag = nw14_cw_participant
-  set_country_flag = nw14_cw_active
-  SOV = { set_country_flag = nw14_cw_active if = { limit = { NOT = { has_war_with = KAL } } declare_war_on = { target = KAL type = annex_everything } } }
+  set_country_flag = nw_cw_independence_disabled
+  set_country_flag = nw_cw_participant
+  set_country_flag = nw_cw_active
+  SOV = { set_country_flag = nw_cw_active if = { limit = { NOT = { has_war_with = KAL } } declare_war_on = { target = KAL type = annex_everything } } }
  }
 }
 
@@ -54,7 +54,7 @@ country_event = {
  timeout_days = 14
  trigger = { tag = ARM owns_state = 230 has_war_with = SOV TUR = { exists = yes } }
  option = { name = nw_theatres.4.a ai_chance = { factor = 75 } TUR = { country_event = { id = nw_theatres.5 } } }
- option = { name = nw_theatres.4.b ai_chance = { factor = 25 } SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.14 hours = 1 } } }
+ option = { name = nw_theatres.4.b ai_chance = { factor = 25 } SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.14 hours = 1 } } }
 }
 
 country_event = {
@@ -67,11 +67,11 @@ country_event = {
  option = {
   name = nw_theatres.5.a
   ai_chance = { factor = 75 }
-  SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.20 } }
+  SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.20 } }
   230 = { remove_claim_by = TUR }
   800 = { if = { limit = { is_owned_by = ARM } transfer_state_to = TUR } }
   ARM = {
-   set_country_flag = nw14_cw_independence_disabled
+   set_country_flag = nw_cw_independence_disabled
    every_enemy_country = {
     limit = { OR = { tag = TUR tag = SOV is_ally_with = SOV } }
     ARM = { white_peace = PREV }
@@ -81,7 +81,7 @@ country_event = {
   }
   SOV = { if = { limit = { is_faction_leader = yes ARM = { NOT = { has_war_with = SOV is_in_faction_with = SOV } } } add_to_faction = ARM } }
  }
- option = { name = nw_theatres.5.b ai_chance = { factor = 25 } SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.14 hours = 1 } } }
+ option = { name = nw_theatres.5.b ai_chance = { factor = 25 } SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.14 hours = 1 } } }
 }
 
 country_event = {
@@ -90,25 +90,25 @@ country_event = {
  desc = nw_theatres.6.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = BLW exists = yes is_ally_with = SOV SOV = { has_country_flag = nw14_cw_baltic_partition_waiting } }
+ trigger = { tag = BLW exists = yes is_ally_with = SOV SOV = { has_country_flag = nw_cw_baltic_partition_waiting } }
  option = {
   name = nw_theatres.6.a
-  trigger = { SOV = { has_country_flag = nw14_cw_baltic_partition_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_baltic_partition_waiting } }
   ai_chance = { factor = 75 }
   SOV = {
-   clr_country_flag = nw14_cw_baltic_partition_waiting
-   set_country_flag = nw14_cw_baltic_partition_agreed
-   set_country_flag = nw14_cw_baltic_partition_policy
+   clr_country_flag = nw_cw_baltic_partition_waiting
+   set_country_flag = nw_cw_baltic_partition_agreed
+   set_country_flag = nw_cw_baltic_partition_policy
    country_event = { id = nw_theatres.42 hours = 1 }
-   nw14_cw_attempt_lithuanian_uprising = yes
+   nw_cw_attempt_lithuanian_uprising = yes
   }
  }
  option = {
   name = nw_theatres.6.b
-  trigger = { SOV = { has_country_flag = nw14_cw_baltic_partition_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_baltic_partition_waiting } }
   ai_chance = { factor = 25 }
   SOV = {
-   clr_country_flag = nw14_cw_baltic_partition_waiting
+   clr_country_flag = nw_cw_baltic_partition_waiting
    country_event = { id = nw_theatres.43 hours = 1 }
   }
  }
@@ -133,9 +133,9 @@ country_event = {
   name = nw_theatres.8.a
   ai_chance = { factor = 75 }
   SOV = { country_event = { id = nw_theatres.20 } }
-  set_country_flag = nw14_cw_independence_disabled
-  set_country_flag = nw14_fin_white_offer_fired
-  set_country_flag = nw14_cw_finnish_temporary_alliance
+  set_country_flag = nw_cw_independence_disabled
+  set_country_flag = nw_fin_white_offer_fired
+  set_country_flag = nw_cw_finnish_temporary_alliance
   every_enemy_country = {
    limit = { OR = { tag = SOV is_ally_with = SOV } }
    ROOT = { white_peace = PREV }
@@ -144,7 +144,7 @@ country_event = {
   set_rule = { can_join_factions = yes }
   SOV = { if = { limit = { is_faction_leader = yes FIN = { NOT = { is_in_faction_with = SOV } } } add_to_faction = FIN } }
   every_country = {
-   limit = { exists = yes has_capitulated = no has_country_flag = nw14_cw_white NOT = { is_ally_with = FIN has_war_with = FIN } }
+   limit = { exists = yes has_capitulated = no has_country_flag = nw_cw_white NOT = { is_ally_with = FIN has_war_with = FIN } }
    FIN = { declare_war_on = { target = PREV type = annex_everything } }
   }
  }
@@ -157,27 +157,27 @@ country_event = {
  desc = nw_theatres.9.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = KIR SOV = { has_country_flag = nw14_cw_kir_offer_waiting } }
+ trigger = { tag = KIR SOV = { has_country_flag = nw_cw_kir_offer_waiting } }
  option = {
   name = nw_theatres.9.b
-  trigger = { SOV = { has_country_flag = nw14_cw_kir_offer_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_kir_offer_waiting } }
   ai_chance = { factor = 30 }
-  set_country_flag = nw14_cw_dominion_offer_refused
+  set_country_flag = nw_cw_dominion_offer_refused
   SOV = {
-   clr_country_flag = nw14_cw_kir_offer_waiting
+   clr_country_flag = nw_cw_kir_offer_waiting
    country_event = { id = nw_theatres.13 hours = 1 }
   }
  }
  option = {
   name = nw_theatres.9.a
-  trigger = { SOV = { has_country_flag = nw14_cw_kir_offer_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_kir_offer_waiting } }
   ai_chance = { factor = 70 }
   if = {
-   limit = { SOV = { has_country_flag = nw14_cw_kir_offer_waiting } nw14_cw_border_partner = yes }
-   nw14_cw_kir_accept_union = yes
+   limit = { SOV = { has_country_flag = nw_cw_kir_offer_waiting } nw_cw_border_partner = yes }
+   nw_cw_kir_accept_union = yes
    SOV = {
-    clr_country_flag = nw14_cw_kir_offer_waiting
-    set_country_flag = nw14_cw_kir_offer_closed
+    clr_country_flag = nw_cw_kir_offer_waiting
+    set_country_flag = nw_cw_kir_offer_closed
     country_event = { id = nw_theatres.16 hours = 1 }
    }
   }
@@ -190,29 +190,29 @@ country_event = {
  desc = nw_theatres.10.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = BLW SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } }
+ trigger = { tag = BLW SOV = { has_country_flag = nw_cw_baltic_offer_waiting } }
  option = {
   name = nw_theatres.10.b
-  trigger = { SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_baltic_offer_waiting } }
   ai_chance = { factor = 30 }
-  set_country_flag = nw14_cw_dominion_offer_refused
+  set_country_flag = nw_cw_dominion_offer_refused
   SOV = {
-   clr_country_flag = nw14_cw_baltic_offer_waiting
+   clr_country_flag = nw_cw_baltic_offer_waiting
    country_event = { id = nw_theatres.12 hours = 1 }
   }
  }
  option = {
   name = nw_theatres.10.a
-  trigger = { SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_baltic_offer_waiting } }
   ai_chance = { factor = 70 }
   if = {
-   limit = { SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } nw14_cw_border_partner = yes is_subject = no }
-   nw14_cw_make_republican_dominion = yes
-   nw14_cw_recognize_united_baltics = yes
+   limit = { SOV = { has_country_flag = nw_cw_baltic_offer_waiting } nw_cw_border_partner = yes is_subject = no }
+   nw_cw_make_republican_dominion = yes
+   nw_cw_recognize_united_baltics = yes
    SOV = {
-    clr_country_flag = nw14_cw_baltic_offer_waiting
-    set_country_flag = nw14_cw_baltic_offer_closed
-    nw14_cw_united_baltic_defence_grant = yes
+    clr_country_flag = nw_cw_baltic_offer_waiting
+    set_country_flag = nw_cw_baltic_offer_closed
+    nw_cw_united_baltic_defence_grant = yes
     country_event = { id = nw_theatres.17 hours = 1 }
    }
   }
@@ -225,17 +225,17 @@ country_event = {
  desc = nw_theatres.11.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = TRP SOV = { nw14_cw_can_make_ataturk_treaty = yes } }
+ trigger = { tag = TRP SOV = { nw_cw_can_make_ataturk_treaty = yes } }
  option = {
   name = nw_theatres.11.a
   ai_chance = { factor = 70 }
   if = {
-   limit = { SOV = { nw14_cw_can_make_ataturk_treaty = yes } }
-   SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.20 } }
-   set_country_flag = nw14_cw_independence_disabled
-   clr_country_flag = nw14_cw_separatist
+   limit = { SOV = { nw_cw_can_make_ataturk_treaty = yes } }
+   SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.20 } }
+   set_country_flag = nw_cw_independence_disabled
+   clr_country_flag = nw_cw_separatist
    every_enemy_country = {
-    limit = { nw14_cw_aligned_with_republic = yes }
+    limit = { nw_cw_aligned_with_republic = yes }
     ROOT = { white_peace = PREV }
    }
    set_rule = { can_join_factions = yes }
@@ -246,17 +246,17 @@ country_event = {
      add_core_of = TRP
     }
    }
-   ARM = { set_country_flag = nw14_cw_independence_disabled }
+   ARM = { set_country_flag = nw_cw_independence_disabled }
    230 = { add_core_of = TCF }
    TCF = { annex_country = { target = ARM transfer_troops = yes } }
    SOV = { add_to_faction = TRP }
   }
-  else = { SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.21 } } }
+  else = { SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.21 } } }
  }
  option = {
   name = nw_theatres.11.b
   ai_chance = { factor = 30 }
-  SOV = { clr_country_flag = nw14_cw_caucasus_offer_pending country_event = { id = nw_theatres.21 } }
+  SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_theatres.21 } }
  }
 }
 
@@ -282,28 +282,28 @@ country_event = {
  title = nw_theatres.12.t
  desc = nw_theatres.12.d
  is_triggered_only = yes
- trigger = { tag = SOV NOT = { has_country_flag = nw14_cw_baltic_offer_closed } }
+ trigger = { tag = SOV NOT = { has_country_flag = nw_cw_baltic_offer_closed } }
  option = {
   name = nw_theatres.12.a
   trigger = {
-   NOT = { has_country_flag = nw14_cw_baltic_offer_retried }
-   BLW = { nw14_cw_border_partner = yes is_subject = no }
+   NOT = { has_country_flag = nw_cw_baltic_offer_retried }
+   BLW = { nw_cw_border_partner = yes is_subject = no }
   }
   ai_chance = { factor = 20 }
-  set_country_flag = nw14_cw_baltic_offer_retried
-  set_country_flag = nw14_cw_baltic_offer_waiting
+  set_country_flag = nw_cw_baltic_offer_retried
+  set_country_flag = nw_cw_baltic_offer_waiting
   BLW = { country_event = { id = nw_theatres.15 hours = 1 } }
  }
  option = {
   name = nw_theatres.12.b
   ai_chance = { factor = 70 }
-  nw14_cw_support_independent_lithuania = yes
-  set_country_flag = nw14_cw_baltic_offer_closed
+  nw_cw_support_independent_lithuania = yes
+  set_country_flag = nw_cw_baltic_offer_closed
  }
  option = {
   name = nw_theatres.12.c
   ai_chance = { factor = 10 }
-  set_country_flag = nw14_cw_baltic_offer_closed
+  set_country_flag = nw_cw_baltic_offer_closed
  }
 }
 
@@ -312,21 +312,21 @@ country_event = {
  title = nw_theatres.13.t
  desc = nw_theatres.13.d
  is_triggered_only = yes
- trigger = { tag = SOV NOT = { has_country_flag = nw14_cw_kir_offer_closed } }
+ trigger = { tag = SOV NOT = { has_country_flag = nw_cw_kir_offer_closed } }
  option = {
   name = nw_theatres.13.a
   ai_chance = { factor = 70 }
-  set_country_flag = nw14_cw_partition_central
-  nw14_cw_keep_kazakhstan_independent = yes
-  if = { limit = { NOT = { country_exists = TMS } } nw14_cw_distribute_central_partition = yes }
-  set_country_flag = nw14_cw_kir_offer_closed
+  set_country_flag = nw_cw_partition_central
+  nw_cw_keep_kazakhstan_independent = yes
+  if = { limit = { NOT = { country_exists = TMS } } nw_cw_distribute_central_partition = yes }
+  set_country_flag = nw_cw_kir_offer_closed
  }
  option = {
   name = nw_theatres.13.b
   ai_chance = { factor = 30 }
-  clr_country_flag = nw14_cw_partition_central
-  nw14_cw_keep_kazakhstan_independent = yes
-  set_country_flag = nw14_cw_kir_offer_closed
+  clr_country_flag = nw_cw_partition_central
+  nw_cw_keep_kazakhstan_independent = yes
+  set_country_flag = nw_cw_kir_offer_closed
  }
 }
 
@@ -340,10 +340,10 @@ country_event = {
   trigger = { ARM = { exists = yes has_war_with = SOV } }
   ai_chance = { factor = 75 }
   ARM = {
-   set_country_flag = nw14_cw_independence_disabled
-   set_country_flag = nw14_cw_independence_secured
+   set_country_flag = nw_cw_independence_disabled
+   set_country_flag = nw_cw_independence_secured
    every_enemy_country = {
-    limit = { nw14_cw_aligned_with_republic = yes }
+    limit = { nw_cw_aligned_with_republic = yes }
     white_peace = ARM
    }
   }
@@ -362,26 +362,26 @@ country_event = {
  timeout_days = 14
  trigger = {
   tag = BLW
-  SOV = { has_country_flag = nw14_cw_baltic_offer_waiting has_country_flag = nw14_cw_baltic_offer_retried }
+  SOV = { has_country_flag = nw_cw_baltic_offer_waiting has_country_flag = nw_cw_baltic_offer_retried }
  }
  option = {
   name = nw_theatres.15.a
-  trigger = { is_subject = no nw14_cw_border_partner = yes SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } }
+  trigger = { is_subject = no nw_cw_border_partner = yes SOV = { has_country_flag = nw_cw_baltic_offer_waiting } }
   ai_chance = { factor = 80 }
-  set_country_flag = nw14_cw_dominion_offer_refused
-  nw14_cw_recognize_united_baltics = yes
+  set_country_flag = nw_cw_dominion_offer_refused
+  nw_cw_recognize_united_baltics = yes
   SOV = {
-   clr_country_flag = nw14_cw_baltic_offer_waiting
-   set_country_flag = nw14_cw_baltic_offer_closed
+   clr_country_flag = nw_cw_baltic_offer_waiting
+   set_country_flag = nw_cw_baltic_offer_closed
    country_event = { id = nw_theatres.18 hours = 1 }
   }
  }
  option = {
   name = nw_theatres.15.b
-  trigger = { SOV = { has_country_flag = nw14_cw_baltic_offer_waiting } }
+  trigger = { SOV = { has_country_flag = nw_cw_baltic_offer_waiting } }
   ai_chance = { factor = 20 }
   SOV = {
-   clr_country_flag = nw14_cw_baltic_offer_waiting
+   clr_country_flag = nw_cw_baltic_offer_waiting
    country_event = { id = nw_theatres.12 hours = 1 }
   }
  }
@@ -415,33 +415,33 @@ country_event = {
  id = nw_theatres.31
  title = nw_theatres.31.t
  desc = {
-  trigger = { SOV = { has_country_flag = nw14_cw_don_caucasus_policy } }
+  trigger = { SOV = { has_country_flag = nw_cw_don_caucasus_policy } }
   text = nw_theatres.31.don
  }
  desc = {
-  trigger = { SOV = { NOT = { has_country_flag = nw14_cw_don_caucasus_policy } } }
+  trigger = { SOV = { NOT = { has_country_flag = nw_cw_don_caucasus_policy } } }
   text = nw_theatres.31.federation
  }
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = NCR has_country_flag = nw14_cw_caucasus_border_pending }
+ trigger = { tag = NCR has_country_flag = nw_cw_caucasus_border_pending }
  option = {
   name = nw_theatres.border_accept
   ai_chance = { factor = 65 }
   trigger = {
    OR = {
-    AND = { SOV = { has_country_flag = nw14_cw_don_caucasus_policy } DNR = { nw14_cw_border_partner = yes } }
-    AND = { SOV = { NOT = { has_country_flag = nw14_cw_don_caucasus_policy } } TCF = { nw14_cw_border_partner = yes } }
+    AND = { SOV = { has_country_flag = nw_cw_don_caucasus_policy } DNR = { nw_cw_border_partner = yes } }
+    AND = { SOV = { NOT = { has_country_flag = nw_cw_don_caucasus_policy } } TCF = { nw_cw_border_partner = yes } }
    }
   }
   SOV = { country_event = { id = nw_theatres.38 hours = 1 } }
-  nw14_cw_caucasus_accession = yes
+  nw_cw_caucasus_accession = yes
  }
  option = {
   name = nw_theatres.border_refuse
   ai_chance = { factor = 35 }
   SOV = { country_event = { id = nw_theatres.39 hours = 1 } }
-  nw14_cw_caucasus_refusal = yes
+  nw_cw_caucasus_refusal = yes
  }
 }
 
@@ -449,28 +449,28 @@ country_event = {
  id = nw_theatres.32
  title = nw_theatres.32.t
  desc = {
-  trigger = { SOV = { has_country_flag = nw14_cw_don_caucasus_policy } }
+  trigger = { SOV = { has_country_flag = nw_cw_don_caucasus_policy } }
   text = nw_theatres.32.don
  }
  desc = {
-  trigger = { SOV = { NOT = { has_country_flag = nw14_cw_don_caucasus_policy } } }
+  trigger = { SOV = { NOT = { has_country_flag = nw_cw_don_caucasus_policy } } }
   text = nw_theatres.32.federation
  }
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = ABK has_country_flag = nw14_cw_caucasus_border_pending }
+ trigger = { tag = ABK has_country_flag = nw_cw_caucasus_border_pending }
  option = {
   name = nw_theatres.border_accept
   ai_chance = { factor = 65 }
-  trigger = { TCF = { nw14_cw_border_partner = yes } }
+  trigger = { TCF = { nw_cw_border_partner = yes } }
   SOV = { country_event = { id = nw_theatres.40 hours = 1 } }
-  nw14_cw_caucasus_accession = yes
+  nw_cw_caucasus_accession = yes
  }
  option = {
   name = nw_theatres.border_refuse
   ai_chance = { factor = 35 }
   SOV = { country_event = { id = nw_theatres.41 hours = 1 } }
-  nw14_cw_caucasus_refusal = yes
+  nw_cw_caucasus_refusal = yes
  }
 }
 
@@ -480,19 +480,19 @@ country_event = {
  desc = nw_theatres.33.d
  is_triggered_only = yes
  timeout_days = 14
- trigger = { tag = BLR has_country_flag = nw14_cw_polish_offer_pending }
+ trigger = { tag = BLR has_country_flag = nw_cw_polish_offer_pending }
  option = {
   name = nw_theatres.33.a
   ai_chance = { factor = 65 }
-  clr_country_flag = nw14_cw_polish_offer_pending
-  nw14_cw_belarus_renounces_bialystok = yes
+  clr_country_flag = nw_cw_polish_offer_pending
+  nw_cw_belarus_renounces_bialystok = yes
   SOV = { country_event = { id = nw_theatres.34 hours = 1 } }
  }
  option = {
   name = nw_theatres.33.b
   ai_chance = { factor = 35 }
-  clr_country_flag = nw14_cw_polish_offer_pending
-  add_opinion_modifier = { target = SOV modifier = nw14_cw_border_dispute }
+  clr_country_flag = nw_cw_polish_offer_pending
+  add_opinion_modifier = { target = SOV modifier = nw_cw_border_dispute }
   SOV = { country_event = { id = nw_theatres.35 hours = 1 } }
  }
 }
@@ -582,21 +582,21 @@ country_event = {
 country_event = {
  id = nw_theatres.44
  title = nw_theatres.44.t
- desc = { trigger = { NOT = { has_country_flag = nw14_cw_lithuanian_retry_used } } text = nw_theatres.44.d }
- desc = { trigger = { has_country_flag = nw14_cw_lithuanian_retry_used } text = nw_theatres.44.final }
+ desc = { trigger = { NOT = { has_country_flag = nw_cw_lithuanian_retry_used } } text = nw_theatres.44.d }
+ desc = { trigger = { has_country_flag = nw_cw_lithuanian_retry_used } text = nw_theatres.44.final }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = {
   name = nw_theatres.44.a
   trigger = {
-   has_country_flag = nw14_cw_baltic_partition_agreed
-   NOT = { OR = { has_country_flag = nw14_cw_lithuanian_retry_used has_global_flag = nw14_russian_cw_ended } }
+   has_country_flag = nw_cw_baltic_partition_agreed
+   NOT = { OR = { has_country_flag = nw_cw_lithuanian_retry_used has_global_flag = nw_russian_cw_ended } }
    LIT = { exists = no }
-   BLW = { nw14_cw_border_partner = yes }
+   BLW = { nw_cw_border_partner = yes }
   }
   ai_chance = { factor = 80 }
-  set_country_flag = nw14_cw_lithuanian_retry_used
-  nw14_cw_attempt_lithuanian_uprising = yes
+  set_country_flag = nw_cw_lithuanian_retry_used
+  nw_cw_attempt_lithuanian_uprising = yes
  }
  option = { name = nw_theatres.44.b ai_chance = { factor = 20 } }
 }
@@ -604,8 +604,8 @@ country_event = {
 country_event = {
  id = nw_theatres.45
  title = nw_theatres.45.t
- desc = { trigger = { has_country_flag = nw14_cw_baltic_settlement } text = nw_theatres.45.federated }
- desc = { trigger = { NOT = { has_country_flag = nw14_cw_baltic_settlement } } text = nw_theatres.45.established }
+ desc = { trigger = { has_country_flag = nw_cw_baltic_settlement } text = nw_theatres.45.federated }
+ desc = { trigger = { NOT = { has_country_flag = nw_cw_baltic_settlement } } text = nw_theatres.45.established }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -641,8 +641,8 @@ country_event = {
 country_event = {
  id = nw_theatres.50
  title = nw_theatres.50.t
- desc = { trigger = { TRK = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.50.success }
- desc = { trigger = { NOT = { TRK = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.50.failure }
+ desc = { trigger = { TRK = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.50.success }
+ desc = { trigger = { NOT = { TRK = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.50.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -651,8 +651,8 @@ country_event = {
 country_event = {
  id = nw_theatres.51
  title = nw_theatres.51.t
- desc = { trigger = { BYA = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.51.success }
- desc = { trigger = { NOT = { BYA = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.51.failure }
+ desc = { trigger = { BYA = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.51.success }
+ desc = { trigger = { NOT = { BYA = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.51.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -661,8 +661,8 @@ country_event = {
 country_event = {
  id = nw_theatres.52
  title = nw_theatres.52.t
- desc = { trigger = { YAK = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.52.success }
- desc = { trigger = { NOT = { YAK = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.52.failure }
+ desc = { trigger = { YAK = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.52.success }
+ desc = { trigger = { NOT = { YAK = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.52.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -671,8 +671,8 @@ country_event = {
 country_event = {
  id = nw_theatres.53
  title = nw_theatres.53.t
- desc = { trigger = { UZB = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.53.success }
- desc = { trigger = { NOT = { UZB = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.53.failure }
+ desc = { trigger = { UZB = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.53.success }
+ desc = { trigger = { NOT = { UZB = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.53.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -681,8 +681,8 @@ country_event = {
 country_event = {
  id = nw_theatres.54
  title = nw_theatres.54.t
- desc = { trigger = { TAJ = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.54.success }
- desc = { trigger = { NOT = { TAJ = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.54.failure }
+ desc = { trigger = { TAJ = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.54.success }
+ desc = { trigger = { NOT = { TAJ = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.54.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -691,8 +691,8 @@ country_event = {
 country_event = {
  id = nw_theatres.55
  title = nw_theatres.55.t
- desc = { trigger = { KYR = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } text = nw_theatres.55.success }
- desc = { trigger = { NOT = { KYR = { exists = yes has_country_flag = nw14_cw_eastern_uprising } } } text = nw_theatres.55.failure }
+ desc = { trigger = { KYR = { exists = yes has_country_flag = nw_cw_eastern_uprising } } text = nw_theatres.55.success }
+ desc = { trigger = { NOT = { KYR = { exists = yes has_country_flag = nw_cw_eastern_uprising } } } text = nw_theatres.55.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }
@@ -713,8 +713,8 @@ country_event = {
 country_event = {
  id = nw_theatres.57
  title = nw_theatres.57.t
- desc = { trigger = { any_country = { exists = yes has_country_flag = nw14_cw_peasant_union_actor } } text = nw_theatres.57.success }
- desc = { trigger = { NOT = { any_country = { exists = yes has_country_flag = nw14_cw_peasant_union_actor } } } text = nw_theatres.57.failure }
+ desc = { trigger = { any_country = { exists = yes has_country_flag = nw_cw_peasant_union_actor } } text = nw_theatres.57.success }
+ desc = { trigger = { NOT = { any_country = { exists = yes has_country_flag = nw_cw_peasant_union_actor } } } text = nw_theatres.57.failure }
  is_triggered_only = yes
  trigger = { tag = SOV }
  option = { name = nw_theatres.reply.ok }

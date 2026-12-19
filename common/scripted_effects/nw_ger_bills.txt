@@ -424,7 +424,7 @@ nwb_begin_reading = {
         limit = { OR = { check_variable = { nwb_bill < 5 } check_variable = { nwb_bill = 13 } check_variable = { nwb_bill = 16 } check_variable = { nwb_bill = 10 } } }
         set_country_flag = nwb_major_bill
     }
-    nw14_recount = yes
+    nw_recount = yes
 }
 nwb_close_reading = {
     clr_country_flag = nwb_reading_open
@@ -498,7 +498,7 @@ nwb_agenda_tick = {
     }
 }
 nwb_finish_reading = {
-    nw14_recount = yes
+    nw_recount = yes
     set_variable = { nwb_previous = nwb_bill }
     set_variable = { nwb_previous_yes = nwb_ayes }
     if = { limit = { has_country_flag = nwb_reserved } set_variable = { nwb_outcome = 4 } }
@@ -506,7 +506,7 @@ nwb_finish_reading = {
     else_if = { limit = { has_country_flag = nwb_major_bill NOT = { nwb_pass = yes } } set_variable = { nwb_outcome = 3 } }
     else = { set_variable = { nwb_outcome = 1 } }
     if = { limit = { check_variable = { nwb_bill = 13 } OR = { check_variable = { nwb_outcome = 2 } check_variable = { nwb_outcome = 3 } } } add_to_variable = { var = nw_tension value = 6 } }
-    if = { limit = { check_variable = { nwb_bill = 16 } check_variable = { nwb_outcome = 3 } } add_to_variable = { var = nwb_land1 value = 10 } clamp_variable = { var = nwb_land1 min = 0 max = 100 } nw14_recount = yes }
+    if = { limit = { check_variable = { nwb_bill = 16 } check_variable = { nwb_outcome = 3 } } add_to_variable = { var = nwb_land1 value = 10 } clamp_variable = { var = nwb_land1 min = 0 max = 100 } nw_recount = yes }
     nwb_close_reading = yes
     if = {
         limit = { NOT = { has_country_flag = nwb_all_lists } }
@@ -555,7 +555,7 @@ nwb_enact = {
     else_if = {
         limit = { check_variable = { nwb_bill = 6 } }
         add_political_power = 25 add_to_variable = { var = nwb_land2 value = 10 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
-        nw14_recount = yes
+        nw_recount = yes
         add_to_variable = { var = nw_tension value = 12 }
         random = { chance = 50 country_event = { id = nwbills.2 days = 3 } }
     }
@@ -586,7 +586,7 @@ nwb_enact = {
         subtract_from_variable = { var = nwb_land1 value = 8 } clamp_variable = { var = nwb_land1 min = 0 max = 100 }
         subtract_from_variable = { var = nwb_land2 value = 8 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
         subtract_from_variable = { var = nwb_land3 value = 8 } clamp_variable = { var = nwb_land3 min = 0 max = 100 }
-        nw14_recount = yes
+        nw_recount = yes
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 11 } }
@@ -624,7 +624,7 @@ nwb_enact = {
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 19 } }
-        add_political_power = -15 subtract_from_variable = { var = nwb_land0 value = 10 } clamp_variable = { var = nwb_land0 min = 0 max = 100 } subtract_from_variable = { var = nw_tension value = 4 } nw14_recount = yes
+        add_political_power = -15 subtract_from_variable = { var = nwb_land0 value = 10 } clamp_variable = { var = nwb_land0 min = 0 max = 100 } subtract_from_variable = { var = nw_tension value = 4 } nw_recount = yes
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 20 } }

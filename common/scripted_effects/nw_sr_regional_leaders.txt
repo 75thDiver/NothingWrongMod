@@ -4,7 +4,6 @@ nw_sr_install_sheripov = {
   limit = { tag = CIN has_country_flag = nw_sr_chartered_CIN has_government = communism NOT = { has_country_flag = nw_sr_named_leader_installed } }
   if = { limit = { NCR = { has_character = nw_sr_sheripov } } NCR = { nw_sr_sheripov = { set_nationality = CIN } } }
   else_if = { limit = { TCF = { has_character = nw_sr_sheripov } } TCF = { nw_sr_sheripov = { set_nationality = CIN } } }
-  else_if = { limit = { NOT = { has_character = nw_sr_sheripov } } recruit_character = nw_sr_sheripov }
   promote_character = nw_sr_sheripov
   set_country_flag = nw_sr_named_leader_installed
  }
@@ -13,7 +12,7 @@ nw_sr_install_sheripov = {
 nw_sr_install_rinchino = {
  if = {
   limit = { tag = BYA has_country_flag = nw_sr_chartered_BYA has_government = communism NOT = { has_country_flag = nw_sr_named_leader_installed } }
-  if = { limit = { NOT = { has_character = nw_sr_rinchino } } recruit_character = nw_sr_rinchino }
+  if = { limit = { NOT = { has_country_leader = { character = nw_sr_rinchino ruling_only = no } } } add_country_leader_role = { character = nw_sr_rinchino country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
   promote_character = nw_sr_rinchino
   set_country_flag = nw_sr_named_leader_installed
  }
@@ -22,7 +21,7 @@ nw_sr_install_rinchino = {
 nw_sr_install_kalmykov = {
  if = {
   limit = { tag = KBK has_country_flag = nw_sr_chartered_KBK has_government = communism NOT = { has_country_flag = nw_sr_named_leader_installed } }
-  if = { limit = { NOT = { has_character = nw_sr_kalmykov } } recruit_character = nw_sr_kalmykov }
+  if = { limit = { NOT = { has_country_leader = { character = nw_sr_kalmykov ruling_only = no } } } add_country_leader_role = { character = nw_sr_kalmykov country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
   promote_character = nw_sr_kalmykov
   set_country_flag = nw_sr_named_leader_installed
  }
@@ -37,19 +36,19 @@ nw_sr_install_european_leader = {
   }
   if = {
    limit = { tag = EST }
-   if = { limit = { NOT = { has_character = nw_sr_kruus } } recruit_character = nw_sr_kruus }
+   if = { limit = { NOT = { has_country_leader = { character = nw_sr_kruus ruling_only = no } } } add_country_leader_role = { character = nw_sr_kruus country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_sr_kruus
    set_country_flag = nw_sr_named_leader_installed
   }
   else_if = {
    limit = { tag = LAT }
-   if = { limit = { NOT = { has_character = nw_sr_steinberg } } recruit_character = nw_sr_steinberg }
+   if = { limit = { NOT = { has_country_leader = { character = nw_sr_steinberg ruling_only = no } } } add_country_leader_role = { character = nw_sr_steinberg country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_sr_steinberg
    set_country_flag = nw_sr_named_leader_installed
   }
   else_if = {
    limit = { tag = BLR }
-   if = { limit = { NOT = { has_character = nw_sr_ignatovsky } } recruit_character = nw_sr_ignatovsky }
+   if = { limit = { NOT = { has_country_leader = { character = nw_sr_ignatovsky ruling_only = no } } } add_country_leader_role = { character = nw_sr_ignatovsky country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_sr_ignatovsky
    set_country_flag = nw_sr_named_leader_installed
   }
@@ -59,13 +58,13 @@ nw_sr_install_european_leader = {
   }
   else_if = {
    limit = { tag = KAL has_country_flag = nw_sr_chartered_KAL }
-   if = { limit = { NOT = { has_character = nw_sr_chapchaev } } recruit_character = nw_sr_chapchaev }
+   if = { limit = { NOT = { has_country_leader = { character = nw_sr_chapchaev ruling_only = no } } } add_country_leader_role = { character = nw_sr_chapchaev country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_sr_chapchaev
    set_country_flag = nw_sr_named_leader_installed
   }
   else_if = {
    limit = { tag = CRI has_country_flag = nw_sr_chartered_CRI }
-   if = { limit = { NOT = { has_character = nw_sr_bakkal } } recruit_character = nw_sr_bakkal }
+   if = { limit = { NOT = { has_country_leader = { character = nw_sr_bakkal ruling_only = no } } } add_country_leader_role = { character = nw_sr_bakkal country_leader = { ideology = nw_revolutionary_narodnichestvo expire = "2000.1.1" } } }
    promote_character = nw_sr_bakkal
    set_country_flag = nw_sr_named_leader_installed
   }
@@ -117,7 +116,6 @@ nw_sr_install_don_mironov = {
   limit = { SOV = { has_character = nw_sr_mironov } }
   SOV = { nw_sr_mironov = { set_nationality = DNR } }
  }
- else = { nw_nr_assign_don_mironov = yes }
  if = {
   limit = { has_character = nw_sr_mironov }
   if = {
@@ -151,7 +149,7 @@ nw_rp_recruit_mironov = {
     DNR = { exists = no }
     NOT = { OR = { has_character = nw_sr_mironov has_character = nw_rp_mironov_general } }
    }
-   recruit_character = nw_sr_mironov
+   if = { limit = { DNR = { has_character = nw_sr_mironov } } DNR = { nw_sr_mironov = { set_nationality = SOV } } }
   }
   set_country_flag = nw_rp_mironov_general_recruited
  }

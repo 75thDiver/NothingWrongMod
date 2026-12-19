@@ -9,7 +9,7 @@ from pdx_source import atom, parse, val, vals, walk
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'common/scripted_effects/nw_russian_civil_war.txt'
-ROYAL = 'event_target:nw14_rus_royal'
+ROYAL = 'event_target:nw_rus_royal'
 
 
 def inventory(root=ROOT):
@@ -43,7 +43,7 @@ def inventory(root=ROOT):
             elif isinstance(node.value, list):
                 visit(node.value, scope)
 
-    visit(val(parse(text), 'nw14_rus_civil_war_start'))
+    visit(val(parse(text), 'nw_rus_civil_war_start'))
     # FIN/POL already exist, keep their history OOB; other detached neutrals
     # MON/SIK and territorial recipients ROM/JAP are recorded but not CW armies.
     for tag in ('FIN', 'POL'):

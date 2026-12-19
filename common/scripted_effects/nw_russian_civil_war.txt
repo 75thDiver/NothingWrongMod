@@ -1,6 +1,6 @@
 # Country scope. Each iterated country is an actual AFS enemy; inside a
 # subject scope PREV is that enemy. Syntax follows vanilla events/Japan.txt.
-nw14_rus_civil_war_join_white_subjects = {
+nw_rus_civil_war_join_white_subjects = {
 	every_country = {
 		limit = {
 			has_war_with = AFS
@@ -28,11 +28,12 @@ nw14_rus_civil_war_join_white_subjects = {
 }
 
 
-# Called when the republican uprising is confirmed in nw14.20.
-nw14_rus_civil_war_start = {
+# Called when the republican uprising is confirmed in nw_politics.20.
+nw_rus_civil_war_start = {
 	if = {
 		limit = { NOT = { has_country_flag = nw_rus_war_started } }
 		set_country_flag = nw_rus_war_started
+		MAN = { nw_man_north_withdraws = yes }
 		nw_rp_roll_trotsky_return = yes
 		set_country_flag = nw_alexei_dead
 		clr_country_flag = nw_rus_war_pending
@@ -40,32 +41,38 @@ nw14_rus_civil_war_start = {
 		# Detach the regional and neutral countries before SOV's civil war starts,
 		# so they are not pulled into the republican side as existing subjects.
 		FIN = {
-			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = FIN } }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
-			remove_ideas = nw_fin_imperial_autonomy
-			# Prevent the vanilla Finland.7 peace offer to the Soviet Union and its decision equivalent.
-			set_country_flag = FIN_reached_out_to_soviets_to_surrender_flag
-			drop_cosmetic_tag = yes
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
-			nw_fin_install_mannerheim = yes
-			set_popularities = { democratic = 100 }
-			set_party_name = { ideology = democratic name = NW_FIN_democratic_party long_name = NW_FIN_democratic_party_long }
-			nw_fin_mannerheim_wartime_command = yes
+			if = {
+				limit = { NOT = { has_country_flag = nw_crown_treaty_signed } }
+				if = { limit = { is_subject = yes } OVERLORD = { end_puppet = FIN } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				nw_crown_switch_tree = yes
+				# Prevent the vanilla Finland.7 peace offer to the Soviet Union and its decision equivalent.
+				set_country_flag = FIN_reached_out_to_soviets_to_surrender_flag
+				drop_cosmetic_tag = yes
+				set_country_flag = nw_cw_participant
+				set_country_flag = nw_cw_active
+				nw_fin_install_mannerheim = yes
+				set_popularities = { democratic = 100 }
+				set_party_name = { ideology = democratic name = NW_FIN_democratic_party long_name = NW_FIN_democratic_party_long }
+				nw_fin_mannerheim_wartime_command = yes
+			}
 		}
 		POL = {
-			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = POL } }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
-			remove_ideas = nw_pol_imperial_autonomy
-			drop_cosmetic_tag = yes
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
-			set_politics = { ruling_party = democratic elections_allowed = yes }
-			set_popularities = { democratic = 100 }
-			set_party_name = { ideology = democratic name = NW_POL_democratic_party long_name = NW_POL_democratic_party_long }
-			recruit_character = nw_pol_pilsudski
-			promote_character = nw_pol_pilsudski
-			nw_pol_muster_regular_command = yes
+			if = {
+				limit = { NOT = { has_country_flag = nw_crown_treaty_signed } }
+				if = { limit = { is_subject = yes } OVERLORD = { end_puppet = POL } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				nw_crown_switch_tree = yes
+				drop_cosmetic_tag = yes
+				set_country_flag = nw_cw_participant
+				set_country_flag = nw_cw_active
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				set_popularities = { democratic = 100 }
+				set_party_name = { ideology = democratic name = NW_POL_democratic_party long_name = NW_POL_democratic_party_long }
+				if = { limit = { NOT = { has_country_leader = { character = nw_pol_pilsudski ruling_only = no } } } add_country_leader_role = { character = nw_pol_pilsudski country_leader = { ideology = liberalism expire = "2000.1.1" } } }
+				promote_character = nw_pol_pilsudski
+				nw_pol_muster_regular_command = yes
+			}
 		}
 		DON = {
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = DON } }
@@ -98,17 +105,28 @@ nw14_rus_civil_war_start = {
 		drop_cosmetic_tag = yes
 		remove_ideas = nw_sov_fragile_sovereign
 		remove_ideas = nw_sov_court_government
-		create_country_leader = { name = "Временное коалиционное правительство" picture = GFX_NW14_CW_Collective_SOV ideology = socialism expire = "2000.1.1" traits = { } }
+		create_country_leader = { name = "Временное коалиционное правительство" picture = GFX_NW_CW_Collective_SOV ideology = socialism expire = "2000.1.1" traits = { } }
 		set_cosmetic_tag = NW_RUS_REPUBLIC
-		set_party_name = { ideology = democratic name = NW14_rus_provisional_party long_name = NW14_rus_provisional_party_long }
-		set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+		set_party_name = { ideology = democratic name = NW_rus_provisional_party long_name = NW_rus_provisional_party_long }
+		set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 
 		# Clear the old SOV army before splitting so neither side inherits the old OOB.
 		delete_unit = { disband = no }
 
 		# Only author-approved Imperial Russia states are eligible for the split.
+		nw_nr_officer_sergey_kamenev = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_boris_shaposhnikov = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_alexander_yegorov = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_mikhail_tukhachevsky = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_ieronim_uborevich = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_georgy_zhukov = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_konstantin_rokossovsky = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_semyon_timoshenko = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_ivan_konev = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_rodion_malinovsky = { set_character_flag = nw_keep_republic }
+		nw_nr_officer_alexander_vasilevsky = { set_character_flag = nw_keep_republic }
 		start_civil_war = {
 			ideology = neutrality
 			size = 0.45
@@ -116,47 +134,32 @@ nw14_rus_civil_war_start = {
 			capital = 239
 			states = { 219 220 221 222 223 224 239 240 250 251 252 253 254 255 257 258 260 401 829 }
 			states_filter = { is_owned_by = SOV }
-			keep_unit_leaders_trigger = {
-				OR = {
-					is_character = nw_nr_officer_sergey_kamenev
-					is_character = nw_nr_officer_boris_shaposhnikov
-					is_character = nw_nr_officer_alexander_yegorov
-					is_character = nw_nr_officer_mikhail_tukhachevsky
-					is_character = nw_nr_officer_ieronim_uborevich
-					is_character = nw_nr_officer_georgy_zhukov
-					is_character = nw_nr_officer_konstantin_rokossovsky
-					is_character = nw_nr_officer_semyon_timoshenko
-					is_character = nw_nr_officer_ivan_konev
-					is_character = nw_nr_officer_rodion_malinovsky
-					is_character = nw_nr_officer_alexander_vasilevsky
-				}
-			}
+			keep_unit_leaders_trigger = { has_character_flag = nw_keep_republic }
 			keep_political_leader = no
-			save_global_event_target_as = nw14_rus_royal
+			save_global_event_target_as = nw_rus_royal
 		}
 
-		add_ideas = nw14_republic_self_organisation
+		add_ideas = nw_republic_self_organisation
 		# Activate the republican coalition panel immediately after the split.
 		set_power_balance = {
-			id = nw14_republic_power_balance
-			left_side = nw14_republic_left
-			right_side = nw14_republic_moderates
+			id = nw_republic_power_balance
+			left_side = nw_republic_left
+			right_side = nw_republic_moderates
 			set_value = 0
 		}
 
-		event_target:nw14_rus_royal = {
-			add_ideas = nw14_crown_loyalty
+		event_target:nw_rus_royal = {
+			add_ideas = nw_crown_loyalty
 			set_capital = { state = 239 }
-			set_cosmetic_tag = NW_RUS_CROWN
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_crown_party long_name = nw14_cw_crown_party_long }
-			create_country_leader = { name = "Кирилл Владимирович" picture = GFX_NW14_CW_Kyril_Leader ideology = nw_absolutism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_crown_party long_name = nw_cw_crown_party_long }
+			create_country_leader = { name = "Кирилл Владимирович" picture = GFX_NW_CW_Kyril_Leader ideology = nw_absolutism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = yes }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -324,38 +327,38 @@ nw14_rus_civil_war_start = {
 		# Temporary country governments are used only where no approved leader was supplied.
 		AFS = {
 			set_capital = { state = 137 }
-			add_ideas = nw14_volunteer_officers
+			add_ideas = nw_volunteer_officers
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_afs_party long_name = nw14_cw_afs_party_long }
-			create_country_leader = { name = "Антон Деникин" picture = GFX_NW14_CW_Denikin_Leader ideology = despotism expire = "2000.1.1" traits = { } }
-			create_field_marshal = { name = "Лавр Корнилов" gfx = GFX_NW14_CW_Kornilov skill = 4 attack_skill = 4 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
-			create_corps_commander = { name = "Пётр Врангель" gfx = GFX_NW14_CW_Wrangel skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
-			create_corps_commander = { name = "Сергей Марков" gfx = GFX_NW14_CW_Markov skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 2 traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_afs_party long_name = nw_cw_afs_party_long }
+			create_country_leader = { name = "Антон Деникин" picture = GFX_NW_CW_Denikin_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			create_field_marshal = { name = "Лавр Корнилов" gfx = GFX_NW_CW_Kornilov skill = 4 attack_skill = 4 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
+			create_corps_commander = { name = "Пётр Врангель" gfx = GFX_NW_CW_Wrangel skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
+			create_corps_commander = { name = "Сергей Марков" gfx = GFX_NW_CW_Markov skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 2 traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 100000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
 		RSB = {
 			set_capital = { state = 570 }
-			add_ideas = nw14_state_military_administration
+			add_ideas = nw_state_military_administration
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_rsb_party long_name = nw14_cw_rsb_party_long }
-			create_country_leader = { name = "Адмирал Александр Колчак" picture = GFX_NW14_CW_Kolchak_Leader ideology = despotism expire = "2000.1.1" traits = { } }
-			create_navy_leader = { name = "Адмирал Александр Колчак" portrait_path = GFX_NW14_CW_Kolchak skill = 3 attack_skill = 3 defense_skill = 2 maneuvering_skill = 3 coordination_skill = 3 traits = { } }
-			create_field_marshal = { name = "Владимир Каппель" gfx = GFX_NW14_CW_Kappel skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
-			create_corps_commander = { name = "Григорий Семёнов" gfx = GFX_NW14_CW_Semyonov skill = 2 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 2 traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_rsb_party long_name = nw_cw_rsb_party_long }
+			create_country_leader = { name = "Адмирал Александр Колчак" picture = GFX_NW_CW_Kolchak_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			create_navy_leader = { name = "Адмирал Александр Колчак" portrait_path = GFX_NW_CW_Kolchak skill = 3 attack_skill = 3 defense_skill = 2 maneuvering_skill = 3 coordination_skill = 3 traits = { } }
+			create_field_marshal = { name = "Владимир Каппель" gfx = GFX_NW_CW_Kappel skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 3 logistics_skill = 2 traits = { } }
+			create_corps_commander = { name = "Григорий Семёнов" gfx = GFX_NW_CW_Semyonov skill = 2 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 2 traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = RSB } }
 			if = { limit = { is_in_faction = yes } leave_faction = yes }
 			set_rule = { can_join_factions = no can_create_factions = no }
@@ -363,34 +366,34 @@ nw14_rus_civil_war_start = {
 		}
 		DON = {
 			set_capital = { state = 218 }
-			add_ideas = { nw14_cossack_spirit nw14_cossack_disunity }
+			add_ideas = { nw_cossack_spirit nw_cossack_disunity }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_don_party long_name = nw14_cw_don_party_long }
-			create_country_leader = { name = "Алексей Каледин" picture = GFX_NW14_CW_Kaledin_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_don_party long_name = nw_cw_don_party_long }
+			create_country_leader = { name = "Алексей Каледин" picture = GFX_NW_CW_Kaledin_Leader ideology = despotism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2200 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
 		KUB = {
 			set_capital = { state = 234 }
-			add_ideas = { nw14_cossack_spirit nw14_cossack_disunity }
+			add_ideas = { nw_cossack_spirit nw_cossack_disunity }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_kub_party long_name = nw14_cw_kub_party_long }
-			create_country_leader = { name = "Сергей Георгиевич Улагай" picture = GFX_NW14_CW_Ulagay_Leader ideology = despotism expire = "2000.1.1" traits = { } }
-			create_field_marshal = { name = "Виктор Покровский" gfx = GFX_NW14_CW_Pokrovsky skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 2 traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_kub_party long_name = nw_cw_kub_party_long }
+			create_country_leader = { name = "Сергей Георгиевич Улагай" picture = GFX_NW_CW_Ulagay_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			create_field_marshal = { name = "Виктор Покровский" gfx = GFX_NW_CW_Pokrovsky skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 2 logistics_skill = 2 traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1700 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -410,34 +413,34 @@ nw14_rus_civil_war_start = {
 		}
 
 		UKR = {
-			add_ideas = nw14_ukr_socialism
+			add_ideas = nw_ukr_socialism
 			set_capital = { state = 202 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 36 communism = 18 neutrality = 32 fascism = 14 }
-			set_party_name = { ideology = democratic name = nw14_ukr_party_democratic long_name = nw14_ukr_party_democratic_long }
-			set_party_name = { ideology = communism name = nw14_ukr_party_communist long_name = nw14_ukr_party_communist_long }
-			create_country_leader = { name = "Михаил Грушевский" picture = GFX_NW14_CW_Hrushevsky_Leader ideology = liberalism expire = "2000.1.1" traits = { } }
-			create_field_marshal = { name = "Симон Петлюра" gfx = GFX_NW14_CW_Petliura skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 traits = { nw_rp_camp_regionalist } }
+			set_party_name = { ideology = democratic name = nw_ukr_party_democratic long_name = nw_ukr_party_democratic_long }
+			set_party_name = { ideology = communism name = nw_ukr_party_communist long_name = nw_ukr_party_communist_long }
+			create_country_leader = { name = "Михаил Грушевский" picture = GFX_NW_CW_Hrushevsky_Leader ideology = liberalism expire = "2000.1.1" traits = { } }
+			create_field_marshal = { name = "Симон Петлюра" gfx = GFX_NW_CW_Petliura skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 traits = { nw_rp_camp_regionalist } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3300 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
 		BLR = {
-			add_ideas = nw14_blr_battle_bialystok
+			add_ideas = nw_blr_battle_bialystok
 			if = { limit = { is_subject = yes } OVERLORD = { end_puppet = BLR } }
 			if = { limit = { is_in_faction = yes } leave_faction = yes }
 			set_capital = { state = 206 }
 			set_politics = { ruling_party = democratic last_election = "1936.1.1" election_frequency = 48 elections_allowed = yes }
 			set_popularities = { democratic = 35 communism = 18 neutrality = 15 fascism = 32 }
-			set_party_name = { ideology = democratic name = nw14_cw_blr_party long_name = nw14_cw_blr_party_long }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_party_name = { ideology = democratic name = nw_cw_blr_party long_name = nw_cw_blr_party_long }
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -446,9 +449,9 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 408 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 43 communism = 18 neutrality = 28 fascism = 11 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -456,10 +459,10 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 826 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 40 communism = 19 neutrality = 30 fascism = 11 }
-			set_party_name = { ideology = democratic name = nw14_cw_abk_party long_name = nw14_cw_abk_party_long }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_party_name = { ideology = democratic name = nw_cw_abk_party long_name = nw_cw_abk_party_long }
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -467,13 +470,13 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 232 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 38 communism = 23 neutrality = 27 fascism = 12 }
-			set_party_name = { ideology = democratic name = nw14_cw_ncr_party long_name = nw14_cw_ncr_party_long }
-			create_country_leader = { name = "Временное правительство Горской республики" picture = GFX_NW14_CW_Collective_NCR ideology = liberalism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = democratic name = nw_cw_ncr_party long_name = nw_cw_ncr_party_long }
+			create_country_leader = { name = "Временное правительство Горской республики" picture = GFX_NW_CW_Collective_NCR ideology = liberalism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 25000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -481,19 +484,19 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 231 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 36 communism = 23 neutrality = 30 fascism = 11 }
-			set_party_name = { ideology = democratic name = nw14_cw_tcf_party long_name = nw14_cw_tcf_party_long }
-			create_country_leader = { name = "Совет Закавказской федерации" picture = GFX_NW14_CW_Collective_TCF ideology = liberalism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = democratic name = nw_cw_tcf_party long_name = nw_cw_tcf_party_long }
+			create_country_leader = { name = "Совет Закавказской федерации" picture = GFX_NW_CW_Collective_TCF ideology = liberalism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 25000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
-		ARM = { set_capital = { state = 230 } set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+		ARM = { set_capital = { state = 230 } set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
 		if = {
 			limit = { country_exists = TRP }
 			TUR = {
@@ -507,7 +510,7 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 353 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_trp_party long_name = nw14_cw_trp_party_long }
+			set_party_name = { ideology = neutrality name = nw_cw_trp_party long_name = nw_cw_trp_party_long }
 			if = {
 				limit = { has_character = TUR_mustafa_kemal_ataturk }
 				promote_character = TUR_mustafa_kemal_ataturk
@@ -528,9 +531,9 @@ nw14_rus_civil_war_start = {
 			}
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 30000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = no can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -538,13 +541,13 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 808 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_blf_party long_name = nw14_cw_blf_party_long }
-			create_country_leader = { name = "Временный совет Балтийской федерации" picture = GFX_NW14_CW_Collective_BLF ideology = despotism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_blf_party long_name = nw_cw_blf_party_long }
+			create_country_leader = { name = "Временный совет Балтийской федерации" picture = GFX_NW_CW_Collective_BLF ideology = despotism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 35000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = no can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -552,13 +555,13 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 813 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 35 communism = 38 neutrality = 20 fascism = 7 }
-			set_party_name = { ideology = democratic name = nw14_cw_blw_party long_name = nw14_cw_blw_party_long }
-			create_country_leader = { name = "Совет Прибалтийского союза рабочих" picture = GFX_NW14_CW_Collective_BLW ideology = liberalism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = democratic name = nw_cw_blw_party long_name = nw_cw_blw_party_long }
+			create_country_leader = { name = "Совет Прибалтийского союза рабочих" picture = GFX_NW_CW_Collective_BLW ideology = liberalism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 			add_manpower = 15000
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -566,18 +569,18 @@ nw14_rus_civil_war_start = {
 		if = {
 			limit = { DNR = { exists = yes } }
 			DNR = {
-				add_ideas = nw14_dnr_cossack_will
+				add_ideas = nw_dnr_cossack_will
 				if = { limit = { owns_state = 217 } set_capital = { state = 217 } }
 				if = { limit = { NOT = { owns_state = 217 } owns_state = 265 } set_capital = { state = 265 } }
 				set_politics = { ruling_party = democratic elections_allowed = yes }
 				set_popularities = { democratic = 34 communism = 12 neutrality = 32 fascism = 22 }
-				set_party_name = { ideology = democratic name = nw14_cw_dnr_party long_name = nw14_cw_dnr_party_long }
-				create_country_leader = { name = "Донской народный совет" picture = GFX_NW14_CW_Collective_DNR ideology = liberalism expire = "2000.1.1" traits = { } }
+				set_party_name = { ideology = democratic name = nw_cw_dnr_party long_name = nw_cw_dnr_party_long }
+				create_country_leader = { name = "Донской народный совет" picture = GFX_NW_CW_Collective_DNR ideology = liberalism expire = "2000.1.1" traits = { } }
 				set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 				add_manpower = 25000
-				set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+				set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 				set_rule = { can_join_factions = yes can_create_factions = no }
 				load_focus_tree = { tree = NW_generic_development keep_completed = no }
 			}
@@ -586,18 +589,18 @@ nw14_rus_civil_war_start = {
 			limit = { AKV = { exists = yes } }
 			AKV = {
 				if = { limit = { owns_state = 236 } set_capital = { state = 236 } }
-				add_ideas = { nw14_cossack_spirit nw14_cossack_disunity }
+				add_ideas = { nw_cossack_spirit nw_cossack_disunity }
 				if = { limit = { NOT = { owns_state = 236 } owns_state = 237 } set_capital = { state = 237 } }
 				if = { limit = { NOT = { owns_state = 236 } NOT = { owns_state = 237 } owns_state = 217 } set_capital = { state = 217 } }
 				set_politics = { ruling_party = neutrality elections_allowed = no }
 				set_popularities = { neutrality = 100 }
-				set_party_name = { ideology = neutrality name = nw14_cw_akv_party long_name = nw14_cw_akv_party_long }
-				create_country_leader = { name = "Временная совместная администрация" picture = GFX_NW14_CW_Collective_AKV ideology = despotism expire = "2000.1.1" traits = { } }
+				set_party_name = { ideology = neutrality name = nw_cw_akv_party long_name = nw_cw_akv_party_long }
+				create_country_leader = { name = "Временная совместная администрация" picture = GFX_NW_CW_Collective_AKV ideology = despotism expire = "2000.1.1" traits = { } }
 				set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
 				add_manpower = 25000
-				set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+				set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 				set_rule = { can_join_factions = yes can_create_factions = no }
 				load_focus_tree = { tree = NW_generic_development keep_completed = no }
 			}
@@ -609,10 +612,10 @@ nw14_rus_civil_war_start = {
 				if = { limit = { NOT = { owns_state = 236 } owns_state = 237 } set_capital = { state = 237 } }
 				set_politics = { ruling_party = democratic elections_allowed = yes }
 				set_popularities = { democratic = 38 communism = 16 neutrality = 36 fascism = 10 }
-				set_party_name = { ideology = democratic name = nw14_cw_kal_party long_name = nw14_cw_kal_party_long }
-				set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+				set_party_name = { ideology = democratic name = nw_cw_kal_party long_name = nw_cw_kal_party_long }
+				set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 				set_rule = { can_join_factions = yes can_create_factions = no }
 				load_focus_tree = { tree = NW_generic_development keep_completed = no }
 			}
@@ -623,12 +626,12 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 590 }
 			set_politics = { ruling_party = democratic elections_allowed = yes }
 			set_popularities = { democratic = 36 communism = 20 neutrality = 29 fascism = 15 }
-			set_party_name = { ideology = democratic name = nw14_cw_kir_party long_name = nw14_cw_kir_party_long }
-			create_country_leader = { name = "Национальный курултай Киргизской республики" picture = GFX_NW14_CW_Collective_KIR ideology = liberalism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = democratic name = nw_cw_kir_party long_name = nw_cw_kir_party_long }
+			create_country_leader = { name = "Национальный курултай Киргизской республики" picture = GFX_NW_CW_Collective_KIR ideology = liberalism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = yes can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -636,12 +639,12 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 881 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_ala_party long_name = nw14_cw_ala_party_long }
-			create_country_leader = { name = "Алихан Букейханов" picture = GFX_NW14_CW_Bukeikhanov_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_ala_party long_name = nw_cw_ala_party_long }
+			create_country_leader = { name = "Алихан Букейханов" picture = GFX_NW_CW_Bukeikhanov_Leader ideology = despotism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = no can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -649,12 +652,12 @@ nw14_rus_civil_war_start = {
 			set_capital = { state = 405 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			set_popularities = { neutrality = 100 }
-			set_party_name = { ideology = neutrality name = nw14_cw_trk_party long_name = nw14_cw_trk_party_long }
-			create_country_leader = { name = "Сеид Алим-хан" picture = GFX_NW14_CW_Alim_Khan_Leader ideology = despotism expire = "2000.1.1" traits = { } }
+			set_party_name = { ideology = neutrality name = nw_cw_trk_party long_name = nw_cw_trk_party_long }
+			create_country_leader = { name = "Сеид Алим-хан" picture = GFX_NW_CW_Alim_Khan_Leader ideology = despotism expire = "2000.1.1" traits = { } }
 			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
-			set_country_flag = nw14_fragment
-			set_country_flag = nw14_cw_participant
-			set_country_flag = nw14_cw_active
+			set_country_flag = nw_fragment
+			set_country_flag = nw_cw_participant
+			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = no can_create_factions = no }
 			load_focus_tree = { tree = NW_generic_development keep_completed = no }
 		}
@@ -662,16 +665,16 @@ nw14_rus_civil_war_start = {
 		# Give every civil-war participant cores on the states it actually received.
 		# This is applied after the randomized territorial split, without changing 1936 state history.
 		every_country = {
-			limit = { has_country_flag = nw14_cw_participant }
+			limit = { has_country_flag = nw_cw_participant }
 			every_owned_state = { add_core_of = PREV }
 		}
 
 		# Rival governments claim each other's civil-war territory so a captured rival province is core land.
 		if = {
 			limit = { DON = { exists = yes } DNR = { exists = yes } }
-			DON = { add_ideas = nw14_don_divided_don }
-			DNR = { add_ideas = nw14_don_divided_dnr }
-			if = { limit = { DON = { owns_state = 265 } } DNR = { set_country_flag = nw14_don_started_with_265 } }
+			DON = { add_ideas = nw_don_divided_don }
+			DNR = { add_ideas = nw_don_divided_dnr }
+			if = { limit = { DON = { owns_state = 265 } } DNR = { set_country_flag = nw_don_started_with_265 } }
 			DON = { every_owned_state = { add_core_of = DNR } }
 			DNR = { every_owned_state = { add_core_of = DON } }
 		}
@@ -705,8 +708,8 @@ nw14_rus_civil_war_start = {
 		# Create the two Russian blocs under their intended leaders.
 		SOV = {
 			set_rule = { can_create_factions = yes can_join_factions = yes }
-			create_faction = nw14_new_russia_faction
-			set_country_flag = nw14_cw_leads_new_russia
+			create_faction = nw_new_russia_faction
+			set_country_flag = nw_cw_leads_new_russia
 			set_rule = { can_create_factions = no can_join_factions = yes }
 			UKR = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }
 			FER = { if = { limit = { is_in_faction = yes } leave_faction = yes } set_rule = { can_join_factions = yes can_create_factions = no } }
@@ -733,8 +736,8 @@ nw14_rus_civil_war_start = {
 			KIR = { nw_nr_appoint_command = yes }
 			NCR = { nw_nr_appoint_command = yes }
 			TCF = { nw_nr_appoint_command = yes }
-			POL = { nw_nr_realign_regional_officers = yes }
-			FIN = { nw_nr_realign_regional_officers = yes }
+			POL = { if = { limit = { has_country_flag = nw_cw_participant } nw_nr_realign_regional_officers = yes } }
+			FIN = { if = { limit = { has_country_flag = nw_cw_participant } nw_nr_realign_regional_officers = yes } }
 			BLF = { nw_nr_realign_regional_officers = yes }
 			ARM = { nw_nr_realign_regional_officers = yes }
 			NCR = { nw_nr_expand_regional_command = yes }
@@ -749,9 +752,9 @@ nw14_rus_civil_war_start = {
 				add_to_faction = KAL
 			}
 		}
-		event_target:nw14_rus_royal = {
+		event_target:nw_rus_royal = {
 			set_rule = { can_create_factions = yes can_join_factions = yes }
-			create_faction = nw14_white_movement_faction
+			create_faction = nw_white_movement_faction
 			set_rule = { can_create_factions = no can_join_factions = yes }
 			AFS = {
 				if = { limit = { is_in_faction = yes } leave_faction = yes }
@@ -762,177 +765,177 @@ nw14_rus_civil_war_start = {
 
 		SOV = {
 			every_allied_country = {
-				limit = { NOT = { tag = SOV } nw14_new_russia_joint_member = yes }
+				limit = { NOT = { tag = SOV } nw_new_russia_joint_member = yes }
 				nw_refresh_joint_tree = yes
 			}
 			mark_focus_tree_layout_dirty = yes
 		}
 		# Grant the shared idea to countries that actually entered the White faction.
-		event_target:nw14_rus_royal = { nw14_sync_white_faction_spirit = yes }
-		AFS = { nw14_sync_white_faction_spirit = yes }
-		DON = { nw14_sync_white_faction_spirit = yes }
-		KUB = { nw14_sync_white_faction_spirit = yes }
-		if = { limit = { AKV = { exists = yes } } AKV = { nw14_sync_white_faction_spirit = yes } }
+		event_target:nw_rus_royal = { nw_sync_white_faction_spirit = yes }
+		AFS = { nw_sync_white_faction_spirit = yes }
+		DON = { nw_sync_white_faction_spirit = yes }
+		KUB = { nw_sync_white_faction_spirit = yes }
+		if = { limit = { AKV = { exists = yes } } AKV = { nw_sync_white_faction_spirit = yes } }
 
 		# DON and KUB are AFS puppets; AKV is a DON puppet. Keep the subject chain
 		# intact so they inherit the White faction through their overlords.
 
 		# Persistent CW identities: monthly generic fragment cleanup must not erase them.
-		set_country_flag = nw14_cw_annex_victor
-		event_target:nw14_rus_royal = { set_country_flag = nw14_cw_annex_victor }
-		RSB = { set_country_flag = nw14_cw_annex_victor }
-		AFS = { set_country_flag = nw14_cw_annex_victor }
+		set_country_flag = nw_cw_annex_victor
+		event_target:nw_rus_royal = { set_country_flag = nw_cw_annex_victor }
+		RSB = { set_country_flag = nw_cw_annex_victor }
+		AFS = { set_country_flag = nw_cw_annex_victor }
 
 		# Clear existing units and load exactly one civil-war OOB after state ownership is final.
-		SOV = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 264000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW14_SOV_CW }
-		event_target:nw14_rus_royal = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 229000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW14_ROYAL_CW }
-		AFS = { delete_unit = { disband = no } add_manpower = 164000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 14800 } load_oob = NW14_AFS }
-		RSB = { delete_unit = { disband = no } add_manpower = 229000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW14_RSB }
-		DON = { delete_unit = { disband = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 110 } load_oob = NW14_DON_CW }
-		KUB = { delete_unit = { disband = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 610 } load_oob = NW14_KUB_CW }
-		UKR = { delete_unit = { disband = no } add_manpower = 130000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 8250 } load_oob = NW14_UKR_CW }
-		FER = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_FER_CW }
-		ABK = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_ABK_CW }
-		NCR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_NCR_CW }
-		TCF = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_TCF_CW }
-		ARM = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_ARM_CW }
-		TRP = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 3000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_TRP_CW }
-		BLF = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 97000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_BLF_CW }
-		BLW = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 18000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1310 } load_oob = NW14_BLW_CW }
-		BLR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_BLR_CW }
-		POL = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 120000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_POL_CW }
-		FIN = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 90000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6930 } load_oob = NW14_FIN_CW }
-		KIR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW14_KIR_CW }
-		KAZ = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_ALA_CW }
-		TMS = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW14_TRK_CW }
-		if = { limit = { DNR = { exists = yes } } DNR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 217 } load_oob = NW14_DNR_217 } else = { load_oob = NW14_DNR_265 } } }
-		if = { limit = { AKV = { exists = yes } } AKV = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW14_AKV_236 } else_if = { limit = { owns_state = 237 } load_oob = NW14_AKV_237 } else = { load_oob = NW14_AKV_217 } } }
-		if = { limit = { KAL = { exists = yes } } KAL = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW14_KAL_236 } else = { load_oob = NW14_KAL_237 } } }
+		SOV = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 264000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW_SOV_CW }
+		event_target:nw_rus_royal = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 229000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW_ROYAL_CW }
+		AFS = { delete_unit = { disband = no } add_manpower = 164000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 14800 } load_oob = NW_AFS }
+		RSB = { delete_unit = { disband = no } add_manpower = 229000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 18480 } load_oob = NW_RSB }
+		DON = { delete_unit = { disband = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 110 } load_oob = NW_DON_CW }
+		KUB = { delete_unit = { disband = no } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 610 } load_oob = NW_KUB_CW }
+		UKR = { delete_unit = { disband = no } add_manpower = 130000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 8250 } load_oob = NW_UKR_CW }
+		FER = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_FER_CW }
+		ABK = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_ABK_CW }
+		NCR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_NCR_CW }
+		TCF = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_TCF_CW }
+		ARM = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_ARM_CW }
+		TRP = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 3000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_TRP_CW }
+		BLF = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 97000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_BLF_CW }
+		BLW = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 18000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1310 } load_oob = NW_BLW_CW }
+		BLR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_BLR_CW }
+		POL = { if = { limit = { has_country_flag = nw_cw_participant } delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 120000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_POL_CW } }
+		FIN = { if = { limit = { has_country_flag = nw_cw_participant } delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 90000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6930 } load_oob = NW_FIN_CW } }
+		KIR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } load_oob = NW_KIR_CW }
+		KAZ = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_ALA_CW }
+		TMS = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 132000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 9240 } load_oob = NW_TRK_CW }
+		if = { limit = { DNR = { exists = yes } } DNR = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 217 } load_oob = NW_DNR_217 } else = { load_oob = NW_DNR_265 } } }
+		if = { limit = { AKV = { exists = yes } } AKV = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW_AKV_236 } else_if = { limit = { owns_state = 237 } load_oob = NW_AKV_237 } else = { load_oob = NW_AKV_217 } } }
+		if = { limit = { KAL = { exists = yes } } KAL = { delete_unit = { disband = no } set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 } add_manpower = 33000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2310 } if = { limit = { owns_state = 236 } load_oob = NW_KAL_236 } else = { load_oob = NW_KAL_237 } } }
 
 		# Hidden dispatcher opens the player GUI and plays its WAV together.
 		if = {
-			limit = { NOT = { has_country_flag = nw14_cw_super_event_fired } }
-			set_country_flag = nw14_cw_super_event_fired
-			country_event = { id = nw14cw.1 hours = 1 }
+			limit = { NOT = { has_country_flag = nw_cw_super_event_fired } }
+			set_country_flag = nw_cw_super_event_fired
+			country_event = { id = nw_russian_cw.1 hours = 1 }
 		}
 
 		# Open all intended fronts now, after ownership, factions and OOB are final.
-		nw14_cw_mark_roles = yes
-		nw14_rus_civil_war_declare_external_wars = yes
+		nw_cw_mark_roles = yes
+		nw_rus_civil_war_declare_external_wars = yes
 		# Bounded retries only; countries must not wait a month to enter the war.
-		country_event = { id = nw14cw.2 hours = 1 }
-		country_event = { id = nw14cw.3 days = 1 }
+		country_event = { id = nw_russian_cw.2 hours = 1 }
+		country_event = { id = nw_russian_cw.3 days = 1 }
 	}
 }
 
 # Snapshot an overlord and all descendants before changing any subject relations.
-nw14_cw_collect_subject_tree = {
-	clear_temp_array = nw14_subject_tree
-	add_to_temp_array = { array = nw14_subject_tree value = THIS }
-	set_temp_variable = { nw14_subject_cursor = 0 }
+nw_cw_collect_subject_tree = {
+	clear_temp_array = nw_subject_tree
+	add_to_temp_array = { array = nw_subject_tree value = THIS }
+	set_temp_variable = { nw_subject_cursor = 0 }
 	while_loop_effect = {
-		limit = { check_variable = { nw14_subject_cursor < nw14_subject_tree^num } }
-		var:nw14_subject_tree^nw14_subject_cursor = {
+		limit = { check_variable = { nw_subject_cursor < nw_subject_tree^num } }
+		var:nw_subject_tree^nw_subject_cursor = {
 			every_subject_country = {
 				limit = { exists = yes is_subject_of = PREV }
-				add_to_temp_array = { array = nw14_subject_tree value = THIS }
+				add_to_temp_array = { array = nw_subject_tree value = THIS }
 			}
 		}
-		add_to_temp_variable = { nw14_subject_cursor = 1 }
+		add_to_temp_variable = { nw_subject_cursor = 1 }
 	}
 }
 
 # Scope is the recipient. Annex descendants before their overlords can release them.
-nw14_cw_annex_afs_camp = {
-	AFS = { nw14_cw_collect_subject_tree = yes }
-	set_temp_variable = { nw14_subject_last = nw14_subject_tree^num }
-	subtract_from_temp_variable = { nw14_subject_last = 1 }
+nw_cw_annex_afs_camp = {
+	AFS = { nw_cw_collect_subject_tree = yes }
+	set_temp_variable = { nw_subject_last = nw_subject_tree^num }
+	subtract_from_temp_variable = { nw_subject_last = 1 }
 	for_loop_effect = {
-		start = nw14_subject_last
+		start = nw_subject_last
 		end = 0
 		compare = greater_than_or_equals
 		add = -1
-		value = nw14_subject_index
+		value = nw_subject_index
 		if = {
-			limit = { var:nw14_subject_tree^nw14_subject_index = { exists = yes } }
-			var:nw14_subject_tree^nw14_subject_index = {
-				set_country_flag = nw14_cw_capitulation_annexed
-				save_event_target_as = nw14_cw_annex_subject
+			limit = { var:nw_subject_tree^nw_subject_index = { exists = yes } }
+			var:nw_subject_tree^nw_subject_index = {
+				set_country_flag = nw_cw_capitulation_annexed
+				save_event_target_as = nw_cw_annex_subject
 			}
-			log = "[NW14 CW] White camp annexed loser=[event_target:nw14_cw_annex_subject.GetTag] recipient=[THIS.GetTag]"
+			log = "[NW CW] White camp annexed loser=[event_target:nw_cw_annex_subject.GetTag] recipient=[THIS.GetTag]"
 			if = {
 				limit = {
-					nw14_cw_aligned_with_republic = yes
-					event_target:nw14_cw_annex_subject = { OR = { tag = DON tag = KUB tag = AKV } }
+					nw_cw_aligned_with_republic = yes
+					event_target:nw_cw_annex_subject = { OR = { tag = DON tag = KUB tag = AKV } }
 				}
 				if = {
 					limit = {
 						OR = {
-							SOV = { has_country_flag = nw14_cw_don_kuban }
+							SOV = { has_country_flag = nw_cw_don_kuban }
 							AND = {
-								event_target:nw14_cw_annex_subject = { OR = { tag = DON tag = KUB } }
-								DNR = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+								event_target:nw_cw_annex_subject = { OR = { tag = DON tag = KUB } }
+								DNR = { exists = yes has_capitulated = no nw_cw_aligned_with_republic = yes }
 							}
 						}
 					}
-					event_target:nw14_cw_annex_subject = { nw14_cw_settle_for_dnr = yes }
+					event_target:nw_cw_annex_subject = { nw_cw_settle_for_dnr = yes }
 				}
 				else_if = {
 					limit = {
-						event_target:nw14_cw_annex_subject = { tag = AKV }
-						KAL = { exists = yes has_capitulated = no nw14_cw_aligned_with_republic = yes }
+						event_target:nw_cw_annex_subject = { tag = AKV }
+						KAL = { exists = yes has_capitulated = no nw_cw_aligned_with_republic = yes }
 					}
 					KAL = {
-						annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes }
+						annex_country = { target = event_target:nw_cw_annex_subject transfer_troops = yes }
 					}
 				}
-				else = { SOV = { annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes } } }
+				else = { SOV = { annex_country = { target = event_target:nw_cw_annex_subject transfer_troops = yes } } }
 			}
-			else = { annex_country = { target = event_target:nw14_cw_annex_subject transfer_troops = yes } }
+			else = { annex_country = { target = event_target:nw_cw_annex_subject transfer_troops = yes } }
 
 		}
 	}
 }
 
 # Used at scenario start and once after loading a save from before these flags existed.
-nw14_cw_mark_roles = {
-	set_country_flag = nw14_cw_roles_initialized
+nw_cw_mark_roles = {
+	set_country_flag = nw_cw_roles_initialized
 	every_country = {
 		limit = {
-			has_country_flag = nw14_cw_participant
+			has_country_flag = nw_cw_participant
 			OR = { tag = FIN tag = POL tag = ARM tag = BLF tag = TRP tag = KAZ tag = TMS }
 		}
-		set_country_flag = nw14_cw_separatist
+		set_country_flag = nw_cw_separatist
 	}
-	event_target:nw14_rus_royal = { set_country_flag = nw14_cw_white }
-	RSB = { set_country_flag = nw14_cw_white }
+	event_target:nw_rus_royal = { set_country_flag = nw_cw_white }
+	RSB = { set_country_flag = nw_cw_white }
 	if = {
 		limit = { AFS = { exists = yes } }
-		AFS = { nw14_cw_collect_subject_tree = yes }
+		AFS = { nw_cw_collect_subject_tree = yes }
 		for_each_scope_loop = {
-			array = nw14_subject_tree
-			set_country_flag = nw14_cw_white
+			array = nw_subject_tree
+			set_country_flag = nw_cw_white
 		}
 	}
 	every_country = {
 		limit = {
-			has_country_flag = nw14_cw_participant
+			has_country_flag = nw_cw_participant
 			OR = { tag = AFS tag = DON tag = KUB tag = AKV }
 			NOT = { is_subject_of = SOV is_in_faction_with = SOV }
 		}
-		set_country_flag = nw14_cw_white
+		set_country_flag = nw_cw_white
 	}
 	if = {
-		limit = { TRP = { exists = yes has_country_flag = nw14_cw_separatist } }
+		limit = { TRP = { exists = yes has_country_flag = nw_cw_separatist } }
 		353 = { add_core_of = TRP }
 		354 = { add_core_of = TRP }
 	}
 }
 
 
-nw14_rus_civil_war_declare_separatist_wars = {
-	if = { limit = { FIN = { exists = yes } NOT = { has_war_with = FIN } } declare_war_on = { target = FIN type = annex_everything } }
-	if = { limit = { POL = { exists = yes } NOT = { has_war_with = POL } } declare_war_on = { target = POL type = annex_everything } }
+nw_rus_civil_war_declare_separatist_wars = {
+	if = { limit = { FIN = { exists = yes NOT = { has_country_flag = nw_crown_treaty_signed } } NOT = { has_war_with = FIN } } declare_war_on = { target = FIN type = annex_everything } }
+	if = { limit = { POL = { exists = yes NOT = { has_country_flag = nw_crown_treaty_signed } } NOT = { has_war_with = POL } } declare_war_on = { target = POL type = annex_everything } }
 	if = { limit = { ARM = { exists = yes } NOT = { has_war_with = ARM } } declare_war_on = { target = ARM type = annex_everything } }
 	if = { limit = { BLF = { exists = yes } NOT = { has_war_with = BLF } } declare_war_on = { target = BLF type = annex_everything } }
 	if = { limit = { TRP = { exists = yes } NOT = { has_war_with = TRP } } declare_war_on = { target = TRP type = annex_everything } }
@@ -940,45 +943,45 @@ nw14_rus_civil_war_declare_separatist_wars = {
 	if = { limit = { TMS = { exists = yes } NOT = { has_war_with = TMS } } declare_war_on = { target = TMS type = annex_everything } }
 }
 
-nw14_rus_civil_war_declare_new_russia_wars = {
-	nw14_rus_civil_war_declare_separatist_wars = yes
-	if = { limit = { event_target:nw14_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw14_rus_royal } } declare_war_on = { target = event_target:nw14_rus_royal type = annex_everything } }
+nw_rus_civil_war_declare_new_russia_wars = {
+	nw_rus_civil_war_declare_separatist_wars = yes
+	if = { limit = { event_target:nw_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw_rus_royal } } declare_war_on = { target = event_target:nw_rus_royal type = annex_everything } }
 	if = { limit = { AFS = { exists = yes } NOT = { has_war_with = AFS } } declare_war_on = { target = AFS type = annex_everything } }
 	if = { limit = { RSB = { exists = yes } NOT = { has_war_with = RSB } } declare_war_on = { target = RSB type = annex_everything } }
 }
 
-nw14_rus_civil_war_declare_external_wars = {
+nw_rus_civil_war_declare_external_wars = {
 	if = {
 		limit = { has_country_flag = nw_rus_war_started }
 		SOV = {
-			nw14_rus_civil_war_declare_new_russia_wars = yes
+			nw_rus_civil_war_declare_new_russia_wars = yes
 
 		}
-		if = { limit = { UKR = { exists = yes } } UKR = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { FER = { exists = yes } } FER = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { ABK = { exists = yes } } ABK = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { NCR = { exists = yes } } NCR = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { TCF = { exists = yes } } TCF = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { BLW = { exists = yes } } BLW = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { BLR = { exists = yes } } BLR = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { KIR = { exists = yes } } KIR = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { DNR = { exists = yes } } DNR = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
-		if = { limit = { KAL = { exists = yes } } KAL = { nw14_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { UKR = { exists = yes } } UKR = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { FER = { exists = yes } } FER = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { ABK = { exists = yes } } ABK = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { NCR = { exists = yes } } NCR = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { TCF = { exists = yes } } TCF = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { BLW = { exists = yes } } BLW = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { BLR = { exists = yes } } BLR = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { KIR = { exists = yes } } KIR = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { DNR = { exists = yes } } DNR = { nw_rus_civil_war_declare_new_russia_wars = yes } }
+		if = { limit = { KAL = { exists = yes } } KAL = { nw_rus_civil_war_declare_new_russia_wars = yes } }
 		# White leaders also fight the same separatist states as New Russia.
-		if = { limit = { event_target:nw14_rus_royal = { exists = yes } } event_target:nw14_rus_royal = { nw14_rus_civil_war_declare_separatist_wars = yes } }
-		if = { limit = { AFS = { exists = yes } } AFS = { nw14_rus_civil_war_declare_separatist_wars = yes } }
+		if = { limit = { event_target:nw_rus_royal = { exists = yes } } event_target:nw_rus_royal = { nw_rus_civil_war_declare_separatist_wars = yes } }
+		if = { limit = { AFS = { exists = yes } } AFS = { nw_rus_civil_war_declare_separatist_wars = yes } }
 			# Российское Государство remains outside both factions. It fights the
 			# separatists and the New Russia bloc, but not the White Movement.
 			RSB = {
-				nw14_rus_civil_war_declare_separatist_wars = yes
+				nw_rus_civil_war_declare_separatist_wars = yes
 				if = { limit = { SOV = { exists = yes } NOT = { has_war_with = SOV } } declare_war_on = { target = SOV type = annex_everything } }
 			}
 		TRP = {
-			if = { limit = { event_target:nw14_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw14_rus_royal } } declare_war_on = { target = event_target:nw14_rus_royal type = annex_everything } }
+			if = { limit = { event_target:nw_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw_rus_royal } } declare_war_on = { target = event_target:nw_rus_royal type = annex_everything } }
 			if = { limit = { TUR = { exists = yes } NOT = { has_war_with = TUR } } declare_war_on = { target = TUR type = annex_everything } }
 			if = { limit = { SOV = { exists = yes } NOT = { has_war_with = SOV } } declare_war_on = { target = SOV type = annex_everything } }
 			if = { limit = { ARM = { exists = yes } NOT = { has_war_with = ARM } } declare_war_on = { target = ARM type = annex_everything } }
 		}
-		nw14_rus_civil_war_join_white_subjects = yes
+		nw_rus_civil_war_join_white_subjects = yes
 	}
 }

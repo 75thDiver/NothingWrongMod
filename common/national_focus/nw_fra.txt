@@ -1,5 +1,5 @@
 focus_tree = {
-	id = NW25_FRA_tree
+	id = NW_FRA_tree
 	country = {
 		factor = 0
 		modifier = {
@@ -8,11 +8,11 @@ focus_tree = {
 		}
 	}
 	default = no
-	continuous_focus_position = { x = 50 y = 1090 }
+	continuous_focus_position = { x = 50 y = 1890 }
 
 	focus = {
-		id = NW25_FRA_state_council
-		icon = GFX_focus_generic_conference
+		id = NW_FRA_state_council
+		icon = GFX_goal_nw_scene_reichstag_black
 		x = 4
 		y = 0
 		cost = 5
@@ -24,7 +24,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 25
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -33,15 +33,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_provincial_inquiry
+		id = NW_FRA_provincial_inquiry
 		icon = GFX_focus_generic_improve_the_administration
 		x = 0
 		y = 1
-		relative_position_id = NW25_FRA_state_council
+		relative_position_id = NW_FRA_state_council
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_state_council
+			focus = NW_FRA_state_council
 		}
 		available = {
 		}
@@ -50,10 +50,10 @@ focus_tree = {
 
 		completion_reward = {
 			country_event = {
-				id = nw25fra.1
+				id = nw_fra.1
 				days = 1
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -62,21 +62,21 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_agreement_with_notables
+		id = NW_FRA_agreement_with_notables
 		icon = GFX_focus_generic_treaty
 		x = -2
 		y = 1
-		relative_position_id = NW25_FRA_provincial_inquiry
+		relative_position_id = NW_FRA_provincial_inquiry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_provincial_inquiry
+			focus = NW_FRA_provincial_inquiry
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_executive_directives
+			focus = NW_FRA_executive_directives
 		}
 		available = {
-			custom_trigger_tooltip = { tooltip = nw25_fra_notables has_country_flag = nw25_fra_notables }
+			custom_trigger_tooltip = { tooltip = nw_fra_notables has_country_flag = nw_fra_notables }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = no
@@ -84,10 +84,10 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.04
 			add_timed_idea = {
-				idea = nw25_investment_cost
+				idea = nw_investment_cost
 				days = 90
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -96,21 +96,21 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_executive_directives
+		id = NW_FRA_executive_directives
 		icon = GFX_focus_generic_improve_the_administration
 		x = 2
 		y = 1
-		relative_position_id = NW25_FRA_provincial_inquiry
+		relative_position_id = NW_FRA_provincial_inquiry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_provincial_inquiry
+			focus = NW_FRA_provincial_inquiry
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_agreement_with_notables
+			focus = NW_FRA_agreement_with_notables
 		}
 		available = {
-			custom_trigger_tooltip = { tooltip = nw25_fra_directive_choice has_country_flag = nw25_fra_directive_choice }
+			custom_trigger_tooltip = { tooltip = nw_fra_directive_choice has_country_flag = nw_fra_directive_choice }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = no
@@ -118,7 +118,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			add_stability = -0.03
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -127,16 +127,16 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_enduring_state
+		id = NW_FRA_enduring_state
 		icon = GFX_goal_generic_national_unity
 		x = 0
 		y = 3
-		relative_position_id = NW25_FRA_provincial_inquiry
+		relative_position_id = NW_FRA_provincial_inquiry
 		cost = 10
 
 		prerequisite = {
-			focus = NW25_FRA_agreement_with_notables
-			focus = NW25_FRA_executive_directives
+			focus = NW_FRA_agreement_with_notables
+			focus = NW_FRA_executive_directives
 		}
 		available = {
 		}
@@ -147,14 +147,14 @@ focus_tree = {
 			remove_ideas = nw_fra_leagues_and_front
 			if = {
 				limit = {
-					has_completed_focus = NW25_FRA_agreement_with_notables
+					has_completed_focus = NW_FRA_agreement_with_notables
 				}
-				add_ideas = nw25_fra_compromise
+				add_ideas = nw_fra_compromise
 			}
 			else = {
-				add_ideas = nw25_fra_directives
+				add_ideas = nw_fra_directives
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -163,7 +163,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_bond_registry
+		id = NW_FRA_bond_registry
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 13
 		y = 0
@@ -176,7 +176,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 15
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -185,15 +185,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_russian_accounts
+		id = NW_FRA_russian_accounts
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
 		y = 1
-		relative_position_id = NW25_FRA_bond_registry
+		relative_position_id = NW_FRA_bond_registry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_bond_registry
+			focus = NW_FRA_bond_registry
 		}
 		available = {
 		}
@@ -201,8 +201,8 @@ focus_tree = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			nw25_fra_sov_offer = yes
-			nw25_fra_refresh = yes
+			nw_fra_sov_offer = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -211,18 +211,18 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_reinvest_in_russia
+		id = NW_FRA_reinvest_in_russia
 		icon = GFX_goal_generic_construct_civ_factory
 		x = -2
 		y = 1
-		relative_position_id = NW25_FRA_russian_accounts
+		relative_position_id = NW_FRA_russian_accounts
 		cost = 10
 
 		prerequisite = {
-			focus = NW25_FRA_russian_accounts
+			focus = NW_FRA_russian_accounts
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_diversify_capital
+			focus = NW_FRA_diversify_capital
 		}
 		available = {
 		}
@@ -231,26 +231,26 @@ focus_tree = {
 
 		completion_reward = {
 			remove_ideas = nw_fra_paying_bonds
-			add_ideas = nw25_fra_eastern_market
+			add_ideas = nw_fra_eastern_market
 			add_to_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				value = 15
 			}
 			clamp_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				min = 0
 				max = 100
 			}
 			add_to_variable = {
-				var = nw25_fra_russian_exposure
+				var = nw_fra_russian_exposure
 				value = 20
 			}
 			clamp_variable = {
-				var = nw25_fra_russian_exposure
+				var = nw_fra_russian_exposure
 				min = 0
 				max = 100
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -259,18 +259,18 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_diversify_capital
+		id = NW_FRA_diversify_capital
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 2
 		y = 1
-		relative_position_id = NW25_FRA_russian_accounts
+		relative_position_id = NW_FRA_russian_accounts
 		cost = 10
 
 		prerequisite = {
-			focus = NW25_FRA_russian_accounts
+			focus = NW_FRA_russian_accounts
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_reinvest_in_russia
+			focus = NW_FRA_reinvest_in_russia
 		}
 		available = {
 		}
@@ -279,26 +279,26 @@ focus_tree = {
 
 		completion_reward = {
 			remove_ideas = nw_fra_paying_bonds
-			add_ideas = nw25_fra_resilience
+			add_ideas = nw_fra_resilience
 			add_to_variable = {
-				var = nw25_fra_russian_exposure
+				var = nw_fra_russian_exposure
 				value = -25
 			}
 			clamp_variable = {
-				var = nw25_fra_russian_exposure
+				var = nw_fra_russian_exposure
 				min = 0
 				max = 100
 			}
 			add_to_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				value = -10
 			}
 			clamp_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				min = 0
 				max = 100
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -307,7 +307,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_continental_balance
+		id = NW_FRA_continental_balance
 		icon = GFX_goal_generic_demand_territory
 		x = 23
 		y = 0
@@ -320,7 +320,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 20
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -329,15 +329,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_german_industry
+		id = NW_FRA_german_industry
 		icon = GFX_goal_generic_construct_mil_factory
 		x = 0
 		y = 1
-		relative_position_id = NW25_FRA_continental_balance
+		relative_position_id = NW_FRA_continental_balance
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_continental_balance
+			focus = NW_FRA_continental_balance
 		}
 		available = {
 		}
@@ -346,15 +346,15 @@ focus_tree = {
 
 		completion_reward = {
 			add_to_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				value = 5
 			}
 			clamp_variable = {
-				var = nw25_fra_credit_influence
+				var = nw_fra_credit_influence
 				min = 0
 				max = 100
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -363,18 +363,18 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_customs_pressure
+		id = NW_FRA_customs_pressure
 		icon = GFX_goal_generic_trade
 		x = -2
 		y = 1
-		relative_position_id = NW25_FRA_german_industry
+		relative_position_id = NW_FRA_german_industry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_german_industry
+			focus = NW_FRA_german_industry
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_open_channels
+			focus = NW_FRA_open_channels
 		}
 		available = {
 		}
@@ -383,7 +383,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_timed_idea = {
-				idea = nw25_tariff_cost
+				idea = nw_tariff_cost
 				days = 180
 			}
 			if = {
@@ -394,12 +394,12 @@ focus_tree = {
 				}
 				GER = {
 					country_event = {
-						id = nw25fra.15
+						id = nw_fra.15
 						days = 1
 					}
 				}
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -408,18 +408,18 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_open_channels
+		id = NW_FRA_open_channels
 		icon = GFX_focus_generic_treaty
 		x = 2
 		y = 1
-		relative_position_id = NW25_FRA_german_industry
+		relative_position_id = NW_FRA_german_industry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_german_industry
+			focus = NW_FRA_german_industry
 		}
 		mutually_exclusive = {
-			focus = NW25_FRA_customs_pressure
+			focus = NW_FRA_customs_pressure
 		}
 		available = {
 		}
@@ -427,8 +427,8 @@ focus_tree = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			nw25_fra_ger_offer = yes
-			nw25_fra_refresh = yes
+			nw_fra_ger_offer = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -437,30 +437,30 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_alsace_administration
+		id = NW_FRA_alsace_administration
 		icon = GFX_goal_generic_national_unity
-		x = 0
+		x = -4
 		y = 3
-		relative_position_id = NW25_FRA_german_industry
+		relative_position_id = NW_FRA_german_industry
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_german_industry
+			focus = NW_FRA_german_industry
 		}
 		available = {
 			owns_state = 28
 			controls_state = 28
-			custom_trigger_tooltip = { tooltip = nw25_fra_alsace_returned has_country_flag = nw25_fra_alsace_returned }
+			custom_trigger_tooltip = { tooltip = nw_fra_alsace_returned has_country_flag = nw_fra_alsace_returned }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = no
 
 		completion_reward = {
 			country_event = {
-				id = nw25fra.21
+				id = nw_fra.21
 				days = 1
 			}
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -469,7 +469,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_mediterranean_consultation
+		id = NW_FRA_mediterranean_consultation
 		icon = GFX_goal_generic_demand_territory
 		x = 33
 		y = 0
@@ -482,7 +482,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 20
-			nw25_fra_refresh = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -491,15 +491,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_protect_piedmont
+		id = NW_FRA_protect_piedmont
 		icon = GFX_goal_generic_national_unity
 		x = -2
 		y = 1
-		relative_position_id = NW25_FRA_mediterranean_consultation
+		relative_position_id = NW_FRA_mediterranean_consultation
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_mediterranean_consultation
+			focus = NW_FRA_mediterranean_consultation
 		}
 		available = {
 		}
@@ -507,8 +507,8 @@ focus_tree = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			nw25_fra_spm_offer = yes
-			nw25_fra_refresh = yes
+			nw_fra_spm_offer = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -517,15 +517,15 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_levant_arrangements
+		id = NW_FRA_levant_arrangements
 		icon = GFX_goal_generic_demand_territory
 		x = 2
 		y = 1
-		relative_position_id = NW25_FRA_mediterranean_consultation
+		relative_position_id = NW_FRA_mediterranean_consultation
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_mediterranean_consultation
+			focus = NW_FRA_mediterranean_consultation
 		}
 		available = {
 		}
@@ -533,9 +533,9 @@ focus_tree = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			nw25_fra_syr_offer = yes
-			nw25_fra_leb_offer = yes
-			nw25_fra_refresh = yes
+			nw_fra_syr_offer = yes
+			nw_fra_leb_offer = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -544,16 +544,16 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_african_protectorates
+		id = NW_FRA_african_protectorates
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
 		y = 3
-		relative_position_id = NW25_FRA_mediterranean_consultation
+		relative_position_id = NW_FRA_mediterranean_consultation
 		cost = 8
 
 		prerequisite = {
-			focus = NW25_FRA_protect_piedmont
-			focus = NW25_FRA_levant_arrangements
+			focus = NW_FRA_protect_piedmont
+			focus = NW_FRA_levant_arrangements
 		}
 		available = {
 		}
@@ -561,9 +561,9 @@ focus_tree = {
 		continue_if_invalid = no
 
 		completion_reward = {
-			nw25_fra_sie_offer = yes
-			nw25_fra_gam_offer = yes
-			nw25_fra_refresh = yes
+			nw_fra_sie_offer = yes
+			nw_fra_gam_offer = yes
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
@@ -572,31 +572,783 @@ focus_tree = {
 	}
 
 	focus = {
-		id = NW25_FRA_mediterranean_stability
+		id = NW_FRA_mediterranean_stability
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		x = 0
 		y = 5
-		relative_position_id = NW25_FRA_mediterranean_consultation
+		relative_position_id = NW_FRA_mediterranean_consultation
 		cost = 10
 
 		prerequisite = {
-			focus = NW25_FRA_african_protectorates
+			focus = NW_FRA_african_protectorates
 		}
 		available = {
 			check_variable = {
-				nw25_fra_agreements > 0
+				nw_fra_agreements > 0
 			}
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = no
 
 		completion_reward = {
-			custom_effect_tooltip = nw251_fra_network_tt
-			nw25_fra_refresh = yes
+			custom_effect_tooltip = nw_fra_network_tt
+			nw_fra_refresh = yes
 		}
 
 		ai_will_do = {
 			factor = 10
 		}
 	}
+
+ focus = {
+  id = NW_FRA_communes
+  icon = GFX_focus_generic_election
+  relative_position_id = NW_FRA_enduring_state
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_enduring_state }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.1 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_prefects
+  icon = GFX_goal_nw_scene_oak_blue
+  relative_position_id = NW_FRA_communes
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_communes }
+  mutually_exclusive = { focus = NW_FRA_councils }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_prefects
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_councils
+  icon = GFX_goal_nw_scene_ballot
+  relative_position_id = NW_FRA_communes
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_communes }
+  mutually_exclusive = { focus = NW_FRA_prefects }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_mayors
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_veterans
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_FRA_prefects
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_prefects }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 5
+  completion_reward = {
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_town
+  icon = GFX_focus_generic_low_cost_housing
+  relative_position_id = NW_FRA_councils
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_councils }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_civic
+  icon = GFX_goal_nw_scene_rooster
+  relative_position_id = NW_FRA_veterans
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_veterans focus = NW_FRA_town }
+  available = { has_country_leader = { character = FRA_charles_maurras ruling_only = yes } }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   hidden_effect = { nw_bulletin_fra = yes }
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_paper
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FRA_reinvest_in_russia
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_reinvest_in_russia focus = NW_FRA_diversify_capital }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_paris
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_FRA_paper
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_paper }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_credit
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_ports
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_FRA_paper
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_paper }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_machines
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_FRA_paris
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_paris }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_2 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_docks
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_FRA_ports
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_ports }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_poly
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FRA_machines
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_machines }
+  prerequisite = { focus = NW_FRA_docks }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_poly bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_uranium
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FRA_poly
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_poly }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_lorraine
+  icon = GFX_goal_nw_scene_mill_black
+  relative_position_id = NW_FRA_customs_pressure
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_customs_pressure }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_basel
+  icon = GFX_goal_nw_scene_accord_green
+  relative_position_id = NW_FRA_open_channels
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_open_channels }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_vosges
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_FRA_lorraine
+  x = 2 y = 2
+  prerequisite = { focus = NW_FRA_lorraine focus = NW_FRA_basel }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_congress.2 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_passes
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_FRA_vosges
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_vosges }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_border
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FRA_vosges
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_vosges }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_mont
+  icon = GFX_goal_nw_scene_justice
+  relative_position_id = NW_FRA_passes
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_passes }
+  prerequisite = { focus = NW_FRA_border }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_border
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_turin
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_FRA_protect_piedmont
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_protect_piedmont }
+  available = { country_exists = SPM NOT = { has_war_with = SPM } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.3 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_consuls
+  icon = GFX_focus_generic_influence_middle_east
+  relative_position_id = NW_FRA_levant_arrangements
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_levant_arrangements }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_toulon
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_FRA_turin
+  x = 0 y = 2
+  prerequisite = { focus = NW_FRA_turin }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_wire
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_FRA_consuls
+  x = 0 y = 2
+  prerequisite = { focus = NW_FRA_consuls }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_wire bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_escorts
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_FRA_toulon
+  x = 0 y = 2
+  prerequisite = { focus = NW_FRA_toulon }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_escorts bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_beacons
+  icon = GFX_focus_generic_long_range_aircraft
+  relative_position_id = NW_FRA_wire
+  x = 0 y = 2
+  prerequisite = { focus = NW_FRA_wire }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_beacons bonus = 1 uses = 1 category = naval_bomber }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_station
+  icon = GFX_goal_nw_scene_beacon
+  relative_position_id = NW_FRA_escorts
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_escorts }
+  prerequisite = { focus = NW_FRA_mediterranean_stability }
+  prerequisite = { focus = NW_FRA_beacons }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_story_med
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_staff
+  icon = GFX_focus_generic_commission
+  x = 44 y = 0
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_inf
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_FRA_staff
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_staff }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_inf bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_mobile
+  icon = GFX_focus_generic_combined_arms
+  relative_position_id = NW_FRA_staff
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_staff }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_mobile bonus = 1 uses = 1 category = motorized_equipment }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_arsenal
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_FRA_inf
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_inf }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_guns
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_FRA_inf
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_inf }
+  prerequisite = { focus = NW_FRA_mobile }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_guns bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_tanks
+  icon = GFX_focus_generic_heavy_tank
+  relative_position_id = NW_FRA_mobile
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_mobile }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_tanks bonus = 1 uses = 1 category = armor }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_FRA_signals
+  icon = GFX_goal_nw_scene_guild_black
+  relative_position_id = NW_FRA_arsenal
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_arsenal }
+  prerequisite = { focus = NW_FRA_guns }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_motor
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_FRA_guns
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_guns }
+  prerequisite = { focus = NW_FRA_tanks }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_reserves
+  icon = GFX_goal_nw_scene_rider_blue
+  relative_position_id = NW_FRA_signals
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_signals }
+  prerequisite = { focus = NW_FRA_motor }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_story_maneuver
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_fly
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_FRA_reserves
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_reserves }
+  cost = 5
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_fight
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_FRA_fly
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_fly }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_fight bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_attack
+  icon = GFX_focus_generic_cas_aircraft
+  relative_position_id = NW_FRA_fly
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_fly }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_attack bonus = 1 uses = 1 category = air_equipment }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_airbase
+  icon = GFX_goal_nw_scene_keys
+  relative_position_id = NW_FRA_fight
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_fight }
+  prerequisite = { focus = NW_FRA_attack }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_strike
+  icon = GFX_goal_nw_scene_guild_red
+  relative_position_id = NW_FRA_civic
+  x = 4 y = 1
+  prerequisite = { focus = NW_FRA_civic }
+  prerequisite = { focus = NW_FRA_uranium }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.5 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_talks
+  icon = GFX_goal_nw_scene_accord_black
+  relative_position_id = NW_FRA_strike
+  x = -3 y = 1
+  prerequisite = { focus = NW_FRA_strike }
+  mutually_exclusive = { focus = NW_FRA_force }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = -30
+   add_ideas = nw_story_matignon
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_force
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FRA_strike
+  x = 3 y = 1
+  prerequisite = { focus = NW_FRA_strike }
+  mutually_exclusive = { focus = NW_FRA_talks }
+  search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.035
+   add_stability = -0.02
+   add_ideas = nw_story_service
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_sunday
+  icon = GFX_goal_nw_scene_cathedral
+  relative_position_id = NW_FRA_talks
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_talks }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_wages
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_FRA_talks
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_talks }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_wages bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_arsenals
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_FRA_force
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_force }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_brigades
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_FRA_force
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_force }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 5
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_protocol
+  icon = GFX_goal_nw_scene_mandate_green
+  relative_position_id = NW_FRA_sunday
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_sunday }
+  prerequisite = { focus = NW_FRA_wages }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_roster
+  icon = GFX_goal_nw_scene_mandate_black
+  relative_position_id = NW_FRA_arsenals
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_arsenals }
+  prerequisite = { focus = NW_FRA_brigades }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_whistle
+  icon = GFX_goal_nw_scene_mill
+  relative_position_id = NW_FRA_protocol
+  x = 3 y = 1
+  prerequisite = { focus = NW_FRA_protocol focus = NW_FRA_roster }
+  search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   add_stability = 0.03
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_orleans
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_FRA_station
+  x = 0 y = 1
+  prerequisite = { focus = NW_FRA_station }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.6 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_post
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_FRA_orleans
+  x = -2 y = 1
+  prerequisite = { focus = NW_FRA_orleans }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_FRA_post bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_cargo
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_FRA_orleans
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_orleans }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_FRA_seaoffice
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_FRA_post
+  x = 2 y = 1
+  prerequisite = { focus = NW_FRA_post }
+  prerequisite = { focus = NW_FRA_cargo }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 2 }
+ }
 }

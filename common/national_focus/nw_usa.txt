@@ -1,0 +1,1000 @@
+focus_tree = {
+ id = NW_USA_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = USA } }
+ continuous_focus_position = { x = 50 y = 1750 }
+
+ focus = {
+  id = NW_USA_county
+  icon = GFX_goal_nw_scene_ballot_blue
+  x = 8 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_relief
+  icon = GFX_focus_generic_low_cost_housing
+  relative_position_id = NW_USA_county
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_county }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_townsend
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_county
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_county }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_radio
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_USA_relief
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_relief }
+  prerequisite = { focus = NW_USA_townsend }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_ballot
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_radio
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_radio }
+  available = { custom_trigger_tooltip = { tooltip = nw_story_election_tt has_country_flag = nw_story_counted } }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_fdr
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_ballot
+  x = -4 y = 1
+  prerequisite = { focus = NW_USA_ballot }
+  available = { custom_trigger_tooltip = { tooltip = nw_story_fdr has_country_flag = nw_story_fdr } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_public
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_long
+  icon = GFX_focus_generic_full_employment
+  relative_position_id = NW_USA_ballot
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_ballot }
+  available = { custom_trigger_tooltip = { tooltip = nw_story_long has_country_flag = nw_story_long } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_share
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_landon
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_ballot
+  x = 4 y = 1
+  prerequisite = { focus = NW_USA_ballot }
+  available = { custom_trigger_tooltip = { tooltip = nw_story_landon has_country_flag = nw_story_landon } }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_states
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_parks
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_USA_fdr
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_fdr }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_books
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_long
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_long }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_banks
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_USA_landon
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_landon }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_house
+  icon = GFX_goal_nw_scene_union_eagle
+  relative_position_id = NW_USA_parks
+  x = 4 y = 1
+  prerequisite = { focus = NW_USA_parks focus = NW_USA_books focus = NW_USA_banks }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_usa_populist_storm
+   USA_great_depression_level_down = yes
+   country_event = { id = nw_congress.41 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_courts
+  icon = GFX_focus_generic_court
+  relative_position_id = NW_USA_house
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_house }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_pension
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_house
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_house }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_mandate
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_courts
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_courts }
+  prerequisite = { focus = NW_USA_pension }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 7
+  completion_reward = {
+   add_political_power = 55
+   add_stability = 0.03
+   USA_great_depression_level_down = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_power
+  icon = GFX_focus_generic_hydroelectric_energy
+  x = 23 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_floods
+  icon = GFX_goal_nw_scene_rhine_green
+  relative_position_id = NW_USA_power
+  x = -3 y = 1
+  prerequisite = { focus = NW_USA_power }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_coop
+  icon = GFX_focus_generic_electrification
+  relative_position_id = NW_USA_power
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_power }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_dust
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_USA_floods
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_floods }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_barges
+  icon = GFX_goal_nw_scene_beacon_green
+  relative_position_id = NW_USA_floods
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_floods }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_steel
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_USA_coop
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_coop }
+  available = { owns_state = 360 controls_state = 360 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   360 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_cars
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_USA_coop
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_coop }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_grain
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_dust
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_dust }
+  prerequisite = { focus = NW_USA_barges }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_grain
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_motors
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_USA_steel
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_steel }
+  prerequisite = { focus = NW_USA_cars }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_motors bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_valley
+  icon = GFX_focus_generic_industry_investment
+  relative_position_id = NW_USA_grain
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_grain }
+  prerequisite = { focus = NW_USA_motors }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_2 = yes
+   USA_great_depression_level_down = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_labs
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_valley
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_valley }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_oceans
+  icon = GFX_focus_generic_large_navy
+  x = 39 y = 0
+  cost = 5
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_coast
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_USA_oceans
+  x = -3 y = 1
+  prerequisite = { focus = NW_USA_oceans }
+  mutually_exclusive = { focus = NW_USA_pacific }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_coast
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_pacific
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_USA_oceans
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_oceans }
+  mutually_exclusive = { focus = NW_USA_coast }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_pacific
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_guard
+  icon = GFX_focus_generic_destroyer
+  relative_position_id = NW_USA_coast
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_coast }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_guard bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_manila
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_USA_pacific
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_pacific }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.42 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_canal
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_guard
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_guard focus = NW_USA_manila }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_east
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_USA_canal
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_canal }
+  available = { owns_state = 358 controls_state = 358 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   358 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_west
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_USA_canal
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_canal }
+  available = { owns_state = 378 controls_state = 378 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_design
+  icon = GFX_focus_generic_battleship_guns
+  relative_position_id = NW_USA_east
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_east }
+  prerequisite = { focus = NW_USA_west }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_design bonus = 1 uses = 1 category = naval_equipment }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_naval
+  icon = GFX_goal_nw_scene_battle
+  relative_position_id = NW_USA_design
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_design }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_army
+  icon = GFX_focus_generic_soldier_salute
+  x = 54 y = 0
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_guardia
+  icon = GFX_focus_generic_manpower
+  relative_position_id = NW_USA_army
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_army }
+  search_filters = { FOCUS_FILTER_MANPOWER }
+  cost = 5
+  completion_reward = {
+   add_manpower = 8000
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_depots
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_USA_army
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_army }
+  available = { owns_state = 393 controls_state = 393 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   393 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_rad
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_USA_guardia
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_guardia }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_rad bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_arms
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_USA_guardia
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_guardia }
+  prerequisite = { focus = NW_USA_depots }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_arms bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_armour
+  icon = GFX_focus_generic_heavy_tank
+  relative_position_id = NW_USA_depots
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_depots }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_armour bonus = 1 uses = 1 category = armor }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_USA_louisiana
+  icon = GFX_focus_generic_combined_arms
+  relative_position_id = NW_USA_rad
+  x = 4 y = 1
+  prerequisite = { focus = NW_USA_rad }
+  prerequisite = { focus = NW_USA_arms }
+  prerequisite = { focus = NW_USA_armour }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_exercise
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_air
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_USA_louisiana
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_louisiana }
+  cost = 5
+  completion_reward = {
+   air_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_bomber
+  icon = GFX_focus_generic_long_range_aircraft
+  relative_position_id = NW_USA_air
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_air }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_bomber bonus = 1 uses = 1 category = air_equipment }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_pursuit
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_USA_air
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_air }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_pursuit bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_wing
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_bomber
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_bomber }
+  prerequisite = { focus = NW_USA_pursuit }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+   air_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_pilots
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_USA_labs
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_labs }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_pilots bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_patents
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_USA_labs
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_labs }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_patents bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_weather
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_USA_pilots
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_pilots }
+  prerequisite = { focus = NW_USA_patents }
+  cost = 5
+  completion_reward = {
+   air_experience = 25
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_hearing
+  icon = GFX_goal_nw_scene_reichstag
+  relative_position_id = NW_USA_mandate
+  x = 7 y = 1
+  prerequisite = { focus = NW_USA_mandate }
+  prerequisite = { focus = NW_USA_weather }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.43 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_relays
+  icon = GFX_goal_nw_scene_mill_gold
+  relative_position_id = NW_USA_hearing
+  x = -3 y = 1
+  prerequisite = { focus = NW_USA_hearing }
+  mutually_exclusive = { focus = NW_USA_countyjobs }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_fedworks
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_countyjobs
+  icon = GFX_goal_nw_scene_oak_green
+  relative_position_id = NW_USA_hearing
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_hearing }
+  mutually_exclusive = { focus = NW_USA_relays }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_contract
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_canyon
+  icon = GFX_focus_generic_hydroelectric_energy
+  relative_position_id = NW_USA_relays
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_relays }
+  available = { owns_state = 378 controls_state = 378 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   378 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_corps
+  icon = GFX_focus_generic_improve_roads
+  relative_position_id = NW_USA_relays
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_relays }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_miles
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_USA_countyjobs
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_countyjobs }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_schoolbus
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_countyjobs
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_countyjobs }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_lines
+  icon = GFX_goal_nw_scene_rhine_blue
+  relative_position_id = NW_USA_canyon
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_canyon }
+  prerequisite = { focus = NW_USA_corps }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_lines bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_license
+  icon = GFX_goal_nw_scene_guild_green
+  relative_position_id = NW_USA_miles
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_miles }
+  prerequisite = { focus = NW_USA_schoolbus }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_receipts
+  icon = GFX_goal_nw_scene_code
+  relative_position_id = NW_USA_lines
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_lines focus = NW_USA_license }
+  cost = 10
+  completion_reward = {
+   if = { limit = { has_country_flag = nw_story_long } add_stability = 0.045 } else_if = { limit = { has_country_flag = nw_story_landon } add_political_power = 80 } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_embargo
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_wing
+  x = -8 y = 1
+  prerequisite = { focus = NW_USA_wing }
+  prerequisite = { focus = NW_USA_naval }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_congress.44 }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_strict
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_USA_embargo
+  x = -3 y = 1
+  prerequisite = { focus = NW_USA_embargo }
+  mutually_exclusive = { focus = NW_USA_cash }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_neutral
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_cash
+  icon = GFX_focus_generic_merchant_fleet
+  relative_position_id = NW_USA_embargo
+  x = 3 y = 1
+  prerequisite = { focus = NW_USA_embargo }
+  mutually_exclusive = { focus = NW_USA_strict }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_story_cash
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_coastal
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_USA_strict
+  x = -2 y = 1
+  prerequisite = { focus = NW_USA_strict }
+  cost = 7
+  completion_reward = {
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_trials
+  icon = GFX_focus_generic_court
+  relative_position_id = NW_USA_strict
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_strict }
+  search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_escrow
+  icon = GFX_focus_generic_currency_reforms
+  relative_position_id = NW_USA_cash
+  x = 0 y = 1
+  prerequisite = { focus = NW_USA_cash }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_pack
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_USA_cash
+  x = 4 y = 1
+  prerequisite = { focus = NW_USA_cash }
+  available = { owns_state = 360 controls_state = 360 }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   360 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_station
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_USA_coastal
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_coastal }
+  prerequisite = { focus = NW_USA_trials }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_orders
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_escrow
+  x = 2 y = 1
+  prerequisite = { focus = NW_USA_escrow }
+  prerequisite = { focus = NW_USA_pack }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_USA_orders bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 2 }
+ }
+
+ focus = {
+  id = NW_USA_harbour
+  icon = GFX_goal_nw_scene_keys
+  relative_position_id = NW_USA_station
+  x = 4 y = 1
+  prerequisite = { focus = NW_USA_station focus = NW_USA_orders }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 10
+  completion_reward = {
+   add_stability = 0.03
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 2 }
+ }
+}
