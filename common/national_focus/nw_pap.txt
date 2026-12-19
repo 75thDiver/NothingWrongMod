@@ -1,0 +1,770 @@
+focus_tree = {
+ id = NW_PAP_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 tag = PAP } }
+ continuous_focus_position = { x = 50 y = 1900 }
+
+ focus = {
+  id = NW_PAP_lateran
+  icon = GFX_goal_nw_scene_keys_gold
+  x = 9 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_rome.1 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_roll
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_PAP_lateran
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_lateran }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_audience
+  icon = GFX_goal_nw_scene_cathedral_blue
+  relative_position_id = NW_PAP_lateran
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_lateran }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_curia
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_PAP_roll
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_roll }
+  prerequisite = { focus = NW_PAP_audience }
+  mutually_exclusive = { focus = NW_PAP_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_curia
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_council
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_PAP_roll
+  x = 8 y = 1
+  prerequisite = { focus = NW_PAP_roll }
+  prerequisite = { focus = NW_PAP_audience }
+  mutually_exclusive = { focus = NW_PAP_curia }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_council
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_clerks
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_PAP_curia
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_curia }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_clerks bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_mayors
+  icon = GFX_goal_nw_scene_accord_green
+  relative_position_id = NW_PAP_council
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_PAP_clerks
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_clerks focus = NW_PAP_mayors }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   remove_ideas = nw_pap_temporal_power
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_labour
+  icon = GFX_goal_nw_scene_guild_green
+  relative_position_id = NW_PAP_charter
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_rome.2 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_land
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_PAP_charter
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_unions
+  icon = GFX_goal_nw_scene_centre
+  relative_position_id = NW_PAP_labour
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_labour }
+  prerequisite = { focus = NW_PAP_land }
+  mutually_exclusive = { focus = NW_PAP_banks }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_guilds
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_banks
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_PAP_labour
+  x = 8 y = 1
+  prerequisite = { focus = NW_PAP_labour }
+  prerequisite = { focus = NW_PAP_land }
+  mutually_exclusive = { focus = NW_PAP_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_farms
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_enc
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_PAP_unions
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_unions focus = NW_PAP_banks }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_tiber
+  icon = GFX_focus_generic_improve_roads
+  x = 26 y = 0
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_florence
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_PAP_tiber
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_tiber }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_florence bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_umb
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_PAP_tiber
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_tiber }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_power
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_PAP_florence
+  x = -2 y = 1
+  prerequisite = { focus = NW_PAP_florence }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_loom
+  icon = GFX_focus_generic_industry_3
+  relative_position_id = NW_PAP_florence
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_florence }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_loom bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_terni
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_PAP_umb
+  x = -2 y = 1
+  prerequisite = { focus = NW_PAP_umb }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_arms_factory_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_sul
+  icon = GFX_goal_nw_scene_rider_green
+  relative_position_id = NW_PAP_umb
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_umb }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_works
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_PAP_power
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_power }
+  prerequisite = { focus = NW_PAP_loom }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_store
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_PAP_terni
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_terni }
+  prerequisite = { focus = NW_PAP_sul }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_plates
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_PAP_works
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_works }
+  prerequisite = { focus = NW_PAP_store }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 10
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_plates bonus = 1 uses = 1 category = industry }
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_stars
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_PAP_plates
+  x = -3 y = 1
+  prerequisite = { focus = NW_PAP_plates }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_stars bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_pisa
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_PAP_plates
+  x = 3 y = 1
+  prerequisite = { focus = NW_PAP_plates }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_pisa bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_academy
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_PAP_stars
+  x = 3 y = 1
+  prerequisite = { focus = NW_PAP_stars }
+  prerequisite = { focus = NW_PAP_pisa }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_guard
+  icon = GFX_focus_generic_soldier_salute
+  x = 43 y = 0
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   army_experience = 20
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_pass
+  icon = GFX_focus_generic_home_defense
+  relative_position_id = NW_PAP_guard
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_guard }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_town
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_PAP_guard
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_guard }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 5
+  completion_reward = {
+   add_command_power = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_mules
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_PAP_pass
+  x = -2 y = 1
+  prerequisite = { focus = NW_PAP_pass }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_guns
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_PAP_pass
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_pass }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_guns bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_ammo
+  icon = GFX_focus_generic_commonwealth_build_infantry
+  relative_position_id = NW_PAP_town
+  x = -2 y = 1
+  prerequisite = { focus = NW_PAP_town }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_phone
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_PAP_town
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_town }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_PAP_phone bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_line
+  icon = GFX_goal_nw_scene_helmet_green
+  relative_position_id = NW_PAP_mules
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_mules }
+  prerequisite = { focus = NW_PAP_guns }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_guard
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_mobile
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_PAP_ammo
+  x = 2 y = 1
+  prerequisite = { focus = NW_PAP_ammo }
+  prerequisite = { focus = NW_PAP_phone }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_fields
+  icon = GFX_focus_generic_air_research_boost
+  relative_position_id = NW_PAP_line
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_line }
+  prerequisite = { focus = NW_PAP_mobile }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   air_experience = 25
+   add_tech_bonus = { name = NW_PAP_fields bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_port
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_PAP_fields
+  x = -3 y = 1
+  prerequisite = { focus = NW_PAP_fields }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   if = { limit = { any_owned_state = { is_coastal = yes is_controlled_by = ROOT impassable = no } } random_owned_controlled_state = { limit = { is_coastal = yes impassable = no } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_watch
+  icon = GFX_focus_generic_coastal_fort
+  relative_position_id = NW_PAP_fields
+  x = 3 y = 1
+  prerequisite = { focus = NW_PAP_fields }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 7
+  completion_reward = {
+   navy_experience = 25
+   add_tech_bonus = { name = NW_PAP_watch bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_hospital
+  icon = GFX_goal_nw_scene_battle_blue
+  relative_position_id = NW_PAP_port
+  x = 3 y = 1
+  prerequisite = { focus = NW_PAP_port }
+  prerequisite = { focus = NW_PAP_watch }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 10
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+   navy_experience = 15 add_war_support = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_nuncio
+  icon = GFX_goal_nw_scene_dove_gold
+  x = 62 y = 0
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_italy
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_PAP_nuncio
+  x = -6 y = 1
+  prerequisite = { focus = NW_PAP_nuncio }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_rome.3 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_europe
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_PAP_nuncio
+  x = 6 y = 1
+  prerequisite = { focus = NW_PAP_nuncio }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_turin
+  icon = GFX_goal_nw_scene_alpine
+  relative_position_id = NW_PAP_italy
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_italy }
+  available = { country_exists = SPM NOT = { has_war_with = SPM } }
+  bypass = { NOT = { country_exists = SPM } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = SPM modifier = nw_rome_concord } SPM = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_venice
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_PAP_italy
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_italy }
+  available = { country_exists = LBV NOT = { has_war_with = LBV } }
+  bypass = { NOT = { country_exists = LBV } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = LBV modifier = nw_rome_concord } LBV = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_south
+  icon = GFX_goal_nw_scene_forge
+  relative_position_id = NW_PAP_italy
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_italy }
+  available = { country_exists = ITA NOT = { has_war_with = ITA } }
+  bypass = { NOT = { country_exists = ITA } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = ITA modifier = nw_rome_concord } ITA = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_vienna
+  icon = GFX_goal_nw_scene_danube
+  relative_position_id = NW_PAP_europe
+  x = -4 y = 1
+  prerequisite = { focus = NW_PAP_europe }
+  available = { country_exists = AUS NOT = { has_war_with = AUS } }
+  bypass = { NOT = { country_exists = AUS } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = AUS modifier = nw_rome_concord } AUS = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_munich
+  icon = GFX_goal_nw_scene_bavaria_blue
+  relative_position_id = NW_PAP_europe
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_europe }
+  available = { country_exists = GER NOT = { has_war_with = GER } }
+  bypass = { NOT = { country_exists = GER } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = GER modifier = nw_rome_concord } GER = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_spain
+  icon = GFX_goal_nw_scene_cathedral
+  relative_position_id = NW_PAP_europe
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_europe }
+  available = { country_exists = SPR NOT = { has_war_with = SPR } }
+  bypass = { NOT = { country_exists = SPR } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = SPR modifier = nw_rome_concord } SPR = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_families
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_PAP_turin
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_turin }
+  prerequisite = { focus = NW_PAP_venice }
+  prerequisite = { focus = NW_PAP_south }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_irish
+  icon = GFX_goal_nw_scene_centre
+  relative_position_id = NW_PAP_vienna
+  x = 4 y = 1
+  prerequisite = { focus = NW_PAP_vienna }
+  prerequisite = { focus = NW_PAP_munich }
+  prerequisite = { focus = NW_PAP_spain }
+  available = { country_exists = IRE NOT = { has_war_with = IRE } }
+  bypass = { NOT = { country_exists = IRE } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 5
+  completion_reward = {
+   add_opinion_modifier = { target = IRE modifier = nw_rome_concord } IRE = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_malta
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_PAP_families
+  x = 6 y = 1
+  prerequisite = { focus = NW_PAP_families }
+  prerequisite = { focus = NW_PAP_irish }
+  available = { country_exists = MLT NOT = { has_war_with = MLT } }
+  bypass = { NOT = { country_exists = MLT } }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 7
+  completion_reward = {
+   add_opinion_modifier = { target = MLT modifier = nw_rome_concord } MLT = { add_opinion_modifier = { target = ROOT modifier = nw_rome_concord } }
+   navy_experience = 25
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_PAP_haven
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_PAP_malta
+  x = 0 y = 1
+  prerequisite = { focus = NW_PAP_malta }
+  search_filters = { FOCUS_FILTER_NAVY_XP }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_rome_safe
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

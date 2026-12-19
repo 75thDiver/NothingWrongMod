@@ -71,12 +71,27 @@ nw_cw_can_raise_steppe = {
  }
 }
 
-# Scope is the Russian Republic.
+# Parliamentary elections alone never establish a Turkish nation-state.
+nw_ankara_national_government = {
+ exists = yes
+ has_country_flag = nw_anatolian_nation
+ has_country_leader = { character = TUR_mustafa_kemal_ataturk ruling_only = yes }
+}
+
 nw_cw_can_make_ataturk_treaty = {
- is_faction_leader = yes
- TRP = { exists = yes has_capitulated = no is_subject = no is_in_faction = no }
- ARM = { exists = yes owns_state = 230 }
- TCF = { exists = yes has_capitulated = no nw_cw_aligned_with_republic = yes }
+ OR = {
+  AND = {
+   TUR = { nw_ankara_national_government = yes has_capitulated = no NOT = { has_war_with = SOV } }
+   TRP = { exists = yes has_capitulated = no has_country_flag = nw_anatolian_liaison has_war_with = SOV }
+  }
+  AND = {
+   NOT = { TUR = { nw_ankara_national_government = yes } }
+   is_faction_leader = yes
+   TRP = { exists = yes has_capitulated = no is_subject = no is_in_faction = no NOT = { has_country_flag = nw_anatolian_liaison } }
+   ARM = { exists = yes owns_state = 230 }
+   TCF = { exists = yes has_capitulated = no nw_cw_aligned_with_republic = yes }
+  }
+ }
 }
 
 # Settlements may finish after the wartime faction is dissolved.

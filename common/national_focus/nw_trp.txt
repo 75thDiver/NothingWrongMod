@@ -1,0 +1,344 @@
+focus_tree = {
+ id = NW_TRP_tree
+ default = no
+ country = { factor = 0 modifier = { add = 200000 OR = { tag = TRP AND = { tag = TUR has_country_flag = nw_anatolian_nation } } } }
+ continuous_focus_position = { x = 50 y = 1900 }
+
+ shared_focus = NW_TUR_credit
+ shared_focus = NW_TUR_ranks
+ shared_focus = NW_TUR_sea
+
+ focus = {
+  id = NW_TRP_congress
+  icon = GFX_goal_nw_scene_ballot_gold
+  x = 8 y = 0
+  allow_branch = { NOT = { has_country_flag = nw_anatolian_liaison } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   country_event = { id = nw_anatolia.1 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_seal
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_congress
+  x = -4 y = 1
+  prerequisite = { focus = NW_TRP_congress }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_villages
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_TRP_congress
+  x = 4 y = 1
+  prerequisite = { focus = NW_TRP_congress }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.03
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_court
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_seal
+  x = -2 y = 1
+  prerequisite = { focus = NW_TRP_seal }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 55
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_clerks
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_seal
+  x = 2 y = 1
+  prerequisite = { focus = NW_TRP_seal }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_tech_bonus = { name = NW_TRP_clerks bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_tithe
+  icon = GFX_focus_generic_farmland
+  relative_position_id = NW_TRP_villages
+  x = -2 y = 1
+  prerequisite = { focus = NW_TRP_villages }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   nw_econ_other_roads = yes
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_books
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_villages
+  x = 2 y = 1
+  prerequisite = { focus = NW_TRP_villages }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_TRP_books bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_code
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_court
+  x = 2 y = 1
+  prerequisite = { focus = NW_TRP_court }
+  prerequisite = { focus = NW_TRP_clerks }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_anatolia_civil
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_schools
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_tithe
+  x = 2 y = 1
+  prerequisite = { focus = NW_TRP_tithe }
+  prerequisite = { focus = NW_TRP_books }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_anatolia_school
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_ballot
+  icon = GFX_goal_nw_scene_justice_green
+  relative_position_id = NW_TRP_code
+  x = 4 y = 1
+  prerequisite = { focus = NW_TRP_code }
+  prerequisite = { focus = NW_TRP_schools }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   set_politics = { elections_allowed = yes } add_stability = 0.025
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_bank
+  icon = GFX_focus_generic_industry_1
+  relative_position_id = NW_TRP_ballot
+  x = -4 y = 1
+  prerequisite = { focus = NW_TRP_ballot }
+  mutually_exclusive = { focus = NW_TRP_private }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_anatolia_bank
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_private
+  icon = GFX_focus_generic_industrial_experts
+  relative_position_id = NW_TRP_ballot
+  x = 4 y = 1
+  prerequisite = { focus = NW_TRP_ballot }
+  mutually_exclusive = { focus = NW_TRP_bank }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_anatolia_private
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_assembly
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_TRP_bank
+  x = 4 y = 1
+  prerequisite = { focus = NW_TRP_bank focus = NW_TRP_private }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   nw_econ_build_industrial_complex_1 = yes
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_border
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_TRP_assembly
+  x = 0 y = 1
+  prerequisite = { focus = NW_TRP_assembly }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_anatolia.2 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_chair
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_border
+  x = 0 y = 1
+  prerequisite = { focus = NW_TRP_border }
+  available = { has_war = no }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { has_idea = nw_tur_lost_provinces } remove_ideas = nw_tur_lost_provinces }
+   add_ideas = nw_anatolia_chair
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_erzum
+  icon = GFX_goal_nw_scene_helmet_black
+  x = 71 y = 0
+  allow_branch = { tag = TRP NOT = { has_country_flag = nw_anatolian_liaison } }
+  available = { has_war_with = TUR }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 2
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_pass
+  icon = GFX_focus_generic_winter_warfare
+  relative_position_id = NW_TRP_erzum
+  x = -3 y = 1
+  prerequisite = { focus = NW_TRP_erzum }
+  available = { has_war_with = TUR }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 2
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_desert
+  icon = GFX_focus_generic_soldier_salute
+  relative_position_id = NW_TRP_erzum
+  x = 3 y = 1
+  prerequisite = { focus = NW_TRP_erzum }
+  available = { has_war_with = TUR }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 2
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_column
+  icon = GFX_goal_nw_scene_rider_black
+  relative_position_id = NW_TRP_pass
+  x = 3 y = 1
+  prerequisite = { focus = NW_TRP_pass }
+  prerequisite = { focus = NW_TRP_desert }
+  available = { has_war_with = TUR }
+  search_filters = { FOCUS_FILTER_ARMY_XP }
+  cost = 3
+  completion_reward = {
+   add_timed_idea = { idea = nw_anatolia_front days = 90 }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_liaison
+  icon = GFX_goal_nw_scene_beacon_gold
+  x = 18 y = 0
+  allow_branch = { tag = TRP has_country_flag = nw_anatolian_liaison }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 2
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_wire
+  icon = GFX_focus_generic_radio_communication
+  relative_position_id = NW_TRP_liaison
+  x = -3 y = 1
+  prerequisite = { focus = NW_TRP_liaison }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 2
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_wharf
+  icon = GFX_goal_nw_scene_beacon_green
+  relative_position_id = NW_TRP_liaison
+  x = 3 y = 1
+  prerequisite = { focus = NW_TRP_liaison }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 2
+  completion_reward = {
+   add_manpower = 3500 army_experience = 10
+  }
+  ai_will_do = { factor = 6 }
+ }
+
+ focus = {
+  id = NW_TRP_truce
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_TRP_wire
+  x = 3 y = 1
+  prerequisite = { focus = NW_TRP_wire }
+  prerequisite = { focus = NW_TRP_wharf }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.03
+   add_political_power = 30 add_stability = 0.015
+  }
+  ai_will_do = { factor = 6 }
+ }
+}

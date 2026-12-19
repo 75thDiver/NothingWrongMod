@@ -1,7 +1,29 @@
+# 1 January 1936. Local cadres and mobilisation districts.
 division_template = {
- name = "Territorial Infantry"
- regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } }
+ name = "Active Citizen Force"
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+  infantry = { x = 1 y = 0 }
+  infantry = { x = 1 y = 1 }
+ }
+}
+division_template = {
+ name = "Commandos"
+ regiments = {
+  infantry = { x = 0 y = 0 }
+  infantry = { x = 0 y = 1 }
+  infantry = { x = 0 y = 2 }
+ }
 }
 units = {
- division = { name = "1. Territorial Infantry" location = 10400 division_template = "Territorial Infantry" start_experience_factor = 0.1 start_equipment_factor = 0.5 }
+ division = { name = "1. Active Citizen Force" location = 10400 division_template = "Active Citizen Force" start_experience_factor = 0.2 start_equipment_factor = 0.72 }
+ division = { name = "2. Active Citizen Force" location = 12589 division_template = "Active Citizen Force" start_experience_factor = 0.2 start_equipment_factor = 0.72 }
+ division = { name = "3. Active Citizen Force" location = 1468 division_template = "Active Citizen Force" start_experience_factor = 0.2 start_equipment_factor = 0.72 }
+ division = { name = "1. Commandos" location = 4696 division_template = "Commandos" start_experience_factor = 0.1 start_equipment_factor = 0.46 }
+ division = { name = "2. Commandos" location = 10400 division_template = "Commandos" start_experience_factor = 0.1 start_equipment_factor = 0.46 }
+}
+instant_effect = {
+ add_equipment_production = { equipment = { type = infantry_equipment_1 creator = "SAF" } requested_factories = 1 progress = 0.25 efficiency = 50 }
 }

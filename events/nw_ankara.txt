@@ -1,0 +1,54 @@
+add_namespace = nw_ankara
+
+country_event = {
+ id = nw_ankara.1
+ title = nw_ankara.1.t
+ desc = nw_ankara.1.d
+ is_triggered_only = yes
+ immediate = { load_focus_tree = { tree = NW_TRP_tree keep_completed = yes } }
+ option = { name = nw_ankara.1.a }
+}
+
+country_event = {
+ id = nw_ankara.2
+ title = nw_ankara.2.t
+ desc = nw_ankara.2.d
+ is_triggered_only = yes
+ option = { name = nw_ankara.2.a add_command_power = 15 }
+}
+
+country_event = {
+ id = nw_ankara.3
+ title = nw_ankara.3.t
+ desc = nw_ankara.3.d
+ is_triggered_only = yes
+ timeout_days = 12
+ trigger = { tag = TUR nw_ankara_national_government = yes SOV = { nw_cw_can_make_ataturk_treaty = yes } }
+ option = {
+  name = nw_ankara.3.a
+  ai_chance = { factor = 75 }
+  trigger = { nw_ankara_national_government = yes SOV = { nw_cw_can_make_ataturk_treaty = yes has_country_flag = nw_cw_caucasus_offer_pending } }
+  SOV = { nw_anatolian_armistice = yes }
+ }
+ option = {
+  name = nw_ankara.3.b
+  ai_chance = { factor = 25 }
+  SOV = { clr_country_flag = nw_cw_caucasus_offer_pending country_event = { id = nw_ankara.5 } }
+ }
+}
+
+country_event = {
+ id = nw_ankara.4
+ title = nw_ankara.4.t
+ desc = nw_ankara.4.d
+ is_triggered_only = yes
+ option = { name = nw_theatres.reply.ok }
+}
+
+country_event = {
+ id = nw_ankara.5
+ title = nw_ankara.5.t
+ desc = nw_ankara.5.d
+ is_triggered_only = yes
+ option = { name = nw_theatres.reply.ok }
+}

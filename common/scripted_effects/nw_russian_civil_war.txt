@@ -498,7 +498,7 @@ nw_rus_civil_war_start = {
 			set_country_flag = nw_cw_participant
 			set_country_flag = nw_cw_active set_rule = { can_join_factions = no can_create_factions = no } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
 		if = {
-			limit = { country_exists = TRP }
+			limit = { country_exists = TRP NOT = { TUR = { nw_ankara_national_government = yes } } }
 			TUR = {
 				if = {
 					limit = { has_character = TUR_mustafa_kemal_ataturk }
@@ -512,6 +512,10 @@ nw_rus_civil_war_start = {
 			set_popularities = { neutrality = 100 }
 			set_party_name = { ideology = neutrality name = nw_cw_trp_party long_name = nw_cw_trp_party_long }
 			if = {
+				limit = { TUR = { nw_ankara_national_government = yes } }
+				nw_anatolian_eastern_command = yes
+			}
+			else_if = {
 				limit = { has_character = TUR_mustafa_kemal_ataturk }
 				promote_character = TUR_mustafa_kemal_ataturk
 				TUR_mustafa_kemal_ataturk = {
@@ -535,7 +539,7 @@ nw_rus_civil_war_start = {
 			set_country_flag = nw_cw_participant
 			set_country_flag = nw_cw_active
 			set_rule = { can_join_factions = no can_create_factions = no }
-			load_focus_tree = { tree = NW_generic_development keep_completed = no }
+			load_focus_tree = { tree = NW_TRP_tree keep_completed = no }
 		}
 		BLF = {
 			set_capital = { state = 808 }
@@ -978,9 +982,9 @@ nw_rus_civil_war_declare_external_wars = {
 			}
 		TRP = {
 			if = { limit = { event_target:nw_rus_royal = { exists = yes } NOT = { has_war_with = event_target:nw_rus_royal } } declare_war_on = { target = event_target:nw_rus_royal type = annex_everything } }
-			if = { limit = { TUR = { exists = yes } NOT = { has_war_with = TUR } } declare_war_on = { target = TUR type = annex_everything } }
+			if = { limit = { TUR = { exists = yes } NOT = { has_country_flag = nw_anatolian_liaison has_war_with = TUR } } declare_war_on = { target = TUR type = annex_everything } }
 			if = { limit = { SOV = { exists = yes } NOT = { has_war_with = SOV } } declare_war_on = { target = SOV type = annex_everything } }
-			if = { limit = { ARM = { exists = yes } NOT = { has_war_with = ARM } } declare_war_on = { target = ARM type = annex_everything } }
+			if = { limit = { ARM = { exists = yes } NOT = { has_country_flag = nw_anatolian_liaison has_war_with = ARM } } declare_war_on = { target = ARM type = annex_everything } }
 		}
 		nw_rus_civil_war_join_white_subjects = yes
 	}

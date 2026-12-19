@@ -1,0 +1,61 @@
+nw_anatolian_constitution = {
+ set_country_flag = nw_anatolian_parliament
+ set_cosmetic_tag = NW_TUR_parliament
+ set_popularities = { democratic = 55 neutrality = 30 fascism = 10 communism = 5 }
+ set_politics = { ruling_party = democratic elections_allowed = yes }
+ add_country_leader_role = { character = nw_crown_faruk promote_leader = yes country_leader = { ideology = liberalism expire = "2000.1.1" } }
+ nw_sync_subideology_effects = yes
+}
+
+nw_anatolian_republic = {
+ if = {
+  limit = { has_character = TUR_mustafa_kemal_ataturk NOT = { has_government = democratic has_country_flag = nw_anatolian_nation } }
+  set_country_flag = nw_anatolian_nation
+  set_cosmetic_tag = NW_TUR_republic
+  set_party_name = { ideology = democratic name = nw_cw_trp_party long_name = nw_cw_trp_party_long }
+  set_popularities = { democratic = 52 neutrality = 27 fascism = 13 communism = 8 }
+  set_politics = { ruling_party = democratic elections_allowed = no }
+  add_country_leader_role = { character = TUR_mustafa_kemal_ataturk promote_leader = yes country_leader = { ideology = nw_republican_radicalism expire = "2000.1.1" } }
+  remove_ideas = nw_tur_palace_and_army
+  nw_sync_subideology_effects = yes
+  country_event = { id = nw_ankara.1 hours = 1 }
+ }
+}
+
+# TRP is a local command when Ankara already has the republican government.
+nw_anatolian_eastern_command = {
+ set_country_flag = nw_anatolian_liaison
+ set_cosmetic_tag = NW_TRP_command
+ set_party_name = { ideology = neutrality name = nw_ankara_committee long_name = nw_ankara_committee_long }
+ if = {
+  limit = { TUR = { has_character = TUR_kazim_karabekir } }
+  TUR = { TUR_kazim_karabekir = { set_nationality = TRP } }
+  add_country_leader_role = { character = TUR_kazim_karabekir promote_leader = yes country_leader = { ideology = moderatism expire = "2000.1.1" } }
+  TUR_kazim_karabekir = { set_portraits = { civilian = { large = GFX_portrait_tur_kazim_karabekir } } }
+ }
+ else = { create_country_leader = { name = nw_ankara_committee_long ideology = moderatism expire = "2000.1.1" traits = { } } }
+ give_military_access = TUR
+ TUR = { give_military_access = TRP country_event = { id = nw_ankara.2 hours = 1 } }
+}
+
+nw_anatolian_armistice = {
+ set_country_flag = nw_ankara_accord
+ clr_country_flag = nw_cw_caucasus_offer_pending
+ TRP = {
+  set_country_flag = nw_cw_independence_disabled
+  clr_country_flag = nw_cw_separatist
+  every_enemy_country = {
+   limit = { OR = { tag = SOV tag = ARM nw_cw_aligned_with_republic = yes } }
+   TRP = { white_peace = PREV }
+  }
+  if = { limit = { has_idea = nw_trp_defence_of_anatolia } remove_ideas = nw_trp_defence_of_anatolia }
+ }
+ TUR = {
+  set_country_flag = nw_ankara_accord
+  add_political_power = 35
+  add_opinion_modifier = { target = SOV modifier = nw_ankara_protocol }
+ }
+ add_opinion_modifier = { target = TUR modifier = nw_ankara_protocol }
+ add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = TUR }
+ country_event = { id = nw_ankara.4 }
+}
