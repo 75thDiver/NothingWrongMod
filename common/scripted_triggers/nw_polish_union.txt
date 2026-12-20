@@ -1,0 +1,72 @@
+# The western committee is a dynamic tag, never POL or an assumed D-number.
+nwpl_part = {
+    OR = { tag = POL tag = GAL has_country_flag = nwpl_posen }
+    NOT = { has_country_flag = nwpl_united }
+}
+
+nwpl_free = {
+    nwpl_part = yes
+    exists = yes
+    is_subject = no
+    has_capitulated = no
+    NOT = { has_country_flag = nwpl_fighting }
+    if = {
+        limit = { tag = POL }
+        OR = {
+            has_country_flag = nw_cw_independence_secured
+            has_country_flag = nw_crown_treaty_signed
+            AND = {
+                NOT = { has_active_mission = nw_cw_hold_for_independence }
+                NOT = { any_enemy_country = { has_country_flag = nw_cw_participant } }
+                NOT = { has_country_flag = nw_cw_active }
+            }
+        }
+    }
+    if = {
+        limit = { has_country_flag = nwpl_posen }
+        NOT = { has_country_flag = nwb_belligerent }
+    }
+    NOT = { has_country_flag = nwdc_constituent }
+}
+
+nwpl_three = {
+    has_global_flag = nwpl_west_exists
+    NOT = { has_global_flag = nwpl_union_done }
+    POL = { nwpl_free = yes }
+    GAL = { nwpl_free = yes }
+    event_target:nwpl_west = { nwpl_free = yes has_country_flag = nwpl_posen }
+}
+
+nwpl_emergency = {
+    tag = GAL
+    is_subject_of = AUS
+    has_capitulated = no
+    NOT = { has_country_flag = nwpl_cooling }
+    OR = {
+        AUS = {
+            OR = {
+                has_country_flag = nws_directive
+                check_variable = { nw_federal_trust < 30 }
+                surrender_progress > 0.25
+            }
+        }
+        POL = { nwpl_free = yes }
+        AND = { has_global_flag = nwpl_west_exists event_target:nwpl_west = { nwpl_free = yes } }
+    }
+}
+
+nwpl_enemy = {
+    OR = {
+        AND = { PREV = { tag = GAL } tag = AUS }
+        AND = { PREV = { has_country_flag = nwpl_posen } has_country_flag = nwb_belligerent }
+    }
+}
+
+nwpl_ratification = {
+    has_country_flag = nwpl_chair
+    has_global_flag = nwpl_convened
+    nwpl_three = yes
+    POL = { OR = { has_country_flag = nwpl_chair has_country_flag = nwpl_yes } }
+    GAL = { OR = { has_country_flag = nwpl_chair has_country_flag = nwpl_yes } }
+    event_target:nwpl_west = { OR = { has_country_flag = nwpl_chair has_country_flag = nwpl_yes } }
+}

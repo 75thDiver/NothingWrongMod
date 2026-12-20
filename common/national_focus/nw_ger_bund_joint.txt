@@ -1,0 +1,366 @@
+    joint_focus = {
+        id = NW_DE_joint_open
+        dynamic = yes
+        icon = GFX_goal_nw_ger_bund_congress
+        x = 17 y = 0
+        cost = 5
+        allow_branch = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 20 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a0
+        dynamic = yes
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 5 y = 1
+        cost = 10
+        prerequisite = { focus = NW_DE_joint_open }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a1
+        dynamic = yes
+        icon = GFX_goal_generic_scientific_exchange
+        x = 3 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_a0 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_a1 bonus = 0.75 uses = 1 category = industry } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a2
+        dynamic = yes
+        icon = GFX_focus_ROM_a_game_of_politics
+        x = 7 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_a0 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a3
+        dynamic = yes
+        icon = GFX_focus_generic_advisors
+        x = 5 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_a1 }
+        prerequisite = { focus = NW_DE_joint_a2 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a4
+        dynamic = yes
+        icon = GFX_goal_generic_army_motorized
+        x = 5 y = 4
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_a3 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a5
+        dynamic = yes
+        icon = GFX_focus_generic_treaty
+        x = 5 y = 5
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_a4 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_timed_idea = { idea = nw_ger_sme_network days = 180 } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_a6
+        dynamic = yes
+        icon = GFX_goal_generic_construction
+        x = 5 y = 6
+        cost = 10
+        prerequisite = { focus = NW_DE_joint_a5 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b0
+        dynamic = yes
+        icon = GFX_focus_generic_improve_the_administration
+        x = 13 y = 1
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_open }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b1
+        dynamic = yes
+        icon = GFX_focus_generic_manpower
+        x = 13 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_b0 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_manpower = 8500 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b2
+        dynamic = yes
+        icon = GFX_goal_generic_army_doctrines
+        x = 11 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_b1 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { army_experience = 18 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b3
+        dynamic = yes
+        icon = GFX_SOV_great_commander_ccp_2d_sov_compatibility
+        x = 15 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_b1 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_command_power = 15 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b4
+        dynamic = yes
+        icon = GFX_focus_generic_reinforcing_the_supply_network
+        x = 13 y = 4
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_b2 }
+        prerequisite = { focus = NW_DE_joint_b3 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b5
+        dynamic = yes
+        icon = GFX_focus_NORDIC_dem_research
+        x = 13 y = 5
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_b4 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_b5 bonus = 0.75 uses = 1 category = support_tech } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_b6
+        dynamic = yes
+        icon = GFX_goal_generic_national_unity
+        x = 13 y = 6
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_b5 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_stability = 0.015 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c0
+        dynamic = yes
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 21 y = 1
+        cost = 10
+        prerequisite = { focus = NW_DE_joint_open }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c1
+        dynamic = yes
+        icon = GFX_goal_nw_ger_cartridge
+        x = 21 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_c0 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c2
+        dynamic = yes
+        icon = GFX_focus_NORDIC_dem_capstone_research
+        x = 19 y = 3
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_c1 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_c2 bonus = 0.75 uses = 1 category = infantry_weapons } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c3
+        dynamic = yes
+        icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+        x = 23 y = 3
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_c1 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_c3 bonus = 0.75 uses = 1 category = artillery } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c4
+        dynamic = yes
+        icon = GFX_focus_generic_military_academy
+        x = 21 y = 4
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_c2 }
+        prerequisite = { focus = NW_DE_joint_c3 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { army_experience = 18 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c5
+        dynamic = yes
+        icon = GFX_focus_generic_truck
+        x = 21 y = 5
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_c4 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_c6
+        dynamic = yes
+        icon = GFX_focus_ROM_finalize_tax_reforms
+        x = 21 y = 6
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_c5 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_timed_idea = { idea = nw_ger_field_supply days = 180 } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d0
+        dynamic = yes
+        icon = GFX_goal_generic_air_doctrine
+        x = 29 y = 1
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_open }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { air_experience = 20 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d1
+        dynamic = yes
+        icon = GFX_focus_generic_advanced_military_studies
+        x = 29 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_d0 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_d1 bonus = 0.75 uses = 1 category = electronics } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d2
+        dynamic = yes
+        icon = GFX_focus_INS_knil_engineers
+        x = 29 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_d1 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d3
+        dynamic = yes
+        icon = GFX_goal_generic_air_fighter
+        x = 29 y = 4
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_d2 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { air_experience = 20 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d4
+        dynamic = yes
+        icon = GFX_focus_generic_cryptologic_bomb
+        x = 29 y = 5
+        cost = 7
+        prerequisite = { focus = NW_DE_joint_d3 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_joint_d4 bonus = 0.75 uses = 1 category = light_air } }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d5
+        dynamic = yes
+        icon = GFX_goal_generic_small_arms
+        x = 29 y = 6
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_d4 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { army_experience = 18 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_d6
+        dynamic = yes
+        icon = GFX_focus_generic_military_mission
+        x = 29 y = 7
+        cost = 5
+        prerequisite = { focus = NW_DE_joint_d5 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_command_power = 15 }
+        ai_will_do = { factor = 8 }
+    }
+    joint_focus = {
+        id = NW_DE_joint_end
+        dynamic = yes
+        icon = GFX_goal_generic_production
+        x = 17 y = 8
+        cost = 10
+        prerequisite = { focus = NW_DE_joint_a6 }
+        prerequisite = { focus = NW_DE_joint_b6 }
+        prerequisite = { focus = NW_DE_joint_c6 }
+        prerequisite = { focus = NW_DE_joint_d6 }
+        available = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        joint_trigger = { if = { limit = { country_exists = THIS } nwd_participant = yes } else = { always = no } }
+        completion_reward = { add_ideas = nwd_fund }
+        ai_will_do = { factor = 8 }
+    }

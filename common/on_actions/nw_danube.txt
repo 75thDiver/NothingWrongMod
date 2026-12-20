@@ -1,0 +1,18 @@
+on_actions = {
+    on_subject_free = {
+        effect = {
+            if = { limit = { has_country_flag = nwdc_constituent } nwdc_check_release = yes }
+        }
+    }
+    on_puppet = {
+        effect = {
+            if = { limit = { nw_danube_land = yes } nwdc_enter = yes }
+        }
+    }
+    # Scripted peace and changes of autonomy do not all fire on_subject_free.
+    on_weekly = {
+        effect = {
+            if = { limit = { nw_danube_crown = yes } nwdc_watch = yes }
+        }
+    }
+}

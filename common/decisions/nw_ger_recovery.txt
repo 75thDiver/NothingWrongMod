@@ -1,0 +1,97 @@
+nwa_orders = {
+    nwa_rival = {
+        icon = hol_draw_up_staff_plans
+        target_root_trigger = { nwa_command = yes }
+        target_trigger = { nwa_opponent = yes nwa_rival = yes }
+        visible = { nwa_opponent = yes nwa_rival = yes }
+        available = {
+            nwa_opponent = yes
+            custom_trigger_tooltip = { tooltip = nwa_free_tt NOT = { has_country_flag = nwb_busyfront } }
+        }
+        cost = 15
+        days_remove = 30
+        cancel_trigger = { NOT = { nwa_opponent = yes } }
+        complete_effect = { set_country_flag = { flag = nwb_busyfront days = 30 } }
+        targeted_modifier = { tag = FROM attack_bonus_against = 0.12 defense_bonus_against = 0.04 }
+        ai_will_do = { factor = 15 }
+    }
+    nwa_screen = {
+        icon = hol_draw_up_staff_plans
+        target_root_trigger = { nwa_command = yes }
+        target_trigger = { nwa_opponent = yes NOT = { nwa_rival = yes } FROM = { nwa_staff = yes } }
+        visible = { nwa_opponent = yes NOT = { nwa_rival = yes } FROM = { nwa_staff = yes } }
+        available = {
+            nwa_opponent = yes
+            custom_trigger_tooltip = { tooltip = nwa_free_tt NOT = { has_country_flag = nwb_busyfront } }
+        }
+        cost = 15
+        days_remove = 30
+        cancel_trigger = { NOT = { nwa_opponent = yes } }
+        complete_effect = { set_country_flag = { flag = nwb_busyfront days = 30 } }
+        targeted_modifier = { tag = FROM attack_bonus_against = 0.02 defense_bonus_against = 0.12 }
+        ai_will_do = { factor = 5 }
+    }
+    nwa_depots = {
+        icon = hol_draw_up_staff_plans
+        target_root_trigger = { nwa_command = yes }
+        target_trigger = { nwa_opponent = yes NOT = { nwa_rival = yes } FROM = { NOT = { nwa_staff = yes } } }
+        visible = { nwa_opponent = yes NOT = { nwa_rival = yes } FROM = { NOT = { nwa_staff = yes } } }
+        available = {
+            nwa_opponent = yes
+            custom_trigger_tooltip = { tooltip = nwa_free_tt NOT = { has_country_flag = nwb_busyfront } }
+        }
+        cost = 15
+        days_remove = 30
+        cancel_trigger = { NOT = { nwa_opponent = yes } }
+        complete_effect = { set_country_flag = { flag = nwb_busyfront days = 30 } }
+        targeted_modifier = { tag = FROM attack_bonus_against = 0.08 defense_bonus_against = 0.05 }
+        ai_will_do = { factor = 5 }
+    }
+}
+nwa_recovery = {
+    nwa_strike = {
+        icon = generic_political_actions
+        visible = { OR = { has_idea = nwa_shops has_idea = nwa_cut } }
+        available = { NOT = { has_country_flag = nwa_civil_busy } }
+        cost = 75
+        days_remove = 90
+        complete_effect = { set_country_flag = { flag = nwa_civil_busy days = 90 } }
+        remove_effect = { nwa_factories = yes }
+        ai_will_do = { factor = 4 }
+    }
+    nwa_muster = {
+        icon = generic_political_actions
+        visible = { has_idea = nwa_ranks }
+        available = { NOT = { has_country_flag = nwa_civil_busy } }
+        cost = 50
+        days_remove = 60
+        complete_effect = { set_country_flag = { flag = nwa_civil_busy days = 60 } }
+        remove_effect = { nwa_roll = yes }
+        ai_will_do = { factor = 4 }
+    }
+    nwa_civil = {
+        icon = generic_political_actions
+        visible = { any_owned_state = { is_controlled_by = ROOT has_dynamic_modifier = { modifier = nwa_partition } } }
+        available = { NOT = { has_country_flag = nwa_civil_busy } }
+        cost = 55
+        days_remove = 75
+        complete_effect = { set_country_flag = { flag = nwa_civil_busy days = 75 } }
+        remove_effect = { nwa_register = yes }
+        ai_will_do = { factor = 4 }
+    }
+    nwa_lorraine = {
+        icon = generic_political_actions
+        visible = {
+            nwa_claimant = yes
+            OR = {
+                NOT = { has_focus_tree = NW_GER_tree }
+                NOT = { has_country_flag = nwa_victory }
+                has_completed_focus = NW_DE_restore_rhine
+            }
+        }
+        available = { nwa_claimant = yes }
+        cost = 65
+        complete_effect = { nwa_restitution = yes }
+        ai_will_do = { factor = 2 }
+    }
+}

@@ -1,0 +1,582 @@
+# German gallery only. Switching views closes the old card before taking a new snapshot.
+nwp_ger_snapshot = {
+    set_variable = { nwp_saved_group = current_party_ideology_group }
+    set_variable = { nwp_saved_leader = country_leader }
+    set_variable = { nwp_saved_tag = 0 }
+    if = { limit = { has_cosmetic_tag = NWB_kaiser } set_variable = { nwp_saved_tag = 1 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_SOCIALIST } set_variable = { nwp_saved_tag = 2 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_CONSTITUTION } set_variable = { nwp_saved_tag = 3 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_COUNCILS } set_variable = { nwp_saved_tag = 4 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_0 } set_variable = { nwp_saved_tag = 5 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_1 } set_variable = { nwp_saved_tag = 6 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_2 } set_variable = { nwp_saved_tag = 7 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_3 } set_variable = { nwp_saved_tag = 8 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_4 } set_variable = { nwp_saved_tag = 9 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_5 } set_variable = { nwp_saved_tag = 10 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_6 } set_variable = { nwp_saved_tag = 11 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_7 } set_variable = { nwp_saved_tag = 12 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_8 } set_variable = { nwp_saved_tag = 13 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_9 } set_variable = { nwp_saved_tag = 14 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_10 } set_variable = { nwp_saved_tag = 15 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_11 } set_variable = { nwp_saved_tag = 16 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_12 } set_variable = { nwp_saved_tag = 17 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_13 } set_variable = { nwp_saved_tag = 18 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_14 } set_variable = { nwp_saved_tag = 19 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_15 } set_variable = { nwp_saved_tag = 20 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_17 } set_variable = { nwp_saved_tag = 21 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_18 } set_variable = { nwp_saved_tag = 22 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_16 } set_variable = { nwp_saved_tag = 23 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_land_1 } set_variable = { nwp_saved_tag = 24 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_land_wur } set_variable = { nwp_saved_tag = 25 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_CROWN } set_variable = { nwp_saved_tag = 26 } }
+    else_if = { limit = { has_cosmetic_tag = NWC_land_5 } set_variable = { nwp_saved_tag = 27 } }
+    else_if = { limit = { has_cosmetic_tag = NWD_BUND } set_variable = { nwp_saved_tag = 28 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_REPUBLIC } set_variable = { nwp_saved_tag = 29 } }
+}
+
+# Only one party label was overwritten. At game start nwb_head is already 2
+# even though the Kaiser still rules. Only trust it after an appointment.
+nwp_ger_restore_party = {
+    set_temp_variable = { nwp_label = 0 }
+    if = {
+        limit = { has_government = neutrality }
+        if = { limit = { has_variable = nwp_last_neutrality } set_temp_variable = { nwp_label = nwp_last_neutrality } }
+        else_if = { limit = { has_country_flag = nwb_settled } set_temp_variable = { nwp_label = nwb_head } }
+        if = { limit = { check_variable = { nwp_label = 8 } } set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm } }
+        else_if = { limit = { check_variable = { nwp_label = 9 } } set_party_name = { ideology = neutrality name = nwb_pwestarp long_name = nwb_fullwestarp } }
+        else_if = { limit = { check_variable = { nwp_label = 10 } } set_party_name = { ideology = neutrality name = nwb_pnlp long_name = nwb_fullnlp } }
+        else = { set_party_name = { ideology = neutrality name = NW_GER_neutrality_party long_name = NW_GER_neutrality_party_long } }
+    }
+    else_if = {
+        limit = { has_government = democratic }
+        if = { limit = { has_variable = nwp_last_democratic } set_temp_variable = { nwp_label = nwp_last_democratic } }
+        else_if = { limit = { has_country_flag = nwb_settled } set_temp_variable = { nwp_label = nwb_head } }
+        if = { limit = { has_country_flag = nwd_union } set_party_name = { ideology = democratic name = nwd_party long_name = nwd_party_long } }
+        else_if = { limit = { check_variable = { nwp_label = 2 } has_country_flag = nwg_independents } set_party_name = { ideology = democratic name = nwg_uspd long_name = nwg_uspd_long } }
+        else_if = { limit = { check_variable = { nwp_label = 2 } } set_party_name = { ideology = democratic name = nwb_pspd long_name = nwb_fullspd } }
+        else_if = { limit = { check_variable = { nwp_label = 3 } } set_party_name = { ideology = democratic name = nwb_pfvp long_name = nwb_fullfvp } }
+        else_if = { limit = { check_variable = { nwp_label = 4 } } set_party_name = { ideology = democratic name = nwb_pcentre long_name = nwb_fullcentre } }
+        else_if = { limit = { check_variable = { nwp_label = 12 } } set_party_name = { ideology = democratic name = nwb_pchrist long_name = nwb_fullchrist } }
+        else_if = { limit = { check_variable = { nwp_label = 14 } } set_party_name = { ideology = democratic name = nwb_ppeace long_name = nwb_fullpeace } }
+        else_if = { limit = { check_variable = { nwp_label = 16 } } set_party_name = { ideology = democratic name = nwb_pnation long_name = nwb_fullnation } }
+        else = { set_party_name = { ideology = democratic name = NW_GER_democratic_party long_name = NW_GER_democratic_party_long } }
+    }
+    else_if = {
+        limit = { has_government = communism }
+        if = { limit = { has_variable = nwp_last_communism } set_temp_variable = { nwp_label = nwp_last_communism } }
+        else_if = { limit = { has_country_flag = nwb_settled } set_temp_variable = { nwp_label = nwb_head } }
+        if = { limit = { check_variable = { nwp_label = 1 } } set_party_name = { ideology = communism name = nwb_pkpd long_name = nwb_fullkpd } }
+        else_if = { limit = { check_variable = { nwp_label = 13 } } set_party_name = { ideology = communism name = nwb_pcouncil long_name = nwb_fullcouncil } }
+        else = { set_party_name = { ideology = communism name = NW_kpd_party long_name = NW_kpd_party_long } }
+    }
+    else_if = {
+        limit = { has_government = fascism }
+        if = { limit = { has_variable = nwp_last_fascism } set_temp_variable = { nwp_label = nwp_last_fascism } }
+        else_if = { limit = { has_country_flag = nwb_settled } set_temp_variable = { nwp_label = nwb_head } }
+        if = { limit = { check_variable = { nwp_label = 5 } } set_party_name = { ideology = fascism name = nwb_pdnvp long_name = nwb_fulldnvp } }
+        else_if = { limit = { check_variable = { nwp_label = 15 } } set_party_name = { ideology = fascism name = nwb_punion long_name = nwb_fullunion } }
+        else = { set_party_name = { ideology = fascism name = NW_GER_fascism_party long_name = NW_GER_fascism_party_long } }
+    }
+}
+
+nwp_ger_restore = {
+    hidden_effect = {
+        nwp_ger_restore_party = yes
+        # Only the gallery actor loses a role. Never retire, rename or remove
+        # a real cabinet member, even if the displayed names are identical.
+        if = {
+            limit = { has_variable = nwp_actor }
+            var:nwp_actor = {
+                set_character_name = nwp_gallery
+                if = { limit = { has_ideology = conservatism } remove_country_leader_role = { ideology = conservatism } }
+                else_if = { limit = { has_ideology = despotism } remove_country_leader_role = { ideology = despotism } }
+                else_if = { limit = { has_ideology = liberalism } remove_country_leader_role = { ideology = liberalism } }
+                else_if = { limit = { has_ideology = marxism } remove_country_leader_role = { ideology = marxism } }
+                else_if = { limit = { has_ideology = moderatism } remove_country_leader_role = { ideology = moderatism } }
+                else_if = { limit = { has_ideology = nw_council_communism } remove_country_leader_role = { ideology = nw_council_communism } }
+                else_if = { limit = { has_ideology = nw_democratic_socialism } remove_country_leader_role = { ideology = nw_democratic_socialism } }
+                else_if = { limit = { has_ideology = nw_federal_monarchism } remove_country_leader_role = { ideology = nw_federal_monarchism } }
+                else_if = { limit = { has_ideology = nw_imperial_constitutionalism } remove_country_leader_role = { ideology = nw_imperial_constitutionalism } }
+                else_if = { limit = { has_ideology = nw_national_monarchism } remove_country_leader_role = { ideology = nw_national_monarchism } }
+                else_if = { limit = { has_ideology = nw_republican_radicalism } remove_country_leader_role = { ideology = nw_republican_radicalism } }
+                else_if = { limit = { has_ideology = socialism } remove_country_leader_role = { ideology = socialism } }
+            }
+        }
+        set_politics = { ruling_party = var:nwp_saved_group }
+        if = {
+            limit = { has_variable = nwp_saved_leader }
+            var:nwp_saved_leader = { promote_character = yes }
+        }
+        drop_cosmetic_tag = yes
+        if = { limit = { check_variable = { nwp_saved_tag = 1 } } set_cosmetic_tag = NWB_kaiser }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 2 } } set_cosmetic_tag = NW_GER_SOCIALIST }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 3 } } set_cosmetic_tag = NW_GER_CONSTITUTION }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 4 } } set_cosmetic_tag = NW_GER_COUNCILS }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 5 } } set_cosmetic_tag = NWC_0 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 6 } } set_cosmetic_tag = NWC_1 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 7 } } set_cosmetic_tag = NWC_2 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 8 } } set_cosmetic_tag = NWC_3 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 9 } } set_cosmetic_tag = NWC_4 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 10 } } set_cosmetic_tag = NWC_5 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 11 } } set_cosmetic_tag = NWC_6 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 12 } } set_cosmetic_tag = NWC_7 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 13 } } set_cosmetic_tag = NWC_8 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 14 } } set_cosmetic_tag = NWC_9 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 15 } } set_cosmetic_tag = NWC_10 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 16 } } set_cosmetic_tag = NWC_11 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 17 } } set_cosmetic_tag = NWC_12 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 18 } } set_cosmetic_tag = NWC_13 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 19 } } set_cosmetic_tag = NWC_14 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 20 } } set_cosmetic_tag = NWC_15 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 21 } } set_cosmetic_tag = NWC_17 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 22 } } set_cosmetic_tag = NWC_18 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 23 } } set_cosmetic_tag = NWC_16 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 24 } } set_cosmetic_tag = NWC_land_1 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 25 } } set_cosmetic_tag = NWC_land_wur }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 26 } } set_cosmetic_tag = NW_GER_CROWN }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 27 } } set_cosmetic_tag = NWC_land_5 }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 28 } } set_cosmetic_tag = NWD_BUND }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 29 } } set_cosmetic_tag = NW_GER_REPUBLIC }
+        clear_variable = nwp_saved_tag
+        clear_variable = nwp_saved_leader
+        clear_variable = nwp_saved_group
+        nw_sync_subideology_effects = yes
+    }
+}
+
+# Create a single debug character on demand, including in an existing save.
+# Subsequent views attach one temporary role to that same character.
+nwp_cast_conservatism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = conservatism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = conservatism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = democratic }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_despotism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = despotism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = despotism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = neutrality }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_liberalism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = liberalism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = liberalism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = democratic }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_marxism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = marxism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = marxism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = communism }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_moderatism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = moderatism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = moderatism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = neutrality }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_council_communism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_council_communism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_council_communism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = communism }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_democratic_socialism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_democratic_socialism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_democratic_socialism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = democratic }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_federal_monarchism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_federal_monarchism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_federal_monarchism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = neutrality }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_imperial_constitutionalism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_imperial_constitutionalism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_imperial_constitutionalism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = neutrality }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_national_monarchism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_national_monarchism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_national_monarchism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = fascism }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_nw_republican_radicalism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = nw_republican_radicalism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = nw_republican_radicalism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = democratic }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+nwp_cast_socialism = {
+    if = {
+        limit = { has_variable = nwp_actor }
+        var:nwp_actor = { add_country_leader_role = { promote_leader = yes country_leader = { ideology = socialism expire = "2000.1.1" } } }
+    }
+    else = { create_country_leader = { name = nwp_gallery picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" ideology = socialism expire = "2000.1.1" traits = { } } }
+    set_politics = { ruling_party = democratic }
+    if = { limit = { NOT = { has_variable = nwp_actor } } set_variable = { nwp_actor = country_leader } }
+}
+
+# Party and front share their speaker but not necessarily their country tag.
+nwp_ger_dynasty = {
+    if = {
+        limit = { has_country_flag = nwb_abdication has_country_flag = nwb_louis }
+        nwp_cast_nw_imperial_constitutionalism = yes
+        var:nwp_actor = {
+            set_character_name = nwp_portrait_louis
+            set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_louis.dds" } }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = nwb_abdication }
+        nwp_cast_nw_imperial_constitutionalism = yes
+        var:nwp_actor = {
+            set_character_name = nwp_portrait_heir
+            set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_heir.dds" } }
+        }
+    }
+    else = {
+        nwp_cast_nw_imperial_constitutionalism = yes
+        var:nwp_actor = {
+            set_character_name = nwp_portrait_kaiser
+            set_portraits = { civilian = { large = "gfx/leaders/NW/wilhelm_ii.dds" } }
+        }
+    }
+}
+
+nwp_ger_card_kaiser = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_ger_dynasty = yes
+    set_party_name = { ideology = neutrality name = NW_GER_neutrality_party long_name = NW_GER_neutrality_party_long }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_uspd = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    if = {
+        limit = { has_dlc = "Gotterdammerung" }
+        nwp_cast_nw_democratic_socialism = yes
+        var:nwp_actor = {
+            set_character_name = nwp_portrait_uspd
+            set_portraits = { civilian = { large = "gfx/leaders/GER/portrait_GER_otto_grotewohl.dds" } }
+        }
+    }
+    else = {
+        nwp_cast_nw_democratic_socialism = yes
+        var:nwp_actor = {
+            set_character_name = nwp_portrait_uspd
+            set_portraits = { civilian = { large = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds" } }
+        }
+    }
+    set_party_name = { ideology = democratic name = nwg_uspd long_name = nwg_uspd_long }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_kpd = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_marxism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_kpd
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_kpd.dds" } }
+    }
+    set_party_name = { ideology = communism name = nwb_pkpd long_name = nwb_fullkpd }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_spd = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_democratic_socialism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_spd
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_spd.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pspd long_name = nwb_fullspd }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_fvp = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_liberalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_fvp
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_fvp.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pfvp long_name = nwb_fullfvp }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_centre = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_conservatism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_centre
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_centre.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pcentre long_name = nwb_fullcentre }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_dnvp = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_national_monarchism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_dnvp
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_dnvp.dds" } }
+    }
+    set_party_name = { ideology = fascism name = nwb_pdnvp long_name = nwb_fulldnvp }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_farm = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_moderatism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_farm
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_farm.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_westarp = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_federal_monarchism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_westarp
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_westarp.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_pwestarp long_name = nwb_fullwestarp }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_nlp = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_imperial_constitutionalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_nlp
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_nlp.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_pnlp long_name = nwb_fullnlp }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_christ = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_socialism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_christ
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_christ.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pchrist long_name = nwb_fullchrist }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_council = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_council_communism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_council
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_council.dds" } }
+    }
+    set_party_name = { ideology = communism name = nwb_pcouncil long_name = nwb_fullcouncil }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_peace = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_liberalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_peace
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_peace.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_ppeace long_name = nwb_fullpeace }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_union = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_national_monarchism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_union
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_union.dds" } }
+    }
+    set_party_name = { ideology = fascism name = nwb_punion long_name = nwb_fullunion }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_nation = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_republican_radicalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_nation
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_nation.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pnation long_name = nwb_fullnation }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_bvp = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_federal_monarchism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_bvp
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_bvp.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_pbvp long_name = nwb_fullbvp }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_rhein = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_nw_federal_monarchism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_rhein
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_rhein.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_prhein long_name = nwb_fullrhein }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_city = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_liberalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_city
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_city.dds" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_pcity long_name = nwb_fullcity }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_north = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_despotism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_north
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_nwc_17.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_faction17 long_name = nwb_faction17 }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_silesia = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_despotism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_silesia
+        set_portraits = { civilian = { large = "gfx/leaders/NW/nw_ger_nwc_18.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nwb_faction18 long_name = nwb_faction18 }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_polish = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_liberalism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_polish
+        set_portraits = { civilian = { large = "gfx/leaders/NW/civil_war/collective/Portrait_CW_Collective_POL.png" } }
+    }
+    set_party_name = { ideology = democratic name = nwb_faction16 long_name = nwb_faction16 }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_saxony = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_despotism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_saxony
+        set_portraits = { civilian = { large = "gfx/leaders/SAX/portrait_SAX_george_of_saxony.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nw_royal_house_SAX long_name = nw_royal_house_SAX }
+    nw_sync_subideology_effects = yes
+}
+nwp_ger_card_wur = {
+    nwp_ger_snapshot = yes
+    drop_cosmetic_tag = yes
+    nwp_cast_despotism = yes
+    var:nwp_actor = {
+        set_character_name = nwp_portrait_wur
+        set_portraits = { civilian = { large = "gfx/leaders/WUR/portrait_WUR_philipp_albrecht.dds" } }
+    }
+    set_party_name = { ideology = neutrality name = nw_royal_house_WUR long_name = nw_royal_house_WUR }
+    nw_sync_subideology_effects = yes
+}
+
+nwp_ger_show_kaiser = { hidden_effect = { nwp_ger_card_kaiser = yes } }
+nwp_ger_show_staff = { hidden_effect = { nwp_ger_card_kaiser = yes set_party_name = { ideology = neutrality name = nwd_generals long_name = nwd_generals } set_cosmetic_tag = NWB_kaiser } }
+nwp_ger_show_uspd = { hidden_effect = { nwp_ger_card_uspd = yes } }
+nwp_ger_show_kpd = { hidden_effect = { nwp_ger_card_kpd = yes set_cosmetic_tag = NW_GER_SOCIALIST } }
+nwp_ger_show_spd = { hidden_effect = { nwp_ger_card_spd = yes } }
+nwp_ger_show_fvp = { hidden_effect = { nwp_ger_card_fvp = yes set_cosmetic_tag = NW_GER_CONSTITUTION } }
+nwp_ger_show_centre = { hidden_effect = { nwp_ger_card_centre = yes set_cosmetic_tag = NW_GER_CONSTITUTION } }
+nwp_ger_show_dnvp = { hidden_effect = { nwp_ger_card_dnvp = yes set_cosmetic_tag = NWB_kaiser } }
+nwp_ger_show_farm = { hidden_effect = { nwp_ger_card_farm = yes } }
+nwp_ger_show_westarp = { hidden_effect = { nwp_ger_card_westarp = yes } }
+nwp_ger_show_nlp = { hidden_effect = { nwp_ger_card_nlp = yes } }
+nwp_ger_show_christ = { hidden_effect = { nwp_ger_card_christ = yes } }
+nwp_ger_show_council = { hidden_effect = { nwp_ger_card_council = yes set_cosmetic_tag = NW_GER_COUNCILS } }
+nwp_ger_show_peace = { hidden_effect = { nwp_ger_card_peace = yes } }
+nwp_ger_show_union = { hidden_effect = { nwp_ger_card_union = yes set_cosmetic_tag = NWB_kaiser } }
+nwp_ger_show_nation = { hidden_effect = { nwp_ger_card_nation = yes } }
+nwp_ger_show_front_kpd = { hidden_effect = { nwp_ger_card_kpd = yes set_cosmetic_tag = NWC_0 } }
+nwp_ger_show_front_spd = { hidden_effect = { nwp_ger_card_spd = yes set_cosmetic_tag = NWC_1 } }
+nwp_ger_show_front_fvp = { hidden_effect = { nwp_ger_card_fvp = yes set_cosmetic_tag = NWC_2 } }
+nwp_ger_show_front_centre = { hidden_effect = { nwp_ger_card_centre = yes set_cosmetic_tag = NWC_3 } }
+nwp_ger_show_front_dnvp = { hidden_effect = { nwp_ger_card_dnvp = yes set_cosmetic_tag = NWC_4 } }
+nwp_ger_show_front_bvp = { hidden_effect = { nwp_ger_card_bvp = yes set_cosmetic_tag = NWC_5 } }
+nwp_ger_show_front_rhein = { hidden_effect = { nwp_ger_card_rhein = yes set_cosmetic_tag = NWC_6 } }
+nwp_ger_show_front_farm = { hidden_effect = { nwp_ger_card_farm = yes set_cosmetic_tag = NWC_7 } }
+nwp_ger_show_front_westarp = { hidden_effect = { nwp_ger_card_westarp = yes set_cosmetic_tag = NWC_8 } }
+nwp_ger_show_front_nlp = { hidden_effect = { nwp_ger_card_nlp = yes set_cosmetic_tag = NWC_9 } }
+nwp_ger_show_front_city = { hidden_effect = { nwp_ger_card_city = yes set_cosmetic_tag = NWC_10 } }
+nwp_ger_show_front_christ = { hidden_effect = { nwp_ger_card_christ = yes set_cosmetic_tag = NWC_11 } }
+nwp_ger_show_front_council = { hidden_effect = { nwp_ger_card_council = yes set_cosmetic_tag = NWC_12 } }
+nwp_ger_show_front_peace = { hidden_effect = { nwp_ger_card_peace = yes set_cosmetic_tag = NWC_13 } }
+nwp_ger_show_front_union = { hidden_effect = { nwp_ger_card_union = yes set_cosmetic_tag = NWC_14 } }
+nwp_ger_show_front_nation = { hidden_effect = { nwp_ger_card_nation = yes set_cosmetic_tag = NWC_15 } }
+nwp_ger_show_front_north = { hidden_effect = { nwp_ger_card_north = yes set_cosmetic_tag = NWC_17 } }
+nwp_ger_show_front_silesia = { hidden_effect = { nwp_ger_card_silesia = yes set_cosmetic_tag = NWC_18 } }
+nwp_ger_show_front_polish = { hidden_effect = { nwp_ger_card_polish = yes set_cosmetic_tag = NWC_16 } }
+nwp_ger_show_front_court = { hidden_effect = { nwp_ger_card_kaiser = yes set_cosmetic_tag = NW_GER_CROWN } }
+nwp_ger_show_front_saxony = { hidden_effect = { nwp_ger_card_saxony = yes set_cosmetic_tag = NWC_land_1 } }
+nwp_ger_show_front_wur = { hidden_effect = { nwp_ger_card_wur = yes set_cosmetic_tag = NWC_land_wur } }

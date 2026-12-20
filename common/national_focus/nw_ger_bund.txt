@@ -1,0 +1,454 @@
+focus_tree = {
+    id = NW_GER_bund_tree
+    default = no
+    country = { factor = 0 modifier = { add = 400000 nwd_berlin = yes } }
+    continuous_focus_position = { x = 50 y = 2600 }
+    shared_focus = NW_DE_joint_open
+
+    focus = {
+        id = NW_DE_prussia_open
+        icon = GFX_focus_ROM_a_game_of_politics
+        x = 42 y = 0
+        cost = 5
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_prussia_a0
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 38 y = 1
+        cost = 10
+        prerequisite = { focus = NW_DE_prussia_open }
+        completion_reward = { random_owned_controlled_state = { limit = { nwa_home = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_a1
+        icon = GFX_goal_generic_scientific_exchange
+        x = 38 y = 2
+        cost = 7
+        prerequisite = { focus = NW_DE_prussia_a0 }
+        completion_reward = { add_tech_bonus = { name = NW_DE_prussia_a1 bonus = 0.75 uses = 1 category = industry } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_a2
+        icon = GFX_goal_generic_army_motorized
+        x = 38 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_prussia_a1 }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_a3
+        icon = GFX_goal_generic_national_unity
+        x = 38 y = 4
+        cost = 7
+        prerequisite = { focus = NW_DE_prussia_a2 }
+        completion_reward = { add_stability = 0.015 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_a4
+        icon = GFX_focus_generic_advisors
+        x = 38 y = 5
+        cost = 5
+        prerequisite = { focus = NW_DE_prussia_a3 }
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_b0
+        icon = GFX_focus_generic_treaty
+        x = 46 y = 1
+        cost = 7
+        prerequisite = { focus = NW_DE_prussia_open }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_b1
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 46 y = 2
+        cost = 10
+        prerequisite = { focus = NW_DE_prussia_b0 }
+        completion_reward = { random_owned_controlled_state = { limit = { nwa_home = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_b2
+        icon = GFX_focus_generic_reinforcing_the_supply_network
+        x = 46 y = 3
+        cost = 5
+        prerequisite = { focus = NW_DE_prussia_b1 }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_b3
+        icon = GFX_focus_NORDIC_dem_research
+        x = 46 y = 4
+        cost = 7
+        prerequisite = { focus = NW_DE_prussia_b2 }
+        completion_reward = { add_tech_bonus = { name = NW_DE_prussia_b3 bonus = 0.75 uses = 1 category = electronics } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_b4
+        icon = GFX_focus_generic_atlantic_coast
+        x = 46 y = 5
+        cost = 7
+        prerequisite = { focus = NW_DE_prussia_b3 }
+        completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_prussia_end
+        icon = GFX_goal_generic_construction
+        x = 42 y = 6
+        cost = 10
+        prerequisite = { focus = NW_DE_prussia_a4 }
+        prerequisite = { focus = NW_DE_prussia_b4 }
+        completion_reward = { random_owned_controlled_state = { limit = { nwa_home = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_choice
+        icon = GFX_focus_generic_diplomatic_treaty
+        x = 68 y = 0
+        cost = 10
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_union_modern
+        icon = GFX_goal_nw_ger_bund_modern
+        x = 58 y = 1
+        cost = 10
+        prerequisite = { focus = NW_DE_union_choice }
+        mutually_exclusive = { focus = NW_DE_union_drive }
+        completion_reward = { set_country_flag = nwd_modern add_stability = 0.03 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_drive
+        icon = GFX_goal_nw_ger_bund_hegemony
+        x = 78 y = 1
+        cost = 10
+        prerequisite = { focus = NW_DE_union_choice }
+        mutually_exclusive = { focus = NW_DE_union_modern }
+        completion_reward = { set_country_flag = nwd_drive add_war_support = 0.05 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_aid
+        icon = GFX_focus_generic_improve_the_administration
+        x = 54 y = 2
+        cost = 10
+        prerequisite = { focus = NW_DE_union_modern }
+        completion_reward = { every_subject_country = { limit = { nwd_member = yes } add_to_variable = { nwd_trust = 6 } } nwd_recount = yes }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_border
+        icon = GFX_goal_generic_army_doctrines
+        x = 62 y = 2
+        cost = 10
+        prerequisite = { focus = NW_DE_union_modern }
+        completion_reward = { army_experience = 18 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_refuge
+        icon = GFX_focus_ROM_finalize_tax_reforms
+        x = 52 y = 3
+        cost = 10
+        prerequisite = { focus = NW_DE_union_aid }
+        completion_reward = { set_country_flag = nwd_guests add_stability = 0.015 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_aidroad
+        icon = GFX_focus_generic_truck
+        x = 56 y = 3
+        cost = 10
+        prerequisite = { focus = NW_DE_union_aid }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_warning
+        icon = GFX_focus_NORDIC_dem_capstone_research
+        x = 60 y = 3
+        cost = 10
+        prerequisite = { focus = NW_DE_union_border }
+        completion_reward = { add_tech_bonus = { name = NW_DE_union_warning bonus = 0.75 uses = 1 category = radar_tech } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_train
+        icon = GFX_focus_INS_knil_engineers
+        x = 64 y = 3
+        cost = 10
+        prerequisite = { focus = NW_DE_union_border }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_talk
+        icon = GFX_goal_generic_production
+        x = 54 y = 4
+        cost = 10
+        prerequisite = { focus = NW_DE_union_refuge }
+        prerequisite = { focus = NW_DE_union_aidroad }
+        completion_reward = { set_country_flag = nwd_vienna_open add_political_power = 20 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_command
+        icon = GFX_focus_ROM_improve_rural_literacy
+        x = 62 y = 4
+        cost = 10
+        prerequisite = { focus = NW_DE_union_warning }
+        prerequisite = { focus = NW_DE_union_train }
+        available = { nwg_chair = yes }
+        bypass = { NOT = { nwg_chair = yes } }
+        completion_reward = { add_ideas = nwd_league every_subject_country = { limit = { nwd_member = yes } add_ideas = nwd_league } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_austria
+        icon = GFX_SOV_swap_to_political_advisors_ccp_2d_sov_compatibility
+        x = 51 y = 5
+        cost = 10
+        prerequisite = { focus = NW_DE_union_talk }
+        available = { AUS = { nwd_austria_free = yes is_in_faction = no } }
+        completion_reward = { AUS = { country_event = { id = nwbound.4 } } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_forum
+        icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+        x = 58 y = 5
+        cost = 10
+        prerequisite = { focus = NW_DE_union_talk }
+        prerequisite = { focus = NW_DE_union_command }
+        completion_reward = { add_political_power = 35 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_arbitration
+        icon = GFX_focus_generic_population_growth
+        x = 58 y = 6
+        cost = 10
+        prerequisite = { focus = NW_DE_union_forum }
+        completion_reward = { add_stability = 0.015 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_peace
+        icon = GFX_focus_INS_peg_indies_guilder_to_dutch_guilder
+        x = 58 y = 7
+        cost = 10
+        prerequisite = { focus = NW_DE_union_arbitration }
+        available = { has_completed_focus = NW_DE_joint_end }
+        completion_reward = { add_stability = 0.04 add_political_power = 60 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_AUS
+        icon = GFX_focus_generic_military_academy
+        x = 74 y = 2
+        cost = 10
+        prerequisite = { focus = NW_DE_union_drive }
+        available = { AUS = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = AUS } AUS = { nwd_closed = yes } } }
+        completion_reward = { AUS = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_SWI
+        icon = GFX_goal_generic_special_forces
+        x = 82 y = 2
+        cost = 10
+        prerequisite = { focus = NW_DE_union_drive }
+        available = { SWI = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = SWI } SWI = { nwd_closed = yes } } }
+        completion_reward = { SWI = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_passes
+        icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+        x = 78 y = 3
+        cost = 10
+        prerequisite = { focus = NW_DE_union_AUS }
+        prerequisite = { focus = NW_DE_union_SWI }
+        available = { OR = { NOT = { country_exists = AUS } AUS = { nwd_closed = yes } } OR = { NOT = { country_exists = SWI } SWI = { nwd_closed = yes } } }
+        completion_reward = { add_tech_bonus = { name = NW_DE_union_passes bonus = 0.75 uses = 1 category = mountaineers_tech } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_HOL
+        icon = GFX_goal_generic_military_deal
+        x = 72 y = 4
+        cost = 10
+        prerequisite = { focus = NW_DE_union_passes }
+        available = { HOL = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = HOL } HOL = { nwd_closed = yes } } }
+        completion_reward = { HOL = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_BEL
+        icon = GFX_goal_generic_occupy_start_war
+        x = 78 y = 4
+        cost = 10
+        prerequisite = { focus = NW_DE_union_passes }
+        available = { BEL = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = BEL } BEL = { nwd_closed = yes } } }
+        completion_reward = { BEL = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_LUX
+        icon = GFX_goal_generic_position_armies
+        x = 84 y = 4
+        cost = 10
+        prerequisite = { focus = NW_DE_union_passes }
+        available = { LUX = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = LUX } LUX = { nwd_closed = yes } } }
+        completion_reward = { LUX = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_west
+        icon = GFX_goal_nw_ger_compass
+        x = 78 y = 5
+        cost = 10
+        prerequisite = { focus = NW_DE_union_HOL }
+        prerequisite = { focus = NW_DE_union_BEL }
+        prerequisite = { focus = NW_DE_union_LUX }
+        available = { OR = { NOT = { country_exists = HOL } HOL = { nwd_closed = yes } } OR = { NOT = { country_exists = BEL } BEL = { nwd_closed = yes } } OR = { NOT = { country_exists = LUX } LUX = { nwd_closed = yes } } }
+        completion_reward = { add_ideas = nwd_high every_subject_country = { limit = { nwd_member = yes } add_ideas = nwd_high } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_alsace
+        icon = GFX_goal_nw_scene_rhine_black
+        x = 78 y = 6
+        cost = 10
+        prerequisite = { focus = NW_DE_union_west }
+        available = { FRA = { exists = yes owns_state = 28 } NOT = { is_in_faction_with = FRA } }
+        bypass = { NOT = { 28 = { is_owned_by = FRA } } }
+        completion_reward = { nwd_western_war = yes }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_north
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        x = 78 y = 7
+        cost = 10
+        prerequisite = { focus = NW_DE_union_alsace }
+        available = { NOT = { FRA = { owns_state = 28 } } NOT = { FRA = { has_country_flag = nwd_french_war has_war_with = ROOT } } }
+        completion_reward = { navy_experience = 20 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_DEN
+        icon = GFX_focus_ROM_demand_closure_of_the_strait
+        x = 78 y = 8
+        cost = 10
+        prerequisite = { focus = NW_DE_union_north }
+        available = { DEN = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = DEN } DEN = { nwd_closed = yes } } }
+        completion_reward = { DEN = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_canal
+        icon = GFX_goal_generic_build_navy
+        x = 78 y = 9
+        cost = 10
+        prerequisite = { focus = NW_DE_union_DEN }
+        available = { OR = { NOT = { country_exists = DEN } DEN = { nwd_closed = yes } } }
+        completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_SWE
+        icon = GFX_goal_generic_fortify_city
+        x = 74 y = 10
+        cost = 10
+        prerequisite = { focus = NW_DE_union_canal }
+        available = { SWE = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = SWE } SWE = { nwd_closed = yes } } }
+        completion_reward = { SWE = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_NOR
+        icon = GFX_goal_generic_navy_anti_submarine
+        x = 82 y = 10
+        cost = 10
+        prerequisite = { focus = NW_DE_union_canal }
+        available = { NOR = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = NOR } NOR = { nwd_closed = yes } } }
+        completion_reward = { NOR = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_atlantic
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 78 y = 11
+        cost = 10
+        prerequisite = { focus = NW_DE_union_SWE }
+        prerequisite = { focus = NW_DE_union_NOR }
+        available = { OR = { NOT = { country_exists = SWE } SWE = { nwd_closed = yes } } OR = { NOT = { country_exists = NOR } NOR = { nwd_closed = yes } } }
+        completion_reward = { random_owned_controlled_state = { limit = { nwa_home = yes is_coastal = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_ICE
+        icon = GFX_goal_generic_navy_submarine
+        x = 78 y = 12
+        cost = 10
+        prerequisite = { focus = NW_DE_union_atlantic }
+        available = { ICE = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = ICE } ICE = { nwd_closed = yes } } }
+        completion_reward = { ICE = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_channel
+        icon = GFX_goal_nw_scene_battle_blue
+        x = 78 y = 13
+        cost = 10
+        prerequisite = { focus = NW_DE_union_ICE }
+        available = { OR = { NOT = { country_exists = ICE } ICE = { nwd_closed = yes } } }
+        completion_reward = { navy_experience = 20 }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_ENG
+        icon = GFX_goal_generic_navy_battleship
+        x = 78 y = 14
+        cost = 10
+        prerequisite = { focus = NW_DE_union_channel }
+        available = { ENG = { nwd_target = yes } }
+        bypass = { OR = { NOT = { country_exists = ENG } ENG = { nwd_closed = yes } } }
+        completion_reward = { ENG = { nwd_campaign = yes } }
+        ai_will_do = { factor = 8 }
+    }
+    focus = {
+        id = NW_DE_union_end
+        icon = GFX_focus_AUS_lawmaking_leniency
+        x = 78 y = 15
+        cost = 10
+        prerequisite = { focus = NW_DE_union_ENG }
+        available = { OR = { NOT = { country_exists = ENG } ENG = { nwd_closed = yes } } has_completed_focus = NW_DE_joint_end }
+        completion_reward = { add_political_power = 100 add_stability = 0.045 }
+        ai_will_do = { factor = 8 }
+    }
+}

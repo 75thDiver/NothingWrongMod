@@ -1,0 +1,13 @@
+# end_puppet can bypass the autonomy transition. Never clear a later story tag.
+nw_levant_end_protectorate = {
+ if = {
+  limit = { tag = SYR has_cosmetic_tag = NW_SYR_protectorate NOT = { is_subject_of = FRA } }
+  drop_cosmetic_tag = yes
+  if = { limit = { has_idea = nw_syr_french_supervision } remove_ideas = nw_syr_french_supervision }
+ }
+ else_if = {
+  limit = { tag = LEB has_cosmetic_tag = NW_LEB_protectorate NOT = { is_subject_of = FRA } }
+  drop_cosmetic_tag = yes
+  if = { limit = { has_idea = nw_leb_coastal_compromise } remove_ideas = nw_leb_coastal_compromise }
+ }
+}

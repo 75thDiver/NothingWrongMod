@@ -1,0 +1,15 @@
+on_actions = {
+    # The peace conference has already made ROOT a subject of FROM.
+    on_puppet = {
+        effect = {
+            if = {
+                limit = {
+                    FROM = { has_country_flag = nwg_workers_charter nwg_red_bloc = yes nwg_chair = yes }
+                    is_in_faction = no
+                    NOT = { has_war_with = FROM }
+                }
+                FROM = { nwg_found = yes add_to_faction = ROOT }
+            }
+        }
+    }
+}

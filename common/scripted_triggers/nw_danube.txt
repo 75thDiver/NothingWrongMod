@@ -10,3 +10,25 @@ nw_danube_member = {
         nw_danube_land = yes
     }
 }
+
+# Only the three founding lands. A new overlord does not constitute independence.
+nw_danube_crown = { OR = { tag = HUN tag = CRO tag = GAL } }
+nw_danube_restricted = {
+    nw_danube_crown = yes
+    OR = {
+        is_subject_of = AUS
+        has_country_flag = nwdc_constituent
+    }
+}
+
+nwda_ratified = {
+    check_variable = { nw_federal_trust > 49 }
+    OR = {
+        AND = { has_country_flag = nw_contact_aus_pest_signed HUN = { is_subject_of = ROOT } }
+        AND = { has_country_flag = nw_contact_aus_zagreb_signed CRO = { is_subject_of = ROOT } }
+        AND = { has_country_flag = nw_contact_aus_galicia_signed GAL = { is_subject_of = ROOT } }
+    }
+    OR = { NOT = { HUN = { is_subject_of = ROOT } } has_country_flag = nw_contact_aus_pest_signed }
+    OR = { NOT = { CRO = { is_subject_of = ROOT } } has_country_flag = nw_contact_aus_zagreb_signed }
+    OR = { NOT = { GAL = { is_subject_of = ROOT } } has_country_flag = nw_contact_aus_galicia_signed }
+}

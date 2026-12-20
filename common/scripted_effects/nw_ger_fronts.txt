@@ -4,24 +4,59 @@ nwb_berlin_front = {
         set_country_flag = nw_overseas_war
         country_event = { id = nwoverseas.2 days = 2 }
     }
-    if = { limit = { check_variable = { nwb_head = 1 } } set_country_flag = nwb_front_kpd set_cosmetic_tag = NWC_0 }
-    else_if = { limit = { check_variable = { nwb_head = 2 } } set_country_flag = nwb_front_spd set_cosmetic_tag = NWC_1 }
-    else_if = { limit = { check_variable = { nwb_head = 3 } } set_country_flag = nwb_front_fvp set_cosmetic_tag = NWC_2 }
-    else_if = { limit = { check_variable = { nwb_head = 4 } } set_country_flag = nwb_front_centre set_cosmetic_tag = NWC_3 }
-    else_if = { limit = { check_variable = { nwb_head = 5 } } set_country_flag = nwb_front_dnvp set_cosmetic_tag = NWC_4 }
-    else_if = { limit = { check_variable = { nwb_head = 8 } } set_country_flag = nwb_front_farm set_cosmetic_tag = NWC_7 }
-    else_if = { limit = { check_variable = { nwb_head = 9 } } set_country_flag = nwb_front_westarp set_cosmetic_tag = NWC_8 }
-    else_if = { limit = { check_variable = { nwb_head = 10 } } set_country_flag = nwb_front_nlp set_cosmetic_tag = NWC_9 }
-    else_if = { limit = { check_variable = { nwb_head = 12 } } set_country_flag = nwb_front_christ set_cosmetic_tag = NWC_11 }
-    else_if = { limit = { check_variable = { nwb_head = 13 } } set_country_flag = nwb_front_council set_cosmetic_tag = NWC_12 }
-    else_if = { limit = { check_variable = { nwb_head = 14 } } set_country_flag = nwb_front_peace set_cosmetic_tag = NWC_13 }
-    else_if = { limit = { check_variable = { nwb_head = 15 } } set_country_flag = nwb_front_union set_cosmetic_tag = NWC_14 }
-    else_if = { limit = { check_variable = { nwb_head = 16 } } set_country_flag = nwb_front_nation set_cosmetic_tag = NWC_15 }
-    else = { set_country_flag = nwb_front_court set_cosmetic_tag = NWB_kaiser }
+    if = { limit = { check_variable = { nwb_head = 1 } } set_country_flag = nwb_front_kpd if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_0 } }
+    else_if = { limit = { check_variable = { nwb_head = 2 } } set_country_flag = nwb_front_spd if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_1 } }
+    else_if = { limit = { check_variable = { nwb_head = 3 } } set_country_flag = nwb_front_fvp if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_2 } }
+    else_if = { limit = { check_variable = { nwb_head = 4 } } set_country_flag = nwb_front_centre if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_3 } }
+    else_if = { limit = { check_variable = { nwb_head = 5 } } set_country_flag = nwb_front_dnvp if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_4 } }
+    else_if = { limit = { check_variable = { nwb_head = 8 } } set_country_flag = nwb_front_farm if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_7 } }
+    else_if = { limit = { check_variable = { nwb_head = 9 } } set_country_flag = nwb_front_westarp if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_8 } }
+    else_if = { limit = { check_variable = { nwb_head = 10 } } set_country_flag = nwb_front_nlp if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_9 } }
+    else_if = { limit = { check_variable = { nwb_head = 12 } } set_country_flag = nwb_front_christ if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_11 } }
+    else_if = { limit = { check_variable = { nwb_head = 13 } } set_country_flag = nwb_front_council if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_12 } }
+    else_if = { limit = { check_variable = { nwb_head = 14 } } set_country_flag = nwb_front_peace if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_13 } }
+    else_if = { limit = { check_variable = { nwb_head = 15 } } set_country_flag = nwb_front_union if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_14 } }
+    else_if = { limit = { check_variable = { nwb_head = 16 } } set_country_flag = nwb_front_nation if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NWC_15 } }
+    else = { set_country_flag = nwb_front_court if = { limit = { NOT = { has_country_flag = nwb_local_side } } set_cosmetic_tag = NW_GER_CROWN } }
     mark_focus_tree_layout_dirty = yes
 }
+# Apply before the front markers are cleared. Regional governments keep their own flags.
+nwb_peacetime_colours = {
+    if = { limit = { has_country_flag = nwb_front_kpd } set_cosmetic_tag = NW_GER_SOCIALIST }
+    else_if = { limit = { has_country_flag = nwb_front_council } set_cosmetic_tag = NW_GER_COUNCILS }
+    else_if = {
+        limit = {
+            OR = {
+                has_country_flag = nwb_front_spd
+                has_country_flag = nwb_front_christ
+                has_country_flag = nwb_front_peace
+                has_country_flag = nwb_front_nation
+            }
+        }
+        set_cosmetic_tag = NW_GER_REPUBLIC
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_country_flag = nwb_front_court
+                has_country_flag = nwb_front_fvp
+                has_country_flag = nwb_front_centre
+                has_country_flag = nwb_front_dnvp
+                has_country_flag = nwb_front_farm
+                has_country_flag = nwb_front_westarp
+                has_country_flag = nwb_front_nlp
+                has_country_flag = nwb_front_union
+                has_country_flag = nwb_front_north
+                has_country_flag = nwb_front_silesia
+            }
+        }
+        set_cosmetic_tag = NW_GER_CONSTITUTION
+    }
+}
+
 nwb_end_front = {
-    if = { limit = { tag = GER } nwb_upper = yes nwb_census = yes nwb_regions = yes }
+    nwa_clear_front = yes
+    if = { limit = { tag = GER NOT = { has_country_flag = nwb_dynamic_front } } nwb_upper = yes nwb_census = yes nwb_regions = yes }
     clr_country_flag = nwb_second_wave
     clr_country_flag = nwb_mustering
     clr_country_flag = nwb_dispatch_1
@@ -32,6 +67,28 @@ nwb_end_front = {
         add_stability = 0.05
         add_political_power = 75
         clr_country_flag = nwb_war_charter
+        if = { limit = { has_country_flag = nwx_pledge_spd } clr_country_flag = nwx_pledge_spd country_event = { id = nwcourse.100 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_court } clr_country_flag = nwx_pledge_court country_event = { id = nwcourse.101 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_kpd } clr_country_flag = nwx_pledge_kpd country_event = { id = nwcourse.102 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_council } clr_country_flag = nwx_pledge_council country_event = { id = nwcourse.103 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_fvp } clr_country_flag = nwx_pledge_fvp country_event = { id = nwcourse.104 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_centre } clr_country_flag = nwx_pledge_centre country_event = { id = nwcourse.105 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_dnvp } clr_country_flag = nwx_pledge_dnvp country_event = { id = nwcourse.106 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_farm } clr_country_flag = nwx_pledge_farm country_event = { id = nwcourse.107 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_westarp } clr_country_flag = nwx_pledge_westarp country_event = { id = nwcourse.108 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_nlp } clr_country_flag = nwx_pledge_nlp country_event = { id = nwcourse.109 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_christ } clr_country_flag = nwx_pledge_christ country_event = { id = nwcourse.110 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_peace } clr_country_flag = nwx_pledge_peace country_event = { id = nwcourse.111 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_union } clr_country_flag = nwx_pledge_union country_event = { id = nwcourse.112 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_nation } clr_country_flag = nwx_pledge_nation country_event = { id = nwcourse.113 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_bvp } clr_country_flag = nwx_pledge_bvp country_event = { id = nwcourse.114 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_rhein } clr_country_flag = nwx_pledge_rhein country_event = { id = nwcourse.115 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_city } clr_country_flag = nwx_pledge_city country_event = { id = nwcourse.116 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_north } clr_country_flag = nwx_pledge_north country_event = { id = nwcourse.117 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_silesia } clr_country_flag = nwx_pledge_silesia country_event = { id = nwcourse.118 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_polish } clr_country_flag = nwx_pledge_polish country_event = { id = nwcourse.119 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_saxony } clr_country_flag = nwx_pledge_saxony country_event = { id = nwcourse.120 days = 7 } }
+        else_if = { limit = { has_country_flag = nwx_pledge_wur } clr_country_flag = nwx_pledge_wur country_event = { id = nwcourse.121 days = 7 } }
     }
     if = {
         limit = { has_country_flag = nwb_regional }
@@ -44,7 +101,8 @@ nwb_end_front = {
         clear_variable = nwb_backing
     }
     if = {
-        limit = { NOT = { tag = GER } }
+        # After Berlin falls a dynamic winner can already match GER.
+        limit = { OR = { has_country_flag = nwb_dynamic_front NOT = { tag = GER } } }
         if = {
             limit = { has_country_flag = nwb_front_kpd }
             set_country_flag = nwb_intro_done
@@ -148,6 +206,7 @@ nwb_end_front = {
             set_country_flag = nwb_budget
             set_variable = { nwb_head = 14 }
             nwb_course_republic = yes
+            if = { limit = { owns_state = 64 controls_state = 64 } set_capital = { state = 64 remember_old_capital = no } }
             clr_country_flag = nw_parliament_active
         }
         else_if = {
@@ -169,11 +228,23 @@ nwb_end_front = {
             nwb_course_nation = yes
             clr_country_flag = nw_parliament_active
         }
+        else_if = {
+            limit = { OR = { has_country_flag = nwb_front_north has_country_flag = nwb_front_silesia } }
+            set_country_flag = nwb_successor
+            set_variable = { nwb_head = 0 }
+            nwb_course_crown = yes
+            nwd_military = yes
+        }
         else = { load_focus_tree = { tree = NW_generic_development keep_completed = no } }
     }
     else_if = {
         limit = { NOT = { has_country_flag = nwb_settled } }
-        set_variable = { nwb_head = 2 }
+        if = { limit = { has_country_flag = nw_ger_war_started has_country_flag = nwb_front_court } nwb_kaiser = yes }
+        else = { set_variable = { nwb_head = 2 } }
+    }
+    if = {
+        limit = { NOT = { has_country_flag = nwb_local_side } }
+        nwb_peacetime_colours = yes
     }
     clr_country_flag = nwb_front_kpd
     clr_country_flag = nwb_front_spd

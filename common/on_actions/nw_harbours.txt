@@ -1,0 +1,22 @@
+on_actions = {
+ on_subject_free = {
+  effect = {
+   if = {
+    limit = { tag = SER FROM = { tag = AUS } has_idea = nw_ser_defeated_kingdom }
+    remove_ideas = nw_ser_defeated_kingdom
+   }
+  }
+ }
+ on_civil_war_end = {
+  effect = {
+   if = {
+    limit = { original_tag = SPR FROM = { original_tag = SPR } has_global_flag = nw_shore_uprising }
+    clr_global_flag = nw_shore_uprising
+    mark_focus_tree_layout_dirty = yes
+    set_global_flag = nw_shore_settled
+    set_global_flag = scw_over
+    country_event = { id = nw_coast.24 days = 3 }
+   }
+  }
+ }
+}

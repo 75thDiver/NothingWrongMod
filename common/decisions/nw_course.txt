@@ -1,0 +1,38 @@
+nwx_congress = {
+    nwx_congress_0 = {
+        icon = GFX_decision_generic_political_discourse
+        target_root_trigger = { nwg_red_bloc = yes check_variable = { nwb_head = 1 } has_country_flag = nwg_workers_charter }
+        target_trigger = { FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no NOT = { has_country_flag = nwx_mark } } }
+        available = {
+            has_war = no
+            FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no NOT = { has_country_flag = nwx_mark } has_war = no has_stability > 0.39 NOT = { has_country_flag = nwx_recess } }
+        }
+        cost = 35
+        complete_effect = { FROM = { add_stability = 0.025 set_country_flag = nwx_mark } FROM = { set_country_flag = { flag = nwx_recess days = 90 } } }
+        ai_will_do = { factor = 4 }
+    }
+    nwx_congress_1 = {
+        icon = GFX_decision_generic_political_discourse
+        target_root_trigger = { nwg_red_bloc = yes check_variable = { nwb_head = 1 } has_country_flag = nwg_workers_charter }
+        target_trigger = { FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no has_country_flag = nwx_mark NOT = { has_country_flag = nwx_staff } } }
+        available = {
+            has_war = no
+            FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no has_country_flag = nwx_mark NOT = { has_country_flag = nwx_staff } has_war = no has_stability > 0.39 NOT = { has_country_flag = nwx_recess } }
+        }
+        cost = 60
+        complete_effect = { army_experience = 20 FROM = { army_experience = 15 set_country_flag = nwx_staff } FROM = { set_country_flag = { flag = nwx_recess days = 90 } } }
+        ai_will_do = { factor = 4 }
+    }
+    nwx_congress_2 = {
+        icon = GFX_decision_generic_political_discourse
+        target_root_trigger = { nwg_red_bloc = yes check_variable = { nwb_head = 1 } has_country_flag = nwg_workers_charter }
+        target_trigger = { FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no has_country_flag = nwx_staff } }
+        available = {
+            has_war = no
+            FROM = { exists = yes is_subject_of = ROOT has_country_flag = nwx_kpd_contact has_capitulated = no has_country_flag = nwx_staff has_war = no has_stability > 0.39 NOT = { has_country_flag = nwx_recess } }
+        }
+        cost = 120
+        complete_effect = { annex_country = { target = FROM transfer_troops = yes } set_country_flag = nwx_unionised }
+        ai_will_do = { factor = 4 }
+    }
+}

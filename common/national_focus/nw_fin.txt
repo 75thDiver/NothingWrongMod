@@ -772,4 +772,2699 @@ focus_tree = {
   }
   ai_will_do = { factor = 1 }
  }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_FIN_council_agenda
+  icon = GFX_goal_nw_scene_code_blue
+  x = 103 y = 0
+  available = { has_completed_focus = NW_FIN_statute }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_sitting_oath
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -17 y = 2
+  prerequisite = { focus = NW_FIN_council_opening_svenska }
+  prerequisite = { focus = NW_FIN_council_opening_senate }
+  available = { has_completed_focus = NW_FIN_oath }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.201 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_mandate_senate
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 3
+  prerequisite = { focus = NW_FIN_council_sitting_oath }
+  mutually_exclusive = { focus = NW_FIN_council_mandate_governor }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.201.a_req has_country_flag = nw_council_fin_backs_senate } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_command_power = 10 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_fin_oath_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 4
+  prerequisite = { focus = NW_FIN_council_mandate_senate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_office
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 5
+  prerequisite = { focus = NW_FIN_council_senate_oath }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_settlement
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 6
+  prerequisite = { focus = NW_FIN_council_senate_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_fin_senate
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 9
+  prerequisite = { focus = NW_FIN_council_senate_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 10
+  prerequisite = { focus = NW_FIN_council_senate_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -28 y = 11
+  prerequisite = { focus = NW_FIN_council_senate_palace_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -22 y = 11
+  prerequisite = { focus = NW_FIN_council_senate_palace_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -22 y = 12
+  prerequisite = { focus = NW_FIN_council_senate_palace_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_palace_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 13
+  prerequisite = { focus = NW_FIN_council_senate_palace_delegates }
+  prerequisite = { focus = NW_FIN_council_senate_palace_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_palace days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 16
+  prerequisite = { focus = NW_FIN_council_senate_agreement focus = NW_FIN_council_senate_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -28 y = 17
+  prerequisite = { focus = NW_FIN_council_senate_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 17
+  prerequisite = { focus = NW_FIN_council_senate_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -22 y = 17
+  prerequisite = { focus = NW_FIN_council_senate_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 18
+  prerequisite = { focus = NW_FIN_council_senate_oath_hearings }
+  prerequisite = { focus = NW_FIN_council_senate_oath_delegates }
+  prerequisite = { focus = NW_FIN_council_senate_oath_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_oath_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 19
+  prerequisite = { focus = NW_FIN_council_senate_oath_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_oath days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 14
+  prerequisite = { focus = NW_FIN_council_senate_palace_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.88 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -28 y = 15
+  prerequisite = { focus = NW_FIN_council_senate_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_senate_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.88.a_req has_country_flag = nw_cabinet_fin_senate_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -22 y = 15
+  prerequisite = { focus = NW_FIN_council_senate_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_senate_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.88.b_req has_country_flag = nw_cabinet_fin_senate_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 20
+  prerequisite = { focus = NW_FIN_council_senate_oath_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -31 y = 21
+  prerequisite = { focus = NW_FIN_council_senate_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_FIN_council_agenda
+  x = -27 y = 21
+  prerequisite = { focus = NW_FIN_council_senate_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 22
+  prerequisite = { focus = NW_FIN_council_senate_legal_hearings }
+  prerequisite = { focus = NW_FIN_council_senate_legal_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 23
+  prerequisite = { focus = NW_FIN_council_senate_legal_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_legal_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 24
+  prerequisite = { focus = NW_FIN_council_senate_legal_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_legal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 25
+  prerequisite = { focus = NW_FIN_council_senate_legal_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_hearings
+  mutually_exclusive = { focus = NW_FIN_council_senate_veto_delegates }
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -31 y = 26
+  prerequisite = { focus = NW_FIN_council_senate_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_delegates
+  mutually_exclusive = { focus = NW_FIN_council_senate_veto_hearings }
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_FIN_council_agenda
+  x = -27 y = 26
+  prerequisite = { focus = NW_FIN_council_senate_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 27
+  prerequisite = { focus = NW_FIN_council_senate_veto_hearings focus = NW_FIN_council_senate_veto_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 28
+  prerequisite = { focus = NW_FIN_council_senate_veto_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_veto_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -29 y = 29
+  prerequisite = { focus = NW_FIN_council_senate_veto_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veto days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = -21 y = 20
+  prerequisite = { focus = NW_FIN_council_senate_oath_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -21 y = 21
+  prerequisite = { focus = NW_FIN_council_senate_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_council_agenda
+  x = -23 y = 22
+  prerequisite = { focus = NW_FIN_council_senate_delegation_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -23 y = 23
+  prerequisite = { focus = NW_FIN_council_senate_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -23 y = 24
+  prerequisite = { focus = NW_FIN_council_senate_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -23 y = 26
+  prerequisite = { focus = NW_FIN_council_senate_merit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = -19 y = 22
+  prerequisite = { focus = NW_FIN_council_senate_delegation_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -19 y = 23
+  prerequisite = { focus = NW_FIN_council_senate_merit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_council_agenda
+  x = -19 y = 24
+  prerequisite = { focus = NW_FIN_council_senate_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -21 y = 25
+  prerequisite = { focus = NW_FIN_council_senate_delegation_reading }
+  prerequisite = { focus = NW_FIN_council_senate_merit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -19 y = 26
+  prerequisite = { focus = NW_FIN_council_senate_merit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_merit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -21 y = 27
+  prerequisite = { focus = NW_FIN_council_senate_delegation_act }
+  prerequisite = { focus = NW_FIN_council_senate_merit_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_merit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_senate_charter
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -25 y = 30
+  prerequisite = { focus = NW_FIN_council_senate_veto_act }
+  prerequisite = { focus = NW_FIN_council_senate_merit_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_fin_senate add_idea = nw_charter_fin_senate }
+   if = { limit = { has_completed_focus = NW_FIN_council_senate_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_mandate_governor
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 3
+  prerequisite = { focus = NW_FIN_council_sitting_oath }
+  mutually_exclusive = { focus = NW_FIN_council_mandate_senate }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.201.b_req has_country_flag = nw_council_fin_backs_governor } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 40
+   hidden_effect = { clr_country_flag = nw_council_fin_oath_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_corps
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 4
+  prerequisite = { focus = NW_FIN_council_mandate_governor }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 5
+  prerequisite = { focus = NW_FIN_council_governor_corps }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_settlement
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 6
+  prerequisite = { focus = NW_FIN_council_governor_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_fin_governor
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 9
+  prerequisite = { focus = NW_FIN_council_governor_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -15 y = 10
+  prerequisite = { focus = NW_FIN_council_governor_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 10
+  prerequisite = { focus = NW_FIN_council_governor_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_FIN_council_agenda
+  x = -11 y = 10
+  prerequisite = { focus = NW_FIN_council_governor_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 11
+  prerequisite = { focus = NW_FIN_council_governor_offices_hearings }
+  prerequisite = { focus = NW_FIN_council_governor_offices_delegates }
+  prerequisite = { focus = NW_FIN_council_governor_offices_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_offices_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 12
+  prerequisite = { focus = NW_FIN_council_governor_offices_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_offices days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 15
+  prerequisite = { focus = NW_FIN_council_governor_agreement focus = NW_FIN_council_governor_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 16
+  prerequisite = { focus = NW_FIN_council_governor_security_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -15 y = 17
+  prerequisite = { focus = NW_FIN_council_governor_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 17
+  prerequisite = { focus = NW_FIN_council_governor_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_FIN_council_agenda
+  x = -11 y = 17
+  prerequisite = { focus = NW_FIN_council_governor_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_security_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 18
+  prerequisite = { focus = NW_FIN_council_governor_security_delegates }
+  prerequisite = { focus = NW_FIN_council_governor_security_articles }
+  prerequisite = { focus = NW_FIN_council_governor_security_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_security days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 9
+  prerequisite = { focus = NW_FIN_council_governor_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 10
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = -7 y = 11
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_FIN_council_agenda
+  x = -7 y = 12
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_FIN_council_agenda
+  x = -7 y = 13
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_cabinet_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -7 y = 15
+  prerequisite = { focus = NW_FIN_council_governor_audit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 13
+  prerequisite = { focus = NW_FIN_council_governor_offices_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.89 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -15 y = 14
+  prerequisite = { focus = NW_FIN_council_governor_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_governor_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.89.a_req has_country_flag = nw_cabinet_fin_governor_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -11 y = 14
+  prerequisite = { focus = NW_FIN_council_governor_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_governor_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.89.b_req has_country_flag = nw_cabinet_fin_governor_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = -3 y = 11
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -3 y = 12
+  prerequisite = { focus = NW_FIN_council_governor_audit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_council_agenda
+  x = -3 y = 13
+  prerequisite = { focus = NW_FIN_council_governor_audit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 14
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_reading }
+  prerequisite = { focus = NW_FIN_council_governor_audit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -3 y = 15
+  prerequisite = { focus = NW_FIN_council_governor_audit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_audit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 16
+  prerequisite = { focus = NW_FIN_council_governor_cabinet_act }
+  prerequisite = { focus = NW_FIN_council_governor_audit_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_audit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 17
+  prerequisite = { focus = NW_FIN_council_governor_audit_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -7 y = 18
+  prerequisite = { focus = NW_FIN_council_governor_reservists_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -3 y = 18
+  prerequisite = { focus = NW_FIN_council_governor_reservists_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 19
+  prerequisite = { focus = NW_FIN_council_governor_reservists_hearings }
+  prerequisite = { focus = NW_FIN_council_governor_reservists_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 20
+  prerequisite = { focus = NW_FIN_council_governor_reservists_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_reservists_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 21
+  prerequisite = { focus = NW_FIN_council_governor_reservists_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_reservists days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 22
+  prerequisite = { focus = NW_FIN_council_governor_security_act }
+  prerequisite = { focus = NW_FIN_council_governor_reservists_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_hearings
+  mutually_exclusive = { focus = NW_FIN_council_governor_safety_delegates }
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -13 y = 23
+  prerequisite = { focus = NW_FIN_council_governor_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_delegates
+  mutually_exclusive = { focus = NW_FIN_council_governor_safety_hearings }
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -5 y = 23
+  prerequisite = { focus = NW_FIN_council_governor_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 24
+  prerequisite = { focus = NW_FIN_council_governor_safety_hearings focus = NW_FIN_council_governor_safety_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 25
+  prerequisite = { focus = NW_FIN_council_governor_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 26
+  prerequisite = { focus = NW_FIN_council_governor_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_governor_charter
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -9 y = 27
+  prerequisite = { focus = NW_FIN_council_governor_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_fin_governor add_idea = nw_charter_fin_governor }
+   if = { limit = { has_completed_focus = NW_FIN_council_governor_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_sitting_law
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 21 y = 1
+  prerequisite = { focus = NW_FIN_council_agenda }
+  available = { has_completed_focus = NW_FIN_bench }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.202 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_mandate_languages
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 2
+  prerequisite = { focus = NW_FIN_council_sitting_law }
+  mutually_exclusive = { focus = NW_FIN_council_mandate_assembly }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.202.a_req has_country_flag = nw_council_fin_backs_languages } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015
+   hidden_effect = { clr_country_flag = nw_council_fin_law_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 3
+  prerequisite = { focus = NW_FIN_council_mandate_languages }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 13 y = 3
+  prerequisite = { focus = NW_FIN_council_mandate_languages }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_settlement
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 4
+  prerequisite = { focus = NW_FIN_council_languages_justice }
+  prerequisite = { focus = NW_FIN_council_languages_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { add_ideas = nw_settlement_fin_languages country_event = { id = nwcourse.67 } }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 7
+  prerequisite = { focus = NW_FIN_council_languages_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_hearings
+  mutually_exclusive = { focus = NW_FIN_council_languages_tongues_delegates }
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 3 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_tongues_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_delegates
+  mutually_exclusive = { focus = NW_FIN_council_languages_tongues_hearings }
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 7 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_tongues_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 9
+  prerequisite = { focus = NW_FIN_council_languages_tongues_hearings focus = NW_FIN_council_languages_tongues_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 10
+  prerequisite = { focus = NW_FIN_council_languages_tongues_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_tongues_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 11
+  prerequisite = { focus = NW_FIN_council_languages_tongues_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tongues days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 14
+  prerequisite = { focus = NW_FIN_council_languages_agreement focus = NW_FIN_council_languages_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 3 y = 15
+  prerequisite = { focus = NW_FIN_council_languages_minority_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 7 y = 15
+  prerequisite = { focus = NW_FIN_council_languages_minority_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 3 y = 16
+  prerequisite = { focus = NW_FIN_council_languages_minority_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_FIN_council_languages_minority_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_minority_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 17
+  prerequisite = { focus = NW_FIN_council_languages_minority_articles }
+  prerequisite = { focus = NW_FIN_council_languages_minority_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_minority days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 7
+  prerequisite = { focus = NW_FIN_council_languages_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 9
+  prerequisite = { focus = NW_FIN_council_languages_teachers_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 10
+  prerequisite = { focus = NW_FIN_council_languages_teachers_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 13 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_teachers_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 11
+  prerequisite = { focus = NW_FIN_council_languages_teachers_articles }
+  prerequisite = { focus = NW_FIN_council_languages_teachers_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_teachers days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 12
+  prerequisite = { focus = NW_FIN_council_languages_teachers_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 13
+  prerequisite = { focus = NW_FIN_council_languages_town_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 14
+  prerequisite = { focus = NW_FIN_council_languages_town_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 13 y = 14
+  prerequisite = { focus = NW_FIN_council_languages_town_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 13 y = 15
+  prerequisite = { focus = NW_FIN_council_languages_town_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_town_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 16
+  prerequisite = { focus = NW_FIN_council_languages_town_delegates }
+  prerequisite = { focus = NW_FIN_council_languages_town_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_town days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 5 y = 12
+  prerequisite = { focus = NW_FIN_council_languages_tongues_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.90 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 3 y = 13
+  prerequisite = { focus = NW_FIN_council_languages_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_languages_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.90.a_req has_country_flag = nw_cabinet_fin_languages_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 7 y = 13
+  prerequisite = { focus = NW_FIN_council_languages_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_languages_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.90.b_req has_country_flag = nw_cabinet_fin_languages_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 17
+  prerequisite = { focus = NW_FIN_council_languages_town_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 18
+  prerequisite = { focus = NW_FIN_council_languages_charter_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 9 y = 19
+  prerequisite = { focus = NW_FIN_council_languages_charter_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 13 y = 19
+  prerequisite = { focus = NW_FIN_council_languages_charter_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 20
+  prerequisite = { focus = NW_FIN_council_languages_charter_delegates }
+  prerequisite = { focus = NW_FIN_council_languages_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 21
+  prerequisite = { focus = NW_FIN_council_languages_charter_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_charter days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 17 y = 7
+  prerequisite = { focus = NW_FIN_council_languages_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 15 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_FIN_council_agenda
+  x = 19 y = 8
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 17 y = 9
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_hearings }
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 17 y = 10
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_localcourt_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 17 y = 11
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_localcourt days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_languages_charter
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 11 y = 22
+  prerequisite = { focus = NW_FIN_council_languages_minority_act }
+  prerequisite = { focus = NW_FIN_council_languages_charter_act }
+  prerequisite = { focus = NW_FIN_council_languages_localcourt_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_fin_languages add_idea = nw_charter_fin_languages }
+   if = { limit = { has_completed_focus = NW_FIN_council_languages_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_mandate_assembly
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 2
+  prerequisite = { focus = NW_FIN_council_sitting_law }
+  mutually_exclusive = { focus = NW_FIN_council_mandate_languages }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.202.b_req has_country_flag = nw_council_fin_backs_assembly } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 10
+   hidden_effect = { clr_country_flag = nw_council_fin_law_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 29 y = 3
+  prerequisite = { focus = NW_FIN_council_mandate_assembly }
+  mutually_exclusive = { focus = NW_FIN_council_assembly_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 33 y = 3
+  prerequisite = { focus = NW_FIN_council_mandate_assembly }
+  mutually_exclusive = { focus = NW_FIN_council_assembly_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_settlement
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 4
+  prerequisite = { focus = NW_FIN_council_assembly_ballot focus = NW_FIN_council_assembly_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_fin_assembly
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 7
+  prerequisite = { focus = NW_FIN_council_assembly_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_hearings
+  mutually_exclusive = { focus = NW_FIN_council_assembly_chamber_delegates }
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 28 y = 8
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_delegates
+  mutually_exclusive = { focus = NW_FIN_council_assembly_chamber_hearings }
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_FIN_council_agenda
+  x = 34 y = 8
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 9
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_hearings focus = NW_FIN_council_assembly_chamber_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 10
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_chamber_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 11
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_chamber days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 27 y = 12
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 27 y = 13
+  prerequisite = { focus = NW_FIN_council_assembly_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_FIN_council_agenda
+  x = 25 y = 14
+  prerequisite = { focus = NW_FIN_council_assembly_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 25 y = 15
+  prerequisite = { focus = NW_FIN_council_assembly_election_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 25 y = 16
+  prerequisite = { focus = NW_FIN_council_assembly_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 25 y = 18
+  prerequisite = { focus = NW_FIN_council_assembly_students_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_FIN_council_agenda
+  x = 29 y = 14
+  prerequisite = { focus = NW_FIN_council_assembly_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 29 y = 15
+  prerequisite = { focus = NW_FIN_council_assembly_students_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_FIN_council_agenda
+  x = 29 y = 16
+  prerequisite = { focus = NW_FIN_council_assembly_students_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 27 y = 17
+  prerequisite = { focus = NW_FIN_council_assembly_election_reading }
+  prerequisite = { focus = NW_FIN_council_assembly_students_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 29 y = 18
+  prerequisite = { focus = NW_FIN_council_assembly_students_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_students_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 27 y = 19
+  prerequisite = { focus = NW_FIN_council_assembly_election_act }
+  prerequisite = { focus = NW_FIN_council_assembly_students_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_students days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 17
+  prerequisite = { focus = NW_FIN_council_assembly_justice_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.91 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 33 y = 18
+  prerequisite = { focus = NW_FIN_council_assembly_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_assembly_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.91.a_req has_country_flag = nw_cabinet_fin_assembly_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 37 y = 18
+  prerequisite = { focus = NW_FIN_council_assembly_dispute }
+  mutually_exclusive = { focus = NW_FIN_council_assembly_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.91.b_req has_country_flag = nw_cabinet_fin_assembly_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 12
+  prerequisite = { focus = NW_FIN_council_assembly_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 33 y = 13
+  prerequisite = { focus = NW_FIN_council_assembly_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_FIN_council_agenda
+  x = 37 y = 13
+  prerequisite = { focus = NW_FIN_council_assembly_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 37 y = 14
+  prerequisite = { focus = NW_FIN_council_assembly_justice_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 37 y = 15
+  prerequisite = { focus = NW_FIN_council_assembly_justice_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_justice_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 16
+  prerequisite = { focus = NW_FIN_council_assembly_justice_hearings }
+  prerequisite = { focus = NW_FIN_council_assembly_justice_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_justice days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 19
+  prerequisite = { focus = NW_FIN_council_assembly_agreement focus = NW_FIN_council_assembly_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 20
+  prerequisite = { focus = NW_FIN_council_assembly_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 33 y = 21
+  prerequisite = { focus = NW_FIN_council_assembly_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 21
+  prerequisite = { focus = NW_FIN_council_assembly_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 37 y = 21
+  prerequisite = { focus = NW_FIN_council_assembly_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_press_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_FIN_council_agenda
+  x = 35 y = 22
+  prerequisite = { focus = NW_FIN_council_assembly_press_delegates }
+  prerequisite = { focus = NW_FIN_council_assembly_press_articles }
+  prerequisite = { focus = NW_FIN_council_assembly_press_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_press days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 23
+  prerequisite = { focus = NW_FIN_council_assembly_students_act }
+  prerequisite = { focus = NW_FIN_council_assembly_press_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 28 y = 24
+  prerequisite = { focus = NW_FIN_council_assembly_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 24
+  prerequisite = { focus = NW_FIN_council_assembly_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 34 y = 24
+  prerequisite = { focus = NW_FIN_council_assembly_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 25
+  prerequisite = { focus = NW_FIN_council_assembly_civil_hearings }
+  prerequisite = { focus = NW_FIN_council_assembly_civil_delegates }
+  prerequisite = { focus = NW_FIN_council_assembly_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 26
+  prerequisite = { focus = NW_FIN_council_assembly_civil_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_assembly_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = 31 y = 27
+  prerequisite = { focus = NW_FIN_council_assembly_civil_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_fin_assembly add_idea = nw_charter_fin_assembly }
+   if = { limit = { has_completed_focus = NW_FIN_council_assembly_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_FIN_council_after_acts
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_FIN_council_agenda
+  x = -17 y = 31
+  prerequisite = { focus = NW_FIN_council_senate_charter focus = NW_FIN_council_governor_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_after_coast
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 21 y = 28
+  prerequisite = { focus = NW_FIN_council_languages_charter focus = NW_FIN_council_assembly_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { SWE = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_fin_coast }
+    SWE = { country_event = { id = nw_conference.350 } }
+    custom_effect_tooltip = nw_agreement_fin_coast
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_after_civil
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 2 y = 32
+  prerequisite = { focus = NW_FIN_council_after_acts focus = NW_FIN_council_after_coast }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_fin_coast_signed has_country_flag = nw_contact_fin_coast_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_fin_coast_refused has_country_flag = nw_contact_fin_coast_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_FIN_council_after_copies
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_FIN_council_agenda
+  x = 2 y = 33
+  prerequisite = { focus = NW_FIN_council_after_civil }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_FIN_council_opening_svenska
+  relative_position_id = NW_FIN_council_agenda
+  prerequisite = { focus = NW_FIN_council_agenda }
+  available = { has_completed_focus = NW_FIN_oath }
+  icon = GFX_goal_nw_scene_mandate_blue
+  x = -21 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_FIN_council_opening_senate
+  relative_position_id = NW_FIN_council_agenda
+  prerequisite = { focus = NW_FIN_council_agenda }
+  available = { has_completed_focus = NW_FIN_oath }
+  icon = GFX_goal_nw_scene_keys_gold
+  x = -13 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_FIN_embassy_senate
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 152 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_FIN_council_senate_settlement focus = NW_FIN_council_governor_settlement focus = NW_FIN_council_languages_settlement focus = NW_FIN_council_assembly_settlement }
+        offset = { x = -51 y = 7 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_FIN_embassy_senate_ally
+  prerequisite = { focus = NW_FIN_embassy_senate }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 150 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -51 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { SWE = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } SWE = { country_event = { id = nwcourse.66 } } } else = { add_political_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_FIN_embassy_senate_sentry
+  prerequisite = { focus = NW_FIN_embassy_senate }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 154 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -51 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { has_country_flag = nwx_winter SWE = { has_country_flag = nwx_winter_port } SWE = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } navy_experience = 20 add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } } else = { if = { limit = { is_subject_of = SOV } add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } SOV = { add_equipment_to_stockpile = { type = train_equipment amount = 3 producer = ROOT } } } else = { army_experience = 15 } } }
+  ai_will_do = { factor = 9 }
+ }
 }

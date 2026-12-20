@@ -1,0 +1,30 @@
+on_actions = {
+ on_daily_SOV = {
+  effect = {
+   if = {
+    limit = { has_country_flag = nw_eu_charter_waiting }
+    nw_eu_review_refusals = yes
+   }
+   if = {
+    limit = { has_country_flag = nw_eu_charter_review }
+    clr_country_flag = nw_eu_charter_review
+    if = {
+     limit = { nw_eu_charter_sponsor = yes has_capitulated = no }
+     nw_eu_dispatch_charters = yes
+    }
+   }
+  }
+ }
+ # Catch newly independent states, bypassed routes and saves already past the conference.
+ on_monthly_SOV = {
+  effect = {
+   if = {
+    limit = {
+     has_completed_focus = NW_RP_soc_reunion_pact_conference
+     nw_eu_charter_sponsor = yes
+    }
+    set_country_flag = nw_eu_charter_review
+   }
+  }
+ }
+}

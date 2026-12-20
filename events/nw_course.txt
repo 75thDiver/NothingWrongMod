@@ -1,0 +1,1688 @@
+add_namespace = nwcourse
+
+country_event = {
+    id = nwcourse.1
+    title = nwcourse.1.t
+    desc = nwcourse.1.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.1.a
+        ai_chance = { factor = 52 }
+        set_country_flag = nwx_merchant add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } add_stability = 0.015
+    }
+    option = {
+        name = nwcourse.1.b
+        ai_chance = { factor = 48 }
+        set_country_flag = nwx_yards add_political_power = -35 navy_experience = 25 add_war_support = 0.025
+    }
+}
+
+country_event = {
+    id = nwcourse.2
+    title = nwcourse.2.t
+    desc = nwcourse.2.d
+    picture = GFX_report_event_generic_naval_treaty
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.2.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 48 }
+        add_timed_idea = { idea = nwb_sea days = 730 } set_country_flag = nwx_london FROM = { set_country_flag = nwb_parity set_country_flag = nwx_london add_timed_idea = { idea = nwb_sea days = 730 } }
+    }
+    option = {
+        name = nwcourse.2.b
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 32 }
+        FROM = { country_event = { id = nwcourse.3 } }
+    }
+    option = {
+        name = nwcourse.2.c
+        ai_chance = { factor = 20 }
+        FROM = { set_country_flag = nwb_parity_no set_country_flag = nwx_alone add_timed_idea = { idea = nwb_race days = 365 } if = { limit = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } FRA = { country_event = { id = nwber.88 } } } else = { add_war_support = 0.01 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.3
+    title = nwcourse.3.t
+    desc = nwcourse.3.d
+    picture = GFX_report_event_generic_naval_treaty
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.3.a
+        trigger = { ENG = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 56 }
+        add_political_power = -45 add_war_support = -0.015 set_country_flag = nwx_london set_country_flag = nwb_parity add_timed_idea = { idea = nwb_sea days = 730 } ENG = { set_country_flag = nwx_london add_timed_idea = { idea = nwb_sea days = 730 } }
+    }
+    option = {
+        name = nwcourse.3.b
+        ai_chance = { factor = 44 }
+        set_country_flag = nwx_alone set_country_flag = nwb_parity_no add_stability = -0.01
+    }
+}
+
+country_event = {
+    id = nwcourse.4
+    title = nwcourse.4.t
+    desc = nwcourse.4.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.4.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 60 }
+        add_equipment_to_stockpile = { type = train_equipment amount = 8 producer = ROOT } FROM = { set_country_flag = nwx_cartel add_timed_idea = { idea = nwb_grain days = 365 } }
+    }
+    option = {
+        name = nwcourse.4.b
+        ai_chance = { factor = 40 }
+        FROM = { set_country_flag = nwx_inland add_political_power = -15 }
+    }
+}
+
+country_event = {
+    id = nwcourse.5
+    title = nwcourse.5.t
+    desc = nwcourse.5.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.5.a
+        trigger = { NOT = { has_war_with = FROM } is_subject = no }
+        ai_chance = { factor = 38 }
+        give_military_access = FROM add_stability = -0.02 add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } FROM = { set_country_flag = nwx_pier add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.5.b
+        trigger = { ENG = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } is_subject = no NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 37 }
+        FROM = { set_country_flag = nwx_refused } ENG = { country_event = { id = nwcourse.6 } }
+    }
+    option = {
+        name = nwcourse.5.c
+        ai_chance = { factor = 25 }
+        FROM = { set_country_flag = nwx_refused }
+    }
+}
+
+country_event = {
+    id = nwcourse.6
+    title = nwcourse.6.t
+    desc = nwcourse.6.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.6.a
+        trigger = { BEL = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } BEL = { is_subject = no } is_subject = no NOT = { is_in_faction_with = GER } NOT = { is_in_faction_with = BEL } }
+        ai_chance = { factor = 48 }
+        give_guarantee = BEL set_country_flag = nwx_scheldt add_political_power = -35 GER = { add_war_support = -0.02 }
+    }
+    option = {
+        name = nwcourse.6.b
+        ai_chance = { factor = 52 }
+        add_political_power = 15 add_equipment_to_stockpile = { type = convoy_1 amount = 4 producer = ROOT }
+    }
+}
+
+country_event = {
+    id = nwcourse.7
+    title = nwcourse.7.t
+    desc = nwcourse.7.d
+    picture = GFX_report_event_generic_stock_traders
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.7.a
+        trigger = { is_subject = no BEL = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = BEL } NOT = { has_war_with = BEL } NOT = { has_wargoal_against = BEL } }
+        ai_chance = { factor = 35 }
+        set_country_flag = nwx_port_war create_wargoal = { type = puppet_wargoal_focus target = BEL } add_threat = 3
+    }
+    option = {
+        name = nwcourse.7.b
+        ai_chance = { factor = 65 }
+        set_country_flag = nwx_reroute add_political_power = -45
+    }
+}
+
+country_event = {
+    id = nwcourse.8
+    title = nwcourse.8.t
+    desc = nwcourse.8.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.8.a
+        trigger = { has_completed_focus = NW_DE_p_kaiser_c3 has_country_flag = nwx_watch ENG = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 90 }
+        add_ideas = nwb_legacy_kaiser add_stability = 0.04 add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.8.b
+        trigger = { has_completed_focus = NW_DE_p_kaiser_c4 OR = { AND = { has_country_flag = nwx_cartel AUS = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } is_in_faction_with = AUS } OR = { AND = { has_country_flag = nwx_pier BEL = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } BEL = { is_subject_of = ROOT } } NOT = { has_country_flag = nwx_pacific_loss } }
+        ai_chance = { factor = 95 }
+        add_ideas = nwb_legacy_kaiser add_war_support = 0.04 add_political_power = 100
+    }
+    option = {
+        name = nwcourse.8.c
+        ai_chance = { factor = 4 }
+        add_political_power = -35 add_stability = 0.01 add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT }
+    }
+}
+
+country_event = {
+    id = nwcourse.10
+    title = nwcourse.10.t
+    desc = nwcourse.10.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.10.a
+        ai_chance = { factor = 52 }
+        set_country_flag = nwx_shop_vote set_country_flag = nwx_veto add_political_power = -35 add_stability = 0.035
+    }
+    option = {
+        name = nwcourse.10.b
+        ai_chance = { factor = 48 }
+        set_country_flag = nwx_shop_vote add_political_power = 35 add_stability = -0.015
+    }
+}
+
+country_event = {
+    id = nwcourse.11
+    title = nwcourse.11.t
+    desc = nwcourse.11.d
+    picture = GFX_report_event_generic_stock_traders
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.11.a
+        ai_chance = { factor = 42 }
+        set_country_flag = nwx_bank_vote set_country_flag = nwx_banks add_political_power = -45 add_timed_idea = { idea = nw_statute_audit days = 365 }
+    }
+    option = {
+        name = nwcourse.11.b
+        ai_chance = { factor = 58 }
+        set_country_flag = nwx_bank_vote add_stability = 0.015 add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwcourse.12
+    title = nwcourse.12.t
+    desc = nwcourse.12.d
+    picture = GFX_report_event_generic_stock_traders
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.12.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 60 }
+        add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } FROM = { set_country_flag = nwx_insured add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.12.b
+        ai_chance = { factor = 40 }
+        FROM = { add_political_power = -10 navy_experience = 10 }
+    }
+}
+
+country_event = {
+    id = nwcourse.13
+    title = nwcourse.13.t
+    desc = nwcourse.13.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.13.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 52 }
+        add_stability = 0.025 FROM = { set_country_flag = nwx_parish add_political_power = -25 add_stability = 0.025 }
+    }
+    option = {
+        name = nwcourse.13.b
+        ai_chance = { factor = 48 }
+        FROM = { add_political_power = 15 }
+    }
+}
+
+country_event = {
+    id = nwcourse.14
+    title = nwcourse.14.t
+    desc = nwcourse.14.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.14.a
+        trigger = { NOT = { has_war_with = FROM } FROM = { nwg_red_bloc = yes } }
+        ai_chance = { factor = 66 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ROOT } FROM = { give_military_access = ROOT set_country_flag = nwx_network add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.14.b
+        ai_chance = { factor = 34 }
+        add_political_power = 10
+    }
+}
+
+country_event = {
+    id = nwcourse.15
+    title = nwcourse.15.t
+    desc = nwcourse.15.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.15.a
+        trigger = { has_political_power > 59 FROM = { exists = yes has_government = communism is_subject = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 31 }
+        add_political_power = -60 FROM = { country_event = { id = nwcourse.16 } }
+    }
+    option = {
+        name = nwcourse.15.b
+        ai_chance = { factor = 69 }
+        add_political_power = 5
+    }
+}
+
+country_event = {
+    id = nwcourse.16
+    title = nwcourse.16.t
+    desc = nwcourse.16.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.16.a
+        trigger = { is_in_faction = no is_subject = no NOT = { has_war_with = FROM } FROM = { nwg_red_bloc = yes nwg_chair = yes check_variable = { nwb_head = 1 } } }
+        ai_chance = { factor = 30 }
+        add_stability = -0.035 clr_country_flag = nwg_declined FROM = { nwg_found = yes add_to_faction = ROOT }
+    }
+    option = {
+        name = nwcourse.16.b
+        ai_chance = { factor = 70 }
+        add_political_power = -20
+    }
+}
+
+country_event = {
+    id = nwcourse.17
+    title = nwcourse.17.t
+    desc = nwcourse.17.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.17.a
+        trigger = { has_country_flag = nwx_unionised }
+        ai_chance = { factor = 78 }
+        add_political_power = 80 add_timed_idea = { idea = nw_statute_audit days = 730 }
+    }
+    option = {
+        name = nwcourse.17.b
+        trigger = { any_other_country = { is_subject_of = ROOT has_country_flag = nwx_kpd_contact } }
+        ai_chance = { factor = 60 }
+        add_stability = 0.03
+    }
+    option = {
+        name = nwcourse.17.c
+        ai_chance = { factor = 5 }
+        add_political_power = -25
+    }
+}
+
+country_event = {
+    id = nwcourse.18
+    title = nwcourse.18.t
+    desc = nwcourse.18.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.18.a
+        trigger = { is_in_faction = no is_subject = no has_government = democratic NOT = { has_war_with = FROM } FROM = { nwg_chair = yes has_government = democratic } }
+        ai_chance = { factor = 42 }
+        add_stability = 0.02 set_country_flag = nwx_fund FROM = { set_country_flag = nwx_mutual nwg_found = yes add_to_faction = ROOT }
+    }
+    option = {
+        name = nwcourse.18.b
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 48 }
+        add_stability = 0.015 set_country_flag = nwx_fund FROM = { set_country_flag = nwx_mutual add_political_power = 10 }
+    }
+    option = {
+        name = nwcourse.18.c
+        ai_chance = { factor = 10 }
+        add_political_power = 5
+    }
+}
+
+country_event = {
+    id = nwcourse.20
+    title = nwcourse.20.t
+    desc = nwcourse.20.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.20.a
+        trigger = { NOT = { has_war_with = FROM }  }
+        ai_chance = { factor = 58 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_azores add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.20.b
+        ai_chance = { factor = 42 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 5 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.21
+    title = nwcourse.21.t
+    desc = nwcourse.21.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.21.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 80 }
+        give_military_access = FROM FROM = { set_country_flag = nwx_azores }
+    }
+    option = {
+        name = nwcourse.21.b
+        ai_chance = { factor = 20 }
+        FROM = { if = { limit = { is_subject = no POR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = POR } NOT = { has_war_with = POR } NOT = { has_wargoal_against = POR } } create_wargoal = { type = topple_government target = POR } } else = { navy_experience = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.22
+    title = nwcourse.22.t
+    desc = nwcourse.22.d
+    picture = GFX_report_event_generic_naval_treaty
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.22.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 54 }
+        FROM = { give_military_access = ROOT set_country_flag = nwx_squadron navy_experience = 25 add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = ROOT } } add_political_power = -20 navy_experience = 15
+    }
+    option = {
+        name = nwcourse.22.b
+        ai_chance = { factor = 46 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 8 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.23
+    title = nwcourse.23.t
+    desc = nwcourse.23.d
+    picture = GFX_report_event_generic_naval_treaty
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.23.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 45 }
+        add_war_support = -0.02 FROM = { set_country_flag = nwx_truce }
+    }
+    option = {
+        name = nwcourse.23.b
+        ai_chance = { factor = 55 }
+        FROM = { if = { limit = { is_subject = no JAP = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = JAP } NOT = { has_war_with = JAP } NOT = { has_wargoal_against = JAP } } set_country_flag = nwx_east create_wargoal = { type = topple_government target = JAP } } else = { navy_experience = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.24
+    title = nwcourse.24.t
+    desc = nwcourse.24.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.24.a
+        trigger = { is_subject = no NOT = { has_war_with = FROM } NOT = { has_government = communism } }
+        ai_chance = { factor = 22 }
+        give_military_access = FROM set_country_flag = nwx_irish_crown FROM = { set_country_flag = nwx_union_crown } add_stability = -0.03
+    }
+    option = {
+        name = nwcourse.24.b
+        trigger = { NOT = { has_war_with = FROM }  }
+        ai_chance = { factor = 58 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_ire_port add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.24.c
+        ai_chance = { factor = 42 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 5 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.25
+    title = nwcourse.25.t
+    desc = nwcourse.25.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.25.a
+        trigger = { NOT = { has_war_with = FROM }  }
+        ai_chance = { factor = 58 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_india add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.25.b
+        ai_chance = { factor = 42 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 5 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.26
+    title = nwcourse.26.t
+    desc = nwcourse.26.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.26.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 55 }
+        add_political_power = -15 navy_experience = 12 set_country_flag = nwx_dominion FROM = { add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.26.b
+        ai_chance = { factor = 45 }
+        navy_experience = 5
+    }
+}
+
+country_event = {
+    id = nwcourse.27
+    title = nwcourse.27.t
+    desc = nwcourse.27.d
+    picture = GFX_report_event_generic_army
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.27.a
+        trigger = { NOT = { has_war_with = FROM } is_subject = no }
+        ai_chance = { factor = 70 }
+        give_military_access = FROM FROM = { set_country_flag = nwx_landing add_to_variable = { var = nw_eng_fiscal_pressure value = 6 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes } if = { limit = { has_war_with = GER FROM = { is_subject = no GER = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = GER } NOT = { has_war_with = GER } NOT = { has_wargoal_against = GER } } } FROM = { country_event = { id = nwcourse.30 } } }
+    }
+    option = {
+        name = nwcourse.27.b
+        ai_chance = { factor = 30 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwcourse.28
+    title = nwcourse.28.t
+    desc = nwcourse.28.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.28.a
+        trigger = { NOT = { has_war_with = FROM }  }
+        ai_chance = { factor = 58 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_manila add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.28.b
+        ai_chance = { factor = 42 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 5 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.29
+    title = nwcourse.29.t
+    desc = nwcourse.29.d
+    picture = GFX_report_event_generic_strike
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.29.a
+        trigger = { NOT = { has_war_with = FROM } has_government = communism controls_state = 117 }
+        ai_chance = { factor = 58 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_naples add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.29.b
+        ai_chance = { factor = 42 }
+        FROM = { add_to_variable = { var = nw_eng_fiscal_pressure value = 5 } clamp_variable = { var = nw_eng_fiscal_pressure min = 0 max = 100 } nw_eng_refresh = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.30
+    title = nwcourse.30.t
+    desc = nwcourse.30.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.30.a
+        trigger = { BEL = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } BEL = { has_war_with = GER } is_subject = no GER = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = GER } NOT = { has_war_with = GER } NOT = { has_wargoal_against = GER } }
+        ai_chance = { factor = 64 }
+        add_to_war = { targeted_alliance = BEL enemy = GER hostility_reason = asked_to_join }
+    }
+    option = {
+        name = nwcourse.30.b
+        ai_chance = { factor = 36 }
+        add_war_support = -0.025
+    }
+}
+
+country_event = {
+    id = nwcourse.40
+    title = nwcourse.40.t
+    desc = nwcourse.40.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.40.a
+        trigger = { owns_state = 28 NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 54 }
+        add_political_power = -25 FROM = { set_country_flag = nwx_rhine add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.40.b
+        ai_chance = { factor = 46 }
+        if = { limit = { owns_state = 28 } FROM = { if = { limit = { is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } NOT = { has_wargoal_against = ROOT } } create_wargoal = { type = take_state_focus target = ROOT generator = { 28 } } } else = { add_command_power = 10 } } }
+    }
+}
+
+country_event = {
+    id = nwcourse.41
+    title = nwcourse.41.t
+    desc = nwcourse.41.d
+    picture = GFX_report_event_generic_stock_traders
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.41.a
+        ai_chance = { factor = 55 }
+        set_country_flag = nwx_marseille add_political_power = -25 add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.41.b
+        ai_chance = { factor = 45 }
+        set_country_flag = nwx_levy add_command_power = 20 add_stability = -0.015
+    }
+}
+
+country_event = {
+    id = nwcourse.42
+    title = nwcourse.42.t
+    desc = nwcourse.42.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.42.a
+        ai_chance = { factor = 56 }
+        add_political_power = -55 add_to_variable = { var = nw_federal_trust value = 6 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.42.b
+        ai_chance = { factor = 44 }
+        add_political_power = 15 add_to_variable = { var = nw_federal_trust value = -6 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } add_stability = -0.01
+    }
+}
+
+country_event = {
+    id = nwcourse.43
+    title = nwcourse.43.t
+    desc = nwcourse.43.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.43.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 62 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } FROM = { set_country_flag = nwx_danube add_equipment_to_stockpile = { type = train_equipment amount = 8 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.43.b
+        ai_chance = { factor = 38 }
+        FROM = { if = { limit = { is_subject = no ROM = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = ROM } NOT = { has_war_with = ROM } NOT = { has_wargoal_against = ROM } } create_wargoal = { type = puppet_wargoal_focus target = ROM } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.44
+    title = nwcourse.44.t
+    desc = nwcourse.44.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.44.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 59 }
+        add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } FROM = { add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } add_stability = 0.015 }
+    }
+    option = {
+        name = nwcourse.44.b
+        ai_chance = { factor = 41 }
+        FROM = { add_political_power = 10 }
+    }
+}
+
+country_event = {
+    id = nwcourse.45
+    title = nwcourse.45.t
+    desc = nwcourse.45.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.45.a
+        ai_chance = { factor = 64 }
+        set_country_flag = nw_council_ita_backs_south set_country_flag = { flag = nw_council_ita_councils_floor days = 90 } add_to_variable = { var = nw_sri_rural_support value = 8 } clamp_variable = { var = nw_sri_rural_support min = 0 max = 100 } nw_sri_refresh = yes
+    }
+    option = {
+        name = nwcourse.45.b
+        ai_chance = { factor = 36 }
+        set_country_flag = nw_council_ita_backs_factory set_country_flag = { flag = nw_council_ita_councils_floor days = 90 } add_to_variable = { var = nw_sri_council_cohesion value = 7 } clamp_variable = { var = nw_sri_council_cohesion min = 0 max = 100 } nw_sri_refresh = yes
+    }
+}
+
+country_event = {
+    id = nwcourse.46
+    title = nwcourse.46.t
+    desc = nwcourse.46.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.46.a
+        trigger = { NOT = { has_war_with = FROM } is_subject = no }
+        ai_chance = { factor = 58 }
+        set_country_flag = nwx_rome FROM = { set_country_flag = nwx_concordat } add_stability = 0.02
+    }
+    option = {
+        name = nwcourse.46.b
+        ai_chance = { factor = 42 }
+        FROM = { if = { limit = { is_subject = no PAP = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = PAP } NOT = { has_war_with = PAP } NOT = { has_wargoal_against = PAP } } create_wargoal = { type = puppet_wargoal_focus target = PAP } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.47
+    title = nwcourse.47.t
+    desc = nwcourse.47.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.47.a
+        trigger = { is_subject = no FROM = { is_subject = no } NOT = { is_in_faction_with = FROM } NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 57 }
+        give_guarantee = FROM FROM = { add_stability = 0.015 }
+    }
+    option = {
+        name = nwcourse.47.b
+        ai_chance = { factor = 43 }
+        add_political_power = 10
+    }
+}
+
+country_event = {
+    id = nwcourse.50
+    title = nwcourse.50.t
+    desc = nwcourse.50.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.50.a
+        trigger = { is_subject_of = AUS AUS = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 64 }
+        add_political_power = -25 AUS = { country_event = { id = nwcourse.51 } }
+    }
+    option = {
+        name = nwcourse.50.b
+        ai_chance = { factor = 36 }
+        set_country_flag = nwx_veterans add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 750 producer = ROOT } add_stability = -0.02
+    }
+}
+
+country_event = {
+    id = nwcourse.51
+    title = nwcourse.51.t
+    desc = nwcourse.51.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.51.a
+        trigger = { FROM = { is_subject_of = ROOT } }
+        ai_chance = { factor = 62 }
+        add_political_power = 25 FROM = { clr_country_flag = nw_shore_refused set_country_flag = nw_shore_concession army_experience = 25 add_stability = 0.025 }
+    }
+    option = {
+        name = nwcourse.51.b
+        ai_chance = { factor = 38 }
+        FROM = { add_war_support = 0.03 set_country_flag = nwx_veterans }
+    }
+}
+
+country_event = {
+    id = nwcourse.52
+    title = nwcourse.52.t
+    desc = nwcourse.52.d
+    picture = GFX_report_event_generic_lend_lease
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.52.a
+        trigger = { NOT = { has_war_with = FROM } has_equipment = { infantry_equipment > 499 } }
+        ai_chance = { factor = 60 }
+        send_equipment = { type = infantry_equipment amount = 500 target = FROM } FROM = { set_country_flag = nwx_rifles army_experience = 10 }
+    }
+    option = {
+        name = nwcourse.52.b
+        ai_chance = { factor = 40 }
+        FROM = { army_experience = 5 }
+    }
+}
+
+country_event = {
+    id = nwcourse.53
+    title = nwcourse.53.t
+    desc = nwcourse.53.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.53.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 64 }
+        add_stability = 0.02 FROM = { add_stability = 0.025 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.53.b
+        ai_chance = { factor = 36 }
+        FROM = { if = { limit = { is_subject = no BUL = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = BUL } NOT = { has_war_with = BUL } NOT = { has_wargoal_against = BUL } OR = { has_country_flag = nwx_rifles has_country_flag = nwx_veterans has_completed_focus = NW_SER_council_officers_settlement } } create_wargoal = { type = topple_government target = BUL } } else = { add_political_power = -15 army_experience = 15 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.54
+    title = nwcourse.54.t
+    desc = nwcourse.54.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.54.a
+        ai_chance = { factor = 43 }
+        add_stability = 0.03 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.54.b
+        ai_chance = { factor = 57 }
+        army_experience = 30 add_command_power = 20 add_political_power = -20
+    }
+}
+
+country_event = {
+    id = nwcourse.55
+    title = nwcourse.55.t
+    desc = nwcourse.55.d
+    picture = GFX_report_event_generic_sign_treaty2
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.55.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 37 }
+        add_stability = -0.03 give_military_access = FROM FROM = { add_stability = 0.03 army_experience = 25 }
+    }
+    option = {
+        name = nwcourse.55.b
+        ai_chance = { factor = 63 }
+        FROM = { if = { limit = { tag = TRP NOT = { has_country_flag = nw_anatolian_liaison } NOT = { TUR = { has_country_flag = nw_anatolian_nation } } is_subject = no TUR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = TUR } NOT = { has_war_with = TUR } NOT = { has_wargoal_against = TUR } } create_wargoal = { type = topple_government target = TUR } } else = { add_command_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.56
+    title = nwcourse.56.t
+    desc = nwcourse.56.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.56.a
+        trigger = { NOT = { has_war_with = FROM } OR = { ION = { is_subject_of = ROOT } STR = { is_subject_of = ROOT } } }
+        ai_chance = { factor = 32 }
+        if = { limit = { ION = { is_subject_of = ROOT } } end_puppet = ION } if = { limit = { STR = { is_subject_of = ROOT } } end_puppet = STR } FROM = { add_stability = 0.025 }
+    }
+    option = {
+        name = nwcourse.56.b
+        ai_chance = { factor = 68 }
+        FROM = { if = { limit = { is_subject = no GRE = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = GRE } NOT = { has_war_with = GRE } NOT = { has_wargoal_against = GRE } } create_wargoal = { type = puppet_wargoal_focus target = GRE } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.57
+    title = nwcourse.57.t
+    desc = nwcourse.57.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.57.a
+        ai_chance = { factor = 60 }
+        add_political_power = -20 add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT } army_experience = 12
+    }
+    option = {
+        name = nwcourse.57.b
+        ai_chance = { factor = 40 }
+        add_stability = 0.02 add_command_power = -5
+    }
+}
+
+country_event = {
+    id = nwcourse.58
+    title = nwcourse.58.t
+    desc = nwcourse.58.d
+    picture = GFX_report_event_generic_army
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.58.a
+        ai_chance = { factor = 100 }
+        if = { limit = { has_idea = nw_shore_plot } remove_ideas = nw_shore_plot } add_command_power = 10
+    }
+}
+
+country_event = {
+    id = nwcourse.59
+    title = nwcourse.59.t
+    desc = nwcourse.59.d
+    picture = GFX_report_event_generic_strike
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.59.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 42 }
+        add_popularity = { ideology = communism popularity = 0.06 } FROM = { add_equipment_to_stockpile = { type = convoy_1 amount = 7 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.59.b
+        ai_chance = { factor = 58 }
+        FROM = { if = { limit = { is_subject = no POR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = POR } NOT = { has_war_with = POR } NOT = { has_wargoal_against = POR } } create_wargoal = { type = topple_government target = POR } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.60
+    title = nwcourse.60.t
+    desc = nwcourse.60.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.60.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 55 }
+        give_military_access = FROM FROM = { air_experience = 22 }
+    }
+    option = {
+        name = nwcourse.60.b
+        ai_chance = { factor = 45 }
+        FROM = { if = { limit = { is_subject = no POR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = POR } NOT = { has_war_with = POR } NOT = { has_wargoal_against = POR } } create_wargoal = { type = puppet_wargoal_focus target = POR } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.61
+    title = nwcourse.61.t
+    desc = nwcourse.61.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.61.a
+        ai_chance = { factor = 48 }
+        add_war_support = 0.02 add_political_power = -20 set_country_flag = nwx_schools
+    }
+    option = {
+        name = nwcourse.61.b
+        ai_chance = { factor = 52 }
+        add_stability = 0.02 set_country_flag = nwx_library
+    }
+}
+
+country_event = {
+    id = nwcourse.62
+    title = nwcourse.62.t
+    desc = nwcourse.62.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.62.a
+        trigger = { is_subject_of = SOV }
+        ai_chance = { factor = 55 }
+        SOV = { add_equipment_to_stockpile = { type = train_equipment amount = 5 producer = ROOT } } add_equipment_to_stockpile = { type = train_equipment amount = 12 producer = ROOT } add_political_power = -25
+    }
+    option = {
+        name = nwcourse.62.b
+        ai_chance = { factor = 45 }
+        army_experience = 15 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT }
+    }
+}
+
+country_event = {
+    id = nwcourse.63
+    title = nwcourse.63.t
+    desc = nwcourse.63.d
+    picture = GFX_report_event_generic_calm_farmers
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.63.a
+        trigger = { GAL = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 46 }
+        add_political_power = 30 GAL = { add_stability = 0.01 }
+    }
+    option = {
+        name = nwcourse.63.b
+        ai_chance = { factor = 54 }
+        add_political_power = -15 add_stability = 0.03
+    }
+}
+
+country_event = {
+    id = nwcourse.64
+    title = nwcourse.64.t
+    desc = nwcourse.64.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.64.a
+        ai_chance = { factor = 51 }
+        add_equipment_to_stockpile = { type = train_equipment amount = 7 producer = ROOT } add_political_power = 10
+    }
+    option = {
+        name = nwcourse.64.b
+        ai_chance = { factor = 49 }
+        add_stability = 0.02 add_political_power = -10
+    }
+}
+
+country_event = {
+    id = nwcourse.65
+    title = nwcourse.65.t
+    desc = nwcourse.65.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.65.a
+        trigger = { owns_state = 86 controls_state = 86 NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 59 }
+        add_political_power = -25 FROM = { set_country_flag = nwx_posen add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } add_stability = 0.015 }
+    }
+    option = {
+        name = nwcourse.65.b
+        ai_chance = { factor = 41 }
+        if = { limit = { owns_state = 86 controls_state = 86 NOT = { has_country_flag = nwpl_posen } NOT = { has_war_with = FROM } NOT = { is_in_faction_with = FROM } } FROM = { if = { limit = { is_subject = no NOT = { has_wargoal_against = ROOT } NOT = { has_global_flag = nwpl_west_exists } } create_wargoal = { type = take_state_focus target = ROOT generator = { 86 } } } else = { add_command_power = 15 } } } else = { FROM = { add_command_power = 15 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.66
+    title = nwcourse.66.t
+    desc = nwcourse.66.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.66.a
+        trigger = { NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 67 }
+        set_country_flag = nwx_winter_port add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_winter add_equipment_to_stockpile = { type = convoy_1 amount = 7 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.66.b
+        ai_chance = { factor = 33 }
+        FROM = { add_political_power = -10 }
+    }
+}
+
+country_event = {
+    id = nwcourse.67
+    title = nwcourse.67.t
+    desc = nwcourse.67.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.67.a
+        ai_chance = { factor = 62 }
+        add_political_power = -15 add_stability = 0.025 if = { limit = { SWE = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } SWE = { country_event = { id = nwcourse.66 } } } else = { add_political_power = 15 }
+    }
+    option = {
+        name = nwcourse.67.b
+        ai_chance = { factor = 38 }
+        navy_experience = 20 add_command_power = 10
+    }
+}
+
+country_event = {
+    id = nwcourse.68
+    title = nwcourse.68.t
+    desc = nwcourse.68.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.68.a
+        trigger = { owns_state = 215 controls_state = 215 NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 56 }
+        add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } FROM = { add_stability = 0.02 add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } }
+    }
+    option = {
+        name = nwcourse.68.b
+        ai_chance = { factor = 44 }
+        if = { limit = { owns_state = 215 controls_state = 215 NOT = { has_war_with = FROM } NOT = { is_in_faction_with = FROM } NOT = { is_subject_of = FROM } } FROM = { if = { limit = { is_subject = no NOT = { has_wargoal_against = ROOT } } create_wargoal = { type = take_state_focus target = ROOT generator = { 215 } } } else = { army_experience = 10 } } } else = { FROM = { army_experience = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.70
+    title = nwcourse.70.t
+    desc = nwcourse.70.d
+    picture = GFX_report_event_generic_naval_treaty
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.70.a
+        trigger = { is_subject = no NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 55 }
+        give_military_access = FROM add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } FROM = { set_country_flag = nwx_narvik navy_experience = 25 }
+    }
+    option = {
+        name = nwcourse.70.b
+        ai_chance = { factor = 45 }
+        FROM = { if = { limit = { is_subject = no NOR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = NOR } NOT = { has_war_with = NOR } NOT = { has_wargoal_against = NOR } } create_wargoal = { type = puppet_wargoal_focus target = NOR } } else = { add_political_power = 10 } }
+    }
+}
+
+country_event = {
+    id = nwcourse.71
+    title = nwcourse.71.t
+    desc = nwcourse.71.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.71.a
+        trigger = { OR = { BEL = { is_subject_of = ROOT } LUX = { is_subject_of = ROOT } } }
+        ai_chance = { factor = 75 }
+        add_timed_idea = { idea = nw_statute_audit days = 540 } add_stability = -0.02 set_country_flag = nwx_steel
+    }
+    option = {
+        name = nwcourse.71.b
+        ai_chance = { factor = 45 }
+        add_political_power = -40 add_equipment_to_stockpile = { type = train_equipment amount = 12 producer = ROOT } add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = nwcourse.72
+    title = nwcourse.72.t
+    desc = nwcourse.72.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.72.a
+        trigger = { has_completed_focus = NW_DE_p_union_a3 }
+        ai_chance = { factor = 65 }
+        add_stability = 0.035 add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.72.b
+        trigger = { has_completed_focus = NW_DE_p_union_c4 OR = { owns_state = 4 AUS = { is_subject_of = ROOT } } }
+        ai_chance = { factor = 70 }
+        add_manpower = 6500 add_war_support = 0.025 add_stability = -0.02
+    }
+    option = {
+        name = nwcourse.72.c
+        ai_chance = { factor = 25 }
+        add_political_power = 25
+    }
+}
+
+country_event = {
+    id = nwcourse.73
+    title = nwcourse.73.t
+    desc = nwcourse.73.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.73.a
+        trigger = { OR = { is_in_faction_with = SOV is_in_faction_with = AUS is_in_faction_with = ENG } }
+        ai_chance = { factor = 65 }
+        add_political_power = 20 navy_experience = 15
+    }
+    option = {
+        name = nwcourse.73.b
+        ai_chance = { factor = 35 }
+        add_political_power = -15 add_stability = 0.02 if = { limit = { has_completed_focus = NW_DE_p_westarp_d6 } add_equipment_to_stockpile = { type = convoy_1 amount = 7 producer = ROOT } } else = { add_command_power = 5 }
+    }
+}
+
+country_event = {
+    id = nwcourse.74
+    title = nwcourse.74.t
+    desc = nwcourse.74.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.74.a
+        trigger = { has_completed_focus = NW_DE_p_farm_c1 }
+        ai_chance = { factor = 55 }
+        add_political_power = -35 add_stability = 0.025 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT }
+    }
+    option = {
+        name = nwcourse.74.b
+        trigger = { has_completed_focus = NW_DE_p_farm_c2 AUS = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 60 }
+        if = { limit = { AUS = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } AUS = { country_event = { id = nwcourse.75 } } } else = { add_political_power = 15 }
+    }
+    option = {
+        name = nwcourse.74.c
+        ai_chance = { factor = 25 }
+        add_stability = 0.015 add_war_support = -0.01
+    }
+}
+
+country_event = {
+    id = nwcourse.75
+    title = nwcourse.75.t
+    desc = nwcourse.75.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.75.a
+        trigger = { HUN = { is_subject_of = ROOT } NOT = { has_war_with = FROM } }
+        ai_chance = { factor = 75 }
+        HUN = { add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } } add_to_variable = { var = nw_federal_trust value = 6 } clamp_variable = { var = nw_federal_trust min = 0 max = 100 } FROM = { set_country_flag = nwx_grain add_timed_idea = { idea = nwb_grain days = 270 } }
+    }
+    option = {
+        name = nwcourse.75.b
+        ai_chance = { factor = 25 }
+        FROM = { add_political_power = -15 }
+    }
+}
+
+country_event = {
+    id = nwcourse.76
+    title = nwcourse.76.t
+    desc = nwcourse.76.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.76.a
+        trigger = { is_faction_leader = yes }
+        ai_chance = { factor = 65 }
+        add_political_power = -40 every_other_country = { limit = { is_in_faction_with = ROOT is_subject = no has_government = democratic } add_stability = 0.02 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } add_stability = 0.025
+    }
+    option = {
+        name = nwcourse.76.b
+        ai_chance = { factor = 35 }
+        if = { limit = { is_subject = no BEL = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = BEL } NOT = { has_war_with = BEL } NOT = { has_wargoal_against = BEL } BEL = { has_government = democratic } } give_guarantee = BEL } if = { limit = { is_subject = no HOL = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = HOL } NOT = { has_war_with = HOL } NOT = { has_wargoal_against = HOL } HOL = { has_government = democratic } } give_guarantee = HOL } if = { limit = { is_subject = no DEN = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = DEN } NOT = { has_war_with = DEN } NOT = { has_wargoal_against = DEN } DEN = { has_government = democratic } } give_guarantee = DEN } add_political_power = -15
+    }
+}
+
+country_event = {
+    id = nwcourse.77
+    title = nwcourse.77.t
+    desc = nwcourse.77.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.77.a
+        trigger = { NOT = { has_war_with = FROM } NOT = { is_in_faction_with = FROM } is_subject = no FROM = { is_subject = no } }
+        ai_chance = { factor = 71 }
+        FROM = { set_country_flag = nwx_hague give_guarantee = ROOT add_political_power = -20 } add_stability = 0.02
+    }
+    option = {
+        name = nwcourse.77.b
+        ai_chance = { factor = 29 }
+        FROM = { add_stability = 0.01 }
+    }
+}
+
+country_event = {
+    id = nwcourse.78
+    title = nwcourse.78.t
+    desc = nwcourse.78.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.78.a
+        trigger = { OR = { nwg_socialist_block = yes SOV = { has_government = communism } } }
+        ai_chance = { factor = 80 }
+        SOV = { add_equipment_to_stockpile = { type = train_equipment amount = 7 producer = ROOT } } add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } add_stability = 0.02
+    }
+    option = {
+        name = nwcourse.78.b
+        trigger = { NOT = { nwg_socialist_block = yes } NOT = { SOV = { has_government = communism } } NOT = { is_in_faction_with = SOV } }
+        ai_chance = { factor = 70 }
+        add_political_power = -45 SOV = { add_popularity = { ideology = communism popularity = 0.035 } add_stability = -0.01 } set_country_flag = nwx_press
+    }
+    option = {
+        name = nwcourse.78.c
+        ai_chance = { factor = 30 }
+        BEL = { nwg_invite = yes } SWE = { nwg_invite = yes } DEN = { nwg_invite = yes }
+    }
+}
+
+country_event = {
+    id = nwcourse.79
+    title = nwcourse.79.t
+    desc = nwcourse.79.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.79.a
+        trigger = { is_subject = no SOV = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = SOV } NOT = { has_war_with = SOV } NOT = { has_wargoal_against = SOV } NOT = { nwg_socialist_block = yes } NOT = { SOV = { has_government = communism } } }
+        ai_chance = { factor = 27 }
+        create_wargoal = { type = topple_government target = SOV } add_stability = -0.04
+    }
+    option = {
+        name = nwcourse.79.b
+        ai_chance = { factor = 73 }
+        add_political_power = -20 add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = nwcourse.80
+    title = nwcourse.80.t
+    desc = nwcourse.80.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.80.a
+        trigger = { OR = { is_in_faction_with = SWE is_in_faction_with = DEN is_in_faction_with = NOR } }
+        ai_chance = { factor = 75 }
+        add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } add_stability = 0.03
+    }
+    option = {
+        name = nwcourse.80.b
+        ai_chance = { factor = 45 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } add_stability = 0.015
+    }
+}
+
+country_event = {
+    id = nwcourse.100
+    title = nwcourse.100.t
+    desc = nwcourse.100.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.100.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.100.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.101
+    title = nwcourse.101.t
+    desc = nwcourse.101.d
+    picture = GFX_report_event_generic_army
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.101.a
+        ai_chance = { factor = 50 }
+        add_political_power = -40 army_experience = 35 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.101.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.035 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.102
+    title = nwcourse.102.t
+    desc = nwcourse.102.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.102.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.102.b
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = motorized_equipment amount = 95 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.103
+    title = nwcourse.103.t
+    desc = nwcourse.103.d
+    picture = GFX_report_event_generic_communist_congress
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.103.a
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.103.b
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = motorized_equipment amount = 85 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.104
+    title = nwcourse.104.t
+    desc = nwcourse.104.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.104.a
+        ai_chance = { factor = 50 }
+        add_political_power = -40 add_equipment_to_stockpile = { type = motorized_equipment amount = 110 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.104.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.035 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.105
+    title = nwcourse.105.t
+    desc = nwcourse.105.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.105.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = support_equipment amount = 90 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.105.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.03 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.106
+    title = nwcourse.106.t
+    desc = nwcourse.106.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.106.a
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_war_support = 0.04 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.106.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.025 add_political_power = 10 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.107
+    title = nwcourse.107.t
+    desc = nwcourse.107.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.107.a
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = motorized_equipment amount = 90 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.107.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.035 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.108
+    title = nwcourse.108.t
+    desc = nwcourse.108.d
+    picture = GFX_report_event_generic_army
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.108.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 army_experience = 30 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.108.b
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_manpower = 4500 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.109
+    title = nwcourse.109.t
+    desc = nwcourse.109.d
+    picture = GFX_report_event_generic_stock_traders
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.109.a
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = train_equipment amount = 11 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.109.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_equipment_to_stockpile = { type = motorized_equipment amount = 70 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.110
+    title = nwcourse.110.t
+    desc = nwcourse.110.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.110.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = support_equipment amount = 95 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.110.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.111
+    title = nwcourse.111.t
+    desc = nwcourse.111.d
+    picture = GFX_report_event_generic_train
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.111.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_manpower = 4800 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.111.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.035 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.112
+    title = nwcourse.112.t
+    desc = nwcourse.112.d
+    picture = GFX_report_event_generic_defensive_preparations
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.112.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = motorized_equipment amount = 85 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.112.b
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.113
+    title = nwcourse.113.t
+    desc = nwcourse.113.d
+    picture = GFX_report_event_generic_lend_lease
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.113.a
+        ai_chance = { factor = 50 }
+        add_political_power = -35 army_experience = 25 add_command_power = 15 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.113.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.114
+    title = nwcourse.114.t
+    desc = nwcourse.114.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.114.a
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 750 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.114.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.115
+    title = nwcourse.115.t
+    desc = nwcourse.115.d
+    picture = GFX_report_event_generic_handshake
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.115.a
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.115.b
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = train_equipment amount = 9 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.116
+    title = nwcourse.116.t
+    desc = nwcourse.116.d
+    picture = GFX_report_event_ast_navy
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.116.a
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.116.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.117
+    title = nwcourse.117.t
+    desc = nwcourse.117.d
+    picture = GFX_report_event_generic_construction_site
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.117.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 navy_experience = 35 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.117.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_equipment_to_stockpile = { type = convoy_1 amount = 7 producer = ROOT } add_stability = 0.01 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.118
+    title = nwcourse.118.t
+    desc = nwcourse.118.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.118.a
+        ai_chance = { factor = 50 }
+        add_political_power = -35 add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = ROOT } add_equipment_to_stockpile = { type = train_equipment amount = 3 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.118.b
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_stability = 0.035 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.119
+    title = nwcourse.119.t
+    desc = nwcourse.119.d
+    picture = GFX_report_event_generic_army
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.119.a
+        ai_chance = { factor = 50 }
+        add_political_power = -25 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 800 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.119.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_equipment_to_stockpile = { type = train_equipment amount = 6 producer = ROOT } add_stability = 0.01 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.120
+    title = nwcourse.120.t
+    desc = nwcourse.120.d
+    picture = GFX_report_event_generic_factory
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.120.a
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = support_equipment amount = 85 producer = ROOT } if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.120.b
+        ai_chance = { factor = 50 }
+        add_political_power = -20 add_stability = 0.025 if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}
+
+country_event = {
+    id = nwcourse.121
+    title = nwcourse.121.t
+    desc = nwcourse.121.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = {
+        name = nwcourse.121.a
+        ai_chance = { factor = 50 }
+        add_political_power = -25 army_experience = 25 if = { limit = { has_country_flag = nwx_civil_seal } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+    option = {
+        name = nwcourse.121.b
+        ai_chance = { factor = 50 }
+        add_political_power = -30 add_equipment_to_stockpile = { type = motorized_equipment amount = 90 producer = ROOT } if = { limit = { NOT = { has_country_flag = nwx_civil_seal } } add_stability = -0.025 } else = { add_political_power = 15 } clr_country_flag = nwx_civil_seal
+    }
+}

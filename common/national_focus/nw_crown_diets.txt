@@ -1,0 +1,109 @@
+shared_focus = {
+    id = NW_CRO_shipwrights
+    icon = GFX_goal_nw_scene_anchor_green
+    x = 10 y = 0
+    allow_branch = { tag = CRO nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 5
+    completion_reward = { navy_experience = 12 }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_CRO_mills
+    icon = GFX_goal_nw_scene_guild_gold
+    relative_position_id = NW_CRO_shipwrights
+    x = -2 y = 1
+    allow_branch = { tag = CRO nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_CRO_shipwrights }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_CRO_rifles
+    icon = GFX_goal_nw_scene_forge
+    relative_position_id = NW_CRO_shipwrights
+    x = 2 y = 1
+    allow_branch = { tag = CRO nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_CRO_shipwrights }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { nw_econ_build_arms_factory_1 = yes }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_CRO_pilots
+    icon = GFX_goal_nw_scene_express_blue
+    relative_position_id = NW_CRO_shipwrights
+    x = 0 y = 2
+    allow_branch = { tag = CRO nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_CRO_mills }
+    prerequisite = { focus = NW_CRO_rifles }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 180 producer = ROOT } }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_GAL_carpathian_line
+    icon = GFX_goal_nw_scene_express_green
+    x = 10 y = 0
+    allow_branch = { tag = GAL nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 5
+    completion_reward = { add_political_power = 35 }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_GAL_grain
+    icon = GFX_goal_nw_scene_guild_green
+    relative_position_id = NW_GAL_carpathian_line
+    x = -2 y = 1
+    allow_branch = { tag = GAL nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_GAL_carpathian_line }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_GAL_oil
+    icon = GFX_goal_nw_scene_forge
+    relative_position_id = NW_GAL_carpathian_line
+    x = 2 y = 1
+    allow_branch = { tag = GAL nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_GAL_carpathian_line }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { nw_econ_build_fuel_silo_1 = yes }
+    ai_will_do = { factor = 4 }
+}
+
+shared_focus = {
+    id = NW_GAL_border
+    icon = GFX_goal_nw_scene_helmet_gold
+    relative_position_id = NW_GAL_carpathian_line
+    x = 0 y = 2
+    allow_branch = { tag = GAL nw_danube_land = yes }
+    available = { nw_danube_land = yes }
+    prerequisite = { focus = NW_GAL_grain }
+    prerequisite = { focus = NW_GAL_oil }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    cost = 10
+    completion_reward = { nw_econ_build_arms_factory_1 = yes }
+    ai_will_do = { factor = 4 }
+}

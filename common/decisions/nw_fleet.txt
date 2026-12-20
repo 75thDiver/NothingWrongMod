@@ -1,0 +1,1172 @@
+nw_watch = {
+ nw_watch_0 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_watch_shift } }
+  available = { check_variable = { nw_eng_fiscal_pressure < 80 } }
+  cost = 30
+  complete_effect = { add_to_variable = { var = nw_eng_sailor_grievances value = -20 } add_to_variable = { var = nw_eng_fiscal_pressure value = 14 } nw_eng_refresh = yes set_country_flag = { flag = nwf_watch_shift days = 45 } }
+  ai_will_do = { factor = 2 }
+ }
+ nw_watch_1 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_watch_shift } }
+  available = { always = yes }
+  cost = 30
+  complete_effect = { add_to_variable = { var = nw_eng_sailor_grievances value = 16 } add_to_variable = { var = nw_eng_fiscal_pressure value = -14 } nw_eng_refresh = yes set_country_flag = { flag = nwf_watch_shift days = 45 } }
+  ai_will_do = { factor = 0 }
+ }
+ nw_watch_2 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_watch_shift } }
+  available = { check_variable = { nw_eng_fiscal_pressure < 80 } }
+  cost = 30
+  complete_effect = { add_to_variable = { var = nw_eng_sailor_grievances value = -10 } add_to_variable = { var = nw_eng_fiscal_pressure value = 4 } nw_eng_refresh = yes set_country_flag = { flag = nwf_watch_shift days = 45 } }
+  ai_will_do = { factor = 0 }
+ }
+}
+nwf_federal = {
+ nwf_local_bill = {
+  icon = generic_political_actions
+  visible = { has_completed_focus = NW_ENG_mission_union_joint NOT = { has_country_flag = nwf_local } nwx_live_charter = no NOT = { has_completed_focus = NW_ENG_mission_union_final } }
+  available = { has_completed_focus = NW_ENG_fleet_union_charter }
+  cost = 80
+  complete_effect = { add_to_variable = { var = nw_eng_sailor_grievances value = 0 } add_to_variable = { var = nw_eng_fiscal_pressure value = 20 } nw_eng_refresh = yes set_country_flag = nwf_local }
+  ai_will_do = { factor = 3 }
+ }
+}
+nwf_paris = {
+ nwf_ward_0 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_ward_0 } }
+  available = { always = yes }
+  cost = 25
+  complete_effect = { add_to_variable = { var = nwf_wards value = 1 } set_country_flag = nwf_ward_0 add_war_support = -0.015 }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_ward_1 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_ward_1 } }
+  available = { always = yes }
+  cost = 25
+  complete_effect = { add_to_variable = { var = nwf_wards value = 1 } set_country_flag = nwf_ward_1 add_war_support = -0.015 }
+  ai_will_do = { factor = 2 }
+ }
+}
+nwf_vote = {
+ nwf_conference_centre = {
+  icon = generic_political_actions
+  visible = { check_variable = { nwf_round < 2 } }
+  available = { always = yes }
+  cost = 20
+  complete_effect = { add_to_variable = { var = nwf_centre value = 10 } add_to_variable = { var = nwf_left value = -5 } add_to_variable = { var = nwf_right value = -5 } add_to_variable = { var = nwf_round value = 1 } add_to_variable = { var = nw_sri_council_cohesion value = 4 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 5 }
+ }
+ nwf_conference_left = {
+  icon = generic_political_actions
+  visible = { check_variable = { nwf_round < 2 } }
+  available = { always = yes }
+  cost = 20
+  complete_effect = { add_to_variable = { var = nwf_centre value = -5 } add_to_variable = { var = nwf_left value = 10 } add_to_variable = { var = nwf_right value = -5 } add_to_variable = { var = nwf_round value = 1 } add_to_variable = { var = nw_sri_council_cohesion value = 4 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 5 }
+ }
+ nwf_conference_right = {
+  icon = generic_political_actions
+  visible = { check_variable = { nwf_round < 2 } }
+  available = { always = yes }
+  cost = 20
+  complete_effect = { add_to_variable = { var = nwf_centre value = -5 } add_to_variable = { var = nwf_left value = -5 } add_to_variable = { var = nwf_right value = 10 } add_to_variable = { var = nwf_round value = 1 } add_to_variable = { var = nw_sri_rural_support value = 4 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 5 }
+ }
+}
+nwf_conclave = {
+ nwf_clergy_0 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_chapter_wait } }
+  available = { check_variable = { nwf_chapters < 4 } }
+  cost = 20
+  complete_effect = { add_to_variable = { var = nwf_chapters value = 1 } set_country_flag = { flag = nwf_chapter_wait days = 30 } add_stability = -0.01 add_political_power = 35 }
+  ai_will_do = { factor = 1 }
+ }
+ nwf_clergy_1 = {
+  icon = generic_political_actions
+  visible = { NOT = { has_country_flag = nwf_chapter_wait } }
+  available = { check_variable = { nwf_chapters > 0 } }
+  cost = 20
+  complete_effect = { add_to_variable = { var = nwf_chapters value = -1 } set_country_flag = { flag = nwf_chapter_wait days = 30 } add_stability = 0.02 }
+  ai_will_do = { factor = 1 }
+ }
+}
+nwf_fronts = {
+ nwf_push_aus_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = AUS OR = { has_completed_focus = NW_DE_p_union_c4 has_completed_focus = NW_LBV_berlin has_completed_focus = NW_LBV_second } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_aus days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_aus_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = AUS OR = { has_completed_focus = NW_DE_p_union_c4 has_completed_focus = NW_LBV_berlin has_completed_focus = NW_LBV_second } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_aus days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_bul_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = BUL OR = { has_completed_focus = NW_SER_embassy_watch_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_bul days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_bul_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = BUL OR = { has_completed_focus = NW_SER_embassy_watch_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_bul days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_chi_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = CHI OR = { has_completed_focus = NW_JAP_embassy_privy_war has_completed_focus = NW_MAN_embassy_banner_war has_completed_focus = NW_MAN_embassy_marshal_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_chi days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_chi_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = CHI OR = { has_completed_focus = NW_JAP_embassy_privy_war has_completed_focus = NW_MAN_embassy_banner_war has_completed_focus = NW_MAN_embassy_marshal_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_chi days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_cub_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = CUB OR = { has_completed_focus = NW_USA_embassy_kingfish_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_cub days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_cub_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = CUB OR = { has_completed_focus = NW_USA_embassy_kingfish_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_cub days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_eng_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ENG OR = { has_completed_focus = NW_JAP_embassy_navy_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_eng days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_eng_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ENG OR = { has_completed_focus = NW_JAP_embassy_navy_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_eng days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_fra_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = FRA has_completed_focus = NW_ENG_mission_strike_sail } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_fra days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_fra_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = FRA has_completed_focus = NW_ENG_mission_strike_sail } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_fra days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_ger_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = GER OR = { has_completed_focus = NW_FRA_expedition_leagues_war has_completed_focus = NW_FRA_expedition_radicals_war OR = { has_completed_focus = NW_POL_FREE_embassy_regent_war has_completed_focus = NW_POL_FREE_march_warta } } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_ger days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_ger_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = GER OR = { has_completed_focus = NW_FRA_expedition_leagues_war has_completed_focus = NW_FRA_expedition_radicals_war OR = { has_completed_focus = NW_POL_FREE_embassy_regent_war has_completed_focus = NW_POL_FREE_march_warta } } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_ger days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_gre_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = GRE OR = { has_completed_focus = NW_AUS_embassy_governors_war has_completed_focus = NW_TUR_embassy_divan_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_gre days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_gre_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = GRE OR = { has_completed_focus = NW_AUS_embassy_governors_war has_completed_focus = NW_TUR_embassy_divan_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_gre days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_ire_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = IRE OR = { has_completed_focus = NW_ENG_mission_crown_sail has_completed_focus = NW_ENG_mission_shirts_sail } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_ire days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_ire_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = IRE OR = { has_completed_focus = NW_ENG_mission_crown_sail has_completed_focus = NW_ENG_mission_shirts_sail } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_ire days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_ita_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ITA OR = { has_completed_focus = NW_FRA_expedition_orleans_war has_completed_focus = NW_LBV_take_ITA has_completed_focus = NW_PAP_external_legate_campaign has_completed_focus = NW_PAP_external_order_naples has_completed_focus = NW_SPM_road_republic_south has_completed_focus = NW_SPM_road_savoy_south } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_ita days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_ita_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ITA OR = { has_completed_focus = NW_FRA_expedition_orleans_war has_completed_focus = NW_LBV_take_ITA has_completed_focus = NW_PAP_external_legate_campaign has_completed_focus = NW_PAP_external_order_naples has_completed_focus = NW_SPM_road_republic_south has_completed_focus = NW_SPM_road_savoy_south } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_ita days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_jap_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = JAP OR = { has_completed_focus = NW_ENG_mission_board_sail has_completed_focus = NW_ENG_mission_churchill_sail has_completed_focus = NW_USA_embassy_bench_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_jap days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_jap_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = JAP OR = { has_completed_focus = NW_ENG_mission_board_sail has_completed_focus = NW_ENG_mission_churchill_sail has_completed_focus = NW_USA_embassy_bench_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_jap days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_lbv_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = LBV OR = { has_completed_focus = NW_SPM_road_republic_east has_completed_focus = NW_SPM_road_savoy_east has_completed_focus = NW_SRI_envoy_nenni_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_lbv days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_lbv_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = LBV OR = { has_completed_focus = NW_SPM_road_republic_east has_completed_focus = NW_SPM_road_savoy_east has_completed_focus = NW_SRI_envoy_nenni_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_lbv days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_pap_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = PAP OR = { has_completed_focus = NW_LBV_take_PAP has_completed_focus = NW_SRI_envoy_maximum_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_pap days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_pap_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = PAP OR = { has_completed_focus = NW_LBV_take_PAP has_completed_focus = NW_SRI_envoy_maximum_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_pap days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_por_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = POR OR = { has_completed_focus = NW_SPR_embassy_junta_war has_completed_focus = NW_SPR_embassy_workers_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_por days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_por_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = POR OR = { has_completed_focus = NW_SPR_embassy_junta_war has_completed_focus = NW_SPR_embassy_workers_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_por days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_rom_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ROM OR = { has_completed_focus = NW_AUS_embassy_equal_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_rom days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_rom_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = ROM OR = { has_completed_focus = NW_AUS_embassy_equal_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_rom days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_sov_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SOV OR = { has_completed_focus = NW_FIN_FREE_embassy_order_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_sov days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_sov_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SOV OR = { has_completed_focus = NW_FIN_FREE_embassy_order_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_sov days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_spm_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SPM OR = { has_completed_focus = NW_FRA_expedition_red_war has_completed_focus = NW_LBV_take_SPM has_completed_focus = NW_PAP_external_fraternity_campaign has_completed_focus = NW_PAP_external_order_campaign has_completed_focus = NW_SRI_envoy_delegates_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_spm days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_spm_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SPM OR = { has_completed_focus = NW_FRA_expedition_red_war has_completed_focus = NW_LBV_take_SPM has_completed_focus = NW_PAP_external_fraternity_campaign has_completed_focus = NW_PAP_external_order_campaign has_completed_focus = NW_SRI_envoy_delegates_march } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_spm days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_spr_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SPR OR = { has_completed_focus = NW_FRA_expedition_blum_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_spr days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_spr_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = SPR OR = { has_completed_focus = NW_FRA_expedition_blum_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_spr days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_push_tur_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = TUR OR = { has_completed_focus = NW_GRE_embassy_admirals_war has_completed_focus = NW_TRP_embassy_school_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_push_tur days = 60 } add_stability = -0.015 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+ nwf_cover_tur_start = {
+  icon = generic_political_actions
+  visible = { AND = { has_war_with = TUR OR = { has_completed_focus = NW_GRE_embassy_admirals_war has_completed_focus = NW_TRP_embassy_school_war } } }
+  available = { custom_trigger_tooltip = { tooltip = nwf_reserve_free NOT = { has_country_flag = nwf_rail_tied } } }
+  cost = 30
+  complete_effect = { add_timed_idea = { idea = nwf_cover_tur days = 60 } add_war_support = -0.01 set_country_flag = { flag = nwf_rail_tied days = 60 } }
+  ai_will_do = { factor = 2 }
+ }
+}
+nwp_gallery = {
+ nwp_restore_eng = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_country_flag = nwp_eng_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_baldwin = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_baldwin } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_baldwin mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_churchill = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_churchill } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_churchill mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_crown = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_crown } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_crown mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_attlee = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_attlee } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_attlee mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_liberals = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_liberals } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_liberals mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_union = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_union } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_union mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_strike = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_strike } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_strike mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_board = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_board } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_board mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_eng_shirts = {
+  icon = generic_political_actions
+  visible = { tag = ENG has_focus_tree = NW_ENG_tree NOT = { has_country_flag = nwp_eng_shirts } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_eng = yes set_country_flag = nwp_eng_active set_country_flag = nwp_eng_shirts mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_aus = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_country_flag = nwp_aus_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_aus_equal = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_focus_tree = NW_AUS_tree NOT = { has_country_flag = nwp_aus_equal } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes set_country_flag = nwp_aus_active set_country_flag = nwp_aus_equal mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_aus_popular = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_focus_tree = NW_AUS_tree NOT = { has_country_flag = nwp_aus_popular } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes set_country_flag = nwp_aus_active set_country_flag = nwp_aus_popular mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_aus_bohemia = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_focus_tree = NW_AUS_tree NOT = { has_country_flag = nwp_aus_bohemia } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes set_country_flag = nwp_aus_active set_country_flag = nwp_aus_bohemia mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_aus_governors = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_focus_tree = NW_AUS_tree NOT = { has_country_flag = nwp_aus_governors } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes set_country_flag = nwp_aus_active set_country_flag = nwp_aus_governors mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_aus_staff = {
+  icon = generic_political_actions
+  visible = { tag = AUS has_focus_tree = NW_AUS_tree NOT = { has_country_flag = nwp_aus_staff } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_aus = yes set_country_flag = nwp_aus_active set_country_flag = nwp_aus_staff mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_lbv = {
+  icon = generic_political_actions
+  visible = { tag = LBV has_country_flag = nwp_lbv_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_lbv = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_lbv_lion = {
+  icon = generic_political_actions
+  visible = { tag = LBV has_focus_tree = NW_LBV_tree NOT = { has_country_flag = nwp_lbv_lion } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_lbv = yes set_country_flag = nwp_lbv_active set_country_flag = nwp_lbv_lion mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_lbv_alps = {
+  icon = generic_political_actions
+  visible = { tag = LBV has_focus_tree = NW_LBV_tree NOT = { has_country_flag = nwp_lbv_alps } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_lbv = yes set_country_flag = nwp_lbv_active set_country_flag = nwp_lbv_alps mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_lbv_prefect = {
+  icon = generic_political_actions
+  visible = { tag = LBV has_focus_tree = NW_LBV_tree NOT = { has_country_flag = nwp_lbv_prefect } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_lbv = yes set_country_flag = nwp_lbv_active set_country_flag = nwp_lbv_prefect mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_lbv_jury = {
+  icon = generic_political_actions
+  visible = { tag = LBV has_focus_tree = NW_LBV_tree NOT = { has_country_flag = nwp_lbv_jury } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_lbv = yes set_country_flag = nwp_lbv_active set_country_flag = nwp_lbv_jury mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_ser = {
+  icon = generic_political_actions
+  visible = { tag = SER has_country_flag = nwp_ser_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ser = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ser_witness = {
+  icon = generic_political_actions
+  visible = { tag = SER has_focus_tree = NW_SER_tree NOT = { has_country_flag = nwp_ser_witness } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ser = yes set_country_flag = nwp_ser_active set_country_flag = nwp_ser_witness mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ser_court = {
+  icon = generic_political_actions
+  visible = { tag = SER has_focus_tree = NW_SER_tree NOT = { has_country_flag = nwp_ser_court } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ser = yes set_country_flag = nwp_ser_active set_country_flag = nwp_ser_court mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ser_watch = {
+  icon = generic_political_actions
+  visible = { tag = SER has_focus_tree = NW_SER_tree NOT = { has_country_flag = nwp_ser_watch } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ser = yes set_country_flag = nwp_ser_active set_country_flag = nwp_ser_watch mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ser_officers = {
+  icon = generic_political_actions
+  visible = { tag = SER has_focus_tree = NW_SER_tree NOT = { has_country_flag = nwp_ser_officers } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ser = yes set_country_flag = nwp_ser_active set_country_flag = nwp_ser_officers mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_spr = {
+  icon = generic_political_actions
+  visible = { tag = SPR has_country_flag = nwp_spr_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_spr = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_spr_revolt = {
+  icon = generic_political_actions
+  visible = { tag = SPR has_focus_tree = NW_SPR_tree NOT = { has_country_flag = nwp_spr_revolt } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_spr = yes set_country_flag = nwp_spr_active set_country_flag = nwp_spr_revolt mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_trp = {
+  icon = generic_political_actions
+  visible = { tag = TRP has_country_flag = nwp_trp_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_trp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_trp_liaison = {
+  icon = generic_political_actions
+  visible = { tag = TRP has_focus_tree = NW_TRP_tree NOT = { has_country_flag = nwp_trp_liaison } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_trp = yes set_country_flag = nwp_trp_active set_country_flag = nwp_trp_liaison mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_trp_rival = {
+  icon = generic_political_actions
+  visible = { tag = TRP has_focus_tree = NW_TRP_tree NOT = { has_country_flag = nwp_trp_rival } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_trp = yes set_country_flag = nwp_trp_active set_country_flag = nwp_trp_rival mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_fra = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_country_flag = nwp_fra_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_orleans = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_orleans } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_orleans mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_leagues = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_leagues } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_leagues mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_pays = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_pays } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_pays mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_blum = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_blum } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_blum mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_radicals = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_radicals } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_radicals mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_fra_red = {
+  icon = generic_political_actions
+  visible = { tag = FRA has_focus_tree = NW_FRA_tree NOT = { has_country_flag = nwp_fra_red } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_fra = yes set_country_flag = nwp_fra_active set_country_flag = nwp_fra_red mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_ita = {
+  icon = generic_political_actions
+  visible = { tag = ITA has_country_flag = nwp_ita_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ita = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ita_centre = {
+  icon = generic_political_actions
+  visible = { tag = ITA has_focus_tree = NW_SRI_tree NOT = { has_country_flag = nwp_ita_centre } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ita = yes set_country_flag = nwp_ita_active set_country_flag = nwp_ita_centre mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ita_left = {
+  icon = generic_political_actions
+  visible = { tag = ITA has_focus_tree = NW_SRI_tree NOT = { has_country_flag = nwp_ita_left } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ita = yes set_country_flag = nwp_ita_active set_country_flag = nwp_ita_left mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ita_right = {
+  icon = generic_political_actions
+  visible = { tag = ITA has_focus_tree = NW_SRI_tree NOT = { has_country_flag = nwp_ita_right } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ita = yes set_country_flag = nwp_ita_active set_country_flag = nwp_ita_right mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_spm = {
+  icon = generic_political_actions
+  visible = { tag = SPM has_country_flag = nwp_spm_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_spm = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_spm_savoy = {
+  icon = generic_political_actions
+  visible = { tag = SPM has_focus_tree = NW_SPM_tree NOT = { has_country_flag = nwp_spm_savoy } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_spm = yes set_country_flag = nwp_spm_active set_country_flag = nwp_spm_savoy mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_spm_republic = {
+  icon = generic_political_actions
+  visible = { tag = SPM has_focus_tree = NW_SPM_tree NOT = { has_country_flag = nwp_spm_republic } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_spm = yes set_country_flag = nwp_spm_active set_country_flag = nwp_spm_republic mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_sov = {
+  icon = generic_political_actions
+  visible = { tag = SOV has_country_flag = nwp_sov_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_sov = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_sov_anarch = {
+  icon = generic_political_actions
+  visible = { tag = SOV has_focus_tree = NW_SOV_tree has_completed_focus = NW_RP_eagle NOT = { has_country_flag = nwp_sov_anarch } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_sov = yes set_country_flag = nwp_sov_active set_country_flag = nwp_sov_anarch mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_restore_ger = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_country_flag = nwp_ger_active }
+  available = { always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_kaiser = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_kaiser } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_kaiser nwp_ger_show_kaiser = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_staff = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_staff } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_staff nwp_ger_show_staff = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_uspd = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_uspd } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_uspd nwp_ger_show_uspd = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_kpd = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_kpd } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_kpd nwp_ger_show_kpd = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_spd = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_spd } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_spd nwp_ger_show_spd = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_fvp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_fvp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_fvp nwp_ger_show_fvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_centre = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_centre } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_centre nwp_ger_show_centre = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_dnvp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_dnvp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_dnvp nwp_ger_show_dnvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_farm = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_farm } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_farm nwp_ger_show_farm = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_westarp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_westarp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_westarp nwp_ger_show_westarp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_nlp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_nlp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_nlp nwp_ger_show_nlp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_christ = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_christ } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_christ nwp_ger_show_christ = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_council = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_council } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_council nwp_ger_show_council = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_peace = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_peace } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_peace nwp_ger_show_peace = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_union = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_union } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_union nwp_ger_show_union = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_nation = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_nation } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_nation nwp_ger_show_nation = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_kpd = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_kpd } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_kpd nwp_ger_show_front_kpd = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_spd = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_spd } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_spd nwp_ger_show_front_spd = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_fvp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_fvp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_fvp nwp_ger_show_front_fvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_centre = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_centre } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_centre nwp_ger_show_front_centre = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_dnvp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_dnvp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_dnvp nwp_ger_show_front_dnvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_bvp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_bvp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_bvp nwp_ger_show_front_bvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_rhein = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_rhein } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_rhein nwp_ger_show_front_rhein = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_farm = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_farm } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_farm nwp_ger_show_front_farm = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_westarp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_westarp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_westarp nwp_ger_show_front_westarp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_nlp = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_nlp } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_nlp nwp_ger_show_front_nlp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_city = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_city } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_city nwp_ger_show_front_city = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_christ = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_christ } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_christ nwp_ger_show_front_christ = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_council = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_council } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_council nwp_ger_show_front_council = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_peace = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_peace } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_peace nwp_ger_show_front_peace = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_union = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_union } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_union nwp_ger_show_front_union = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_nation = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_nation } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_nation nwp_ger_show_front_nation = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_north = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_north } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_north nwp_ger_show_front_north = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_silesia = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_silesia } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_silesia nwp_ger_show_front_silesia = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_polish = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_polish } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_polish nwp_ger_show_front_polish = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_court = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_court } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_court nwp_ger_show_front_court = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_saxony = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_saxony } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_saxony nwp_ger_show_front_saxony = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_open_ger_front_wur = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_wur } }
+  available = { is_debug = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_wur nwp_ger_show_front_wur = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+}

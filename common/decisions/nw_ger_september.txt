@@ -79,6 +79,8 @@ nwb_fronts = {
         days_remove = 30
         visible = {
             has_country_flag = nwb_belligerent
+            NOT = { has_war_with = FRA }
+            NOT = { FRA = { owns_state = 28 } }
             28 = {
                 OR = {
                     AND = {
@@ -93,6 +95,8 @@ nwb_fronts = {
             }
         }
         available = { NOT = { has_country_flag = nwb_busyfront } }
+        cancel_trigger = { OR = { has_war_with = FRA FRA = { owns_state = 28 } } }
+        cancel_effect = { nwa_leave_alsace = yes }
         complete_effect = {
             set_country_flag = { flag = nwb_busyfront days = 30 }
             28 = { add_dynamic_modifier = { modifier = nwb_push days = 30 scope = ROOT } }
@@ -930,7 +934,7 @@ nwb_alsace = {
         }
         complete_effect = {
             set_country_flag = nwb_intervention
-            28 = { owner = { save_global_event_target_as = nwc_opponent } }
+            28 = { owner = { save_global_event_target_as = nwc_opponent nwa_leave_alsace = yes } }
             if = {
                 limit = { NOT = { has_war_with = event_target:nwc_opponent } }
                 set_country_flag = nwb_limited

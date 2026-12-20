@@ -1,0 +1,50 @@
+on_actions = {
+ on_weekly = {
+  effect = {
+   if = { limit = { nwd_berlin = yes } nwd_session = yes }
+   else_if = {
+    limit = { has_country_flag = nwd_delayed nwd_federal = yes nwd_division_safe = yes }
+    clr_country_flag = nwd_delayed
+    country_event = { id = nwbound.3 }
+   }
+  }
+ }
+ on_daily = {
+  effect = {
+   if = {
+    limit = { nwd_berlin = yes }
+    if = { limit = { has_war = yes has_country_flag = nwd_drive } nwd_front = yes }
+    if = { limit = { has_country_flag = nwd_pending NOT = { has_country_flag = nwd_deadline } } nwd_session = yes }
+   }
+  }
+ }
+ on_capitulation = {
+  effect = {
+   if = {
+    limit = { has_event_target = nwd_capital event_target:nwd_capital = { nwd_berlin = yes } FROM = { nwd_participant = yes } has_war_with = event_target:nwd_capital }
+    if = {
+     limit = { has_country_flag = nwd_wartime }
+     every_owned_state = {
+      limit = { nwd_homeland = yes OR = { controller = { nwd_participant = yes } is_controlled_by = ROOT } }
+      nwd_take_district = yes
+     }
+     nwd_finish_campaign = yes
+    }
+    else_if = { limit = { tag = FRA has_country_flag = nwd_french_war } nwd_recover_alsace = yes }
+   }
+  }
+ }
+ on_subject_free = {
+  effect = {
+   if = {
+    limit = { has_country_flag = nwd_land NOT = { is_subject_of = event_target:nwd_capital } }
+    clr_country_flag = nwd_land
+    clr_country_flag = nwd_petition
+    remove_ideas = nwd_league
+    remove_ideas = nwd_high
+    if = { limit = { has_focus_tree = NW_GER_land_tree } load_focus_tree = { tree = NW_generic_development keep_completed = no } }
+    event_target:nwd_capital = { nwd_recount = yes }
+   }
+  }
+ }
+}

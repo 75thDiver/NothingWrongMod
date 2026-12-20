@@ -16,7 +16,7 @@ nwb_petition_tick = {
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 8 } } } modifier = { factor = 4 check_variable = { nwb_land4 > 35 } } set_variable = { nwb_petition = 8 } }
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 9 } } } modifier = { factor = 4 check_variable = { nwb_land5 > 35 } } set_variable = { nwb_petition = 9 } }
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 10 } } } modifier = { factor = 4 check_variable = { nwb_land6 > 35 } } set_variable = { nwb_petition = 10 } }
-            10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 11 } } } modifier = { factor = 4 check_variable = { nwb_land7 > 35 } } set_variable = { nwb_petition = 11 } }
+            10 = { modifier = { factor = 0 OR = { NOT = { nwa_held = yes } check_variable = { nwb_petition = 11 } } } modifier = { factor = 4 check_variable = { nwb_land7 > 35 } } set_variable = { nwb_petition = 11 } }
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 12 } check_variable = { nwb_land0 < 20 } } } set_variable = { nwb_petition = 12 } }
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 13 } has_country_flag = nwb_busy } } set_variable = { nwb_petition = 13 } }
             10 = { modifier = { factor = 0 OR = { check_variable = { nwb_petition = 14 } has_country_flag = nwb_busy } } set_variable = { nwb_petition = 14 } }
@@ -111,7 +111,7 @@ nwb_grant_petition = {
         nw_recount = yes
     }
     else_if = {
-        limit = { check_variable = { nwb_petition = 11 } }
+        limit = { nwa_held = yes check_variable = { nwb_petition = 11 } }
         add_to_variable = { var = nwb_land7 value = -15 }
         clamp_variable = { var = nwb_land7 min = 0 max = 100 }
         clr_country_flag = nwb_bloc

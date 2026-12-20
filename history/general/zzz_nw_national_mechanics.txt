@@ -1,8 +1,10 @@
 # Nothing Wrong 0.14: initial mechanics, after native scenario setup.
-GER = { nw_ger_init = yes set_party_name = { ideology = democratic name = NW_GER_start_democratic long_name = NW_GER_start_democratic_long } set_party_name = { ideology = communism name = NW_kpd_party long_name = NW_kpd_party_long } load_focus_tree = { tree = NW_GER_tree keep_completed = no } }
+GER = { nw_ger_init = yes set_party_name = { ideology = democratic name = NW_GER_democratic_party long_name = NW_GER_democratic_party_long } set_party_name = { ideology = communism name = NW_kpd_party long_name = NW_kpd_party_long } load_focus_tree = { tree = NW_GER_tree keep_completed = no } }
 SOV = { set_variable = { nw_health = 45 } set_variable = { nw_trust = 45 } set_variable = { nw_army_loyalty = 45 } set_variable = { nw_opposition = 0 } load_focus_tree = { tree = NW_SOV_tree keep_completed = no } }
 AUS = { set_variable = { nw_federal_trust = 50 } load_focus_tree = { tree = NW_AUS_tree keep_completed = no } }
-HUN = { set_variable = { nw_hungarian_trust = 45 } load_focus_tree = { tree = NW_HUN_tree keep_completed = no } }
+HUN = { set_country_flag = nwdc_constituent load_focus_tree = { tree = NW_generic_development keep_completed = yes } }
+CRO = { set_country_flag = nwdc_constituent load_focus_tree = { tree = NW_generic_development keep_completed = yes } }
+GAL = { set_country_flag = nwdc_constituent load_focus_tree = { tree = NW_generic_development keep_completed = yes } }
 USA = { load_focus_tree = { tree = NW_USA_tree keep_completed = no } }
 SPM = { load_focus_tree = { tree = NW_SPM_tree keep_completed = no } }
 PAP = { load_focus_tree = { tree = NW_PAP_tree keep_completed = no } }
@@ -17,3 +19,26 @@ MAN = {
  nw_condominium_register = yes
  nw_man_maintain_access = yes
 }
+LBV = { load_focus_tree = { tree = NW_LBV_tree keep_completed = no } }
+IRE = { IRE_william_norton = { set_portraits = { civilian = { large = GFX_portrait_nw_william_norton } } } load_focus_tree = { tree = NW_IRE_tree keep_completed = no } }
+SER = { load_focus_tree = { tree = NW_SER_tree keep_completed = no } }
+SPR = {
+ load_focus_tree = { tree = NW_SPR_tree keep_completed = no }
+ if = { limit = { has_idea = SPR_military_disloyalty } remove_ideas = SPR_military_disloyalty }
+ if = { limit = { has_idea = SPR_political_violence } remove_ideas = SPR_political_violence }
+ if = { limit = { has_idea = SPR_national_strikes_3 } remove_ideas = SPR_national_strikes_3 }
+ if = { limit = { has_idea = SPA_carlism_1 } remove_ideas = SPA_carlism_1 }
+ add_ideas = nw_shore_plot
+ country_event = { id = nw_coast.21 days = 46 }
+ country_event = { id = nw_coast.22 days = 197 }
+}
+
+# No Washington or London naval restrictions in this timeline.
+ENG = {
+ clr_global_flag = MTG_naval_treaty_signatories
+ clr_global_flag = MTG_second_london_conference
+}
+ENG = { if = { limit = { has_idea = MTG_naval_treaty_adherent } remove_ideas = MTG_naval_treaty_adherent } }
+FRA = { if = { limit = { has_idea = MTG_naval_treaty_adherent } remove_ideas = MTG_naval_treaty_adherent } }
+JAP = { if = { limit = { has_idea = MTG_naval_treaty_adherent } remove_ideas = MTG_naval_treaty_adherent } }
+USA = { if = { limit = { has_idea = MTG_naval_treaty_adherent } remove_ideas = MTG_naval_treaty_adherent } }

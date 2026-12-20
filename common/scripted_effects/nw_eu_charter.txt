@@ -1,0 +1,71 @@
+# Moscow. Run after the completion flag is visible, including bypassed focuses.
+nw_eu_schedule_charter = {
+ custom_effect_tooltip = nw_eu_charter_send_tt
+ hidden_effect = { set_country_flag = nw_eu_charter_review }
+}
+
+nw_eu_dispatch_charters = {
+ every_country = {
+  limit = {
+   NOT = {
+    has_country_flag = nw_eu_charter_pending
+    has_country_flag = nw_eu_charter_declined
+    has_country_flag = nw_eu_charter_signed
+    has_country_flag = nw_rpr_pending
+   }
+   nw_eu_charter_partner = yes
+   nw_eu_charter_open = yes
+  }
+  set_country_flag = nw_eu_charter_pending
+  if = {
+   limit = { tag = GER nw_eu_berlin_pact = yes }
+   SOV = { set_country_flag = nw_eu_berlin_pact_offer }
+  }
+  country_event = { id = nweucharter.1 }
+ }
+}
+
+# Addressee. A joint front postpones both expulsion and the start of the war goal.
+nw_eu_settle_refusal = {
+ if = {
+  limit = {
+   SOV = { nw_eu_charter_sponsor = yes }
+   is_subject = no
+   NOT = { has_war_with = SOV tag = SOV original_tag = SWI }
+  }
+  if = {
+   limit = { has_war_together_with = SOV }
+   set_country_flag = nw_eu_charter_deferred
+   SOV = { set_country_flag = nw_eu_charter_waiting }
+  }
+  else = {
+   if = {
+    limit = { is_in_faction_with = SOV SOV = { is_faction_leader = yes } }
+    SOV = { remove_from_faction = ROOT }
+   }
+   if = {
+    limit = { NOT = { is_in_faction_with = SOV } }
+    SOV = {
+     if = {
+      limit = { NOT = { has_wargoal_against = ROOT } }
+      create_wargoal = { type = annex_everything target = ROOT expire = 730 }
+     }
+     country_event = { id = nweucharter.3 }
+    }
+   }
+  }
+ }
+}
+
+# Moscow. Only run while one or more answers await the last shared war's end.
+nw_eu_review_refusals = {
+ clr_country_flag = nw_eu_charter_waiting
+ every_country = {
+  limit = { has_country_flag = nw_eu_charter_deferred }
+  if = {
+   limit = { has_war_together_with = SOV SOV = { nw_eu_charter_sponsor = yes } }
+   SOV = { set_country_flag = nw_eu_charter_waiting }
+  }
+  else = { country_event = { id = nweucharter.2 } }
+ }
+}

@@ -21,6 +21,27 @@ def focus_ids(nodes):
 
 
 class Crowns(unittest.TestCase):
+    def test_habsburg_status_requires_both_the_crown_and_vienna(self):
+        state = val(load("common/autonomous_states/nw_federal_part.txt"), "autonomy_state")
+        status = val(state, "id")
+        self.assertEqual(status, "autonomy_nw_federal_part")
+        allowed = val(state, "allowed")
+        self.assertCountEqual([n.key for n in allowed], ["OVERLORD", "OR"])
+        self.assertEqual([(n.key, n.value) for n in val(allowed, "OVERLORD")], [("tag", "AUS")])
+        scenario = load("history/general/zz_nw_1936_scenario.txt")
+        grants = {
+            (country.key, val(grant, "target"))
+            for country in scenario if isinstance(country.value, list)
+            for grant in vals(country.value, "set_autonomy")
+            if val(grant, "autonomy_state") == status
+        }
+        self.assertEqual(grants, {("AUS", tag) for tag in ("HUN", "CRO", "GAL")})
+        self.assertCountEqual(
+            [(n.key, n.value) for n in val(allowed, "OR")],
+            [("tag", target) for _, target in grants],
+        )
+        self.assertEqual(val(val(state, "can_take_level"), "always"), "no")
+
     def test_only_successors_share_the_new_russia_tree(self):
         switch = val(load("common/scripted_effects/nw_home_rule.txt"), "nw_crown_switch_tree")
         for path, branch in (("if", "pol"), ("else_if", "fin")):
@@ -33,7 +54,12 @@ class Crowns(unittest.TestCase):
                 self.assertEqual(val(val(successor, "country"), "factor"), "0")
                 loader = val(val(switch, path), "load_focus_tree")
                 self.assertEqual(val(loader, "tree"), val(successor, "id"))
-                self.assertEqual(val(loader, "keep_completed"), "no")
+                common = set(vals(initial, "shared_focus")) & set(vals(successor, "shared_focus"))
+                if branch == "pol":
+                    self.assertEqual(common, {"NW_POL_mills", "NW_POL_roll", "NW_POL_hangar"})
+                    self.assertEqual(val(loader, "keep_completed"), "yes")
+                else:
+                    self.assertEqual(val(loader, "keep_completed"), "no")
 
     def test_commission_members_and_termination(self):
         history = val(load("history/general/zzz_nw_national_mechanics.txt"), "MAN")

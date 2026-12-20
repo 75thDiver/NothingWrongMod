@@ -1,0 +1,72 @@
+nwa_fighter = {
+    exists = yes
+    has_country_flag = nwb_belligerent
+    has_capitulated = no
+    NOT = { tag = FRA }
+    NOT = { tag = AUS }
+}
+nwa_command = {
+    has_global_flag = nw_september_war
+    nwa_fighter = yes
+    has_country_flag = nwa_orders_open
+}
+nwa_opponent = {
+    nwa_command = yes
+    has_war_with = FROM
+    FROM = { nwa_fighter = yes }
+}
+nwa_held = { owns_state = 28 controls_state = 28 }
+nwa_home = {
+    OR = {
+        is_core_of = ROOT
+        AND = { is_core_of = GER ROOT = { has_country_flag = nwa_survivor } }
+    }
+}
+nwa_workers = {
+    OR = {
+        has_country_flag = nwb_front_kpd
+        has_country_flag = nwb_front_council
+        has_country_flag = nwb_front_spd
+        has_country_flag = nwb_front_christ
+    }
+}
+nwa_staff = {
+    OR = {
+        has_country_flag = nwb_front_court
+        has_country_flag = nwb_front_dnvp
+        has_country_flag = nwb_front_union
+        has_country_flag = nwb_front_north
+        has_country_flag = nwb_front_silesia
+        has_country_flag = nwb_front_westarp
+    }
+}
+nwa_rival = {
+    OR = {
+        AND = { nwa_workers = yes FROM = { nwa_staff = yes } }
+        AND = { nwa_staff = yes FROM = { nwa_workers = yes } }
+        AND = { has_country_flag = nwb_regional FROM = { has_country_flag = nwb_front_court } }
+        AND = { has_country_flag = nwb_front_court FROM = { has_country_flag = nwb_regional } }
+    }
+}
+nwa_claimant = {
+    has_country_flag = nwa_survivor
+    NOT = { has_country_flag = nwb_belligerent }
+    NOT = { has_country_flag = nwd_union }
+    NOT = { has_country_flag = nwa_separate }
+    is_subject = no
+    FRA = { exists = yes owns_state = 28 controls_state = 28 }
+    NOT = { has_war_with = FRA }
+    NOT = { is_in_faction_with = FRA }
+    NOT = { has_country_flag = nwa_wait }
+}
+nwa_cut_off = {
+    OR = {
+        NOT = { owns_state = 28 }
+        NOT = { owns_state = 57 }
+        NOT = { owns_state = 66 }
+        NOT = { owns_state = 42 }
+        NOT = { owns_state = 53 }
+        NOT = { owns_state = 52 }
+        NOT = { owns_state = 65 }
+    }
+}

@@ -28,7 +28,11 @@ focus_tree = {
 				days = 1
 			}
 			nw_sri_refresh = yes
-		}
+   set_variable = { var = nwf_centre value = 34 }
+   set_variable = { var = nwf_left value = 33 }
+   set_variable = { var = nwf_right value = 33 }
+   set_variable = { var = nwf_round value = 0 }
+  }
 
 		ai_will_do = {
 			factor = 10
@@ -715,11 +719,12 @@ focus_tree = {
 
  focus = {
   id = NW_SRI_avanti
+  available = { custom_trigger_tooltip = { tooltip = nwf_bloc_centre has_country_flag = nwf_bloc_centre } }
   icon = GFX_focus_generic_printing_press
   relative_position_id = NW_SRI_vote
   x = -2 y = 1
   prerequisite = { focus = NW_SRI_vote }
-  mutually_exclusive = { focus = NW_SRI_gramsci }
+  mutually_exclusive = { focus = NW_SRI_coops focus = NW_SRI_gramsci }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -730,11 +735,12 @@ focus_tree = {
 
  focus = {
   id = NW_SRI_gramsci
+  available = { custom_trigger_tooltip = { tooltip = nwf_bloc_left has_country_flag = nwf_bloc_left } }
   icon = GFX_goal_nw_scene_carnation
   relative_position_id = NW_SRI_vote
   x = 2 y = 1
   prerequisite = { focus = NW_SRI_vote }
-  mutually_exclusive = { focus = NW_SRI_avanti }
+  mutually_exclusive = { focus = NW_SRI_avanti focus = NW_SRI_coops }
   search_filters = { FOCUS_FILTER_STABILITY }
   cost = 5
   completion_reward = {
@@ -781,7 +787,7 @@ focus_tree = {
   icon = GFX_goal_nw_scene_forge
   relative_position_id = NW_SRI_maximum
   x = 2 y = 1
-  prerequisite = { focus = NW_SRI_maximum focus = NW_SRI_delegates }
+  prerequisite = { focus = NW_SRI_maximum focus = NW_SRI_delegates focus = NW_SRI_nenni }
   search_filters = { FOCUS_FILTER_WAR_SUPPORT }
   cost = 10
   completion_reward = {
@@ -1411,5 +1417,2975 @@ focus_tree = {
    add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
   }
   ai_will_do = { factor = 2 }
+ }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_ITA_council_agenda
+  icon = GFX_goal_nw_scene_fist_red
+  x = 86 y = 0
+  available = { has_completed_focus = NW_SRI_vote }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_sitting_avanti
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -14 y = 2
+  prerequisite = { focus = NW_ITA_council_opening_north focus = NW_ITA_council_opening_floor }
+  mutually_exclusive = { focus = NW_ITA_council_sitting_councils }
+  available = { has_completed_focus = NW_SRI_maximum }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.41 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_mandate_strike
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 3
+  prerequisite = { focus = NW_ITA_council_sitting_avanti }
+  mutually_exclusive = { focus = NW_ITA_council_mandate_cells }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.41.a_req has_country_flag = nw_council_ita_backs_strike } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025
+   hidden_effect = { clr_country_flag = nw_council_ita_avanti_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_strike }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -20 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_strike }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 5
+  prerequisite = { focus = NW_ITA_council_strike_unions }
+  prerequisite = { focus = NW_ITA_council_strike_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_settlement
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 6
+  prerequisite = { focus = NW_ITA_council_strike_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ita_strike
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 7
+  prerequisite = { focus = NW_ITA_council_strike_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 8
+  prerequisite = { focus = NW_ITA_council_strike_strike_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -28 y = 9
+  prerequisite = { focus = NW_ITA_council_strike_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 9
+  prerequisite = { focus = NW_ITA_council_strike_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 10
+  prerequisite = { focus = NW_ITA_council_strike_strike_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_strike_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 11
+  prerequisite = { focus = NW_ITA_council_strike_strike_delegates }
+  prerequisite = { focus = NW_ITA_council_strike_strike_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_strike days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 14
+  prerequisite = { focus = NW_ITA_council_strike_agreement focus = NW_ITA_council_strike_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = -28 y = 15
+  prerequisite = { focus = NW_ITA_council_strike_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 15
+  prerequisite = { focus = NW_ITA_council_strike_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 15
+  prerequisite = { focus = NW_ITA_council_strike_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 16
+  prerequisite = { focus = NW_ITA_council_strike_worker_hearings }
+  prerequisite = { focus = NW_ITA_council_strike_worker_delegates }
+  prerequisite = { focus = NW_ITA_council_strike_worker_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_worker_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 17
+  prerequisite = { focus = NW_ITA_council_strike_worker_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_worker days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 18
+  prerequisite = { focus = NW_ITA_council_strike_worker_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = -28 y = 19
+  prerequisite = { focus = NW_ITA_council_strike_rally_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 19
+  prerequisite = { focus = NW_ITA_council_strike_rally_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 20
+  prerequisite = { focus = NW_ITA_council_strike_rally_hearings }
+  prerequisite = { focus = NW_ITA_council_strike_rally_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 21
+  prerequisite = { focus = NW_ITA_council_strike_rally_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_rally_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 22
+  prerequisite = { focus = NW_ITA_council_strike_rally_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_rally days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -18 y = 7
+  prerequisite = { focus = NW_ITA_council_strike_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = -18 y = 8
+  prerequisite = { focus = NW_ITA_council_strike_print_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -20 y = 9
+  prerequisite = { focus = NW_ITA_council_strike_print_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -20 y = 10
+  prerequisite = { focus = NW_ITA_council_strike_print_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -20 y = 11
+  prerequisite = { focus = NW_ITA_council_strike_print_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_print_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_ITA_council_agenda
+  x = -20 y = 13
+  prerequisite = { focus = NW_ITA_council_strike_party_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_print days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -26 y = 12
+  prerequisite = { focus = NW_ITA_council_strike_strike_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.18 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -28 y = 13
+  prerequisite = { focus = NW_ITA_council_strike_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_strike_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.18.a_req has_country_flag = nw_cabinet_ita_strike_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -24 y = 13
+  prerequisite = { focus = NW_ITA_council_strike_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_strike_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.18.b_req has_country_flag = nw_cabinet_ita_strike_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -16 y = 9
+  prerequisite = { focus = NW_ITA_council_strike_print_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -16 y = 10
+  prerequisite = { focus = NW_ITA_council_strike_party_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_ITA_council_agenda
+  x = -16 y = 11
+  prerequisite = { focus = NW_ITA_council_strike_party_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -18 y = 12
+  prerequisite = { focus = NW_ITA_council_strike_print_reading }
+  prerequisite = { focus = NW_ITA_council_strike_party_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -16 y = 13
+  prerequisite = { focus = NW_ITA_council_strike_party_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_party_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -18 y = 14
+  prerequisite = { focus = NW_ITA_council_strike_print_act }
+  prerequisite = { focus = NW_ITA_council_strike_party_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_party days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 23
+  prerequisite = { focus = NW_ITA_council_strike_rally_act }
+  prerequisite = { focus = NW_ITA_council_strike_party_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -25 y = 24
+  prerequisite = { focus = NW_ITA_council_strike_women_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_ITA_council_agenda
+  x = -19 y = 24
+  prerequisite = { focus = NW_ITA_council_strike_women_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -25 y = 25
+  prerequisite = { focus = NW_ITA_council_strike_women_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -19 y = 25
+  prerequisite = { focus = NW_ITA_council_strike_women_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_women_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 26
+  prerequisite = { focus = NW_ITA_council_strike_women_articles }
+  prerequisite = { focus = NW_ITA_council_strike_women_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_women days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_strike_charter
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -22 y = 27
+  prerequisite = { focus = NW_ITA_council_strike_women_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ita_strike add_idea = nw_charter_ita_strike }
+   if = { limit = { has_completed_focus = NW_ITA_council_strike_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_mandate_cells
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 3
+  prerequisite = { focus = NW_ITA_council_sitting_avanti }
+  mutually_exclusive = { focus = NW_ITA_council_mandate_strike }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.41.b_req has_country_flag = nw_council_ita_backs_cells } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.02 add_stability = -0.01
+   hidden_effect = { clr_country_flag = nw_council_ita_avanti_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -8 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_cells }
+  mutually_exclusive = { focus = NW_ITA_council_cells_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -4 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_cells }
+  mutually_exclusive = { focus = NW_ITA_council_cells_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_settlement
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 5
+  prerequisite = { focus = NW_ITA_council_cells_inquiry focus = NW_ITA_council_cells_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ita_cells
+   add_to_variable = { var = nw_sri_council_cohesion value = -5 } nw_sri_refresh = yes add_war_support = 0.03
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 6
+  prerequisite = { focus = NW_ITA_council_cells_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_hearings
+  mutually_exclusive = { focus = NW_ITA_council_cells_underground_delegates }
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 7
+  prerequisite = { focus = NW_ITA_council_cells_underground_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_delegates
+  mutually_exclusive = { focus = NW_ITA_council_cells_underground_hearings }
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 7
+  prerequisite = { focus = NW_ITA_council_cells_underground_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 8
+  prerequisite = { focus = NW_ITA_council_cells_underground_hearings focus = NW_ITA_council_cells_underground_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 9
+  prerequisite = { focus = NW_ITA_council_cells_underground_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_underground_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 10
+  prerequisite = { focus = NW_ITA_council_cells_underground_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_underground days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 11
+  prerequisite = { focus = NW_ITA_council_cells_underground_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 12
+  prerequisite = { focus = NW_ITA_council_cells_cadres_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 13
+  prerequisite = { focus = NW_ITA_council_cells_cadres_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 13
+  prerequisite = { focus = NW_ITA_council_cells_cadres_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 13
+  prerequisite = { focus = NW_ITA_council_cells_cadres_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_cadres_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 14
+  prerequisite = { focus = NW_ITA_council_cells_cadres_delegates }
+  prerequisite = { focus = NW_ITA_council_cells_cadres_articles }
+  prerequisite = { focus = NW_ITA_council_cells_cadres_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cadres days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 17
+  prerequisite = { focus = NW_ITA_council_cells_agreement focus = NW_ITA_council_cells_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 18
+  prerequisite = { focus = NW_ITA_council_cells_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 19
+  prerequisite = { focus = NW_ITA_council_cells_safety_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 19
+  prerequisite = { focus = NW_ITA_council_cells_safety_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 20
+  prerequisite = { focus = NW_ITA_council_cells_safety_delegates }
+  prerequisite = { focus = NW_ITA_council_cells_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 21
+  prerequisite = { focus = NW_ITA_council_cells_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 15
+  prerequisite = { focus = NW_ITA_council_cells_cadres_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.19 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 16
+  prerequisite = { focus = NW_ITA_council_cells_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_cells_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.19.a_req has_country_flag = nw_cabinet_ita_cells_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 16
+  prerequisite = { focus = NW_ITA_council_cells_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_cells_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.19.b_req has_country_flag = nw_cabinet_ita_cells_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 22
+  prerequisite = { focus = NW_ITA_council_cells_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -12 y = 23
+  prerequisite = { focus = NW_ITA_council_cells_force_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -12 y = 24
+  prerequisite = { focus = NW_ITA_council_cells_force_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -12 y = 25
+  prerequisite = { focus = NW_ITA_council_cells_force_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_ITA_council_agenda
+  x = -8 y = 23
+  prerequisite = { focus = NW_ITA_council_cells_force_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_force_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 26
+  prerequisite = { focus = NW_ITA_council_cells_force_articles }
+  prerequisite = { focus = NW_ITA_council_cells_force_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_force days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 27
+  prerequisite = { focus = NW_ITA_council_cells_force_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = -12 y = 28
+  prerequisite = { focus = NW_ITA_council_cells_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -8 y = 28
+  prerequisite = { focus = NW_ITA_council_cells_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 29
+  prerequisite = { focus = NW_ITA_council_cells_youth_hearings }
+  prerequisite = { focus = NW_ITA_council_cells_youth_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 30
+  prerequisite = { focus = NW_ITA_council_cells_youth_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_youth_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_ITA_council_agenda
+  x = -10 y = 31
+  prerequisite = { focus = NW_ITA_council_cells_youth_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_youth days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 22
+  prerequisite = { focus = NW_ITA_council_cells_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -4 y = 23
+  prerequisite = { focus = NW_ITA_council_cells_emergency_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = 0 y = 23
+  prerequisite = { focus = NW_ITA_council_cells_emergency_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_ITA_council_agenda
+  x = 0 y = 24
+  prerequisite = { focus = NW_ITA_council_cells_emergency_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = 0 y = 25
+  prerequisite = { focus = NW_ITA_council_cells_emergency_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_emergency_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -2 y = 26
+  prerequisite = { focus = NW_ITA_council_cells_emergency_hearings }
+  prerequisite = { focus = NW_ITA_council_cells_emergency_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_emergency days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_cells_charter
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -6 y = 32
+  prerequisite = { focus = NW_ITA_council_cells_youth_act }
+  prerequisite = { focus = NW_ITA_council_cells_emergency_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ita_cells add_idea = nw_charter_ita_cells }
+   if = { limit = { has_completed_focus = NW_ITA_council_cells_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_sitting_councils
+  icon = GFX_goal_nw_scene_plough_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 18 y = 2
+  prerequisite = { focus = NW_ITA_council_opening_mills }
+  mutually_exclusive = { focus = NW_ITA_council_sitting_avanti }
+  available = { OR = { has_completed_focus = NW_SRI_delegates has_completed_focus = NW_SRI_nenni } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { has_completed_focus = NW_SRI_nenni } country_event = { id = nwcourse.45 } } else = { country_event = { id = nw_coalition.42 } } }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_mandate_south
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 3
+  prerequisite = { focus = NW_ITA_council_sitting_councils }
+  mutually_exclusive = { focus = NW_ITA_council_mandate_factory }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.42.a_req has_country_flag = nw_council_ita_backs_south } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02
+   hidden_effect = { clr_country_flag = nw_council_ita_councils_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 8 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_south }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 12 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_south }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_settlement
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 5
+  prerequisite = { focus = NW_ITA_council_south_ballot }
+  prerequisite = { focus = NW_ITA_council_south_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ita_south
+   add_to_variable = { var = nw_sri_council_cohesion value = 12 } nw_sri_refresh = yes
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 6 y = 6
+  prerequisite = { focus = NW_ITA_council_south_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_hearings
+  mutually_exclusive = { focus = NW_ITA_council_south_tenants_delegates }
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 4 y = 7
+  prerequisite = { focus = NW_ITA_council_south_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_delegates
+  mutually_exclusive = { focus = NW_ITA_council_south_tenants_hearings }
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 8 y = 7
+  prerequisite = { focus = NW_ITA_council_south_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 6 y = 8
+  prerequisite = { focus = NW_ITA_council_south_tenants_hearings focus = NW_ITA_council_south_tenants_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 6 y = 9
+  prerequisite = { focus = NW_ITA_council_south_tenants_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 6 y = 10
+  prerequisite = { focus = NW_ITA_council_south_tenants_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 14 y = 6
+  prerequisite = { focus = NW_ITA_council_south_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 14 y = 7
+  prerequisite = { focus = NW_ITA_council_south_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 12 y = 8
+  prerequisite = { focus = NW_ITA_council_south_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 12 y = 9
+  prerequisite = { focus = NW_ITA_council_south_village_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 12 y = 10
+  prerequisite = { focus = NW_ITA_council_south_village_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_village_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 12 y = 12
+  prerequisite = { focus = NW_ITA_council_south_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_village days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 16 y = 8
+  prerequisite = { focus = NW_ITA_council_south_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 16 y = 9
+  prerequisite = { focus = NW_ITA_council_south_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 16 y = 10
+  prerequisite = { focus = NW_ITA_council_south_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 14 y = 11
+  prerequisite = { focus = NW_ITA_council_south_village_reading }
+  prerequisite = { focus = NW_ITA_council_south_coops_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 16 y = 12
+  prerequisite = { focus = NW_ITA_council_south_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_coops_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 14 y = 13
+  prerequisite = { focus = NW_ITA_council_south_village_act }
+  prerequisite = { focus = NW_ITA_council_south_coops_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coops days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 14
+  prerequisite = { focus = NW_ITA_council_south_tenants_act }
+  prerequisite = { focus = NW_ITA_council_south_coops_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 15
+  prerequisite = { focus = NW_ITA_council_south_tongues_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_ITA_council_south_tongues_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 13 y = 16
+  prerequisite = { focus = NW_ITA_council_south_tongues_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 13 y = 17
+  prerequisite = { focus = NW_ITA_council_south_tongues_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_tongues_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 18
+  prerequisite = { focus = NW_ITA_council_south_tongues_delegates }
+  prerequisite = { focus = NW_ITA_council_south_tongues_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tongues days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 19
+  prerequisite = { focus = NW_ITA_council_south_tongues_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.20 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 7 y = 20
+  prerequisite = { focus = NW_ITA_council_south_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_south_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.20.a_req has_country_flag = nw_cabinet_ita_south_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 13 y = 20
+  prerequisite = { focus = NW_ITA_council_south_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_south_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.20.b_req has_country_flag = nw_cabinet_ita_south_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 21
+  prerequisite = { focus = NW_ITA_council_south_agreement focus = NW_ITA_council_south_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 22
+  prerequisite = { focus = NW_ITA_council_south_poor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 7 y = 23
+  prerequisite = { focus = NW_ITA_council_south_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 13 y = 23
+  prerequisite = { focus = NW_ITA_council_south_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 24
+  prerequisite = { focus = NW_ITA_council_south_poor_delegates }
+  prerequisite = { focus = NW_ITA_council_south_poor_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_poor_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 25
+  prerequisite = { focus = NW_ITA_council_south_poor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_poor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 26
+  prerequisite = { focus = NW_ITA_council_south_poor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 7 y = 27
+  prerequisite = { focus = NW_ITA_council_south_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_ITA_council_agenda
+  x = 13 y = 27
+  prerequisite = { focus = NW_ITA_council_south_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 28
+  prerequisite = { focus = NW_ITA_council_south_delegation_hearings }
+  prerequisite = { focus = NW_ITA_council_south_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 29
+  prerequisite = { focus = NW_ITA_council_south_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 30
+  prerequisite = { focus = NW_ITA_council_south_delegation_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_south_charter
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 10 y = 31
+  prerequisite = { focus = NW_ITA_council_south_delegation_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ita_south add_idea = nw_charter_ita_south }
+   if = { limit = { has_completed_focus = NW_ITA_council_south_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_mandate_factory
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 3
+  prerequisite = { focus = NW_ITA_council_sitting_councils }
+  mutually_exclusive = { focus = NW_ITA_council_mandate_south }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.42.b_req has_country_flag = nw_council_ita_backs_factory } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 20 add_war_support = 0.01
+   hidden_effect = { clr_country_flag = nw_council_ita_councils_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_factory }
+  mutually_exclusive = { focus = NW_ITA_council_factory_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 4
+  prerequisite = { focus = NW_ITA_council_mandate_factory }
+  mutually_exclusive = { focus = NW_ITA_council_factory_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_settlement
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 5
+  prerequisite = { focus = NW_ITA_council_factory_unions focus = NW_ITA_council_factory_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ita_factory
+   add_to_variable = { var = nw_sri_council_cohesion value = 8 } nw_sri_refresh = yes
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 6
+  prerequisite = { focus = NW_ITA_council_factory_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_hearings
+  mutually_exclusive = { focus = NW_ITA_council_factory_council_delegates }
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 7
+  prerequisite = { focus = NW_ITA_council_factory_council_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_delegates
+  mutually_exclusive = { focus = NW_ITA_council_factory_council_hearings }
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 7
+  prerequisite = { focus = NW_ITA_council_factory_council_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 8
+  prerequisite = { focus = NW_ITA_council_factory_council_hearings focus = NW_ITA_council_factory_council_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 9
+  prerequisite = { focus = NW_ITA_council_factory_council_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_council_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 10
+  prerequisite = { focus = NW_ITA_council_factory_council_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_council days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 11
+  prerequisite = { focus = NW_ITA_council_factory_council_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_ITA_council_agenda
+  x = 20 y = 12
+  prerequisite = { focus = NW_ITA_council_factory_commons_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 12
+  prerequisite = { focus = NW_ITA_council_factory_commons_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 13
+  prerequisite = { focus = NW_ITA_council_factory_commons_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 14
+  prerequisite = { focus = NW_ITA_council_factory_commons_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_commons_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 15
+  prerequisite = { focus = NW_ITA_council_factory_commons_hearings }
+  prerequisite = { focus = NW_ITA_council_factory_commons_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_commons days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 18
+  prerequisite = { focus = NW_ITA_council_factory_agreement focus = NW_ITA_council_factory_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 19
+  prerequisite = { focus = NW_ITA_council_factory_guard_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 20 y = 20
+  prerequisite = { focus = NW_ITA_council_factory_guard_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 20
+  prerequisite = { focus = NW_ITA_council_factory_guard_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 21
+  prerequisite = { focus = NW_ITA_council_factory_guard_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_guard_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 22
+  prerequisite = { focus = NW_ITA_council_factory_guard_delegates }
+  prerequisite = { focus = NW_ITA_council_factory_guard_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_guard days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 22 y = 16
+  prerequisite = { focus = NW_ITA_council_factory_commons_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.21 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 20 y = 17
+  prerequisite = { focus = NW_ITA_council_factory_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_factory_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.21.a_req has_country_flag = nw_cabinet_ita_factory_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 24 y = 17
+  prerequisite = { focus = NW_ITA_council_factory_dispute }
+  mutually_exclusive = { focus = NW_ITA_council_factory_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.21.b_req has_country_flag = nw_cabinet_ita_factory_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 11
+  prerequisite = { focus = NW_ITA_council_factory_council_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 12
+  prerequisite = { focus = NW_ITA_council_factory_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 12
+  prerequisite = { focus = NW_ITA_council_factory_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_ITA_council_agenda
+  x = 32 y = 12
+  prerequisite = { focus = NW_ITA_council_factory_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 13
+  prerequisite = { focus = NW_ITA_council_factory_press_hearings }
+  prerequisite = { focus = NW_ITA_council_factory_press_delegates }
+  prerequisite = { focus = NW_ITA_council_factory_press_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_press_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 14
+  prerequisite = { focus = NW_ITA_council_factory_press_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_press days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 15
+  prerequisite = { focus = NW_ITA_council_factory_press_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 16
+  prerequisite = { focus = NW_ITA_council_factory_students_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 17
+  prerequisite = { focus = NW_ITA_council_factory_students_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 18
+  prerequisite = { focus = NW_ITA_council_factory_students_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 19
+  prerequisite = { focus = NW_ITA_council_factory_students_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_students_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 28 y = 21
+  prerequisite = { focus = NW_ITA_council_factory_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_students days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 32 y = 17
+  prerequisite = { focus = NW_ITA_council_factory_students_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 32 y = 18
+  prerequisite = { focus = NW_ITA_council_factory_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_ITA_council_agenda
+  x = 32 y = 19
+  prerequisite = { focus = NW_ITA_council_factory_civil_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 20
+  prerequisite = { focus = NW_ITA_council_factory_students_reading }
+  prerequisite = { focus = NW_ITA_council_factory_civil_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 32 y = 21
+  prerequisite = { focus = NW_ITA_council_factory_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 30 y = 22
+  prerequisite = { focus = NW_ITA_council_factory_students_act }
+  prerequisite = { focus = NW_ITA_council_factory_civil_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_factory_charter
+  icon = GFX_goal_nw_scene_fist_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = 26 y = 23
+  prerequisite = { focus = NW_ITA_council_factory_guard_act }
+  prerequisite = { focus = NW_ITA_council_factory_civil_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ita_factory add_idea = nw_charter_ita_factory }
+   if = { limit = { has_completed_focus = NW_ITA_council_factory_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_islands
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_ITA_council_agenda
+  x = -14 y = 33
+  prerequisite = { focus = NW_ITA_council_strike_charter focus = NW_ITA_council_cells_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_border
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -16 y = 34
+  prerequisite = { focus = NW_ITA_council_after_islands }
+  mutually_exclusive = { focus = NW_ITA_council_after_post }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_post
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -12 y = 34
+  prerequisite = { focus = NW_ITA_council_after_islands }
+  mutually_exclusive = { focus = NW_ITA_council_after_border }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_congress
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 18 y = 32
+  prerequisite = { focus = NW_ITA_council_south_charter focus = NW_ITA_council_factory_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_venice
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 15 y = 33
+  prerequisite = { focus = NW_ITA_council_after_congress }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { LBV = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_ita_venice }
+    LBV = { country_event = { id = nw_conference.80 } }
+    custom_effect_tooltip = nw_agreement_ita_venice
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 add_to_variable = { var = nw_sri_council_cohesion value = 5 } nw_sri_refresh = yes }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_press
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 21 y = 33
+  prerequisite = { focus = NW_ITA_council_after_congress }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_mandate
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 18 y = 34
+  prerequisite = { focus = NW_ITA_council_after_venice }
+  prerequisite = { focus = NW_ITA_council_after_press }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_venice_signed has_country_flag = nw_contact_ita_venice_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_venice_refused has_country_flag = nw_contact_ita_venice_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_isle
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -14 y = 35
+  prerequisite = { focus = NW_ITA_council_after_border focus = NW_ITA_council_after_post }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { SPM = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_ita_isle }
+    SPM = { country_event = { id = nw_conference.90 } }
+    custom_effect_tooltip = nw_agreement_ita_isle
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 add_to_variable = { var = nw_sri_council_cohesion value = 5 } nw_sri_refresh = yes }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_amnesty
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = -14 y = 36
+  prerequisite = { focus = NW_ITA_council_after_isle }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_isle_signed has_country_flag = nw_contact_ita_isle_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_isle_refused has_country_flag = nw_contact_ita_isle_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_union
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 18 y = 35
+  prerequisite = { focus = NW_ITA_council_after_mandate }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { PAP = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_ita_union }
+    PAP = { country_event = { id = nw_conference.100 } }
+    custom_effect_tooltip = nw_agreement_ita_union
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 add_to_variable = { var = nw_sri_council_cohesion value = 5 } nw_sri_refresh = yes }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_ITA_council_after_conclave
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_ITA_council_agenda
+  x = 2 y = 37
+  prerequisite = { focus = NW_ITA_council_after_amnesty focus = NW_ITA_council_after_union }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_union_signed has_country_flag = nw_contact_ita_union_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ita_union_refused has_country_flag = nw_contact_ita_union_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_ITA_council_opening_north
+  relative_position_id = NW_ITA_council_agenda
+  prerequisite = { focus = NW_ITA_council_agenda }
+  mutually_exclusive = { focus = NW_ITA_council_opening_floor }
+  icon = GFX_goal_nw_scene_mandate_blue
+  x = -18 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_ITA_council_opening_floor
+  relative_position_id = NW_ITA_council_agenda
+  prerequisite = { focus = NW_ITA_council_agenda }
+  mutually_exclusive = { focus = NW_ITA_council_opening_north }
+  icon = GFX_goal_nw_scene_fist_red
+  x = -10 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_ITA_council_opening_mills
+  relative_position_id = NW_ITA_council_agenda
+  prerequisite = { focus = NW_ITA_council_agenda }
+  icon = GFX_goal_nw_scene_guild_gold
+  x = 18 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_to_variable = { var = nw_sri_council_cohesion value = 5 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_coops
+  mutually_exclusive = { focus = NW_SRI_avanti focus = NW_SRI_gramsci }
+  available = { custom_trigger_tooltip = { tooltip = nwf_bloc_right has_country_flag = nwf_bloc_right } }
+  prerequisite = { focus = NW_SRI_vote }
+  relative_position_id = NW_SRI_vote
+  icon = GFX_goal_nw_scene_plough_blue
+  x = 0 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_to_variable = { var = nw_sri_rural_support value = 10 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_nenni
+  prerequisite = { focus = NW_SRI_coops }
+  relative_position_id = NW_SRI_coops
+  icon = GFX_goal_nw_scene_guild_gold
+  x = 0 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_popularity = { ideology = communism popularity = 0.18 } set_politics = { ruling_party = communism elections_allowed = no } set_party_name = { ideology = communism name = nwf_nenni_party long_name = nwf_nenni_party } create_country_leader = { name = "Пьетро Ненни" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds" ideology = nw_market_socialism expire = "2000.1.1" } nw_sync_subideology_effects = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_maximum
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_centre } has_country_flag = nwp_ita_centre } }
+  available = { hidden_trigger = { nwp_play_ita = yes } }
+  icon = GFX_goal_nw_scene_fist_red
+  x = 130 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  prerequisite = { focus = NW_SRI_maximum }
+        offset = { x = -128 y = 9 trigger = { always = yes } }
+        completion_reward = { add_to_variable = { var = nw_sri_council_cohesion value = 8 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_maximum_pact
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_centre } has_country_flag = nwp_ita_centre } }
+  available = { FRA = { has_government = communism }
+   hidden_trigger = { nwp_play_ita = yes }
+  }
+  prerequisite = { focus = NW_SRI_envoy_maximum }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 128 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -128 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } FRA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_maximum_march
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_centre } has_country_flag = nwp_ita_centre } }
+  bypass = { OR = { NOT = { PAP = { exists = yes } } PAP = { is_subject_of = ROOT } has_war_with = PAP is_in_faction_with = PAP } }
+  available = { OR = { has_completed_focus = NW_SRI_italian_conference AND = { nw_sri_operation_pap_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_pap_approved } NOT = { has_country_flag = nw_sri_operation_pap_pending } } } is_subject = no PAP = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = PAP }
+   hidden_trigger = { nwp_play_ita = yes } }
+  prerequisite = { focus = NW_SRI_envoy_maximum }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 132 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -128 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { has_completed_focus = NW_SRI_italian_conference } if = { limit = { PAP = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } PAP = { country_event = { id = nwcourse.44 } } } else = { add_political_power = 15 } } else = { if = { limit = { nw_sri_operation_pap_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_pap_approved } NOT = { has_country_flag = nw_sri_operation_pap_pending } } set_country_flag = { flag = nw_sri_operation_pap_pending days = 90 } country_event = { id = nw_sri.62 days = 1 } } else = { add_political_power = 10 } } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_delegates
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_left } has_country_flag = nwp_ita_left } }
+  available = { hidden_trigger = { nwp_play_ita = yes } }
+  icon = GFX_goal_nw_scene_fist_red
+  x = 139 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  prerequisite = { focus = NW_SRI_delegates }
+        offset = { x = -137 y = 9 trigger = { always = yes } }
+        completion_reward = { add_to_variable = { var = nw_sri_council_cohesion value = 8 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_delegates_pact
+  available = { hidden_trigger = { nwp_play_ita = yes } }
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_left } has_country_flag = nwp_ita_left } }
+  prerequisite = { focus = NW_SRI_envoy_delegates }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 137 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -137 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ENG = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_delegates_march
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_left } has_country_flag = nwp_ita_left } }
+  bypass = { OR = { NOT = { SPM = { exists = yes } } SPM = { is_subject_of = ROOT } has_war_with = SPM is_in_faction_with = SPM } }
+  available = { OR = { has_completed_focus = NW_SRI_italian_conference AND = { nw_sri_operation_spm_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_spm_approved } NOT = { has_country_flag = nw_sri_operation_spm_pending } } } is_subject = no SPM = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = SPM }
+   hidden_trigger = { nwp_play_ita = yes } }
+  prerequisite = { focus = NW_SRI_envoy_delegates }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 141 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -137 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { has_completed_focus = NW_SRI_italian_conference } if = { limit = { SPM = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } SPM = { country_event = { id = nwcourse.44 } } } else = { add_political_power = 15 } } else = { if = { limit = { nw_sri_operation_spm_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_spm_approved } NOT = { has_country_flag = nw_sri_operation_spm_pending } } set_country_flag = { flag = nw_sri_operation_spm_pending days = 90 } country_event = { id = nw_sri.61 days = 1 } } else = { add_political_power = 10 } } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_nenni
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_right } has_country_flag = nwp_ita_right } }
+  available = { hidden_trigger = { nwp_play_ita = yes } }
+  icon = GFX_goal_nw_scene_fist_red
+  x = 148 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  prerequisite = { focus = NW_SRI_nenni }
+        offset = { x = -146 y = 9 trigger = { always = yes } }
+        completion_reward = { add_to_variable = { var = nw_sri_rural_support value = 8 } nw_sri_refresh = yes }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_nenni_pact
+  available = { hidden_trigger = { nwp_play_ita = yes } }
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_right } has_country_flag = nwp_ita_right } }
+  prerequisite = { focus = NW_SRI_envoy_nenni }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 146 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -146 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { PAP = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } PAP = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SRI_envoy_nenni_march
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ita_active } has_country_flag = nwf_bloc_right } has_country_flag = nwp_ita_right } }
+  bypass = { OR = { NOT = { LBV = { exists = yes } } LBV = { is_subject_of = ROOT } has_war_with = LBV is_in_faction_with = LBV } }
+  available = { OR = { has_completed_focus = NW_SRI_italian_conference AND = { nw_sri_operation_lbv_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_lbv_approved } NOT = { has_country_flag = nw_sri_operation_lbv_pending } } } is_subject = no LBV = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = LBV }
+   hidden_trigger = { nwp_play_ita = yes } }
+  prerequisite = { focus = NW_SRI_envoy_nenni }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 150 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -146 y = 9 trigger = { always = yes } }
+        completion_reward = { if = { limit = { has_completed_focus = NW_SRI_italian_conference } if = { limit = { LBV = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } LBV = { country_event = { id = nwcourse.44 } } } else = { add_political_power = 15 } } else = { if = { limit = { nw_sri_operation_lbv_valid = yes check_variable = { nw_sri_council_cohesion > 44 } check_variable = { nw_sri_rural_support > 34 } NOT = { has_country_flag = nw_sri_operation_lbv_approved } NOT = { has_country_flag = nw_sri_operation_lbv_pending } } set_country_flag = { flag = nw_sri_operation_lbv_pending days = 90 } country_event = { id = nw_sri.60 days = 1 } } else = { add_political_power = 10 } } }
+  ai_will_do = { factor = 9 }
  }
 }

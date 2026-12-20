@@ -873,4 +873,3524 @@ focus_tree = {
   }
   ai_will_do = { factor = 6 }
  }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_JAP_council_agenda
+  icon = GFX_goal_nw_scene_imperial_gold
+  x = 146 y = 0
+  available = { has_completed_focus = NW_JAP_guard }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_sitting_diet
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 1
+  prerequisite = { focus = NW_JAP_council_agenda }
+  available = { has_completed_focus = NW_JAP_court }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.141 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_mandate_parties
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 2
+  prerequisite = { focus = NW_JAP_council_sitting_diet }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.141.a_req has_country_flag = nw_council_jap_backs_parties } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 25 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_jap_diet_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 3
+  prerequisite = { focus = NW_JAP_council_mandate_parties }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 3
+  prerequisite = { focus = NW_JAP_council_mandate_parties }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 4
+  prerequisite = { focus = NW_JAP_council_parties_justice }
+  prerequisite = { focus = NW_JAP_council_parties_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_settlement
+  icon = GFX_goal_nw_scene_reichstag_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 5
+  prerequisite = { focus = NW_JAP_council_parties_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_jap_parties
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 6
+  prerequisite = { focus = NW_JAP_council_parties_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -47 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_JAP_council_agenda
+  x = -43 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -43 y = 8
+  prerequisite = { focus = NW_JAP_council_parties_chamber_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -43 y = 9
+  prerequisite = { focus = NW_JAP_council_parties_chamber_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_chamber_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 10
+  prerequisite = { focus = NW_JAP_council_parties_chamber_hearings }
+  prerequisite = { focus = NW_JAP_council_parties_chamber_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_chamber days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 13
+  prerequisite = { focus = NW_JAP_council_parties_agreement focus = NW_JAP_council_parties_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -47 y = 14
+  prerequisite = { focus = NW_JAP_council_parties_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_JAP_council_agenda
+  x = -43 y = 14
+  prerequisite = { focus = NW_JAP_council_parties_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 15
+  prerequisite = { focus = NW_JAP_council_parties_coalition_hearings }
+  prerequisite = { focus = NW_JAP_council_parties_coalition_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 16
+  prerequisite = { focus = NW_JAP_council_parties_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 17
+  prerequisite = { focus = NW_JAP_council_parties_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 6
+  prerequisite = { focus = NW_JAP_council_parties_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 8
+  prerequisite = { focus = NW_JAP_council_parties_press_hearings }
+  prerequisite = { focus = NW_JAP_council_parties_press_delegates }
+  prerequisite = { focus = NW_JAP_council_parties_press_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_press_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 9
+  prerequisite = { focus = NW_JAP_council_parties_press_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_press days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -45 y = 11
+  prerequisite = { focus = NW_JAP_council_parties_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.59 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -47 y = 12
+  prerequisite = { focus = NW_JAP_council_parties_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_parties_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.59.a_req has_country_flag = nw_cabinet_jap_parties_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -43 y = 12
+  prerequisite = { focus = NW_JAP_council_parties_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_parties_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.59.b_req has_country_flag = nw_cabinet_jap_parties_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 10
+  prerequisite = { focus = NW_JAP_council_parties_press_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 11
+  prerequisite = { focus = NW_JAP_council_parties_merit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 12
+  prerequisite = { focus = NW_JAP_council_parties_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 13
+  prerequisite = { focus = NW_JAP_council_parties_merit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 14
+  prerequisite = { focus = NW_JAP_council_parties_merit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_merit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -41 y = 16
+  prerequisite = { focus = NW_JAP_council_parties_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_merit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 12
+  prerequisite = { focus = NW_JAP_council_parties_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 13
+  prerequisite = { focus = NW_JAP_council_parties_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 14
+  prerequisite = { focus = NW_JAP_council_parties_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 15
+  prerequisite = { focus = NW_JAP_council_parties_merit_reading }
+  prerequisite = { focus = NW_JAP_council_parties_election_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -37 y = 16
+  prerequisite = { focus = NW_JAP_council_parties_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 17
+  prerequisite = { focus = NW_JAP_council_parties_merit_act }
+  prerequisite = { focus = NW_JAP_council_parties_election_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = -33 y = 6
+  prerequisite = { focus = NW_JAP_council_parties_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -35 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_audit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_JAP_council_agenda
+  x = -35 y = 8
+  prerequisite = { focus = NW_JAP_council_parties_audit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -35 y = 9
+  prerequisite = { focus = NW_JAP_council_parties_audit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -31 y = 7
+  prerequisite = { focus = NW_JAP_council_parties_audit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_audit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -33 y = 10
+  prerequisite = { focus = NW_JAP_council_parties_audit_articles }
+  prerequisite = { focus = NW_JAP_council_parties_audit_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_audit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_parties_charter
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -39 y = 18
+  prerequisite = { focus = NW_JAP_council_parties_coalition_act }
+  prerequisite = { focus = NW_JAP_council_parties_election_act }
+  prerequisite = { focus = NW_JAP_council_parties_audit_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_jap_parties add_idea = nw_charter_jap_parties }
+   if = { limit = { has_completed_focus = NW_JAP_council_parties_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_mandate_navy
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 2
+  prerequisite = { focus = NW_JAP_council_sitting_diet }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.141.b_req has_country_flag = nw_council_jap_backs_navy } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 12
+   hidden_effect = { clr_country_flag = nw_council_jap_diet_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_envoys
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 3
+  prerequisite = { focus = NW_JAP_council_mandate_navy }
+  mutually_exclusive = { focus = NW_JAP_council_navy_navy }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_navy
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 3
+  prerequisite = { focus = NW_JAP_council_mandate_navy }
+  mutually_exclusive = { focus = NW_JAP_council_navy_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 18 add_command_power = 8
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 4
+  prerequisite = { focus = NW_JAP_council_navy_envoys focus = NW_JAP_council_navy_navy }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_settlement
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 5
+  prerequisite = { focus = NW_JAP_council_navy_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_jap_navy
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_motion
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 6
+  prerequisite = { focus = NW_JAP_council_navy_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 5
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_hearings
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 7
+  prerequisite = { focus = NW_JAP_council_navy_sea_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_delegates
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 7
+  prerequisite = { focus = NW_JAP_council_navy_sea_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   navy_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_articles
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 8
+  prerequisite = { focus = NW_JAP_council_navy_sea_hearings }
+  prerequisite = { focus = NW_JAP_council_navy_sea_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_reading
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 9
+  prerequisite = { focus = NW_JAP_council_navy_sea_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_sea_act
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 10
+  prerequisite = { focus = NW_JAP_council_navy_sea_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_sea days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_motion
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 11
+  prerequisite = { focus = NW_JAP_council_navy_sea_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 5
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_hearings
+  mutually_exclusive = { focus = NW_JAP_council_navy_admiralty_delegates }
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -25 y = 12
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_delegates
+  mutually_exclusive = { focus = NW_JAP_council_navy_admiralty_hearings }
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 12
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_articles
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 13
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_hearings focus = NW_JAP_council_navy_admiralty_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_reading
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 14
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_admiralty_act
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 15
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_admiralty days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 18
+  prerequisite = { focus = NW_JAP_council_navy_agreement focus = NW_JAP_council_navy_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 19
+  prerequisite = { focus = NW_JAP_council_navy_consul_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -25 y = 20
+  prerequisite = { focus = NW_JAP_council_navy_consul_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 20
+  prerequisite = { focus = NW_JAP_council_navy_consul_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 20
+  prerequisite = { focus = NW_JAP_council_navy_consul_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_consul_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 21
+  prerequisite = { focus = NW_JAP_council_navy_consul_delegates }
+  prerequisite = { focus = NW_JAP_council_navy_consul_articles }
+  prerequisite = { focus = NW_JAP_council_navy_consul_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_consul days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_dispute
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 16
+  prerequisite = { focus = NW_JAP_council_navy_admiralty_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.60 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -25 y = 17
+  prerequisite = { focus = NW_JAP_council_navy_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_navy_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.60.a_req has_country_flag = nw_cabinet_jap_navy_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 17
+  prerequisite = { focus = NW_JAP_council_navy_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_navy_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.60.b_req has_country_flag = nw_cabinet_jap_navy_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 11
+  prerequisite = { focus = NW_JAP_council_navy_sea_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 12
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 13
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 14
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 15
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_cabinet_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 17
+  prerequisite = { focus = NW_JAP_council_navy_emergency_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -13 y = 13
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -13 y = 14
+  prerequisite = { focus = NW_JAP_council_navy_emergency_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = -13 y = 15
+  prerequisite = { focus = NW_JAP_council_navy_emergency_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 16
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_reading }
+  prerequisite = { focus = NW_JAP_council_navy_emergency_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = -13 y = 17
+  prerequisite = { focus = NW_JAP_council_navy_emergency_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_emergency_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 18
+  prerequisite = { focus = NW_JAP_council_navy_cabinet_act }
+  prerequisite = { focus = NW_JAP_council_navy_emergency_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_emergency days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 22
+  prerequisite = { focus = NW_JAP_council_navy_consul_act }
+  prerequisite = { focus = NW_JAP_council_navy_emergency_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 23
+  prerequisite = { focus = NW_JAP_council_navy_border_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -23 y = 24
+  prerequisite = { focus = NW_JAP_council_navy_border_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 24
+  prerequisite = { focus = NW_JAP_council_navy_border_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -15 y = 25
+  prerequisite = { focus = NW_JAP_council_navy_border_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_border_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 26
+  prerequisite = { focus = NW_JAP_council_navy_border_delegates }
+  prerequisite = { focus = NW_JAP_council_navy_border_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_border days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_navy_charter
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -19 y = 27
+  prerequisite = { focus = NW_JAP_council_navy_border_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_jap_navy add_idea = nw_charter_jap_navy }
+   if = { limit = { has_completed_focus = NW_JAP_council_navy_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_mandate_privy
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 2
+  prerequisite = { focus = NW_JAP_council_sitting_diet }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.141.c_req has_country_flag = nw_council_jap_backs_privy } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_command_power = 10 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_jap_diet_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 3
+  prerequisite = { focus = NW_JAP_council_mandate_privy }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 4
+  prerequisite = { focus = NW_JAP_council_privy_oath }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_settlement
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 5
+  prerequisite = { focus = NW_JAP_council_privy_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_jap_privy
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 6
+  prerequisite = { focus = NW_JAP_council_privy_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_hearings
+  mutually_exclusive = { focus = NW_JAP_council_privy_palace_delegates }
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -9 y = 7
+  prerequisite = { focus = NW_JAP_council_privy_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_delegates
+  mutually_exclusive = { focus = NW_JAP_council_privy_palace_hearings }
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -5 y = 7
+  prerequisite = { focus = NW_JAP_council_privy_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 8
+  prerequisite = { focus = NW_JAP_council_privy_palace_hearings focus = NW_JAP_council_privy_palace_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 9
+  prerequisite = { focus = NW_JAP_council_privy_palace_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_palace_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 10
+  prerequisite = { focus = NW_JAP_council_privy_palace_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_palace days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 11
+  prerequisite = { focus = NW_JAP_council_privy_palace_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 12
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -9 y = 13
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -5 y = 13
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -5 y = 14
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dynasty_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 15
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_delegates }
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_dynasty days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 11
+  prerequisite = { focus = NW_JAP_council_privy_oath_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.61 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -1 y = 12
+  prerequisite = { focus = NW_JAP_council_privy_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_privy_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.61.a_req has_country_flag = nw_cabinet_jap_privy_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 3 y = 12
+  prerequisite = { focus = NW_JAP_council_privy_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_privy_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.61.b_req has_country_flag = nw_cabinet_jap_privy_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 6
+  prerequisite = { focus = NW_JAP_council_privy_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -1 y = 7
+  prerequisite = { focus = NW_JAP_council_privy_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 3 y = 7
+  prerequisite = { focus = NW_JAP_council_privy_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 3 y = 8
+  prerequisite = { focus = NW_JAP_council_privy_oath_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 3 y = 9
+  prerequisite = { focus = NW_JAP_council_privy_oath_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_oath_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 10
+  prerequisite = { focus = NW_JAP_council_privy_oath_hearings }
+  prerequisite = { focus = NW_JAP_council_privy_oath_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_oath days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 13
+  prerequisite = { focus = NW_JAP_council_privy_agreement focus = NW_JAP_council_privy_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -1 y = 14
+  prerequisite = { focus = NW_JAP_council_privy_gentry_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 3 y = 14
+  prerequisite = { focus = NW_JAP_council_privy_gentry_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 15
+  prerequisite = { focus = NW_JAP_council_privy_gentry_hearings }
+  prerequisite = { focus = NW_JAP_council_privy_gentry_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 16
+  prerequisite = { focus = NW_JAP_council_privy_gentry_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_gentry_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 17
+  prerequisite = { focus = NW_JAP_council_privy_gentry_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_gentry days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 18
+  prerequisite = { focus = NW_JAP_council_privy_dynasty_act }
+  prerequisite = { focus = NW_JAP_council_privy_gentry_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 19
+  prerequisite = { focus = NW_JAP_council_privy_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 19
+  prerequisite = { focus = NW_JAP_council_privy_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 20
+  prerequisite = { focus = NW_JAP_council_privy_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 20
+  prerequisite = { focus = NW_JAP_council_privy_veto_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_veto_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 21
+  prerequisite = { focus = NW_JAP_council_privy_veto_articles }
+  prerequisite = { focus = NW_JAP_council_privy_veto_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veto days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 22
+  prerequisite = { focus = NW_JAP_council_privy_veto_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 23
+  prerequisite = { focus = NW_JAP_council_privy_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_JAP_council_agenda
+  x = -7 y = 24
+  prerequisite = { focus = NW_JAP_council_privy_legal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 24
+  prerequisite = { focus = NW_JAP_council_privy_legal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 1 y = 24
+  prerequisite = { focus = NW_JAP_council_privy_legal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_legal_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 25
+  prerequisite = { focus = NW_JAP_council_privy_legal_delegates }
+  prerequisite = { focus = NW_JAP_council_privy_legal_articles }
+  prerequisite = { focus = NW_JAP_council_privy_legal_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_legal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_privy_charter
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -3 y = 26
+  prerequisite = { focus = NW_JAP_council_privy_legal_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_jap_privy add_idea = nw_charter_jap_privy }
+   if = { limit = { has_completed_focus = NW_JAP_council_privy_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_sitting_showa
+  icon = GFX_goal_nw_scene_plough_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 21 y = 2
+  prerequisite = { focus = NW_JAP_council_opening_night }
+  available = { has_completed_focus = NW_JAP_young }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.142 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_mandate_village
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 3
+  prerequisite = { focus = NW_JAP_council_sitting_showa }
+  mutually_exclusive = { focus = NW_JAP_council_mandate_staff }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.142.a_req has_country_flag = nw_council_jap_backs_village } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02
+   hidden_effect = { clr_country_flag = nw_council_jap_showa_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 11 y = 4
+  prerequisite = { focus = NW_JAP_council_mandate_village }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 15 y = 4
+  prerequisite = { focus = NW_JAP_council_mandate_village }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 5
+  prerequisite = { focus = NW_JAP_council_village_unions }
+  prerequisite = { focus = NW_JAP_council_village_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_settlement
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 6
+  prerequisite = { focus = NW_JAP_council_village_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_jap_village
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 7
+  prerequisite = { focus = NW_JAP_council_village_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 8
+  prerequisite = { focus = NW_JAP_council_village_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 10 y = 9
+  prerequisite = { focus = NW_JAP_council_village_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 16 y = 9
+  prerequisite = { focus = NW_JAP_council_village_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 16 y = 10
+  prerequisite = { focus = NW_JAP_council_village_tenants_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 11
+  prerequisite = { focus = NW_JAP_council_village_tenants_delegates }
+  prerequisite = { focus = NW_JAP_council_village_tenants_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 9 y = 12
+  prerequisite = { focus = NW_JAP_council_village_tenants_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 9 y = 13
+  prerequisite = { focus = NW_JAP_council_village_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 7 y = 14
+  prerequisite = { focus = NW_JAP_council_village_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 7 y = 15
+  prerequisite = { focus = NW_JAP_council_village_village_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_JAP_council_village_village_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_village_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 7 y = 18
+  prerequisite = { focus = NW_JAP_council_village_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_village days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 11 y = 14
+  prerequisite = { focus = NW_JAP_council_village_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 11 y = 15
+  prerequisite = { focus = NW_JAP_council_village_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 11 y = 16
+  prerequisite = { focus = NW_JAP_council_village_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 9 y = 17
+  prerequisite = { focus = NW_JAP_council_village_village_reading }
+  prerequisite = { focus = NW_JAP_council_village_coops_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 11 y = 18
+  prerequisite = { focus = NW_JAP_council_village_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_coops_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 9 y = 19
+  prerequisite = { focus = NW_JAP_council_village_village_act }
+  prerequisite = { focus = NW_JAP_council_village_coops_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coops days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 12
+  prerequisite = { focus = NW_JAP_council_village_tenants_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_hearings
+  mutually_exclusive = { focus = NW_JAP_council_village_youth_delegates }
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = 15 y = 13
+  prerequisite = { focus = NW_JAP_council_village_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_delegates
+  mutually_exclusive = { focus = NW_JAP_council_village_youth_hearings }
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 19 y = 13
+  prerequisite = { focus = NW_JAP_council_village_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 14
+  prerequisite = { focus = NW_JAP_council_village_youth_hearings focus = NW_JAP_council_village_youth_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 15
+  prerequisite = { focus = NW_JAP_council_village_youth_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_youth_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 16
+  prerequisite = { focus = NW_JAP_council_village_youth_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_youth days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 17
+  prerequisite = { focus = NW_JAP_council_village_youth_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.62 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 15 y = 18
+  prerequisite = { focus = NW_JAP_council_village_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_village_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.62.a_req has_country_flag = nw_cabinet_jap_village_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 19 y = 18
+  prerequisite = { focus = NW_JAP_council_village_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_village_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.62.b_req has_country_flag = nw_cabinet_jap_village_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 19
+  prerequisite = { focus = NW_JAP_council_village_agreement focus = NW_JAP_council_village_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 15 y = 20
+  prerequisite = { focus = NW_JAP_council_village_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_JAP_council_agenda
+  x = 19 y = 20
+  prerequisite = { focus = NW_JAP_council_village_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 19 y = 21
+  prerequisite = { focus = NW_JAP_council_village_teachers_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 19 y = 22
+  prerequisite = { focus = NW_JAP_council_village_teachers_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_teachers_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 17 y = 23
+  prerequisite = { focus = NW_JAP_council_village_teachers_hearings }
+  prerequisite = { focus = NW_JAP_council_village_teachers_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_teachers days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 24
+  prerequisite = { focus = NW_JAP_council_village_coops_act }
+  prerequisite = { focus = NW_JAP_council_village_teachers_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 10 y = 25
+  prerequisite = { focus = NW_JAP_council_village_poor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 16 y = 25
+  prerequisite = { focus = NW_JAP_council_village_poor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 10 y = 26
+  prerequisite = { focus = NW_JAP_council_village_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 16 y = 26
+  prerequisite = { focus = NW_JAP_council_village_poor_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_poor_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 27
+  prerequisite = { focus = NW_JAP_council_village_poor_articles }
+  prerequisite = { focus = NW_JAP_council_village_poor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_poor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_village_charter
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 13 y = 28
+  prerequisite = { focus = NW_JAP_council_village_poor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_jap_village add_idea = nw_charter_jap_village }
+   if = { limit = { has_completed_focus = NW_JAP_council_village_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_mandate_staff
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 3
+  prerequisite = { focus = NW_JAP_council_sitting_showa }
+  mutually_exclusive = { focus = NW_JAP_council_mandate_village }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.142.b_req has_country_flag = nw_council_jap_backs_staff } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.02 add_stability = -0.01
+   hidden_effect = { clr_country_flag = nw_council_jap_showa_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_corps
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 4
+  prerequisite = { focus = NW_JAP_council_mandate_staff }
+  mutually_exclusive = { focus = NW_JAP_council_staff_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 31 y = 4
+  prerequisite = { focus = NW_JAP_council_mandate_staff }
+  mutually_exclusive = { focus = NW_JAP_council_staff_corps }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_settlement
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 5
+  prerequisite = { focus = NW_JAP_council_staff_corps focus = NW_JAP_council_staff_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_jap_staff
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 8
+  prerequisite = { focus = NW_JAP_council_staff_agreement focus = NW_JAP_council_staff_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 9
+  prerequisite = { focus = NW_JAP_council_staff_command_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 9
+  prerequisite = { focus = NW_JAP_council_staff_command_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 10
+  prerequisite = { focus = NW_JAP_council_staff_command_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 10
+  prerequisite = { focus = NW_JAP_council_staff_command_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_command_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 11
+  prerequisite = { focus = NW_JAP_council_staff_command_articles }
+  prerequisite = { focus = NW_JAP_council_staff_command_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_command days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 12
+  prerequisite = { focus = NW_JAP_council_staff_command_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 23 y = 13
+  prerequisite = { focus = NW_JAP_council_staff_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 13
+  prerequisite = { focus = NW_JAP_council_staff_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 14
+  prerequisite = { focus = NW_JAP_council_staff_martial_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 15
+  prerequisite = { focus = NW_JAP_council_staff_martial_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_martial_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 16
+  prerequisite = { focus = NW_JAP_council_staff_martial_hearings }
+  prerequisite = { focus = NW_JAP_council_staff_martial_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_martial days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 17
+  prerequisite = { focus = NW_JAP_council_staff_martial_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 18
+  prerequisite = { focus = NW_JAP_council_staff_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 23 y = 19
+  prerequisite = { focus = NW_JAP_council_staff_safety_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 19
+  prerequisite = { focus = NW_JAP_council_staff_safety_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 20
+  prerequisite = { focus = NW_JAP_council_staff_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 21
+  prerequisite = { focus = NW_JAP_council_staff_safety_delegates }
+  prerequisite = { focus = NW_JAP_council_staff_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 6
+  prerequisite = { focus = NW_JAP_council_staff_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.63 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 7
+  prerequisite = { focus = NW_JAP_council_staff_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_staff_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.63.a_req has_country_flag = nw_cabinet_jap_staff_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 7
+  prerequisite = { focus = NW_JAP_council_staff_dispute }
+  mutually_exclusive = { focus = NW_JAP_council_staff_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.63.b_req has_country_flag = nw_cabinet_jap_staff_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 22
+  prerequisite = { focus = NW_JAP_council_staff_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_hearings
+  mutually_exclusive = { focus = NW_JAP_council_staff_cadres_delegates }
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 23 y = 23
+  prerequisite = { focus = NW_JAP_council_staff_cadres_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_delegates
+  mutually_exclusive = { focus = NW_JAP_council_staff_cadres_hearings }
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = 27 y = 23
+  prerequisite = { focus = NW_JAP_council_staff_cadres_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 24
+  prerequisite = { focus = NW_JAP_council_staff_cadres_hearings focus = NW_JAP_council_staff_cadres_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 25
+  prerequisite = { focus = NW_JAP_council_staff_cadres_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_cadres_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 25 y = 26
+  prerequisite = { focus = NW_JAP_council_staff_cadres_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cadres days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 12
+  prerequisite = { focus = NW_JAP_council_staff_command_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 13
+  prerequisite = { focus = NW_JAP_council_staff_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_JAP_council_agenda
+  x = 31 y = 14
+  prerequisite = { focus = NW_JAP_council_staff_censor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_JAP_council_agenda
+  x = 31 y = 15
+  prerequisite = { focus = NW_JAP_council_staff_censor_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = 31 y = 16
+  prerequisite = { focus = NW_JAP_council_staff_censor_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_censor_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 31 y = 18
+  prerequisite = { focus = NW_JAP_council_staff_rally_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_censor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 35 y = 14
+  prerequisite = { focus = NW_JAP_council_staff_censor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_JAP_council_agenda
+  x = 35 y = 15
+  prerequisite = { focus = NW_JAP_council_staff_rally_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 35 y = 16
+  prerequisite = { focus = NW_JAP_council_staff_rally_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 17
+  prerequisite = { focus = NW_JAP_council_staff_censor_reading }
+  prerequisite = { focus = NW_JAP_council_staff_rally_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 35 y = 18
+  prerequisite = { focus = NW_JAP_council_staff_rally_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_rally_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_JAP_council_agenda
+  x = 33 y = 19
+  prerequisite = { focus = NW_JAP_council_staff_censor_act }
+  prerequisite = { focus = NW_JAP_council_staff_rally_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_rally days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_staff_charter
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = 29 y = 27
+  prerequisite = { focus = NW_JAP_council_staff_cadres_act }
+  prerequisite = { focus = NW_JAP_council_staff_rally_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_jap_staff add_idea = nw_charter_jap_staff }
+   if = { limit = { has_completed_focus = NW_JAP_council_staff_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_restraint
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -21 y = 28
+  prerequisite = { focus = NW_JAP_council_parties_charter focus = NW_JAP_council_navy_charter focus = NW_JAP_council_privy_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_inspect
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -25 y = 29
+  prerequisite = { focus = NW_JAP_council_after_restraint }
+  mutually_exclusive = { focus = NW_JAP_council_after_envoy }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_envoy
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -17 y = 29
+  prerequisite = { focus = NW_JAP_council_after_restraint }
+  mutually_exclusive = { focus = NW_JAP_council_after_inspect }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { MAN = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_jap_envoy }
+    MAN = { country_event = { id = nw_conference.270 } }
+    custom_effect_tooltip = nw_agreement_jap_envoy
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 add_command_power = 15 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_troops
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 21 y = 29
+  prerequisite = { focus = NW_JAP_council_village_charter focus = NW_JAP_council_staff_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_council
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -2 y = 30
+  prerequisite = { focus = NW_JAP_council_after_inspect focus = NW_JAP_council_after_envoy focus = NW_JAP_council_after_troops }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_jap_envoy_signed has_country_flag = nw_contact_jap_envoy_signed } } add_stability = 0.01 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_jap_envoy_refused has_country_flag = nw_contact_jap_envoy_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_veto
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -6 y = 31
+  prerequisite = { focus = NW_JAP_council_after_council }
+  mutually_exclusive = { focus = NW_JAP_council_after_field }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_field
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 2 y = 31
+  prerequisite = { focus = NW_JAP_council_after_council }
+  mutually_exclusive = { focus = NW_JAP_council_after_veto }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_china
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = -6 y = 32
+  prerequisite = { focus = NW_JAP_council_after_veto }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { CHI = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_jap_china }
+    CHI = { country_event = { id = nw_conference.280 } }
+    custom_effect_tooltip = nw_agreement_jap_china
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 add_command_power = 15 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_march
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_JAP_council_agenda
+  x = 2 y = 32
+  prerequisite = { focus = NW_JAP_council_after_field }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_JAP_council_after_seal
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_JAP_council_agenda
+  x = -2 y = 33
+  prerequisite = { focus = NW_JAP_council_after_china focus = NW_JAP_council_after_march }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_jap_china_signed has_country_flag = nw_contact_jap_china_signed } } add_stability = 0.01 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_jap_china_refused has_country_flag = nw_contact_jap_china_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_JAP_council_opening_night
+  relative_position_id = NW_JAP_council_agenda
+  prerequisite = { focus = NW_JAP_council_agenda }
+  available = { has_completed_focus = NW_JAP_young }
+  icon = GFX_goal_nw_scene_helmet_gold
+  x = 21 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_parties
+  available = { OR = { has_completed_focus = NW_JAP_council_parties_settlement has_completed_focus = NW_JAP_council_village_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 193 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_parties_ally
+  prerequisite = { focus = NW_JAP_embassy_parties }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 191 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { SIA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } SIA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_parties_sentry
+  prerequisite = { focus = NW_JAP_embassy_parties }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 195 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_navy
+  available = { OR = { has_completed_focus = NW_JAP_council_navy_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 203 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_navy_ally
+  prerequisite = { focus = NW_JAP_embassy_navy }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 201 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { GER = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } GER = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_navy_war
+  bypass = { OR = { NOT = { ENG = { exists = yes } } ENG = { is_subject_of = ROOT } has_war_with = ENG is_in_faction_with = ENG } }
+  available = { is_subject = no ENG = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = ENG } OR = { has_completed_focus = NW_JAP_council_navy_settlement } }
+  prerequisite = { focus = NW_JAP_embassy_navy }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 205 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { if = { limit = { is_subject = no ENG = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = ENG } NOT = { has_war_with = ENG } NOT = { has_wargoal_against = ENG } } create_wargoal = { type = annex_everything target = ENG } } else = { add_command_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_privy
+  available = { OR = { has_completed_focus = NW_JAP_council_privy_settlement has_completed_focus = NW_JAP_council_staff_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 213 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_privy_ally
+  prerequisite = { focus = NW_JAP_embassy_privy }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 211 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { SIA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } SIA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_JAP_embassy_privy_war
+  bypass = { OR = { NOT = { CHI = { exists = yes } } CHI = { is_subject_of = ROOT } has_war_with = CHI is_in_faction_with = CHI } }
+  available = { is_subject = no CHI = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = CHI } OR = { has_completed_focus = NW_JAP_council_privy_settlement has_completed_focus = NW_JAP_council_staff_settlement } }
+  prerequisite = { focus = NW_JAP_embassy_privy }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 215 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { if = { limit = { is_subject = no CHI = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = CHI } NOT = { has_war_with = CHI } NOT = { has_wargoal_against = CHI } } create_wargoal = { type = annex_everything target = CHI } } else = { add_command_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
 }

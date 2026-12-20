@@ -10,6 +10,7 @@ nw_cw_independence_category = {
 
   cancel_trigger = { NOT = { nw_cw_can_fight_for_independence = yes } }
   cancel_effect = {
+   if = { limit = { tag = POL has_country_flag = nwpl_fighting } nwpl_withdraw = yes }
    if = { limit = { tag = TRP } remove_ideas = nw_trp_defence_of_anatolia }
   }
   timeout_effect = {
@@ -17,6 +18,7 @@ nw_cw_independence_category = {
    if = {
     limit = { nw_cw_can_fight_for_independence = yes }
     set_country_flag = nw_cw_independence_secured
+    if = { limit = { tag = POL } nwpl_withdraw = yes }
     every_enemy_country = {
      limit = { nw_cw_independence_opponent = yes }
      ROOT = { white_peace = PREV }

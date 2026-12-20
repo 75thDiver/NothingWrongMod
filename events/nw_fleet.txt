@@ -1,0 +1,445 @@
+add_namespace = nw_fleet
+
+country_event = {
+ id = nw_fleet.80
+ title = nw_fleet.80.t
+ desc = nw_fleet.80.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.80.a
+  trigger = { NOT = { has_war_with = FROM } }
+  ai_chance = { factor = 55 modifier = { factor = 0.15 NOT = { has_government = FROM } } }
+  give_military_access = FROM FROM = { give_military_access = ROOT }
+  if = { limit = { OR = { is_subject = no is_subject_of = FROM } is_in_faction = no FROM = { is_subject = no OR = { is_in_faction = no is_faction_leader = yes } } }
+   FROM = { if = { limit = { is_in_faction = no } create_faction = nw_fleet_league } add_to_faction = ROOT }
+  }
+  else_if = { limit = { is_faction_leader = yes FROM = { is_subject = no is_in_faction = no } } add_to_faction = FROM }
+  FROM = { country_event = { id = nw_fleet.81 } }
+ }
+ option = {
+  name = nw_fleet.80.b
+  ai_chance = { factor = 45 }
+  FROM = { country_event = { id = nw_fleet.82 } }
+ }
+}
+
+country_event = {
+ id = nw_fleet.81
+ title = nw_fleet.81.t
+ desc = nw_fleet.81.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.81.a
+  ai_chance = { factor = 100 }
+  if = { limit = { is_in_faction_with = FROM } add_war_support = 0.025 } else = { add_command_power = 15 }
+ }
+}
+
+country_event = {
+ id = nw_fleet.82
+ title = nw_fleet.82.t
+ desc = nw_fleet.82.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.82.a
+  ai_chance = { factor = 100 }
+  add_political_power = 20
+ }
+}
+
+country_event = {
+ id = nw_fleet.1
+ title = nw_fleet.1.t
+ desc = nw_fleet.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.1.a
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_heard mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -18 } add_to_variable = { var = nw_eng_fiscal_pressure value = 16 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.1.b
+  ai_chance = { factor = 35 }
+  set_country_flag = nwf_heard mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 23 } add_to_variable = { var = nw_eng_fiscal_pressure value = -9 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.1.c
+  ai_chance = { factor = 20 }
+  set_country_flag = nwf_heard mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 38 } add_to_variable = { var = nw_eng_fiscal_pressure value = -6 } nw_eng_refresh = yes add_stability = -0.02
+ }
+}
+
+country_event = {
+ id = nw_fleet.2
+ title = nw_fleet.2.t
+ desc = nw_fleet.2.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.2.a
+  ai_chance = { factor = 42 }
+  custom_effect_tooltip = nwf_board_tt set_country_flag = nwf_board mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -18 } add_to_variable = { var = nw_eng_fiscal_pressure value = 9 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.2.b
+  ai_chance = { factor = 33 }
+  custom_effect_tooltip = nwf_strike_tt set_country_flag = nwf_strike mark_focus_tree_layout_dirty = yes add_stability = -0.04
+ }
+ option = {
+  name = nw_fleet.2.c
+  ai_chance = { factor = 25 }
+  custom_effect_tooltip = nwf_shirts_tt set_country_flag = nwf_shirts mark_focus_tree_layout_dirty = yes add_war_support = 0.04
+ }
+}
+
+country_event = {
+ id = nw_fleet.3
+ title = nw_fleet.3.t
+ desc = nw_fleet.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.3.a
+  ai_chance = { factor = 100 }
+  custom_effect_tooltip = nwf_union_tt set_country_flag = nwf_union mark_focus_tree_layout_dirty = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.10
+ title = nw_fleet.10.t
+ desc = nw_fleet.10.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.10.a
+  ai_chance = { factor = 55 }
+  set_country_flag = nwf_consent_union mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -12 } add_to_variable = { var = nw_eng_fiscal_pressure value = 10 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.10.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_orders_union mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 12 } add_to_variable = { var = nw_eng_fiscal_pressure value = -10 } nw_eng_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.11
+ title = nw_fleet.11.t
+ desc = nw_fleet.11.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.11.a
+  ai_chance = { factor = 55 }
+  set_country_flag = nwf_consent_strike mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -12 } add_to_variable = { var = nw_eng_fiscal_pressure value = 10 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.11.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_orders_strike mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 12 } add_to_variable = { var = nw_eng_fiscal_pressure value = -10 } nw_eng_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.12
+ title = nw_fleet.12.t
+ desc = nw_fleet.12.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.12.a
+  ai_chance = { factor = 55 }
+  set_country_flag = nwf_consent_board mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -12 } add_to_variable = { var = nw_eng_fiscal_pressure value = 10 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.12.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_orders_board mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 12 } add_to_variable = { var = nw_eng_fiscal_pressure value = -10 } nw_eng_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.13
+ title = nw_fleet.13.t
+ desc = nw_fleet.13.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.13.a
+  ai_chance = { factor = 55 }
+  set_country_flag = nwf_consent_shirts mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = -12 } add_to_variable = { var = nw_eng_fiscal_pressure value = 10 } nw_eng_refresh = yes
+ }
+ option = {
+  name = nw_fleet.13.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_orders_shirts mark_focus_tree_layout_dirty = yes add_to_variable = { var = nw_eng_sailor_grievances value = 12 } add_to_variable = { var = nw_eng_fiscal_pressure value = -10 } nw_eng_refresh = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.15
+ title = nw_fleet.15.t
+ desc = nw_fleet.15.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.15.a
+  trigger = { has_capitulated = no NOT = { has_country_flag = nwx_seal } NOT = { has_war_with = FROM } }
+  ai_chance = { factor = 68 }
+  set_country_flag = nwx_seal give_military_access = FROM add_political_power = -25 add_war_support = 0.05 FROM = { add_to_variable = { var = nwf_seals value = 1 } add_to_variable = { var = nw_eng_sailor_grievances value = 0 } add_to_variable = { var = nw_eng_fiscal_pressure value = -8 } nw_eng_refresh = yes country_event = { id = nw_fleet.16 } }
+ }
+ option = {
+  name = nw_fleet.15.b
+  ai_chance = { factor = 32 }
+  add_political_power = 25 FROM = { country_event = { id = nw_fleet.17 } }
+ }
+}
+
+country_event = {
+ id = nw_fleet.16
+ title = nw_fleet.16.t
+ desc = nw_fleet.16.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.16.a
+  ai_chance = { factor = 100 }
+  navy_experience = 10
+ }
+}
+
+country_event = {
+ id = nw_fleet.17
+ title = nw_fleet.17.t
+ desc = nw_fleet.17.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.17.a
+  ai_chance = { factor = 60 }
+  FROM = { country_event = { id = nw_fleet.80 } }
+ }
+ option = {
+  name = nw_fleet.17.b
+  ai_chance = { factor = 40 }
+  add_political_power = 30
+ }
+}
+
+country_event = {
+ id = nw_fleet.30
+ title = nw_fleet.30.t
+ desc = nw_fleet.30.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.30.a
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_lys mark_focus_tree_layout_dirty = yes add_war_support = 0.035 add_stability = -0.035
+ }
+ option = {
+  name = nw_fleet.30.b
+  ai_chance = { factor = 35 }
+  set_country_flag = nwf_chamber mark_focus_tree_layout_dirty = yes add_command_power = -15 add_stability = 0.015
+ }
+ option = {
+  name = nw_fleet.30.c
+  ai_chance = { factor = 20 }
+  set_country_flag = nwf_fr_pending mark_focus_tree_layout_dirty = yes set_variable = { var = nwf_wards value = 1 }
+ }
+}
+
+country_event = {
+ id = nw_fleet.31
+ title = nw_fleet.31.t
+ desc = nw_fleet.31.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.31.a
+  ai_chance = { factor = 100 }
+  set_country_flag = nwf_chamber mark_focus_tree_layout_dirty = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.32
+ title = nw_fleet.32.t
+ desc = nw_fleet.32.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.32.a
+  ai_chance = { factor = 100 }
+  set_country_flag = nwf_lys mark_focus_tree_layout_dirty = yes
+ }
+}
+
+country_event = {
+ id = nw_fleet.33
+ title = nw_fleet.33.t
+ desc = nw_fleet.33.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.33.a
+  ai_chance = { factor = 55 }
+  add_popularity = { ideology = neutrality popularity = 0.18 } set_politics = { ruling_party = neutrality elections_allowed = no } set_party_name = { ideology = neutrality name = nwf_savoy_party long_name = nwf_savoy_party } create_country_leader = { name = "Умберто II" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds" ideology = nw_absolutism expire = "2000.1.1" } nw_sync_subideology_effects = yes set_cosmetic_tag = NW_SAVOY_KINGDOM set_country_flag = nwf_savoy mark_focus_tree_layout_dirty = yes
+ }
+ option = {
+  name = nw_fleet.33.b
+  ai_chance = { factor = 45 }
+  set_country_flag = nwf_republic mark_focus_tree_layout_dirty = yes add_stability = 0.025
+ }
+}
+
+country_event = {
+ id = nw_fleet.34
+ title = nw_fleet.34.t
+ desc = nw_fleet.34.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.34.a
+  trigger = { check_variable = { nwf_centre > 32 } check_variable = { nwf_left < 51 } check_variable = { nwf_right < 51 } }
+  ai_chance = { factor = 40 }
+  set_country_flag = nwf_bloc_centre mark_focus_tree_layout_dirty = yes if = { limit = { check_variable = { nwf_centre > 50 } } add_stability = 0.035 } else = { add_political_power = -35 add_stability = -0.015 }
+ }
+ option = {
+  name = nw_fleet.34.b
+  trigger = { check_variable = { nwf_left > 32 } check_variable = { nwf_centre < 51 } check_variable = { nwf_right < 51 } }
+  ai_chance = { factor = 40 }
+  set_country_flag = nwf_bloc_left mark_focus_tree_layout_dirty = yes if = { limit = { check_variable = { nwf_left > 50 } } add_stability = 0.035 } else = { add_political_power = -35 add_stability = -0.015 }
+ }
+ option = {
+  name = nw_fleet.34.c
+  trigger = { check_variable = { nwf_right > 32 } check_variable = { nwf_centre < 51 } check_variable = { nwf_left < 51 } }
+  ai_chance = { factor = 40 }
+  set_country_flag = nwf_bloc_right mark_focus_tree_layout_dirty = yes if = { limit = { check_variable = { nwf_right > 50 } } add_stability = 0.035 } else = { add_political_power = -35 add_stability = -0.015 }
+ }
+}
+
+country_event = {
+ id = nw_fleet.40
+ title = nw_fleet.40.t
+ desc = nw_fleet.40.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.40.a
+  trigger = { NOT = { has_war_with = FROM } has_equipment = { infantry_equipment > 999 } }
+  ai_chance = { factor = 62 }
+  send_equipment = { type = infantry_equipment amount = 1000 target = FROM } FROM = { army_experience = 30 set_country_flag = nwf_berlin mark_focus_tree_layout_dirty = yes country_event = { id = nw_fleet.41 } }
+ }
+ option = {
+  name = nw_fleet.40.b
+  ai_chance = { factor = 38 }
+  FROM = { country_event = { id = nw_fleet.42 } }
+ }
+}
+
+country_event = {
+ id = nw_fleet.41
+ title = nw_fleet.41.t
+ desc = nw_fleet.41.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.41.a
+  ai_chance = { factor = 100 }
+  if = { limit = { AUS = { exists = yes NOT = { has_war_with = ROOT } } } AUS = { country_event = { id = nw_fleet.43 } } } if = { limit = { NOT = { is_subject_of = AUS } } set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes }
+ }
+}
+
+country_event = {
+ id = nw_fleet.42
+ title = nw_fleet.42.t
+ desc = nw_fleet.42.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.42.a
+  ai_chance = { factor = 60 }
+  if = { limit = { is_subject_of = AUS } if = { limit = { AUS = { exists = yes NOT = { has_war_with = ROOT } } } AUS = { country_event = { id = nw_fleet.43 } } } } else = { set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes }
+ }
+ option = {
+  name = nw_fleet.42.b
+  ai_chance = { factor = 40 }
+  set_country_flag = nwf_vienna mark_focus_tree_layout_dirty = yes add_stability = 0.025
+ }
+}
+
+country_event = {
+ id = nw_fleet.43
+ title = nw_fleet.43.t
+ desc = nw_fleet.43.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.43.a
+  trigger = { FROM = { is_subject_of = ROOT } }
+  ai_chance = { factor = 40 }
+  FROM = { if = { limit = { is_subject_of = AUS } AUS = { end_puppet = LBV } if = { limit = { is_in_faction_with = AUS } leave_faction = yes } remove_ideas = nw_lbv_viennese_settlement set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes } country_event = { id = nw_fleet.44 } }
+ }
+ option = {
+  name = nw_fleet.43.b
+  ai_chance = { factor = 60 }
+  FROM = { country_event = { id = nw_fleet.45 } }
+ }
+}
+
+country_event = {
+ id = nw_fleet.44
+ title = nw_fleet.44.t
+ desc = nw_fleet.44.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.44.a
+  ai_chance = { factor = 100 }
+  if = { limit = { has_country_flag = nwf_berlin } if = { limit = { GER = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } GER = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } } else = { add_stability = 0.04 }
+ }
+}
+
+country_event = {
+ id = nw_fleet.45
+ title = nw_fleet.45.t
+ desc = nw_fleet.45.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.45.a
+  ai_chance = { factor = 63 }
+  if = { limit = { is_subject_of = AUS } set_country_flag = nwf_vienna mark_focus_tree_layout_dirty = yes } else = { set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes } add_stability = 0.02
+ }
+ option = {
+  name = nw_fleet.45.b
+  trigger = { is_subject_of = AUS NOT = { has_war_with = AUS } }
+  ai_chance = { factor = 37 }
+  AUS = { end_puppet = LBV } if = { limit = { is_in_faction_with = AUS } leave_faction = yes } remove_ideas = nw_lbv_viennese_settlement set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes declare_war_on = { target = AUS type = annex_everything } if = { limit = { has_country_flag = nwf_berlin } if = { limit = { GER = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } GER = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+ }
+}
+
+country_event = {
+ id = nw_fleet.46
+ title = nw_fleet.46.t
+ desc = nw_fleet.46.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_fleet.46.a
+  trigger = { LBV = { is_subject_of = AUS } }
+  ai_chance = { factor = 65 }
+  end_puppet = LBV  LBV = { remove_ideas = nw_lbv_viennese_settlement set_country_flag = nwf_free mark_focus_tree_layout_dirty = yes } if = { limit = { LBV = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } LBV = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 }
+ }
+ option = {
+  name = nw_fleet.46.b
+  ai_chance = { factor = 35 }
+  LBV = { country_event = { id = nw_fleet.45 } }
+ }
+}

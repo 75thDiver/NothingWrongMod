@@ -720,7 +720,16 @@ nwb_breakup = {
                 reserve_dynamic_country = no
             }
         }
+        every_country = {
+            limit = { exists = yes has_country_flag = nwb_belligerent }
+            nwb_field_command = yes
+        }
         nwb_front_wars = yes
+        # Join the Poznań wars only after the opposing fronts exist.
+        every_country = {
+            limit = { exists = yes has_country_flag = nwb_front_polish has_country_flag = nwb_belligerent }
+            nwpl_posen_start = yes
+        }
         if = {
             limit = { OR = { has_country_flag = nwb_dispatch_1 has_country_flag = nwb_dispatch_2 } }
             country_event = { id = nwlands.10 days = 1 }
@@ -747,6 +756,15 @@ nwb_recover = {
         set_country_flag = nw_fra_alsace_returned
         transfer_state = 28
         if = {
+            limit = { has_event_target = nwc_opponent event_target:nwc_opponent = { exists = yes has_country_flag = nwa_survivor } }
+            event_target:nwc_opponent = {
+                if = { limit = { tag = GER } nwb_upper = yes }
+                if = { limit = { NOT = { has_idea = nwa_cut } } add_timed_idea = { idea = nwa_cut days = 180 } }
+                set_country_flag = nwa_intervention
+                country_event = { id = nwrepair.1 days = 4 }
+            }
+        }
+        if = {
             limit = { has_country_flag = nwb_limited has_war_with = event_target:nwc_opponent }
             white_peace = event_target:nwc_opponent
         }
@@ -767,6 +785,42 @@ nwb_follow_mandate = {
             event_target:nwc_0 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_kpd }
         }
         event_target:nwc_0 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 12 }
+            NOT = { has_country_flag = nwb_front_christ }
+            event_target:nwc_11 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_christ }
+        }
+        event_target:nwc_11 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 14 }
+            NOT = { has_country_flag = nwb_front_peace }
+            event_target:nwc_13 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_peace }
+        }
+        event_target:nwc_13 = {
+            country_event = { id = nwsept.208 days = 1 }
+            change_tag_from = ROOT
+        }
+    }
+    else_if = {
+        limit = {
+            is_ai = no
+            check_variable = { nwb_allegiance = 16 }
+            NOT = { has_country_flag = nwb_front_nation }
+            event_target:nwc_15 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_nation }
+        }
+        event_target:nwc_15 = {
             country_event = { id = nwsept.208 days = 1 }
             change_tag_from = ROOT
         }

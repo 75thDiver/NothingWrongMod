@@ -1,0 +1,3632 @@
+focus_tree = {
+ id = NW_SPR_tree
+ default = no
+ reset_on_civilwar = no
+ country = { factor = 0 modifier = { add = 200000 original_tag = SPR } }
+ continuous_focus_position = { x = 50 y = 1170 }
+
+ focus = {
+  id = NW_SPR_poll
+  icon = GFX_goal_nw_shore_ballot
+  x = 7 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 35
+   custom_effect_tooltip = nw_shore_july
+  }
+  ai_will_do = { factor = 60 }
+ }
+
+ focus = {
+  id = NW_SPR_barracks
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_poll
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_poll }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 15
+  }
+  ai_will_do = { factor = 60 }
+ }
+
+ focus = {
+  id = NW_SPR_exchange
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_SPR_poll
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_poll }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 20
+  }
+  ai_will_do = { factor = 60 }
+ }
+
+ focus = {
+  id = NW_SPR_garrisons
+  icon = GFX_goal_nw_shore_order
+  relative_position_id = NW_SPR_barracks
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_barracks }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  bypass = { has_global_flag = nw_shore_settled }
+        completion_reward = {
+   army_experience = 15
+   if = { limit = { has_global_flag = nw_shore_uprising } army_experience = 10 } else_if = { limit = { NOT = { has_global_flag = nw_shore_settled } } custom_effect_tooltip = nw_shore_warrant }
+  }
+  ai_will_do = { factor = 60 }
+ }
+
+ focus = {
+  id = NW_SPR_lines
+  icon = GFX_goal_nw_shore_phone
+  relative_position_id = NW_SPR_exchange
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_exchange }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  bypass = { has_global_flag = nw_shore_settled }
+        completion_reward = {
+   add_political_power = 15
+   if = { limit = { has_global_flag = nw_shore_uprising } army_experience = 10 } else_if = { limit = { NOT = { has_global_flag = nw_shore_settled } } custom_effect_tooltip = nw_shore_warrant }
+  }
+  ai_will_do = { factor = 60 }
+ }
+
+ focus = {
+  id = NW_SPR_files
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPR_garrisons
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_garrisons }
+  prerequisite = { focus = NW_SPR_lines }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { if = { limit = { has_global_flag = nw_shore_settled } country_event = { id = nwcourse.57 } } else = { add_political_power = 45 } }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_return
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_SPR_files
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_files }
+  available = { has_civil_war = no OR = { has_global_flag = nw_shore_settled AND = { OR = { date > 1936.9.1 AND = { date > 1936.7.17 NOT = { has_government = democratic } } } NOT = { has_global_flag = nw_shore_uprising } } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = { if = { limit = { has_idea = nw_shore_plot } remove_ideas = nw_shore_plot } if = { limit = { NOT = { has_global_flag = nw_shore_settled } } set_global_flag = nw_shore_settled country_event = { id = nwcourse.58 } } if = { limit = { has_idea = nw_spr_southern_example } remove_ideas = nw_spr_southern_example }
+   if = { limit = { has_country_flag = nw_shore_amnesty } add_stability = 0.02 } else_if = { limit = { has_country_flag = nw_shore_magistrates } add_political_power = 30 }
+   add_political_power = 25 }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_civil
+  icon = GFX_goal_nw_shore_cortes
+  relative_position_id = NW_SPR_return
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_return }
+  mutually_exclusive = { focus = NW_SPR_staff }
+  available = { NOT = { has_government = fascism } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_shore_courts
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_staff
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_SPR_return
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_return }
+  mutually_exclusive = { focus = NW_SPR_civil }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_shore_commands
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_paper
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_SPR_civil
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_civil }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_register
+  icon = GFX_goal_nw_scene_code_red
+  relative_position_id = NW_SPR_staff
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_staff }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   army_experience = 15
+   add_command_power = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_repairs
+  icon = GFX_goal_nw_shore_bridge
+  relative_position_id = NW_SPR_paper
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_paper focus = NW_SPR_register }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_ideas = nw_shore_relief
+   if = { limit = { has_government = fascism } add_war_support = 0.03 } else = { add_stability = 0.02 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_shift
+  icon = GFX_goal_nw_shore_miner
+  x = 22 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_coast.25 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_heat
+  icon = GFX_goal_nw_scene_forge
+  relative_position_id = NW_SPR_shift
+  x = -5 y = 1
+  prerequisite = { focus = NW_SPR_shift }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 790 = { is_owned_by = ROOT is_controlled_by = ROOT } } 790 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_rail
+  icon = GFX_goal_nw_scene_express_blue
+  relative_position_id = NW_SPR_shift
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_shift }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_grain
+  icon = GFX_goal_nw_shore_wheat_green
+  relative_position_id = NW_SPR_shift
+  x = 5 y = 1
+  prerequisite = { focus = NW_SPR_shift }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_coast.26 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_steel
+  icon = GFX_goal_nw_shore_blast_red
+  relative_position_id = NW_SPR_heat
+  x = -2 y = 1
+  prerequisite = { focus = NW_SPR_heat }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 174 = { is_owned_by = ROOT is_controlled_by = ROOT } } 174 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { nw_econ_build_arms_factory_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_parts
+  icon = GFX_goal_generic_production
+  relative_position_id = NW_SPR_heat
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_heat }
+  prerequisite = { focus = NW_SPR_rail }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_parts bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_river
+  icon = GFX_goal_generic_construct_infrastructure
+  relative_position_id = NW_SPR_rail
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_rail }
+  prerequisite = { focus = NW_SPR_grain }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 167 = { is_owned_by = ROOT is_controlled_by = ROOT infrastructure < 5 } } 167 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_labour
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_SPR_grain
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_grain }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_ideas = nw_shore_wages
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_tools
+  icon = GFX_goal_nw_scene_mill_blue
+  relative_position_id = NW_SPR_steel
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_steel }
+  prerequisite = { focus = NW_SPR_parts }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 165 = { is_owned_by = ROOT is_controlled_by = ROOT } } 165 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_road
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_SPR_river
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_river }
+  prerequisite = { focus = NW_SPR_labour }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_contract
+  icon = GFX_goal_nw_scene_accord_green
+  relative_position_id = NW_SPR_tools
+  x = 5 y = 1
+  prerequisite = { focus = NW_SPR_tools }
+  prerequisite = { focus = NW_SPR_road }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 41 = { is_owned_by = ROOT is_controlled_by = ROOT } } 41 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_wire
+  icon = GFX_goal_generic_radar
+  relative_position_id = NW_SPR_contract
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_contract }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_wire bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_civileng
+  icon = GFX_goal_generic_construction
+  relative_position_id = NW_SPR_contract
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_contract }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_civileng bonus = 1 uses = 1 category = construction_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_institute
+  icon = GFX_goal_generic_scientific_exchange
+  relative_position_id = NW_SPR_wire
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_wire }
+  prerequisite = { focus = NW_SPR_civileng }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_depot
+  icon = GFX_goal_generic_small_arms
+  x = 39 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_reserve
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_depot
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_depot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_manpower = 2000
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_drivers
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_SPR_depot
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_depot }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_drivers bonus = 1 uses = 1 category = motorized_equipment }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_radio
+  icon = GFX_goal_generic_army_doctrines
+  relative_position_id = NW_SPR_reserve
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_reserve }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_radio bonus = 1 uses = 1 category = support_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_armour
+  icon = GFX_goal_generic_army_tanks
+  relative_position_id = NW_SPR_drivers
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_drivers }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 8
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_armour bonus = 1 uses = 1 category = armor }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_column
+  icon = GFX_goal_generic_position_armies
+  relative_position_id = NW_SPR_radio
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_radio }
+  prerequisite = { focus = NW_SPR_armour }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 25
+   add_command_power = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_mountain
+  icon = GFX_goal_generic_special_forces
+  relative_position_id = NW_SPR_column
+  x = -4 y = 1
+  prerequisite = { focus = NW_SPR_column }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_mountain bonus = 1 uses = 1 category = engineers_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_guns
+  icon = GFX_goal_generic_army_artillery
+  relative_position_id = NW_SPR_column
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_column }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_guns bonus = 1 uses = 1 category = artillery }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_plant
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_SPR_column
+  x = 4 y = 1
+  prerequisite = { focus = NW_SPR_column }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 167 = { is_owned_by = ROOT is_controlled_by = ROOT } } 167 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { nw_econ_build_arms_factory_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_bases
+  icon = GFX_goal_generic_build_airforce
+  relative_position_id = NW_SPR_mountain
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_mountain }
+  prerequisite = { focus = NW_SPR_guns }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 6
+  completion_reward = {
+   if = { limit = { 166 = { is_owned_by = ROOT is_controlled_by = ROOT air_base < 10 } } 166 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } } else = { air_experience = 15 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_shop
+  icon = GFX_goal_generic_air_production
+  relative_position_id = NW_SPR_guns
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_guns }
+  prerequisite = { focus = NW_SPR_plant }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_shop bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_joint
+  icon = GFX_goal_generic_air_doctrine
+  relative_position_id = NW_SPR_bases
+  x = 2 y = 1
+  prerequisite = { focus = NW_SPR_bases }
+  prerequisite = { focus = NW_SPR_shop }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   air_experience = 25
+   army_experience = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_ports
+  icon = GFX_goal_nw_scene_anchor_blue
+  x = 53 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_ferrol
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_SPR_ports
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_ports }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 171 = { is_owned_by = ROOT is_controlled_by = ROOT } } 171 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_murcia
+  icon = GFX_goal_generic_navy_submarine
+  relative_position_id = NW_SPR_ports
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_ports }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_murcia bonus = 1 uses = 1 category = ss_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_escort
+  icon = GFX_goal_generic_navy_anti_submarine
+  relative_position_id = NW_SPR_ferrol
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_ferrol }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_escort bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_coast
+  icon = GFX_goal_generic_air_naval_bomber
+  relative_position_id = NW_SPR_murcia
+  x = 0 y = 1
+  prerequisite = { focus = NW_SPR_murcia }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_SPR_coast bonus = 1 uses = 1 category = naval_air }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_routes
+  icon = GFX_goal_nw_scene_anchor
+  relative_position_id = NW_SPR_escort
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_escort }
+  prerequisite = { focus = NW_SPR_coast }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = ROOT }
+   navy_experience = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_aid
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  icon = GFX_goal_nw_shore_aid
+  x = 53 y = 5
+  available = { has_civil_war = yes has_global_flag = nw_shore_uprising
+   hidden_trigger = { nwp_play_spr = yes }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = ROOT }
+   add_manpower = 1200
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_volunteers
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_aid
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  x = -3 y = 1
+  prerequisite = { focus = NW_SPR_aid }
+  available = { has_civil_war = yes has_global_flag = nw_shore_uprising
+   hidden_trigger = { nwp_play_spr = yes }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT }
+   army_experience = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_officers
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_aid
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_aid }
+  available = { has_civil_war = yes has_global_flag = nw_shore_uprising
+   hidden_trigger = { nwp_play_spr = yes }
+  }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 20
+   army_experience = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_SPR_evac
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  icon = GFX_goal_nw_scene_express_green
+  relative_position_id = NW_SPR_volunteers
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_spr_active } has_global_flag = nw_shore_uprising } has_country_flag = nwp_spr_active } }
+  x = 3 y = 1
+  prerequisite = { focus = NW_SPR_volunteers }
+  prerequisite = { focus = NW_SPR_officers }
+  available = { has_civil_war = yes has_global_flag = nw_shore_uprising
+   hidden_trigger = { nwp_play_spr = yes }
+  }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT }
+   add_war_support = 0.02
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_SPR_council_agenda
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 102 y = 0
+  available = { has_completed_focus = NW_SPR_return }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_sitting_republic
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -19 y = 3
+  prerequisite = { focus = NW_SPR_council_opening_act }
+  mutually_exclusive = { focus = NW_SPR_council_sitting_national }
+  available = { NOT = { has_government = fascism } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.131 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_mandate_azanya
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 4
+  prerequisite = { focus = NW_SPR_council_sitting_republic }
+  mutually_exclusive = { focus = NW_SPR_council_mandate_workers }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.131.a_req has_country_flag = nw_council_spr_backs_azanya } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 10
+   hidden_effect = { clr_country_flag = nw_council_spr_republic_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -31 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_azanya }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -27 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_azanya }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 6
+  prerequisite = { focus = NW_SPR_council_azanya_justice }
+  prerequisite = { focus = NW_SPR_council_azanya_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_settlement
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 7
+  prerequisite = { focus = NW_SPR_council_azanya_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_popularity = { ideology = democratic popularity = 0.12 }
+   set_politics = { ruling_party = democratic elections_allowed = yes }
+   if = { limit = { has_character = SPR_manuel_azana } add_country_leader_role = { character = SPR_manuel_azana promote_leader = yes country_leader = { ideology = nw_republican_radicalism expire = "2000.1.1" } } }
+   else = { create_country_leader = { name = "Мануэль Асанья" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" ideology = nw_republican_radicalism expire = "2000.1.1" } }
+   set_party_name = { ideology = democratic name = nw_ministry_spr_azanya_party long_name = nw_ministry_spr_azanya_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_spr_azanya
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 10
+  prerequisite = { focus = NW_SPR_embassy_azanya }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -35 y = 11
+  prerequisite = { focus = NW_SPR_council_azanya_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 11
+  prerequisite = { focus = NW_SPR_council_azanya_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -31 y = 11
+  prerequisite = { focus = NW_SPR_council_azanya_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 12
+  prerequisite = { focus = NW_SPR_council_azanya_justice_hearings }
+  prerequisite = { focus = NW_SPR_council_azanya_justice_delegates }
+  prerequisite = { focus = NW_SPR_council_azanya_justice_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_justice_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 13
+  prerequisite = { focus = NW_SPR_council_azanya_justice_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_justice days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 14
+  prerequisite = { focus = NW_SPR_council_azanya_justice_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 15
+  prerequisite = { focus = NW_SPR_council_azanya_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_SPR_council_agenda
+  x = -35 y = 16
+  prerequisite = { focus = NW_SPR_council_azanya_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 16
+  prerequisite = { focus = NW_SPR_council_azanya_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -31 y = 16
+  prerequisite = { focus = NW_SPR_council_azanya_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 17
+  prerequisite = { focus = NW_SPR_council_azanya_election_delegates }
+  prerequisite = { focus = NW_SPR_council_azanya_election_articles }
+  prerequisite = { focus = NW_SPR_council_azanya_election_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 20
+  prerequisite = { focus = NW_SPR_council_azanya_agreement focus = NW_SPR_council_azanya_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 21
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_SPR_council_agenda
+  x = -35 y = 22
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -31 y = 22
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 23
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_delegates }
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 24
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 18
+  prerequisite = { focus = NW_SPR_council_azanya_election_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.55 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -35 y = 19
+  prerequisite = { focus = NW_SPR_council_azanya_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_azanya_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.55.a_req has_country_flag = nw_cabinet_spr_azanya_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -31 y = 19
+  prerequisite = { focus = NW_SPR_council_azanya_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_azanya_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.55.b_req has_country_flag = nw_cabinet_spr_azanya_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 10
+  prerequisite = { focus = NW_SPR_embassy_azanya }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 11
+  prerequisite = { focus = NW_SPR_council_azanya_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_SPR_council_agenda
+  x = -27 y = 12
+  prerequisite = { focus = NW_SPR_council_azanya_civil_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -27 y = 13
+  prerequisite = { focus = NW_SPR_council_azanya_civil_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -27 y = 14
+  prerequisite = { focus = NW_SPR_council_azanya_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -27 y = 16
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -23 y = 12
+  prerequisite = { focus = NW_SPR_council_azanya_civil_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -23 y = 13
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -23 y = 14
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 15
+  prerequisite = { focus = NW_SPR_council_azanya_civil_reading }
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -23 y = 16
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_reconcile_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 17
+  prerequisite = { focus = NW_SPR_council_azanya_civil_act }
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_reconcile days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 25
+  prerequisite = { focus = NW_SPR_council_azanya_coalition_act }
+  prerequisite = { focus = NW_SPR_council_azanya_reconcile_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -33 y = 26
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 26
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 27
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -25 y = 28
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_chamber_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 29
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_hearings }
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_chamber days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_azanya_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -29 y = 30
+  prerequisite = { focus = NW_SPR_council_azanya_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_spr_azanya add_idea = nw_charter_spr_azanya }
+   if = { limit = { has_completed_focus = NW_SPR_council_azanya_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_mandate_workers
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 4
+  prerequisite = { focus = NW_SPR_council_sitting_republic }
+  mutually_exclusive = { focus = NW_SPR_council_mandate_azanya }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.131.b_req has_country_flag = nw_council_spr_backs_workers } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 20 add_war_support = 0.01
+   hidden_effect = { clr_country_flag = nw_council_spr_republic_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -11 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_workers }
+  mutually_exclusive = { focus = NW_SPR_council_workers_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -7 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_workers }
+  mutually_exclusive = { focus = NW_SPR_council_workers_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 6
+  prerequisite = { focus = NW_SPR_council_workers_unions focus = NW_SPR_council_workers_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_settlement
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 7
+  prerequisite = { focus = NW_SPR_council_workers_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_popularity = { ideology = communism popularity = 0.12 }
+   set_politics = { ruling_party = communism elections_allowed = no }
+   if = { limit = { has_character = SPR_francisco_largo_caballero } SPR_francisco_largo_caballero = { set_portraits = { civilian = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds" } } } add_country_leader_role = { character = SPR_francisco_largo_caballero promote_leader = yes country_leader = { ideology = nw_social_syndicalism expire = "2000.1.1" } } }
+   else = { create_country_leader = { name = "Франсиско Ларго Кабальеро" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds" ideology = nw_social_syndicalism expire = "2000.1.1" } }
+   set_party_name = { ideology = communism name = nw_ministry_spr_workers_party long_name = nw_ministry_spr_workers_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_spr_workers
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 10
+  prerequisite = { focus = NW_SPR_embassy_workers }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_hearings
+  mutually_exclusive = { focus = NW_SPR_council_workers_worker_delegates }
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_council_agenda
+  x = -13 y = 11
+  prerequisite = { focus = NW_SPR_council_workers_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_delegates
+  mutually_exclusive = { focus = NW_SPR_council_workers_worker_hearings }
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -5 y = 11
+  prerequisite = { focus = NW_SPR_council_workers_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 12
+  prerequisite = { focus = NW_SPR_council_workers_worker_hearings focus = NW_SPR_council_workers_worker_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 13
+  prerequisite = { focus = NW_SPR_council_workers_worker_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_worker_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 14
+  prerequisite = { focus = NW_SPR_council_workers_worker_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_worker days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_SPR_council_agenda
+  x = -15 y = 17
+  prerequisite = { focus = NW_SPR_council_workers_agreement focus = NW_SPR_council_workers_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_council_agenda
+  x = -15 y = 18
+  prerequisite = { focus = NW_SPR_council_workers_council_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -17 y = 19
+  prerequisite = { focus = NW_SPR_council_workers_council_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = -13 y = 19
+  prerequisite = { focus = NW_SPR_council_workers_council_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -15 y = 20
+  prerequisite = { focus = NW_SPR_council_workers_council_delegates }
+  prerequisite = { focus = NW_SPR_council_workers_council_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_council_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -15 y = 21
+  prerequisite = { focus = NW_SPR_council_workers_council_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_council days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 15
+  prerequisite = { focus = NW_SPR_council_workers_worker_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_strike_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -11 y = 17
+  prerequisite = { focus = NW_SPR_council_workers_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = -11 y = 18
+  prerequisite = { focus = NW_SPR_council_workers_strike_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -11 y = 19
+  prerequisite = { focus = NW_SPR_council_workers_strike_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_strike_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -11 y = 21
+  prerequisite = { focus = NW_SPR_council_workers_guard_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_strike days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -15 y = 15
+  prerequisite = { focus = NW_SPR_council_workers_worker_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.56 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -17 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_workers_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.56.a_req has_country_flag = nw_cabinet_spr_workers_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -13 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_workers_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.56.b_req has_country_flag = nw_cabinet_spr_workers_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = -7 y = 17
+  prerequisite = { focus = NW_SPR_council_workers_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -7 y = 18
+  prerequisite = { focus = NW_SPR_council_workers_guard_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -7 y = 19
+  prerequisite = { focus = NW_SPR_council_workers_guard_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 20
+  prerequisite = { focus = NW_SPR_council_workers_strike_reading }
+  prerequisite = { focus = NW_SPR_council_workers_guard_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = -7 y = 21
+  prerequisite = { focus = NW_SPR_council_workers_guard_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_guard_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 22
+  prerequisite = { focus = NW_SPR_council_workers_strike_act }
+  prerequisite = { focus = NW_SPR_council_workers_guard_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_guard days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 15
+  prerequisite = { focus = NW_SPR_council_workers_worker_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -5 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = -1 y = 16
+  prerequisite = { focus = NW_SPR_council_workers_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 17
+  prerequisite = { focus = NW_SPR_council_workers_tenants_hearings }
+  prerequisite = { focus = NW_SPR_council_workers_tenants_delegates }
+  prerequisite = { focus = NW_SPR_council_workers_tenants_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 18
+  prerequisite = { focus = NW_SPR_council_workers_tenants_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 23
+  prerequisite = { focus = NW_SPR_council_workers_council_act }
+  prerequisite = { focus = NW_SPR_council_workers_guard_act }
+  prerequisite = { focus = NW_SPR_council_workers_tenants_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 24
+  prerequisite = { focus = NW_SPR_council_workers_commons_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -13 y = 25
+  prerequisite = { focus = NW_SPR_council_workers_commons_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = -5 y = 25
+  prerequisite = { focus = NW_SPR_council_workers_commons_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -5 y = 26
+  prerequisite = { focus = NW_SPR_council_workers_commons_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_commons_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 27
+  prerequisite = { focus = NW_SPR_council_workers_commons_delegates }
+  prerequisite = { focus = NW_SPR_council_workers_commons_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_commons days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_workers_charter
+  icon = GFX_goal_nw_scene_fist_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = -9 y = 28
+  prerequisite = { focus = NW_SPR_council_workers_commons_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_spr_workers add_idea = nw_charter_spr_workers }
+   if = { limit = { has_completed_focus = NW_SPR_council_workers_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_sitting_national
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 19 y = 3
+  prerequisite = { focus = NW_SPR_council_opening_act }
+  mutually_exclusive = { focus = NW_SPR_council_sitting_republic }
+  available = { has_government = fascism }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.132 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_mandate_junta
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 11 y = 4
+  prerequisite = { focus = NW_SPR_council_sitting_national }
+  mutually_exclusive = { focus = NW_SPR_council_mandate_bourbon }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.132.a_req has_country_flag = nw_council_spr_backs_junta } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.02 add_stability = -0.01
+   hidden_effect = { clr_country_flag = nw_council_spr_national_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_corps
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 9 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_junta }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_junta }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_settlement
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 11 y = 6
+  prerequisite = { focus = NW_SPR_council_junta_corps }
+  prerequisite = { focus = NW_SPR_council_junta_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_popularity = { ideology = fascism popularity = 0.12 }
+   set_politics = { ruling_party = fascism elections_allowed = no }
+   if = { limit = { has_character = SPA_francisco_franco } add_country_leader_role = { character = SPA_francisco_franco promote_leader = yes country_leader = { ideology = fascism_ideology expire = "2000.1.1" } } }
+   else = { create_country_leader = { name = "Франсиско Франко" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" ideology = fascism_ideology expire = "2000.1.1" } }
+   set_party_name = { ideology = fascism name = nw_ministry_spr_junta_party long_name = nw_ministry_spr_junta_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_spr_junta
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 9
+  prerequisite = { focus = NW_SPR_council_junta_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 10
+  prerequisite = { focus = NW_SPR_council_junta_command_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 5 y = 11
+  prerequisite = { focus = NW_SPR_council_junta_command_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 9 y = 11
+  prerequisite = { focus = NW_SPR_council_junta_command_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 12
+  prerequisite = { focus = NW_SPR_council_junta_command_delegates }
+  prerequisite = { focus = NW_SPR_council_junta_command_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_command_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 13
+  prerequisite = { focus = NW_SPR_council_junta_command_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_command days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_SPR_council_junta_agreement focus = NW_SPR_council_junta_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 5 y = 17
+  prerequisite = { focus = NW_SPR_council_junta_force_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 5 y = 18
+  prerequisite = { focus = NW_SPR_council_junta_force_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 5 y = 19
+  prerequisite = { focus = NW_SPR_council_junta_force_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = 9 y = 17
+  prerequisite = { focus = NW_SPR_council_junta_force_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_force_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 20
+  prerequisite = { focus = NW_SPR_council_junta_force_articles }
+  prerequisite = { focus = NW_SPR_council_junta_force_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_force days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 9
+  prerequisite = { focus = NW_SPR_council_junta_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 10
+  prerequisite = { focus = NW_SPR_council_junta_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 11
+  prerequisite = { focus = NW_SPR_council_junta_martial_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 12
+  prerequisite = { focus = NW_SPR_council_junta_martial_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 13
+  prerequisite = { focus = NW_SPR_council_junta_martial_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_martial_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 15
+  prerequisite = { focus = NW_SPR_council_junta_veteran_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_martial days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 7 y = 14
+  prerequisite = { focus = NW_SPR_council_junta_command_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.57 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 5 y = 15
+  prerequisite = { focus = NW_SPR_council_junta_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_junta_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.57.a_req has_country_flag = nw_cabinet_spr_junta_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 9 y = 15
+  prerequisite = { focus = NW_SPR_council_junta_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_junta_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.57.b_req has_country_flag = nw_cabinet_spr_junta_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 11
+  prerequisite = { focus = NW_SPR_council_junta_martial_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 12
+  prerequisite = { focus = NW_SPR_council_junta_veteran_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 13
+  prerequisite = { focus = NW_SPR_council_junta_veteran_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 14
+  prerequisite = { focus = NW_SPR_council_junta_martial_reading }
+  prerequisite = { focus = NW_SPR_council_junta_veteran_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 15
+  prerequisite = { focus = NW_SPR_council_junta_veteran_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_veteran_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 16
+  prerequisite = { focus = NW_SPR_council_junta_martial_act }
+  prerequisite = { focus = NW_SPR_council_junta_veteran_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veteran days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 17
+  prerequisite = { focus = NW_SPR_council_junta_veteran_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_hearings
+  mutually_exclusive = { focus = NW_SPR_council_junta_safety_delegates }
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 18
+  prerequisite = { focus = NW_SPR_council_junta_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_delegates
+  mutually_exclusive = { focus = NW_SPR_council_junta_safety_hearings }
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 18
+  prerequisite = { focus = NW_SPR_council_junta_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 19
+  prerequisite = { focus = NW_SPR_council_junta_safety_hearings focus = NW_SPR_council_junta_safety_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 20
+  prerequisite = { focus = NW_SPR_council_junta_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 21
+  prerequisite = { focus = NW_SPR_council_junta_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 22
+  prerequisite = { focus = NW_SPR_council_junta_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 13 y = 23
+  prerequisite = { focus = NW_SPR_council_junta_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 23
+  prerequisite = { focus = NW_SPR_council_junta_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_SPR_council_agenda
+  x = 17 y = 23
+  prerequisite = { focus = NW_SPR_council_junta_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 24
+  prerequisite = { focus = NW_SPR_council_junta_censor_hearings }
+  prerequisite = { focus = NW_SPR_council_junta_censor_delegates }
+  prerequisite = { focus = NW_SPR_council_junta_censor_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_censor_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 15 y = 25
+  prerequisite = { focus = NW_SPR_council_junta_censor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_censor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_junta_charter
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 11 y = 26
+  prerequisite = { focus = NW_SPR_council_junta_force_act }
+  prerequisite = { focus = NW_SPR_council_junta_censor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_spr_junta add_idea = nw_charter_spr_junta }
+   if = { limit = { has_completed_focus = NW_SPR_council_junta_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_mandate_bourbon
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 4
+  prerequisite = { focus = NW_SPR_council_sitting_national }
+  mutually_exclusive = { focus = NW_SPR_council_mandate_junta }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.132.b_req has_country_flag = nw_council_spr_backs_bourbon } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.01 add_political_power = 20
+   hidden_effect = { clr_country_flag = nw_council_spr_national_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 25 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_bourbon }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 29 y = 5
+  prerequisite = { focus = NW_SPR_council_mandate_bourbon }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_settlement
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 6
+  prerequisite = { focus = NW_SPR_council_bourbon_oath }
+  prerequisite = { focus = NW_SPR_council_bourbon_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   drop_cosmetic_tag = yes
+   add_popularity = { ideology = neutrality popularity = 0.12 }
+   set_politics = { ruling_party = neutrality elections_allowed = no }
+   create_country_leader = { name = "Альфонсо XIII" picture = GFX_portrait_SPA_alfonso_xiii ideology = nw_imperial_constitutionalism expire = "2000.1.1" }
+   set_party_name = { ideology = neutrality name = nw_ministry_spr_bourbon_party long_name = nw_ministry_spr_bourbon_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_spr_bourbon
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 9
+  prerequisite = { focus = NW_SPR_council_bourbon_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 10
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 11
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 12
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 10
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dynasty_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 13
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_articles }
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_dynasty days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 14
+  prerequisite = { focus = NW_SPR_council_bourbon_dynasty_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 15
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 16
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 16
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 17
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_faith_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 18
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_delegates }
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_faith days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 21
+  prerequisite = { focus = NW_SPR_council_bourbon_agreement focus = NW_SPR_council_bourbon_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 21 y = 22
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 25 y = 22
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 25 y = 23
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 25 y = 24
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_palace_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 25
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_hearings }
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_palace days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 19
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.58 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 21 y = 20
+  prerequisite = { focus = NW_SPR_council_bourbon_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_bourbon_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.58.a_req has_country_flag = nw_cabinet_spr_bourbon_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 25 y = 20
+  prerequisite = { focus = NW_SPR_council_bourbon_dispute }
+  mutually_exclusive = { focus = NW_SPR_council_bourbon_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.58.b_req has_country_flag = nw_cabinet_spr_bourbon_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 19
+  prerequisite = { focus = NW_SPR_council_bourbon_faith_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 20
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 29 y = 21
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 29 y = 22
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 29 y = 23
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_gentry_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 29 y = 25
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_gentry days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 33 y = 21
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 33 y = 22
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 33 y = 23
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 24
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_reading }
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 33 y = 25
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 26
+  prerequisite = { focus = NW_SPR_council_bourbon_gentry_act }
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_charter days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 27
+  prerequisite = { focus = NW_SPR_council_bourbon_palace_act }
+  prerequisite = { focus = NW_SPR_council_bourbon_charter_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 28
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 23 y = 29
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 29
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 31 y = 29
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_oath_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 30
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_delegates }
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_articles }
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_oath days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_bourbon_charter
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_SPR_council_agenda
+  x = 27 y = 31
+  prerequisite = { focus = NW_SPR_council_bourbon_oath_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_spr_bourbon add_idea = nw_charter_spr_bourbon }
+   if = { limit = { has_completed_focus = NW_SPR_council_bourbon_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_prison
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -19 y = 31
+  prerequisite = { focus = NW_SPR_council_azanya_charter focus = NW_SPR_council_workers_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_africa
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 19 y = 32
+  prerequisite = { focus = NW_SPR_council_junta_charter focus = NW_SPR_council_bourbon_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_channel
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 0 y = 33
+  prerequisite = { focus = NW_SPR_council_after_prison focus = NW_SPR_council_after_africa }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { POR = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_spr_channel }
+    POR = { country_event = { id = nw_conference.250 } }
+    custom_effect_tooltip = nw_agreement_spr_channel
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_exile
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 34
+  prerequisite = { focus = NW_SPR_council_after_channel }
+  mutually_exclusive = { focus = NW_SPR_council_after_ban }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_channel_signed has_country_flag = nw_contact_spr_channel_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_channel_refused has_country_flag = nw_contact_spr_channel_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_ban
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 3 y = 34
+  prerequisite = { focus = NW_SPR_council_after_channel }
+  mutually_exclusive = { focus = NW_SPR_council_after_exile }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_channel_signed has_country_flag = nw_contact_spr_channel_signed } } add_stability = 0.01 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_channel_refused has_country_flag = nw_contact_spr_channel_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_prisoners
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = -3 y = 35
+  prerequisite = { focus = NW_SPR_council_after_exile }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { FRA = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_spr_prisoners }
+    FRA = { country_event = { id = nw_conference.260 } }
+    custom_effect_tooltip = nw_agreement_spr_prisoners
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_guard
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 3 y = 35
+  prerequisite = { focus = NW_SPR_council_after_ban }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_SPR_council_after_normal
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_SPR_council_agenda
+  x = 0 y = 36
+  prerequisite = { focus = NW_SPR_council_after_prisoners focus = NW_SPR_council_after_guard }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_prisoners_signed has_country_flag = nw_contact_spr_prisoners_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_spr_prisoners_refused has_country_flag = nw_contact_spr_prisoners_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_SPR_council_opening_prison
+  relative_position_id = NW_SPR_council_agenda
+  prerequisite = { focus = NW_SPR_council_agenda }
+  mutually_exclusive = { focus = NW_SPR_council_opening_guard }
+  icon = GFX_goal_nw_scene_justice_blue
+  x = -3 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_SPR_council_opening_guard
+  relative_position_id = NW_SPR_council_agenda
+  prerequisite = { focus = NW_SPR_council_agenda }
+  mutually_exclusive = { focus = NW_SPR_council_opening_prison }
+  icon = GFX_goal_nw_scene_helmet_black
+  x = 3 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_SPR_council_opening_act
+  relative_position_id = NW_SPR_council_agenda
+  prerequisite = { focus = NW_SPR_council_opening_prison focus = NW_SPR_council_opening_guard }
+  icon = GFX_goal_nw_scene_code_gold
+  x = 0 y = 2
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_azanya
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 147 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_SPR_council_azanya_settlement }
+        offset = { x = -74 y = 8 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_azanya_ally
+  prerequisite = { focus = NW_SPR_embassy_azanya }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 145 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -74 y = 8 trigger = { always = yes } }
+        completion_reward = { if = { limit = { POR = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } POR = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_azanya_sentry
+  prerequisite = { focus = NW_SPR_embassy_azanya }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 149 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -74 y = 8 trigger = { always = yes } }
+        completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_workers
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 157 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_SPR_council_workers_settlement }
+        offset = { x = -64 y = 8 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_workers_ally
+  prerequisite = { focus = NW_SPR_embassy_workers }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 155 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -64 y = 8 trigger = { always = yes } }
+        completion_reward = { if = { limit = { ITA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ITA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_workers_war
+  bypass = { OR = { NOT = { POR = { exists = yes } } POR = { is_subject_of = ROOT } has_war_with = POR is_in_faction_with = POR } }
+  available = { is_subject = no POR = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = POR } OR = { has_completed_focus = NW_SPR_council_workers_settlement } }
+  prerequisite = { focus = NW_SPR_embassy_workers }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 159 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -64 y = 8 trigger = { always = yes } }
+        completion_reward = { if = { limit = { is_subject = no POR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = POR } NOT = { has_war_with = POR } NOT = { has_wargoal_against = POR } } POR = { country_event = { id = nwcourse.59 } } } else = { add_political_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_junta
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 167 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_SPR_council_junta_settlement focus = NW_SPR_council_bourbon_settlement }
+        offset = { x = -46 y = 7 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_junta_ally
+  prerequisite = { focus = NW_SPR_embassy_junta }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 165 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -46 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } FRA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_SPR_embassy_junta_war
+  bypass = { OR = { NOT = { POR = { exists = yes } } POR = { is_subject_of = ROOT } has_war_with = POR is_in_faction_with = POR } }
+  available = { is_subject = no POR = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = POR } OR = { has_completed_focus = NW_SPR_council_junta_settlement has_completed_focus = NW_SPR_council_bourbon_settlement } }
+  prerequisite = { focus = NW_SPR_embassy_junta }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 169 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -46 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { is_subject = no POR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = POR } NOT = { has_war_with = POR } NOT = { has_wargoal_against = POR } } POR = { country_event = { id = nwcourse.60 } } } else = { add_political_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+}

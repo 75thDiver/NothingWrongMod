@@ -1,0 +1,413 @@
+shared_focus = {
+    id = NW_POL_mills
+    icon = GFX_focus_generic_commission
+    x = 32 y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_political_power = 30 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_cotton
+    icon = GFX_focus_generic_workers
+    relative_position_id = NW_POL_mills
+    x = -4 y = 1
+    prerequisite = { focus = NW_POL_mills }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_political_power = 15 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_debts
+    icon = GFX_focus_generic_currency_reforms
+    relative_position_id = NW_POL_mills
+    x = 0 y = 1
+    prerequisite = { focus = NW_POL_mills }
+    cost = 5
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_political_power = 10 add_stability = 0.005 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_iron
+    icon = GFX_focus_generic_industrial_experts
+    relative_position_id = NW_POL_mills
+    x = 4 y = 1
+    prerequisite = { focus = NW_POL_mills }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = industry } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_lodz
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = NW_POL_cotton
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_cotton }
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_paper
+    icon = GFX_goal_generic_production
+    relative_position_id = NW_POL_cotton
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_cotton }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_forge
+    icon = GFX_goal_generic_construct_mil_factory
+    relative_position_id = NW_POL_iron
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_iron }
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { nw_econ_build_arms_factory_1 = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_axles
+    icon = GFX_goal_generic_army_motorized
+    relative_position_id = NW_POL_iron
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_iron }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_bridge
+    icon = GFX_goal_generic_construct_infrastructure
+    relative_position_id = NW_POL_lodz
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_lodz }
+    prerequisite = { focus = NW_POL_paper }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { nw_econ_other_roads = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_freight
+    icon = GFX_focus_generic_railroad
+    relative_position_id = NW_POL_forge
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_forge }
+    prerequisite = { focus = NW_POL_axles }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_power
+    icon = GFX_focus_generic_modernize_industry
+    relative_position_id = NW_POL_bridge
+    x = 4 y = 1
+    prerequisite = { focus = NW_POL_bridge }
+    prerequisite = { focus = NW_POL_debts }
+    prerequisite = { focus = NW_POL_freight }
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_institute
+    icon = GFX_goal_generic_scientific_exchange
+    relative_position_id = NW_POL_power
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_power }
+    cost = 7
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = electronics } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_machine
+    icon = GFX_goal_generic_construct_mil_factory
+    relative_position_id = NW_POL_power
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_power }
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { nw_econ_build_arms_factory_1 = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_lab
+    icon = GFX_focus_generic_university_1
+    relative_position_id = NW_POL_institute
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_institute }
+    prerequisite = { focus = NW_POL_machine }
+    cost = 10
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = { add_research_slot = 1 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_roll
+    icon = GFX_goal_generic_army_doctrines
+    x = 46 y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { army_experience = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_harness
+    icon = GFX_focus_generic_limited_social_mobilization
+    relative_position_id = NW_POL_roll
+    x = -4 y = 1
+    prerequisite = { focus = NW_POL_roll }
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_manpower = 6500 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_guns
+    icon = GFX_goal_generic_army_artillery
+    relative_position_id = NW_POL_roll
+    x = 0 y = 1
+    prerequisite = { focus = NW_POL_roll }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = artillery } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_motor
+    icon = GFX_goal_generic_army_motorized
+    relative_position_id = NW_POL_roll
+    x = 4 y = 1
+    prerequisite = { focus = NW_POL_roll }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = motorized_equipment } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_rifles
+    icon = GFX_goal_generic_small_arms
+    relative_position_id = NW_POL_harness
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_harness }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_cadet
+    icon = GFX_focus_generic_soldier_salute
+    relative_position_id = NW_POL_harness
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_harness }
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_command_power = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_sapper
+    icon = GFX_goal_generic_special_forces
+    relative_position_id = NW_POL_motor
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_motor }
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_column
+    icon = GFX_goal_generic_army_motorized
+    relative_position_id = NW_POL_motor
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_motor }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_brigade
+    icon = GFX_focus_generic_diverse_army
+    relative_position_id = NW_POL_rifles
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_rifles }
+    prerequisite = { focus = NW_POL_cadet }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { army_experience = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_armour
+    icon = GFX_goal_generic_army_tanks
+    relative_position_id = NW_POL_sapper
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_sapper }
+    prerequisite = { focus = NW_POL_column }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = armor } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_corps
+    icon = GFX_focus_generic_army_doctrines_2
+    relative_position_id = NW_POL_brigade
+    x = 4 y = 1
+    prerequisite = { focus = NW_POL_brigade }
+    prerequisite = { focus = NW_POL_guns }
+    prerequisite = { focus = NW_POL_armour }
+    cost = 10
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_command_power = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_vistula
+    icon = GFX_goal_generic_defence
+    relative_position_id = NW_POL_corps
+    x = -2 y = 1
+    prerequisite = { focus = NW_POL_corps }
+    cost = 7
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_patrol
+    icon = GFX_goal_generic_build_navy
+    relative_position_id = NW_POL_corps
+    x = 2 y = 1
+    prerequisite = { focus = NW_POL_corps }
+    cost = 5
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = { navy_experience = 10 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_hangar
+    icon = GFX_goal_generic_build_airforce
+    x = 58 y = 0
+    cost = 5
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { air_experience = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_engine
+    icon = GFX_goal_generic_air_fighter
+    relative_position_id = NW_POL_hangar
+    x = -3 y = 1
+    prerequisite = { focus = NW_POL_hangar }
+    cost = 7
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = light_fighter } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_map
+    icon = GFX_goal_generic_air_doctrine
+    relative_position_id = NW_POL_hangar
+    x = 3 y = 1
+    prerequisite = { focus = NW_POL_hangar }
+    cost = 5
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { air_experience = 12 }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_wing
+    icon = GFX_focus_generic_aircraft_production
+    relative_position_id = NW_POL_engine
+    x = 0 y = 1
+    prerequisite = { focus = NW_POL_engine }
+    cost = 10
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { nw_econ_build_arms_factory_1 = yes }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_radio
+    icon = GFX_goal_generic_scientific_exchange
+    relative_position_id = NW_POL_engine
+    x = 3 y = 1
+    prerequisite = { focus = NW_POL_engine }
+    prerequisite = { focus = NW_POL_map }
+    cost = 5
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_attack
+    icon = GFX_goal_generic_CAS
+    relative_position_id = NW_POL_map
+    x = 0 y = 1
+    prerequisite = { focus = NW_POL_map }
+    cost = 7
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = cas_bomber } }
+    ai_will_do = { factor = 5 }
+}
+
+shared_focus = {
+    id = NW_POL_deb
+    icon = GFX_focus_generic_education
+    relative_position_id = NW_POL_wing
+    x = 3 y = 1
+    prerequisite = { focus = NW_POL_wing }
+    prerequisite = { focus = NW_POL_radio }
+    prerequisite = { focus = NW_POL_attack }
+    cost = 7
+    search_filters = { FOCUS_FILTER_AIR_XP }
+    completion_reward = { air_experience = 12 }
+    ai_will_do = { factor = 5 }
+}

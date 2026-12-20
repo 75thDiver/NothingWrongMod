@@ -1,0 +1,274 @@
+add_namespace = nwbound
+
+country_event = {
+    id = nwbound.1
+    title = nwbound.1.t
+    desc = nwbound.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwd_emergency_window = yes has_country_flag = nwd_warrant }
+    option = {
+        name = nwbound.1.a
+        ai_chance = { factor = 70 }
+        add_political_power = 30
+    }
+    option = {
+        name = nwbound.1.b
+        ai_chance = { factor = 30 }
+        custom_effect_tooltip = nwd_staff_tt set_country_flag = nwd_officers
+    }
+}
+
+country_event = {
+    id = nwbound.2
+    title = nwbound.2.t
+    desc = nwbound.2.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwd_federal = yes }
+    option = {
+        name = nwbound.2.a
+        ai_chance = { factor = 35 }
+        set_country_flag = nwd_convention country_event = { id = nwbound.3 days = 14 }
+    }
+    option = {
+        name = nwbound.2.b
+        ai_chance = { factor = 65 }
+        add_stability = 0.025
+    }
+}
+
+country_event = {
+    id = nwbound.3
+    title = nwbound.3.t
+    desc = nwbound.3.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { has_country_flag = nwd_convention }
+    option = {
+        name = nwbound.3.a
+        trigger = { nwd_federal = yes nwd_division_safe = yes }
+        ai_chance = { factor = 90 }
+        clr_country_flag = nwd_convention nwd_found = yes
+    }
+    option = {
+        name = nwbound.3.b
+        trigger = { nwd_federal = yes NOT = { nwd_division_safe = yes } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwd_delayed
+    }
+    option = {
+        name = nwbound.3.c
+        ai_chance = { factor = 10 }
+        clr_country_flag = nwd_convention add_political_power = -30
+    }
+}
+
+country_event = {
+    id = nwbound.4
+    title = nwbound.4.t
+    desc = nwbound.4.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = AUS event_target:nwd_capital = { nwd_berlin = yes has_country_flag = nwd_modern } }
+    option = {
+        name = nwbound.4.a
+        trigger = { nwd_austria_free = yes NOT = { is_in_faction = yes } }
+        ai_chance = { factor = 60 }
+        nwd_admit = yes event_target:nwd_capital = { country_event = { id = nwbound.5 } }
+    }
+    option = {
+        name = nwbound.4.b
+        ai_chance = { factor = 40 }
+        event_target:nwd_capital = { country_event = { id = nwbound.6 } }
+    }
+}
+
+country_event = {
+    id = nwbound.5
+    title = nwbound.5.t
+    desc = nwbound.5.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwbound.5.a
+        ai_chance = { factor = 100 }
+        add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = nwbound.6
+    title = nwbound.6.t
+    desc = nwbound.6.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwbound.6.a
+        ai_chance = { factor = 100 }
+        add_political_power = 15
+    }
+}
+
+
+
+country_event = {
+    id = nwbound.10
+    title = nwbound.10.t
+    desc = nwbound.10.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwd_member = yes has_country_flag = nwd_building }
+    option = {
+        name = nwbound.10.a
+        ai_chance = { factor = 100 }
+        random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+    }
+}
+
+country_event = {
+    id = nwbound.11
+    title = nwbound.11.t
+    desc = nwbound.11.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwd_emergency_window = yes }
+    option = {
+        name = nwbound.11.a
+        ai_chance = { factor = 25 }
+        set_country_flag = nwd_warrant country_event = { id = nwbound.12 days = 21 }
+    }
+    option = {
+        name = nwbound.11.b
+        ai_chance = { factor = 75 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwbound.12
+    title = nwbound.12.t
+    desc = nwbound.12.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwd_emergency_window = yes has_country_flag = nwd_warrant }
+    option = {
+        name = nwbound.12.a
+        ai_chance = { factor = 45 }
+        country_event = { id = nwbound.1 days = 4 } add_stability = -0.02
+    }
+    option = {
+        name = nwbound.12.b
+        ai_chance = { factor = 55 }
+        clr_country_flag = nwd_warrant set_country_flag = nwb_rights nw_recount = yes
+    }
+}
+
+country_event = {
+    id = nwbound.20
+    title = nwbound.20.t
+    desc = nwbound.20.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER NOT = { has_country_flag = nwb_settled } NOT = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwbound.20.a
+        trigger = { check_variable = { nwd_candidate = 0 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_kaiser = yes
+    }
+    option = {
+        name = nwbound.20.b
+        trigger = { check_variable = { nwd_candidate = 2 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_spd = yes
+    }
+    option = {
+        name = nwbound.20.c
+        trigger = { check_variable = { nwd_candidate = 3 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_fvp = yes
+    }
+    option = {
+        name = nwbound.20.e
+        trigger = { check_variable = { nwd_candidate = 4 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_centre = yes
+    }
+    option = {
+        name = nwbound.20.f
+        trigger = { check_variable = { nwd_candidate = 5 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_dnvp = yes
+    }
+    option = {
+        name = nwbound.20.g
+        trigger = { check_variable = { nwd_candidate = 8 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_farm = yes
+    }
+    option = {
+        name = nwbound.20.h
+        trigger = { check_variable = { nwd_candidate = 9 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_westarp = yes
+    }
+    option = {
+        name = nwbound.20.i
+        trigger = { check_variable = { nwd_candidate = 10 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_form_nlp = yes
+    }
+    option = {
+        name = nwbound.20.j
+        trigger = { check_variable = { nwd_candidate = 17 } }
+        ai_chance = { factor = 100 }
+        set_country_flag = nwb_sept_resolved nwb_kaiser = yes nwd_military = yes
+    }
+}
+
+country_event = {
+    id = nwbound.21
+    title = nwbound.21.t
+    desc = nwbound.21.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER NOT = { has_country_flag = nwb_settled } NOT = { has_country_flag = nwb_sept_check } NOT = { has_country_flag = nwd_challenge } }
+    option = {
+        name = nwbound.21.a
+        ai_chance = { factor = 40 }
+        set_temp_variable = { nwd_nominee = 4 } nwd_prefer = yes add_to_variable = { nw_tension = -4 } clamp_variable = { var = nw_tension min = 0 max = 100 }
+    }
+    option = {
+        name = nwbound.21.b
+        ai_chance = { factor = 55 }
+        add_political_power = 15
+    }
+    option = {
+        name = nwbound.21.c
+        ai_chance = { factor = 5 }
+        set_temp_variable = { nwd_nominee = 14 } nwd_struggle = yes
+    }
+}
+
+country_event = {
+    id = nwbound.22
+    title = nwbound.22.t
+    desc = nwbound.22.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER }
+    option = {
+        name = nwbound.22.a
+        ai_chance = { factor = 100 }
+        add_stability = -0.02
+    }
+}
+
+country_event = {
+    id = nwbound.23
+    hidden = yes
+    is_triggered_only = yes
+    trigger = { nwd_berlin = yes }
+    immediate = { nwd_corps = yes }
+}

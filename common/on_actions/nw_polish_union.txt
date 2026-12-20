@@ -1,0 +1,40 @@
+on_actions = {
+    # Release by treaty, a successful rebellion and a scripted peace can all
+    # occur between weekly pulses. Only the three principals need a fallback.
+    on_weekly = {
+        effect = {
+            if = {
+                limit = { nwpl_part = yes }
+                if = {
+                    limit = { tag = POL has_active_mission = nw_cw_hold_for_independence NOT = { has_country_flag = nwpl_fighting } }
+                    set_country_flag = nwpl_fighting
+                }
+                if = {
+                    limit = { has_country_flag = nwpl_fighting }
+                    if = {
+                        limit = { OR = { is_subject = yes has_capitulated = yes } }
+                        nwpl_failed = yes
+                    }
+                    else_if = {
+                        limit = { tag = POL NOT = { has_active_mission = nw_cw_hold_for_independence } }
+                        nwpl_withdraw = yes
+                    }
+                    else_if = {
+                        limit = {
+                            has_country_flag = nwpl_posen
+                            NOT = { has_country_flag = nwb_belligerent }
+                        }
+                        nwpl_withdraw = yes
+                    }
+                    else = { nwpl_reinforce = yes }
+                }
+                if = { limit = { tag = POL } nwpl_invite = yes }
+            }
+        }
+    }
+    on_capitulation = {
+        effect = {
+            if = { limit = { has_country_flag = nwpl_fighting } nwpl_failed = yes }
+        }
+    }
+}

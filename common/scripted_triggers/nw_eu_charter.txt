@@ -1,0 +1,101 @@
+# Country scope: Moscow. A refusal must remain actionable even if the last ally left.
+nw_eu_charter_sponsor = {
+ tag = SOV
+ exists = yes
+ is_subject = no
+ has_completed_focus = NW_RP_soc_moscow_pact
+ OR = { has_country_flag = nw_rp_mandate_socialist has_country_flag = nw_eu_proclaimed }
+}
+
+# State scope. Keep the same mainland as the formation test.
+nw_eu_charter_land = {
+ OR = {
+  nw_eu_area_central = yes
+  nw_eu_area_north = yes
+  nw_eu_area_east = yes
+  nw_eu_area_balkans = yes
+  nw_eu_area_italy = yes
+  nw_eu_area_iberia = yes
+  nw_eu_area_benelux = yes
+  nw_eu_area_france = yes
+ }
+}
+
+# Country scope. Zealand is an island, but Denmark also owns Jutland.
+# A British core on Gibraltar alone does not make Britain a mainland state.
+nw_eu_mainland_country = {
+ OR = {
+  capital_scope = { nw_eu_charter_land = yes }
+  any_owned_state = {
+   NOT = { state = 118 }
+   is_core_of = PREV
+   nw_eu_charter_land = yes
+  }
+ }
+}
+
+nw_eu_charter_partner = {
+ exists = yes
+ is_subject = no
+ has_capitulated = no
+ NOT = { tag = SOV tag = SWI original_tag = SWI has_war_with = SOV }
+ nw_eu_mainland_country = yes
+}
+
+# Specific conferences take precedence over a neighbouring regional programme.
+# The same test applies to a subject which gains independence after a focus.
+nw_eu_charter_open = {
+ if = { limit = { tag = GER } SOV = { has_completed_focus = NW_RP_soc_ger_directive } }
+ else_if = { limit = { tag = FRA } SOV = { has_completed_focus = NW_RP_soc_fra_directive } }
+ else_if = { limit = { tag = AUS } SOV = { has_completed_focus = NW_RP_soc_aus_answer } }
+ else_if = { limit = { tag = FIN } SOV = { OR = { has_completed_focus = NW_RP_soc_fin_consent has_completed_focus = NW_RP_soc_fin_pressure } } }
+ else_if = { limit = { tag = SWE } SOV = { OR = { has_completed_focus = NW_RP_soc_swe_consent has_completed_focus = NW_RP_soc_swe_pressure } } }
+ else_if = { limit = { tag = BEL } SOV = { OR = { has_completed_focus = NW_RP_soc_bel_consent has_completed_focus = NW_RP_soc_bel_pressure } } }
+ else_if = { limit = { tag = HOL } SOV = { OR = { has_completed_focus = NW_RP_soc_hol_consent has_completed_focus = NW_RP_soc_hol_pressure } } }
+ else_if = { limit = { tag = SER } SOV = { OR = { has_completed_focus = NW_RP_soc_ser_consent has_completed_focus = NW_RP_soc_ser_pressure } } }
+ else_if = { limit = { tag = GRE } SOV = { OR = { has_completed_focus = NW_RP_soc_gre_consent has_completed_focus = NW_RP_soc_gre_pressure } } }
+ else_if = { limit = { tag = POL } SOV = { OR = { has_completed_focus = NW_RP_soc_pol_consent has_completed_focus = NW_RP_soc_pol_pressure } } }
+ else_if = { limit = { tag = CZE } SOV = { OR = { has_completed_focus = NW_RP_soc_cze_consent has_completed_focus = NW_RP_soc_cze_pressure } } }
+ else_if = { limit = { tag = LUX } SOV = { OR = { has_completed_focus = NW_RP_soc_lux_invite has_completed_focus = NW_RP_soc_lux_pressure } } }
+ else = {
+  OR = {
+   AND = { SOV = { has_completed_focus = NW_RP_soc_north_delegations } any_owned_state = { nw_eu_area_north = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { has_completed_focus = NW_RP_soc_balkan_cabinets } any_owned_state = { nw_eu_area_balkans = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { has_completed_focus = NW_RP_soc_danube_delegations } any_owned_state = { nw_eu_area_central = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { has_completed_focus = NW_RP_soc_reunion_pact_conference } any_owned_state = { nw_eu_area_east = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { has_completed_focus = NW_RP_soc_fra_directive } any_owned_state = { nw_eu_area_france = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { has_completed_focus = NW_RP_soc_area_benelux } any_owned_state = { nw_eu_area_benelux = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { OR = { has_completed_focus = NW_RP_soc_iberia_invite has_completed_focus = NW_RP_soc_iberia_pressure } } any_owned_state = { nw_eu_area_iberia = yes OR = { is_core_of = PREV is_capital = yes } } }
+   AND = { SOV = { OR = { has_completed_focus = NW_RP_soc_italy_invite has_completed_focus = NW_RP_soc_italy_pressure } } any_owned_state = { nw_eu_area_italy = yes OR = { is_core_of = PREV is_capital = yes } } }
+  }
+ }
+}
+
+# Lengthier negotiations court the delegates before the vote.
+nw_eu_prepared_delegation = {
+ OR = {
+  AND = { tag = FIN SOV = { has_completed_focus = NW_RP_soc_fin_pressure } }
+  AND = { tag = SWE SOV = { has_completed_focus = NW_RP_soc_swe_pressure } }
+  AND = { tag = BEL SOV = { has_completed_focus = NW_RP_soc_bel_pressure } }
+  AND = { tag = HOL SOV = { has_completed_focus = NW_RP_soc_hol_pressure } }
+  AND = { tag = SER SOV = { has_completed_focus = NW_RP_soc_ser_pressure } }
+  AND = { tag = GRE SOV = { has_completed_focus = NW_RP_soc_gre_pressure } }
+  AND = { tag = POL SOV = { has_completed_focus = NW_RP_soc_pol_pressure } }
+  AND = { tag = CZE SOV = { has_completed_focus = NW_RP_soc_cze_pressure } }
+  AND = { tag = LUX SOV = { has_completed_focus = NW_RP_soc_lux_pressure } }
+  AND = { SOV = { has_completed_focus = NW_RP_soc_iberia_pressure } any_owned_state = { nw_eu_area_iberia = yes } }
+  AND = { SOV = { has_completed_focus = NW_RP_soc_italy_pressure } any_owned_state = { nw_eu_area_italy = yes } }
+ }
+}
+
+nw_eu_berlin_pact = {
+ SOV = { nw_soc_moscow_pact_active = yes }
+ GER = { exists = yes is_in_faction_with = SOV nwg_congress = yes }
+}
+
+# Recheck once more at the moment the recipient clicks an option.
+nw_eu_charter_live = {
+ has_country_flag = nw_eu_charter_pending
+ nw_eu_charter_partner = yes
+ SOV = { nw_eu_charter_sponsor = yes has_capitulated = no }
+}

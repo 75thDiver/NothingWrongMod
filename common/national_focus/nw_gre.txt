@@ -751,4 +751,2851 @@ focus_tree = {
   }
   ai_will_do = { factor = 6 }
  }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_GRE_council_agenda
+  icon = GFX_goal_nw_scene_anchor_blue
+  x = 110 y = 0
+  available = { has_completed_focus = NW_GRE_balance }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_sitting_king
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -16 y = 3
+  prerequisite = { focus = NW_GRE_council_opening_council }
+  mutually_exclusive = { focus = NW_GRE_council_sitting_venizelos }
+  available = { has_completed_focus = NW_GRE_palace }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.111 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_mandate_metaxas
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 4
+  prerequisite = { focus = NW_GRE_council_sitting_king }
+  mutually_exclusive = { focus = NW_GRE_council_mandate_admirals }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.111.a_req has_country_flag = nw_council_gre_backs_metaxas } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.02 add_stability = -0.01
+   hidden_effect = { clr_country_flag = nw_council_gre_king_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_corps
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_metaxas }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   army_experience = 12 add_command_power = 10
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -26 y = 6
+  prerequisite = { focus = NW_GRE_council_metaxas_corps }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -22 y = 6
+  prerequisite = { focus = NW_GRE_council_metaxas_corps }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_settlement
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 7
+  prerequisite = { focus = NW_GRE_council_metaxas_rally }
+  prerequisite = { focus = NW_GRE_council_metaxas_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_popularity = { ideology = neutrality popularity = 0.12 }
+   set_politics = { ruling_party = neutrality elections_allowed = no }
+   if = { limit = { has_character = GRE_ioannis_metaxas } promote_character = { character = GRE_ioannis_metaxas ideology = despotism } }
+   else = { create_country_leader = { name = "Иоаннис Метаксас" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" ideology = despotism expire = "2000.1.1" } }
+   set_party_name = { ideology = neutrality name = nw_ministry_gre_metaxas_party long_name = nw_ministry_gre_metaxas_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_gre_metaxas
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 8
+  prerequisite = { focus = NW_GRE_council_metaxas_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 9
+  prerequisite = { focus = NW_GRE_council_metaxas_command_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -27 y = 10
+  prerequisite = { focus = NW_GRE_council_metaxas_command_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -21 y = 10
+  prerequisite = { focus = NW_GRE_council_metaxas_command_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_GRE_council_agenda
+  x = -21 y = 11
+  prerequisite = { focus = NW_GRE_council_metaxas_command_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_command_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 12
+  prerequisite = { focus = NW_GRE_council_metaxas_command_delegates }
+  prerequisite = { focus = NW_GRE_council_metaxas_command_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_command days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 13
+  prerequisite = { focus = NW_GRE_council_metaxas_command_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -27 y = 14
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 14
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -21 y = 14
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 15
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_hearings }
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_delegates }
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_martial_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 16
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_martial days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 17
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_hearings
+  mutually_exclusive = { focus = NW_GRE_council_metaxas_safety_delegates }
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -30 y = 18
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_delegates
+  mutually_exclusive = { focus = NW_GRE_council_metaxas_safety_hearings }
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -26 y = 18
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 19
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_hearings focus = NW_GRE_council_metaxas_safety_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 20
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 21
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -20 y = 17
+  prerequisite = { focus = NW_GRE_council_metaxas_martial_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.47 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -22 y = 18
+  prerequisite = { focus = NW_GRE_council_metaxas_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_metaxas_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.47.a_req has_country_flag = nw_cabinet_gre_metaxas_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -18 y = 18
+  prerequisite = { focus = NW_GRE_council_metaxas_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_metaxas_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.47.b_req has_country_flag = nw_cabinet_gre_metaxas_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 22
+  prerequisite = { focus = NW_GRE_council_metaxas_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 23
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_GRE_council_agenda
+  x = -30 y = 24
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -26 y = 24
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 25
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_delegates }
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_censor_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -28 y = 26
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_censor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -20 y = 19
+  prerequisite = { focus = NW_GRE_council_metaxas_agreement focus = NW_GRE_council_metaxas_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -22 y = 20
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_GRE_council_agenda
+  x = -18 y = 20
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_GRE_council_agenda
+  x = -18 y = 21
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_GRE_council_agenda
+  x = -18 y = 22
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_emergency_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -20 y = 23
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_hearings }
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_emergency days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 27
+  prerequisite = { focus = NW_GRE_council_metaxas_censor_act }
+  prerequisite = { focus = NW_GRE_council_metaxas_emergency_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_GRE_council_agenda
+  x = -27 y = 28
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -21 y = 28
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_GRE_council_agenda
+  x = -27 y = 29
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -21 y = 29
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_youth_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 30
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_articles }
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_youth days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_metaxas_charter
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -24 y = 31
+  prerequisite = { focus = NW_GRE_council_metaxas_youth_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_gre_metaxas add_idea = nw_charter_gre_metaxas }
+   if = { limit = { has_completed_focus = NW_GRE_council_metaxas_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_mandate_admirals
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 4
+  prerequisite = { focus = NW_GRE_council_sitting_king }
+  mutually_exclusive = { focus = NW_GRE_council_mandate_metaxas }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.111.b_req has_country_flag = nw_council_gre_backs_admirals } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 12
+   hidden_effect = { clr_country_flag = nw_council_gre_king_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_navy
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -10 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_admirals }
+  mutually_exclusive = { focus = NW_GRE_council_admirals_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 18 add_command_power = 8
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_envoys
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_admirals }
+  mutually_exclusive = { focus = NW_GRE_council_admirals_navy }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_settlement
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 6
+  prerequisite = { focus = NW_GRE_council_admirals_navy focus = NW_GRE_council_admirals_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_gre_admirals
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_motion
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 7
+  prerequisite = { focus = NW_GRE_council_admirals_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 5
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_hearings
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -14 y = 8
+  prerequisite = { focus = NW_GRE_council_admirals_sea_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_delegates
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -10 y = 8
+  prerequisite = { focus = NW_GRE_council_admirals_sea_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   navy_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_articles
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -14 y = 9
+  prerequisite = { focus = NW_GRE_council_admirals_sea_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_reading
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -10 y = 9
+  prerequisite = { focus = NW_GRE_council_admirals_sea_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_sea_act
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 10
+  prerequisite = { focus = NW_GRE_council_admirals_sea_articles }
+  prerequisite = { focus = NW_GRE_council_admirals_sea_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_sea days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_motion
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 13
+  prerequisite = { focus = NW_GRE_council_admirals_agreement focus = NW_GRE_council_admirals_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 5
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_hearings
+  mutually_exclusive = { focus = NW_GRE_council_admirals_admiralty_delegates }
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -14 y = 14
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_delegates
+  mutually_exclusive = { focus = NW_GRE_council_admirals_admiralty_hearings }
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -10 y = 14
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_articles
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 15
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_hearings focus = NW_GRE_council_admirals_admiralty_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_reading
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 16
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_admiralty_act
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 17
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_admiralty days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 7
+  prerequisite = { focus = NW_GRE_council_admirals_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 8
+  prerequisite = { focus = NW_GRE_council_admirals_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 9
+  prerequisite = { focus = NW_GRE_council_admirals_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 10
+  prerequisite = { focus = NW_GRE_council_admirals_oath_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 11
+  prerequisite = { focus = NW_GRE_council_admirals_oath_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_oath_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 13
+  prerequisite = { focus = NW_GRE_council_admirals_palace_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_oath days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_dispute
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 11
+  prerequisite = { focus = NW_GRE_council_admirals_sea_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.48 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -14 y = 12
+  prerequisite = { focus = NW_GRE_council_admirals_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_admirals_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.48.a_req has_country_flag = nw_cabinet_gre_admirals_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -10 y = 12
+  prerequisite = { focus = NW_GRE_council_admirals_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_admirals_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.48.b_req has_country_flag = nw_cabinet_gre_admirals_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -2 y = 9
+  prerequisite = { focus = NW_GRE_council_admirals_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -2 y = 10
+  prerequisite = { focus = NW_GRE_council_admirals_palace_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -2 y = 11
+  prerequisite = { focus = NW_GRE_council_admirals_palace_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 12
+  prerequisite = { focus = NW_GRE_council_admirals_oath_reading }
+  prerequisite = { focus = NW_GRE_council_admirals_palace_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -2 y = 13
+  prerequisite = { focus = NW_GRE_council_admirals_palace_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_palace_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 14
+  prerequisite = { focus = NW_GRE_council_admirals_oath_act }
+  prerequisite = { focus = NW_GRE_council_admirals_palace_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_palace days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 15
+  prerequisite = { focus = NW_GRE_council_admirals_palace_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 16
+  prerequisite = { focus = NW_GRE_council_admirals_consul_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 17
+  prerequisite = { focus = NW_GRE_council_admirals_consul_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -6 y = 18
+  prerequisite = { focus = NW_GRE_council_admirals_consul_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -2 y = 16
+  prerequisite = { focus = NW_GRE_council_admirals_consul_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_consul_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 19
+  prerequisite = { focus = NW_GRE_council_admirals_consul_articles }
+  prerequisite = { focus = NW_GRE_council_admirals_consul_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_consul days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 20
+  prerequisite = { focus = NW_GRE_council_admirals_admiralty_act }
+  prerequisite = { focus = NW_GRE_council_admirals_consul_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 21
+  prerequisite = { focus = NW_GRE_council_admirals_border_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -12 y = 22
+  prerequisite = { focus = NW_GRE_council_admirals_border_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 22
+  prerequisite = { focus = NW_GRE_council_admirals_border_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 23
+  prerequisite = { focus = NW_GRE_council_admirals_border_delegates }
+  prerequisite = { focus = NW_GRE_council_admirals_border_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_border_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 24
+  prerequisite = { focus = NW_GRE_council_admirals_border_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_border days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_admirals_charter
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -8 y = 25
+  prerequisite = { focus = NW_GRE_council_admirals_border_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_gre_admirals add_idea = nw_charter_gre_admirals }
+   if = { limit = { has_completed_focus = NW_GRE_council_admirals_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_sitting_venizelos
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 16 y = 3
+  prerequisite = { focus = NW_GRE_council_opening_council }
+  mutually_exclusive = { focus = NW_GRE_council_sitting_king }
+  available = { has_completed_focus = NW_GRE_cabinet }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.112 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_mandate_charter
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 8 y = 4
+  prerequisite = { focus = NW_GRE_council_sitting_venizelos }
+  mutually_exclusive = { focus = NW_GRE_council_mandate_republic }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.112.a_req has_country_flag = nw_council_gre_backs_charter } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015
+   hidden_effect = { clr_country_flag = nw_council_gre_venizelos_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_envoys
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_settlement
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 8 y = 6
+  prerequisite = { focus = NW_GRE_council_charter_justice }
+  prerequisite = { focus = NW_GRE_council_charter_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_gre_charter
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 7
+  prerequisite = { focus = NW_GRE_council_charter_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 8
+  prerequisite = { focus = NW_GRE_council_charter_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 9
+  prerequisite = { focus = NW_GRE_council_charter_chamber_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 9
+  prerequisite = { focus = NW_GRE_council_charter_chamber_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 10
+  prerequisite = { focus = NW_GRE_council_charter_chamber_delegates }
+  prerequisite = { focus = NW_GRE_council_charter_chamber_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_chamber_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 11
+  prerequisite = { focus = NW_GRE_council_charter_chamber_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_chamber days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 12
+  prerequisite = { focus = NW_GRE_council_charter_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 13
+  prerequisite = { focus = NW_GRE_council_charter_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 14
+  prerequisite = { focus = NW_GRE_council_charter_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 15
+  prerequisite = { focus = NW_GRE_council_charter_veto_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 13
+  prerequisite = { focus = NW_GRE_council_charter_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_veto_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 16
+  prerequisite = { focus = NW_GRE_council_charter_veto_articles }
+  prerequisite = { focus = NW_GRE_council_charter_veto_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veto days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 19
+  prerequisite = { focus = NW_GRE_council_charter_agreement focus = NW_GRE_council_charter_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 20
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 20
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 21
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 21
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dynasty_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 22
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_articles }
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_dynasty days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 7
+  prerequisite = { focus = NW_GRE_council_charter_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 8
+  prerequisite = { focus = NW_GRE_council_charter_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 8
+  prerequisite = { focus = NW_GRE_council_charter_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 9
+  prerequisite = { focus = NW_GRE_council_charter_justice_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 10
+  prerequisite = { focus = NW_GRE_council_charter_justice_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_justice_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 11
+  prerequisite = { focus = NW_GRE_council_charter_justice_hearings }
+  prerequisite = { focus = NW_GRE_council_charter_justice_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_justice days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 17
+  prerequisite = { focus = NW_GRE_council_charter_veto_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.49 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 2 y = 18
+  prerequisite = { focus = NW_GRE_council_charter_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_charter_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.49.a_req has_country_flag = nw_cabinet_gre_charter_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 6 y = 18
+  prerequisite = { focus = NW_GRE_council_charter_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_charter_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.49.b_req has_country_flag = nw_cabinet_gre_charter_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 12
+  prerequisite = { focus = NW_GRE_council_charter_justice_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 13
+  prerequisite = { focus = NW_GRE_council_charter_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 14
+  prerequisite = { focus = NW_GRE_council_charter_delegation_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 15
+  prerequisite = { focus = NW_GRE_council_charter_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 16
+  prerequisite = { focus = NW_GRE_council_charter_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 10 y = 18
+  prerequisite = { focus = NW_GRE_council_charter_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 14
+  prerequisite = { focus = NW_GRE_council_charter_delegation_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 15
+  prerequisite = { focus = NW_GRE_council_charter_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 16
+  prerequisite = { focus = NW_GRE_council_charter_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 17
+  prerequisite = { focus = NW_GRE_council_charter_delegation_reading }
+  prerequisite = { focus = NW_GRE_council_charter_coalition_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 14 y = 18
+  prerequisite = { focus = NW_GRE_council_charter_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 12 y = 19
+  prerequisite = { focus = NW_GRE_council_charter_delegation_act }
+  prerequisite = { focus = NW_GRE_council_charter_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_charter_charter
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 8 y = 23
+  prerequisite = { focus = NW_GRE_council_charter_dynasty_act }
+  prerequisite = { focus = NW_GRE_council_charter_coalition_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_gre_charter add_idea = nw_charter_gre_charter }
+   if = { limit = { has_completed_focus = NW_GRE_council_charter_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_mandate_republic
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 4
+  prerequisite = { focus = NW_GRE_council_sitting_venizelos }
+  mutually_exclusive = { focus = NW_GRE_council_mandate_charter }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.112.b_req has_country_flag = nw_council_gre_backs_republic } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 25 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_gre_venizelos_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 22 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_republic }
+  mutually_exclusive = { focus = NW_GRE_council_republic_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 26 y = 5
+  prerequisite = { focus = NW_GRE_council_mandate_republic }
+  mutually_exclusive = { focus = NW_GRE_council_republic_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_settlement
+  icon = GFX_goal_nw_scene_reichstag_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 6
+  prerequisite = { focus = NW_GRE_council_republic_ballot focus = NW_GRE_council_republic_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   drop_cosmetic_tag = yes
+   add_popularity = { ideology = democratic popularity = 0.12 }
+   set_politics = { ruling_party = democratic elections_allowed = yes }
+   if = { limit = { has_character = GRE_georgios_papandreou } GRE_georgios_papandreou = { set_portraits = { civilian = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" } } } add_country_leader_role = { character = GRE_georgios_papandreou promote_leader = yes country_leader = { ideology = liberalism expire = "2000.1.1" } } }
+   else = { create_country_leader = { name = "Георгиос Папандреу" picture = "gfx/leaders/Europe/Portrait_Europe_Generic_1.dds" ideology = liberalism expire = "2000.1.1" } }
+   set_party_name = { ideology = democratic name = nw_ministry_gre_republic_party long_name = nw_ministry_gre_republic_full }
+   nw_sync_subideology_effects = yes
+   add_ideas = nw_settlement_gre_republic
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 7
+  prerequisite = { focus = NW_GRE_council_republic_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 18 y = 8
+  prerequisite = { focus = NW_GRE_council_republic_ballot_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 8
+  prerequisite = { focus = NW_GRE_council_republic_ballot_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 22 y = 8
+  prerequisite = { focus = NW_GRE_council_republic_ballot_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 9
+  prerequisite = { focus = NW_GRE_council_republic_ballot_hearings }
+  prerequisite = { focus = NW_GRE_council_republic_ballot_delegates }
+  prerequisite = { focus = NW_GRE_council_republic_ballot_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_ballot_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 10
+  prerequisite = { focus = NW_GRE_council_republic_ballot_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_ballot days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 11
+  prerequisite = { focus = NW_GRE_council_republic_ballot_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 12
+  prerequisite = { focus = NW_GRE_council_republic_referendum_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_GRE_council_agenda
+  x = 18 y = 13
+  prerequisite = { focus = NW_GRE_council_republic_referendum_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 13
+  prerequisite = { focus = NW_GRE_council_republic_referendum_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 22 y = 13
+  prerequisite = { focus = NW_GRE_council_republic_referendum_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_referendum_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 14
+  prerequisite = { focus = NW_GRE_council_republic_referendum_delegates }
+  prerequisite = { focus = NW_GRE_council_republic_referendum_articles }
+  prerequisite = { focus = NW_GRE_council_republic_referendum_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_referendum days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 7
+  prerequisite = { focus = NW_GRE_council_republic_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 8
+  prerequisite = { focus = NW_GRE_council_republic_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_GRE_council_agenda
+  x = 26 y = 9
+  prerequisite = { focus = NW_GRE_council_republic_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 26 y = 10
+  prerequisite = { focus = NW_GRE_council_republic_election_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 26 y = 11
+  prerequisite = { focus = NW_GRE_council_republic_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 26 y = 13
+  prerequisite = { focus = NW_GRE_council_republic_citizen_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 20
+  prerequisite = { focus = NW_GRE_council_republic_civil_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.50 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 21
+  prerequisite = { focus = NW_GRE_council_republic_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_republic_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.50.a_req has_country_flag = nw_cabinet_gre_republic_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 21
+  prerequisite = { focus = NW_GRE_council_republic_dispute }
+  mutually_exclusive = { focus = NW_GRE_council_republic_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.50.b_req has_country_flag = nw_cabinet_gre_republic_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 30 y = 9
+  prerequisite = { focus = NW_GRE_council_republic_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 30 y = 10
+  prerequisite = { focus = NW_GRE_council_republic_citizen_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 30 y = 11
+  prerequisite = { focus = NW_GRE_council_republic_citizen_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 12
+  prerequisite = { focus = NW_GRE_council_republic_election_reading }
+  prerequisite = { focus = NW_GRE_council_republic_citizen_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 30 y = 13
+  prerequisite = { focus = NW_GRE_council_republic_citizen_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_citizen_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 14
+  prerequisite = { focus = NW_GRE_council_republic_election_act }
+  prerequisite = { focus = NW_GRE_council_republic_citizen_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_citizen days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 15
+  prerequisite = { focus = NW_GRE_council_republic_referendum_act }
+  prerequisite = { focus = NW_GRE_council_republic_citizen_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 16
+  prerequisite = { focus = NW_GRE_council_republic_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 16
+  prerequisite = { focus = NW_GRE_council_republic_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 17
+  prerequisite = { focus = NW_GRE_council_republic_civil_hearings }
+  prerequisite = { focus = NW_GRE_council_republic_civil_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 18
+  prerequisite = { focus = NW_GRE_council_republic_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 19
+  prerequisite = { focus = NW_GRE_council_republic_civil_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 22
+  prerequisite = { focus = NW_GRE_council_republic_agreement focus = NW_GRE_council_republic_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 20 y = 23
+  prerequisite = { focus = NW_GRE_council_republic_secular_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 23
+  prerequisite = { focus = NW_GRE_council_republic_secular_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 24
+  prerequisite = { focus = NW_GRE_council_republic_secular_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 28 y = 25
+  prerequisite = { focus = NW_GRE_council_republic_secular_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_secular_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 26
+  prerequisite = { focus = NW_GRE_council_republic_secular_hearings }
+  prerequisite = { focus = NW_GRE_council_republic_secular_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_secular days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_republic_charter
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_GRE_council_agenda
+  x = 24 y = 27
+  prerequisite = { focus = NW_GRE_council_republic_secular_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_gre_republic add_idea = nw_charter_gre_republic }
+   if = { limit = { has_completed_focus = NW_GRE_council_republic_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_fleet
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -16 y = 32
+  prerequisite = { focus = NW_GRE_council_metaxas_charter focus = NW_GRE_council_admirals_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 18 add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_envoys
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 16 y = 28
+  prerequisite = { focus = NW_GRE_council_charter_charter focus = NW_GRE_council_republic_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_ion
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 0 y = 33
+  prerequisite = { focus = NW_GRE_council_after_fleet focus = NW_GRE_council_after_envoys }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { ION = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_gre_ion }
+    ION = { country_event = { id = nw_conference.210 } }
+    custom_effect_tooltip = nw_agreement_gre_ion
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 navy_experience = 10 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_straits
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 0 y = 34
+  prerequisite = { focus = NW_GRE_council_after_ion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { STR = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_gre_straits }
+    STR = { country_event = { id = nw_conference.220 } }
+    custom_effect_tooltip = nw_agreement_gre_straits
+    effect_tooltip = { navy_experience = 25 add_war_support = 0.02 navy_experience = 10 }
+   }
+   else = { add_political_power = 20 }
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_ion_signed has_country_flag = nw_contact_gre_ion_signed } } navy_experience = 10 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_ion_refused has_country_flag = nw_contact_gre_ion_refused } } add_command_power = 5 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_pair
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = -4 y = 35
+  prerequisite = { focus = NW_GRE_council_after_straits }
+  mutually_exclusive = { focus = NW_GRE_council_after_bases }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 30 add_stability = 0.01
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_straits_signed has_country_flag = nw_contact_gre_straits_signed } } add_political_power = 20 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_straits_refused has_country_flag = nw_contact_gre_straits_refused } } add_stability = 0.005 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_bases
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 4 y = 35
+  prerequisite = { focus = NW_GRE_council_after_straits }
+  mutually_exclusive = { focus = NW_GRE_council_after_pair }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   navy_experience = 18 add_command_power = 8
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_straits_signed has_country_flag = nw_contact_gre_straits_signed } } navy_experience = 10 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_gre_straits_refused has_country_flag = nw_contact_gre_straits_refused } } add_command_power = 5 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_GRE_council_after_treaty
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_GRE_council_agenda
+  x = 0 y = 36
+  prerequisite = { focus = NW_GRE_council_after_pair focus = NW_GRE_council_after_bases }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { TUR = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_gre_treaty }
+    TUR = { country_event = { id = nw_conference.230 } }
+    custom_effect_tooltip = nw_agreement_gre_treaty
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 navy_experience = 10 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_GRE_council_opening_ionia
+  relative_position_id = NW_GRE_council_agenda
+  prerequisite = { focus = NW_GRE_council_agenda }
+  icon = GFX_goal_nw_scene_anchor_blue
+  x = -6 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { navy_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_GRE_council_opening_bosporus
+  relative_position_id = NW_GRE_council_agenda
+  prerequisite = { focus = NW_GRE_council_agenda }
+  icon = GFX_goal_nw_scene_accord_gold
+  x = 0 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_GRE_council_opening_isles
+  relative_position_id = NW_GRE_council_agenda
+  prerequisite = { focus = NW_GRE_council_agenda }
+  icon = GFX_goal_nw_scene_guild_blue
+  x = 6 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_GRE_council_opening_council
+  relative_position_id = NW_GRE_council_agenda
+  prerequisite = { focus = NW_GRE_council_opening_ionia }
+  prerequisite = { focus = NW_GRE_council_opening_bosporus }
+  prerequisite = { focus = NW_GRE_council_opening_isles }
+  icon = GFX_goal_nw_scene_reichstag_blue
+  x = 0 y = 2
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 20 add_stability = 0.01 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_admirals
+  available = { OR = { has_completed_focus = NW_GRE_council_admirals_settlement has_completed_focus = NW_GRE_council_metaxas_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 152 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_admirals_ally
+  prerequisite = { focus = NW_GRE_embassy_admirals }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 150 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } SOV = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_admirals_war
+  bypass = { OR = { NOT = { TUR = { exists = yes } } TUR = { is_subject_of = ROOT } has_war_with = TUR is_in_faction_with = TUR } }
+  available = { is_subject = no TUR = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = TUR } OR = { has_completed_focus = NW_GRE_council_admirals_settlement has_completed_focus = NW_GRE_council_metaxas_settlement } }
+  prerequisite = { focus = NW_GRE_embassy_admirals }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 154 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { if = { limit = { is_subject = no TUR = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = TUR } NOT = { has_war_with = TUR } NOT = { has_wargoal_against = TUR } } create_wargoal = { type = annex_everything target = TUR } } else = { add_command_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_charter
+  available = { OR = { has_completed_focus = NW_GRE_council_charter_settlement has_completed_focus = NW_GRE_council_republic_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 162 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_charter_ally
+  prerequisite = { focus = NW_GRE_embassy_charter }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 160 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { ROM = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ROM = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_GRE_embassy_charter_sentry
+  prerequisite = { focus = NW_GRE_embassy_charter }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 164 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
 }

@@ -997,4 +997,4205 @@ focus_tree = {
   }
   ai_will_do = { factor = 2 }
  }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_USA_council_agenda
+  icon = GFX_goal_nw_scene_mandate_blue
+  x = 121 y = 0
+  available = { has_completed_focus = NW_USA_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_sitting_deal
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -36 y = 2
+  prerequisite = { focus = NW_USA_council_opening_bench }
+  available = { has_completed_focus = NW_USA_fdr }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.31 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_bench
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 3
+  prerequisite = { focus = NW_USA_council_sitting_deal }
+  mutually_exclusive = { focus = NW_USA_council_mandate_states }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.31.a_req has_country_flag = nw_council_usa_backs_bench } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 40
+   hidden_effect = { clr_country_flag = nw_council_usa_deal_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -48 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_bench }
+  mutually_exclusive = { focus = NW_USA_council_bench_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -44 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_bench }
+  mutually_exclusive = { focus = NW_USA_council_bench_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 5
+  prerequisite = { focus = NW_USA_council_bench_office focus = NW_USA_council_bench_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_settlement
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 6
+  prerequisite = { focus = NW_USA_council_bench_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_bench
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 7
+  prerequisite = { focus = NW_USA_council_bench_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 8
+  prerequisite = { focus = NW_USA_council_bench_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 8
+  prerequisite = { focus = NW_USA_council_bench_justice_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 9
+  prerequisite = { focus = NW_USA_council_bench_justice_hearings }
+  prerequisite = { focus = NW_USA_council_bench_justice_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 10
+  prerequisite = { focus = NW_USA_council_bench_justice_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_justice_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 11
+  prerequisite = { focus = NW_USA_council_bench_justice_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_justice days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 14
+  prerequisite = { focus = NW_USA_council_bench_agreement focus = NW_USA_council_bench_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_hearings
+  mutually_exclusive = { focus = NW_USA_council_bench_cabinet_delegates }
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -52 y = 15
+  prerequisite = { focus = NW_USA_council_bench_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_delegates
+  mutually_exclusive = { focus = NW_USA_council_bench_cabinet_hearings }
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -48 y = 15
+  prerequisite = { focus = NW_USA_council_bench_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 16
+  prerequisite = { focus = NW_USA_council_bench_cabinet_hearings focus = NW_USA_council_bench_cabinet_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 17
+  prerequisite = { focus = NW_USA_council_bench_cabinet_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_cabinet_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 18
+  prerequisite = { focus = NW_USA_council_bench_cabinet_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 12
+  prerequisite = { focus = NW_USA_council_bench_justice_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 13
+  prerequisite = { focus = NW_USA_council_bench_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_USA_council_agenda
+  x = -44 y = 14
+  prerequisite = { focus = NW_USA_council_bench_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -44 y = 15
+  prerequisite = { focus = NW_USA_council_bench_veto_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -44 y = 16
+  prerequisite = { focus = NW_USA_council_bench_veto_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_veto_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -44 y = 18
+  prerequisite = { focus = NW_USA_council_bench_radio_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veto days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 12
+  prerequisite = { focus = NW_USA_council_bench_justice_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.12 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -52 y = 13
+  prerequisite = { focus = NW_USA_council_bench_dispute }
+  mutually_exclusive = { focus = NW_USA_council_bench_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.12.a_req has_country_flag = nw_cabinet_usa_bench_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -48 y = 13
+  prerequisite = { focus = NW_USA_council_bench_dispute }
+  mutually_exclusive = { focus = NW_USA_council_bench_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.12.b_req has_country_flag = nw_cabinet_usa_bench_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -40 y = 14
+  prerequisite = { focus = NW_USA_council_bench_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -40 y = 15
+  prerequisite = { focus = NW_USA_council_bench_radio_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -40 y = 16
+  prerequisite = { focus = NW_USA_council_bench_radio_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 17
+  prerequisite = { focus = NW_USA_council_bench_veto_reading }
+  prerequisite = { focus = NW_USA_council_bench_radio_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -40 y = 18
+  prerequisite = { focus = NW_USA_council_bench_radio_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_radio_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 19
+  prerequisite = { focus = NW_USA_council_bench_veto_act }
+  prerequisite = { focus = NW_USA_council_bench_radio_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_radio days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 20
+  prerequisite = { focus = NW_USA_council_bench_cabinet_act }
+  prerequisite = { focus = NW_USA_council_bench_radio_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 21
+  prerequisite = { focus = NW_USA_council_bench_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 21
+  prerequisite = { focus = NW_USA_council_bench_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 21
+  prerequisite = { focus = NW_USA_council_bench_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 22
+  prerequisite = { focus = NW_USA_council_bench_offices_hearings }
+  prerequisite = { focus = NW_USA_council_bench_offices_delegates }
+  prerequisite = { focus = NW_USA_council_bench_offices_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_offices_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 23
+  prerequisite = { focus = NW_USA_council_bench_offices_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_offices days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 24
+  prerequisite = { focus = NW_USA_council_bench_offices_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 25
+  prerequisite = { focus = NW_USA_council_bench_merit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_council_agenda
+  x = -50 y = 26
+  prerequisite = { focus = NW_USA_council_bench_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 26
+  prerequisite = { focus = NW_USA_council_bench_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -42 y = 27
+  prerequisite = { focus = NW_USA_council_bench_merit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_merit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 28
+  prerequisite = { focus = NW_USA_council_bench_merit_delegates }
+  prerequisite = { focus = NW_USA_council_bench_merit_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_merit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_bench_charter
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -46 y = 29
+  prerequisite = { focus = NW_USA_council_bench_merit_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_bench add_idea = nw_charter_usa_bench }
+   if = { limit = { has_completed_focus = NW_USA_council_bench_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_states
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 3
+  prerequisite = { focus = NW_USA_council_sitting_deal }
+  mutually_exclusive = { focus = NW_USA_council_mandate_bench }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.31.b_req has_country_flag = nw_council_usa_backs_states } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015
+   hidden_effect = { clr_country_flag = nw_council_usa_deal_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_states }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -28 y = 5
+  prerequisite = { focus = NW_USA_council_states_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -24 y = 5
+  prerequisite = { focus = NW_USA_council_states_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_settlement
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 6
+  prerequisite = { focus = NW_USA_council_states_justice }
+  prerequisite = { focus = NW_USA_council_states_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_states
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 7
+  prerequisite = { focus = NW_USA_council_states_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_hearings
+  mutually_exclusive = { focus = NW_USA_council_states_federal_delegates }
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -34 y = 8
+  prerequisite = { focus = NW_USA_council_states_federal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_delegates
+  mutually_exclusive = { focus = NW_USA_council_states_federal_hearings }
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -30 y = 8
+  prerequisite = { focus = NW_USA_council_states_federal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 9
+  prerequisite = { focus = NW_USA_council_states_federal_hearings focus = NW_USA_council_states_federal_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 10
+  prerequisite = { focus = NW_USA_council_states_federal_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_federal_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 11
+  prerequisite = { focus = NW_USA_council_states_federal_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_federal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 14
+  prerequisite = { focus = NW_USA_council_states_agreement focus = NW_USA_council_states_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_USA_council_agenda
+  x = -34 y = 15
+  prerequisite = { focus = NW_USA_council_states_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -30 y = 15
+  prerequisite = { focus = NW_USA_council_states_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -30 y = 16
+  prerequisite = { focus = NW_USA_council_states_worker_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -30 y = 17
+  prerequisite = { focus = NW_USA_council_states_worker_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_worker_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 18
+  prerequisite = { focus = NW_USA_council_states_worker_hearings }
+  prerequisite = { focus = NW_USA_council_states_worker_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_worker days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 7
+  prerequisite = { focus = NW_USA_council_states_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 8
+  prerequisite = { focus = NW_USA_council_states_relief_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -28 y = 9
+  prerequisite = { focus = NW_USA_council_states_relief_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -24 y = 9
+  prerequisite = { focus = NW_USA_council_states_relief_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -24 y = 10
+  prerequisite = { focus = NW_USA_council_states_relief_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_relief_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 11
+  prerequisite = { focus = NW_USA_council_states_relief_delegates }
+  prerequisite = { focus = NW_USA_council_states_relief_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_relief days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 12
+  prerequisite = { focus = NW_USA_council_states_relief_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -28 y = 13
+  prerequisite = { focus = NW_USA_council_states_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 13
+  prerequisite = { focus = NW_USA_council_states_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -24 y = 13
+  prerequisite = { focus = NW_USA_council_states_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 14
+  prerequisite = { focus = NW_USA_council_states_district_hearings }
+  prerequisite = { focus = NW_USA_council_states_district_delegates }
+  prerequisite = { focus = NW_USA_council_states_district_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_district_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 15
+  prerequisite = { focus = NW_USA_council_states_district_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_district days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -32 y = 12
+  prerequisite = { focus = NW_USA_council_states_federal_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.13 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -34 y = 13
+  prerequisite = { focus = NW_USA_council_states_dispute }
+  mutually_exclusive = { focus = NW_USA_council_states_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.13.a_req has_country_flag = nw_cabinet_usa_states_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -30 y = 13
+  prerequisite = { focus = NW_USA_council_states_dispute }
+  mutually_exclusive = { focus = NW_USA_council_states_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.13.b_req has_country_flag = nw_cabinet_usa_states_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -20 y = 7
+  prerequisite = { focus = NW_USA_council_states_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -20 y = 8
+  prerequisite = { focus = NW_USA_council_states_localcourt_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_USA_council_agenda
+  x = -22 y = 9
+  prerequisite = { focus = NW_USA_council_states_localcourt_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -22 y = 10
+  prerequisite = { focus = NW_USA_council_states_localcourt_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -22 y = 11
+  prerequisite = { focus = NW_USA_council_states_localcourt_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_localcourt_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -22 y = 13
+  prerequisite = { focus = NW_USA_council_states_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_localcourt days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -18 y = 9
+  prerequisite = { focus = NW_USA_council_states_localcourt_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -18 y = 10
+  prerequisite = { focus = NW_USA_council_states_charter_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -18 y = 11
+  prerequisite = { focus = NW_USA_council_states_charter_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -20 y = 12
+  prerequisite = { focus = NW_USA_council_states_localcourt_reading }
+  prerequisite = { focus = NW_USA_council_states_charter_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -18 y = 13
+  prerequisite = { focus = NW_USA_council_states_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -20 y = 14
+  prerequisite = { focus = NW_USA_council_states_localcourt_act }
+  prerequisite = { focus = NW_USA_council_states_charter_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_charter days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_states_charter
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -26 y = 19
+  prerequisite = { focus = NW_USA_council_states_worker_act }
+  prerequisite = { focus = NW_USA_council_states_district_act }
+  prerequisite = { focus = NW_USA_council_states_charter_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_states add_idea = nw_charter_usa_states }
+   if = { limit = { has_completed_focus = NW_USA_council_states_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_sitting_clubs
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_USA_council_agenda
+  x = 2 y = 3
+  prerequisite = { focus = NW_USA_council_opening_radio }
+  available = { has_completed_focus = NW_USA_long }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.32 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_kingfish
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 4
+  prerequisite = { focus = NW_USA_council_sitting_clubs }
+  mutually_exclusive = { focus = NW_USA_council_mandate_delegates }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.32.a_req has_country_flag = nw_council_usa_backs_kingfish } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_war_support = 0.02 add_stability = -0.01
+   hidden_effect = { clr_country_flag = nw_council_usa_clubs_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -8 y = 5
+  prerequisite = { focus = NW_USA_council_mandate_kingfish }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -4 y = 5
+  prerequisite = { focus = NW_USA_council_mandate_kingfish }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_war_support = 0.035 add_stability = -0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_settlement
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 6
+  prerequisite = { focus = NW_USA_council_kingfish_office }
+  prerequisite = { focus = NW_USA_council_kingfish_rally }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_kingfish
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 7
+  prerequisite = { focus = NW_USA_council_kingfish_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_hearings
+  mutually_exclusive = { focus = NW_USA_council_kingfish_boss_delegates }
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 8
+  prerequisite = { focus = NW_USA_council_kingfish_boss_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_delegates
+  mutually_exclusive = { focus = NW_USA_council_kingfish_boss_hearings }
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 8
+  prerequisite = { focus = NW_USA_council_kingfish_boss_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 9
+  prerequisite = { focus = NW_USA_council_kingfish_boss_hearings focus = NW_USA_council_kingfish_boss_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 10
+  prerequisite = { focus = NW_USA_council_kingfish_boss_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_boss_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 11
+  prerequisite = { focus = NW_USA_council_kingfish_boss_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_boss days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 12
+  prerequisite = { focus = NW_USA_council_kingfish_boss_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 13
+  prerequisite = { focus = NW_USA_council_kingfish_rally_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 14
+  prerequisite = { focus = NW_USA_council_kingfish_rally_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 14
+  prerequisite = { focus = NW_USA_council_kingfish_rally_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 15
+  prerequisite = { focus = NW_USA_council_kingfish_rally_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_rally_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 16
+  prerequisite = { focus = NW_USA_council_kingfish_rally_delegates }
+  prerequisite = { focus = NW_USA_council_kingfish_rally_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_rally days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 17
+  prerequisite = { focus = NW_USA_council_kingfish_rally_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 18
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 18
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 19
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 20
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_cadres_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 21
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_hearings }
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cadres days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 22
+  prerequisite = { focus = NW_USA_council_kingfish_cadres_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.14 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 23
+  prerequisite = { focus = NW_USA_council_kingfish_dispute }
+  mutually_exclusive = { focus = NW_USA_council_kingfish_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.14.a_req has_country_flag = nw_cabinet_usa_kingfish_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 23
+  prerequisite = { focus = NW_USA_council_kingfish_dispute }
+  mutually_exclusive = { focus = NW_USA_council_kingfish_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.14.b_req has_country_flag = nw_cabinet_usa_kingfish_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 24
+  prerequisite = { focus = NW_USA_council_kingfish_agreement focus = NW_USA_council_kingfish_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 25
+  prerequisite = { focus = NW_USA_council_kingfish_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 25
+  prerequisite = { focus = NW_USA_council_kingfish_safety_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 26
+  prerequisite = { focus = NW_USA_council_kingfish_safety_hearings }
+  prerequisite = { focus = NW_USA_council_kingfish_safety_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 27
+  prerequisite = { focus = NW_USA_council_kingfish_safety_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_safety_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 28
+  prerequisite = { focus = NW_USA_council_kingfish_safety_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_safety days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 29
+  prerequisite = { focus = NW_USA_council_kingfish_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -12 y = 30
+  prerequisite = { focus = NW_USA_council_kingfish_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = -8 y = 30
+  prerequisite = { focus = NW_USA_council_kingfish_censor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_USA_council_agenda
+  x = -12 y = 31
+  prerequisite = { focus = NW_USA_council_kingfish_censor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = -8 y = 31
+  prerequisite = { focus = NW_USA_council_kingfish_censor_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_censor_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -10 y = 32
+  prerequisite = { focus = NW_USA_council_kingfish_censor_articles }
+  prerequisite = { focus = NW_USA_council_kingfish_censor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_censor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 29
+  prerequisite = { focus = NW_USA_council_kingfish_safety_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 30
+  prerequisite = { focus = NW_USA_council_kingfish_oath_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -4 y = 31
+  prerequisite = { focus = NW_USA_council_kingfish_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 31
+  prerequisite = { focus = NW_USA_council_kingfish_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 0 y = 31
+  prerequisite = { focus = NW_USA_council_kingfish_oath_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_oath_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -2 y = 32
+  prerequisite = { focus = NW_USA_council_kingfish_oath_delegates }
+  prerequisite = { focus = NW_USA_council_kingfish_oath_articles }
+  prerequisite = { focus = NW_USA_council_kingfish_oath_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_oath days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_kingfish_charter
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 33
+  prerequisite = { focus = NW_USA_council_kingfish_censor_act }
+  prerequisite = { focus = NW_USA_council_kingfish_oath_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_kingfish add_idea = nw_charter_usa_kingfish }
+   if = { limit = { has_completed_focus = NW_USA_council_kingfish_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_delegates
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 4
+  prerequisite = { focus = NW_USA_council_sitting_clubs }
+  mutually_exclusive = { focus = NW_USA_council_mandate_kingfish }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.32.b_req has_country_flag = nw_council_usa_backs_delegates } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02
+   hidden_effect = { clr_country_flag = nw_council_usa_clubs_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 8 y = 5
+  prerequisite = { focus = NW_USA_council_mandate_delegates }
+  mutually_exclusive = { focus = NW_USA_council_delegates_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 12 y = 5
+  prerequisite = { focus = NW_USA_council_mandate_delegates }
+  mutually_exclusive = { focus = NW_USA_council_delegates_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_settlement
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 6
+  prerequisite = { focus = NW_USA_council_delegates_ballot focus = NW_USA_council_delegates_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_delegates
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 7
+  prerequisite = { focus = NW_USA_council_delegates_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 8
+  prerequisite = { focus = NW_USA_council_delegates_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 4 y = 9
+  prerequisite = { focus = NW_USA_council_delegates_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 8 y = 9
+  prerequisite = { focus = NW_USA_council_delegates_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 10
+  prerequisite = { focus = NW_USA_council_delegates_coops_delegates }
+  prerequisite = { focus = NW_USA_council_delegates_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_coops_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 11
+  prerequisite = { focus = NW_USA_council_delegates_coops_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coops days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 12
+  prerequisite = { focus = NW_USA_council_delegates_coops_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_USA_council_agenda
+  x = 4 y = 13
+  prerequisite = { focus = NW_USA_council_delegates_council_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 4 y = 14
+  prerequisite = { focus = NW_USA_council_delegates_council_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 4 y = 15
+  prerequisite = { focus = NW_USA_council_delegates_council_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 8 y = 13
+  prerequisite = { focus = NW_USA_council_delegates_council_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_council_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 16
+  prerequisite = { focus = NW_USA_council_delegates_council_articles }
+  prerequisite = { focus = NW_USA_council_delegates_council_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_council days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 7
+  prerequisite = { focus = NW_USA_council_delegates_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 12 y = 8
+  prerequisite = { focus = NW_USA_council_delegates_town_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 8
+  prerequisite = { focus = NW_USA_council_delegates_town_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 12 y = 9
+  prerequisite = { focus = NW_USA_council_delegates_town_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 9
+  prerequisite = { focus = NW_USA_council_delegates_town_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_town_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 10
+  prerequisite = { focus = NW_USA_council_delegates_town_articles }
+  prerequisite = { focus = NW_USA_council_delegates_town_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_town days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 11
+  prerequisite = { focus = NW_USA_council_delegates_town_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 12 y = 12
+  prerequisite = { focus = NW_USA_council_delegates_party_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 12
+  prerequisite = { focus = NW_USA_council_delegates_party_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 13
+  prerequisite = { focus = NW_USA_council_delegates_party_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 14
+  prerequisite = { focus = NW_USA_council_delegates_party_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_party_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 15
+  prerequisite = { focus = NW_USA_council_delegates_party_hearings }
+  prerequisite = { focus = NW_USA_council_delegates_party_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_party days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 20
+  prerequisite = { focus = NW_USA_council_delegates_council_act }
+  prerequisite = { focus = NW_USA_council_delegates_poor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.15 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 7 y = 21
+  prerequisite = { focus = NW_USA_council_delegates_dispute }
+  mutually_exclusive = { focus = NW_USA_council_delegates_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.15.a_req has_country_flag = nw_cabinet_usa_delegates_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 13 y = 21
+  prerequisite = { focus = NW_USA_council_delegates_dispute }
+  mutually_exclusive = { focus = NW_USA_council_delegates_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.15.b_req has_country_flag = nw_cabinet_usa_delegates_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 16
+  prerequisite = { focus = NW_USA_council_delegates_party_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 17
+  prerequisite = { focus = NW_USA_council_delegates_poor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 12 y = 18
+  prerequisite = { focus = NW_USA_council_delegates_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 18
+  prerequisite = { focus = NW_USA_council_delegates_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 16 y = 18
+  prerequisite = { focus = NW_USA_council_delegates_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_poor_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 14 y = 19
+  prerequisite = { focus = NW_USA_council_delegates_poor_delegates }
+  prerequisite = { focus = NW_USA_council_delegates_poor_articles }
+  prerequisite = { focus = NW_USA_council_delegates_poor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_poor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 22
+  prerequisite = { focus = NW_USA_council_delegates_agreement focus = NW_USA_council_delegates_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_hearings
+  mutually_exclusive = { focus = NW_USA_council_delegates_delegation_delegates }
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 7 y = 23
+  prerequisite = { focus = NW_USA_council_delegates_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_delegates
+  mutually_exclusive = { focus = NW_USA_council_delegates_delegation_hearings }
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_council_agenda
+  x = 13 y = 23
+  prerequisite = { focus = NW_USA_council_delegates_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 24
+  prerequisite = { focus = NW_USA_council_delegates_delegation_hearings focus = NW_USA_council_delegates_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 25
+  prerequisite = { focus = NW_USA_council_delegates_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 26
+  prerequisite = { focus = NW_USA_council_delegates_delegation_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_delegates_charter
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 10 y = 27
+  prerequisite = { focus = NW_USA_council_delegates_delegation_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_delegates add_idea = nw_charter_usa_delegates }
+   if = { limit = { has_completed_focus = NW_USA_council_delegates_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_sitting_kansas
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 36 y = 2
+  prerequisite = { focus = NW_USA_council_opening_prairie }
+  available = { has_completed_focus = NW_USA_landon }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.33 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_liberty
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 3
+  prerequisite = { focus = NW_USA_council_sitting_kansas }
+  mutually_exclusive = { focus = NW_USA_council_mandate_prairie }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.33.a_req has_country_flag = nw_council_usa_backs_liberty } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 10
+   hidden_effect = { clr_country_flag = nw_council_usa_kansas_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 24 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_liberty }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_liberty }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_settlement
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 5
+  prerequisite = { focus = NW_USA_council_liberty_justice }
+  prerequisite = { focus = NW_USA_council_liberty_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_liberty
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 6
+  prerequisite = { focus = NW_USA_council_liberty_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_hearings
+  mutually_exclusive = { focus = NW_USA_council_liberty_senate_delegates }
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 20 y = 7
+  prerequisite = { focus = NW_USA_council_liberty_senate_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_delegates
+  mutually_exclusive = { focus = NW_USA_council_liberty_senate_hearings }
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_USA_council_agenda
+  x = 24 y = 7
+  prerequisite = { focus = NW_USA_council_liberty_senate_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 8
+  prerequisite = { focus = NW_USA_council_liberty_senate_hearings focus = NW_USA_council_liberty_senate_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 9
+  prerequisite = { focus = NW_USA_council_liberty_senate_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_senate_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 10
+  prerequisite = { focus = NW_USA_council_liberty_senate_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_senate days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 11
+  prerequisite = { focus = NW_USA_council_liberty_senate_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 20 y = 12
+  prerequisite = { focus = NW_USA_council_liberty_audit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_council_agenda
+  x = 24 y = 12
+  prerequisite = { focus = NW_USA_council_liberty_audit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 20 y = 13
+  prerequisite = { focus = NW_USA_council_liberty_audit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 24 y = 13
+  prerequisite = { focus = NW_USA_council_liberty_audit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_audit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 22 y = 14
+  prerequisite = { focus = NW_USA_council_liberty_audit_articles }
+  prerequisite = { focus = NW_USA_council_liberty_audit_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_audit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 6
+  prerequisite = { focus = NW_USA_council_liberty_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 7
+  prerequisite = { focus = NW_USA_council_liberty_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 8
+  prerequisite = { focus = NW_USA_council_liberty_legal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 9
+  prerequisite = { focus = NW_USA_council_liberty_legal_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 32 y = 7
+  prerequisite = { focus = NW_USA_council_liberty_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_legal_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 10
+  prerequisite = { focus = NW_USA_council_liberty_legal_articles }
+  prerequisite = { focus = NW_USA_council_liberty_legal_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_legal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 11
+  prerequisite = { focus = NW_USA_council_liberty_legal_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.16 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 12
+  prerequisite = { focus = NW_USA_council_liberty_dispute }
+  mutually_exclusive = { focus = NW_USA_council_liberty_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.16.a_req has_country_flag = nw_cabinet_usa_liberty_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 32 y = 12
+  prerequisite = { focus = NW_USA_council_liberty_dispute }
+  mutually_exclusive = { focus = NW_USA_council_liberty_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.16.b_req has_country_flag = nw_cabinet_usa_liberty_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 13
+  prerequisite = { focus = NW_USA_council_liberty_agreement focus = NW_USA_council_liberty_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 14
+  prerequisite = { focus = NW_USA_council_liberty_chamber_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_USA_council_agenda
+  x = 28 y = 15
+  prerequisite = { focus = NW_USA_council_liberty_chamber_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 32 y = 15
+  prerequisite = { focus = NW_USA_council_liberty_chamber_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 32 y = 16
+  prerequisite = { focus = NW_USA_council_liberty_chamber_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_chamber_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 30 y = 17
+  prerequisite = { focus = NW_USA_council_liberty_chamber_delegates }
+  prerequisite = { focus = NW_USA_council_liberty_chamber_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_chamber days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 18
+  prerequisite = { focus = NW_USA_council_liberty_audit_act }
+  prerequisite = { focus = NW_USA_council_liberty_chamber_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 19
+  prerequisite = { focus = NW_USA_council_liberty_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_USA_council_agenda
+  x = 23 y = 20
+  prerequisite = { focus = NW_USA_council_liberty_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 29 y = 20
+  prerequisite = { focus = NW_USA_council_liberty_election_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 21
+  prerequisite = { focus = NW_USA_council_liberty_election_delegates }
+  prerequisite = { focus = NW_USA_council_liberty_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 22
+  prerequisite = { focus = NW_USA_council_liberty_election_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 23
+  prerequisite = { focus = NW_USA_council_liberty_election_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 23 y = 24
+  prerequisite = { focus = NW_USA_council_liberty_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_USA_council_agenda
+  x = 29 y = 24
+  prerequisite = { focus = NW_USA_council_liberty_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 25
+  prerequisite = { focus = NW_USA_council_liberty_civil_hearings }
+  prerequisite = { focus = NW_USA_council_liberty_civil_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 26
+  prerequisite = { focus = NW_USA_council_liberty_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 27
+  prerequisite = { focus = NW_USA_council_liberty_civil_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_liberty_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 26 y = 28
+  prerequisite = { focus = NW_USA_council_liberty_civil_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_liberty add_idea = nw_charter_usa_liberty }
+   if = { limit = { has_completed_focus = NW_USA_council_liberty_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_mandate_prairie
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 3
+  prerequisite = { focus = NW_USA_council_sitting_kansas }
+  mutually_exclusive = { focus = NW_USA_council_mandate_liberty }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.33.b_req has_country_flag = nw_council_usa_backs_prairie } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 25 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_usa_kansas_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 44 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_prairie }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 48 y = 4
+  prerequisite = { focus = NW_USA_council_mandate_prairie }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_settlement
+  icon = GFX_goal_nw_scene_reichstag_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 5
+  prerequisite = { focus = NW_USA_council_prairie_ballot }
+  prerequisite = { focus = NW_USA_council_prairie_unions }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_usa_prairie
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 6
+  prerequisite = { focus = NW_USA_council_prairie_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 43 y = 7
+  prerequisite = { focus = NW_USA_council_prairie_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 49 y = 7
+  prerequisite = { focus = NW_USA_council_prairie_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 49 y = 8
+  prerequisite = { focus = NW_USA_council_prairie_village_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 49 y = 9
+  prerequisite = { focus = NW_USA_council_prairie_village_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_village_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 10
+  prerequisite = { focus = NW_USA_council_prairie_village_hearings }
+  prerequisite = { focus = NW_USA_council_prairie_village_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_village days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 40 y = 11
+  prerequisite = { focus = NW_USA_council_prairie_village_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 38 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 42 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 40 y = 13
+  prerequisite = { focus = NW_USA_council_prairie_tenants_hearings }
+  prerequisite = { focus = NW_USA_council_prairie_tenants_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 40 y = 14
+  prerequisite = { focus = NW_USA_council_prairie_tenants_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 40 y = 15
+  prerequisite = { focus = NW_USA_council_prairie_tenants_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 11
+  prerequisite = { focus = NW_USA_council_prairie_village_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 44 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 48 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 13
+  prerequisite = { focus = NW_USA_council_prairie_teachers_hearings }
+  prerequisite = { focus = NW_USA_council_prairie_teachers_delegates }
+  prerequisite = { focus = NW_USA_council_prairie_teachers_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_teachers_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 14
+  prerequisite = { focus = NW_USA_council_prairie_teachers_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_teachers days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 15
+  prerequisite = { focus = NW_USA_council_prairie_teachers_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.17 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 44 y = 16
+  prerequisite = { focus = NW_USA_council_prairie_dispute }
+  mutually_exclusive = { focus = NW_USA_council_prairie_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.17.a_req has_country_flag = nw_cabinet_usa_prairie_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 48 y = 16
+  prerequisite = { focus = NW_USA_council_prairie_dispute }
+  mutually_exclusive = { focus = NW_USA_council_prairie_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.17.b_req has_country_flag = nw_cabinet_usa_prairie_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 17
+  prerequisite = { focus = NW_USA_council_prairie_agreement focus = NW_USA_council_prairie_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 18
+  prerequisite = { focus = NW_USA_council_prairie_women_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_USA_council_agenda
+  x = 44 y = 19
+  prerequisite = { focus = NW_USA_council_prairie_women_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 19
+  prerequisite = { focus = NW_USA_council_prairie_women_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 48 y = 19
+  prerequisite = { focus = NW_USA_council_prairie_women_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_women_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 20
+  prerequisite = { focus = NW_USA_council_prairie_women_delegates }
+  prerequisite = { focus = NW_USA_council_prairie_women_articles }
+  prerequisite = { focus = NW_USA_council_prairie_women_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_women days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 52 y = 11
+  prerequisite = { focus = NW_USA_council_prairie_village_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_hearings
+  mutually_exclusive = { focus = NW_USA_council_prairie_coalition_delegates }
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 50 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_delegates
+  mutually_exclusive = { focus = NW_USA_council_prairie_coalition_hearings }
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_USA_council_agenda
+  x = 54 y = 12
+  prerequisite = { focus = NW_USA_council_prairie_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 52 y = 13
+  prerequisite = { focus = NW_USA_council_prairie_coalition_hearings focus = NW_USA_council_prairie_coalition_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 52 y = 14
+  prerequisite = { focus = NW_USA_council_prairie_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 52 y = 15
+  prerequisite = { focus = NW_USA_council_prairie_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 21
+  prerequisite = { focus = NW_USA_council_prairie_tenants_act }
+  prerequisite = { focus = NW_USA_council_prairie_women_act }
+  prerequisite = { focus = NW_USA_council_prairie_coalition_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_USA_council_agenda
+  x = 43 y = 22
+  prerequisite = { focus = NW_USA_council_prairie_print_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 43 y = 23
+  prerequisite = { focus = NW_USA_council_prairie_print_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_USA_council_agenda
+  x = 43 y = 24
+  prerequisite = { focus = NW_USA_council_prairie_print_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 49 y = 22
+  prerequisite = { focus = NW_USA_council_prairie_print_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_print_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 25
+  prerequisite = { focus = NW_USA_council_prairie_print_articles }
+  prerequisite = { focus = NW_USA_council_prairie_print_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_print days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_prairie_charter
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 46 y = 26
+  prerequisite = { focus = NW_USA_council_prairie_print_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_usa_prairie add_idea = nw_charter_usa_prairie }
+   if = { limit = { has_completed_focus = NW_USA_council_prairie_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_union
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -36 y = 30
+  prerequisite = { focus = NW_USA_council_bench_charter focus = NW_USA_council_states_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_press
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 2 y = 34
+  prerequisite = { focus = NW_USA_council_kingfish_charter focus = NW_USA_council_delegates_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_state
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 36 y = 29
+  prerequisite = { focus = NW_USA_council_liberty_charter focus = NW_USA_council_prairie_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_hearing
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 0 y = 35
+  prerequisite = { focus = NW_USA_council_after_union focus = NW_USA_council_after_press focus = NW_USA_council_after_state }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_bloc
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 36
+  prerequisite = { focus = NW_USA_council_after_hearing }
+  mutually_exclusive = { focus = NW_USA_council_after_dissent }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_dissent
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 36
+  prerequisite = { focus = NW_USA_council_after_hearing }
+  mutually_exclusive = { focus = NW_USA_council_after_bloc }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_hill
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 0 y = 37
+  prerequisite = { focus = NW_USA_council_after_bloc focus = NW_USA_council_after_dissent }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_succession
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 38
+  prerequisite = { focus = NW_USA_council_after_hill }
+  mutually_exclusive = { focus = NW_USA_council_after_electors }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_electors
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 38
+  prerequisite = { focus = NW_USA_council_after_hill }
+  mutually_exclusive = { focus = NW_USA_council_after_succession }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_senate
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = -6 y = 39
+  prerequisite = { focus = NW_USA_council_after_succession }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_primary
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_USA_council_agenda
+  x = 6 y = 39
+  prerequisite = { focus = NW_USA_council_after_electors }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_USA_council_after_transfer
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_USA_council_agenda
+  x = 0 y = 40
+  prerequisite = { focus = NW_USA_council_after_senate focus = NW_USA_council_after_primary }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_USA_council_opening_bench
+  relative_position_id = NW_USA_council_agenda
+  prerequisite = { focus = NW_USA_council_agenda }
+  available = { has_completed_focus = NW_USA_fdr }
+  icon = GFX_goal_nw_scene_justice_blue
+  x = -36 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_USA_council_opening_clubs
+  relative_position_id = NW_USA_council_agenda
+  prerequisite = { focus = NW_USA_council_agenda }
+  available = { has_completed_focus = NW_USA_long }
+  icon = GFX_goal_nw_scene_mandate_blue
+  x = 2 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_USA_council_opening_radio
+  relative_position_id = NW_USA_council_agenda
+  prerequisite = { focus = NW_USA_council_opening_clubs }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 2 y = 2
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_USA_council_opening_prairie
+  relative_position_id = NW_USA_council_agenda
+  prerequisite = { focus = NW_USA_council_agenda }
+  available = { has_completed_focus = NW_USA_landon }
+  icon = GFX_goal_nw_scene_plough_gold
+  x = 36 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_bench
+  available = { OR = { has_completed_focus = NW_USA_council_bench_settlement has_completed_focus = NW_USA_council_states_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 187 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_bench_ally
+  prerequisite = { focus = NW_USA_embassy_bench }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 185 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { CAN = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } CAN = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_bench_war
+  bypass = { OR = { NOT = { JAP = { exists = yes } } JAP = { is_subject_of = ROOT } has_war_with = JAP is_in_faction_with = JAP } }
+  available = { is_subject = no JAP = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = JAP } OR = { has_completed_focus = NW_USA_council_bench_settlement has_completed_focus = NW_USA_council_states_settlement } }
+  prerequisite = { focus = NW_USA_embassy_bench }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 189 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { if = { limit = { is_subject = no JAP = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = JAP } NOT = { has_war_with = JAP } NOT = { has_wargoal_against = JAP } } create_wargoal = { type = annex_everything target = JAP } } else = { add_command_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_kingfish
+  available = { OR = { has_completed_focus = NW_USA_council_kingfish_settlement has_completed_focus = NW_USA_council_delegates_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 197 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_kingfish_ally
+  prerequisite = { focus = NW_USA_embassy_kingfish }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 195 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { MEX = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } MEX = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_kingfish_war
+  bypass = { OR = { NOT = { CUB = { exists = yes } } CUB = { is_subject_of = ROOT } has_war_with = CUB is_in_faction_with = CUB } }
+  available = { is_subject = no CUB = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = CUB } OR = { has_completed_focus = NW_USA_council_kingfish_settlement has_completed_focus = NW_USA_council_delegates_settlement } }
+  prerequisite = { focus = NW_USA_embassy_kingfish }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 199 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = { if = { limit = { is_subject = no CUB = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = CUB } NOT = { has_war_with = CUB } NOT = { has_wargoal_against = CUB } } create_wargoal = { type = annex_everything target = CUB } } else = { add_command_power = 15 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_liberty
+  available = { OR = { has_completed_focus = NW_USA_council_liberty_settlement has_completed_focus = NW_USA_council_prairie_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 207 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_liberty_reserve
+  prerequisite = { focus = NW_USA_embassy_liberty }
+  icon = GFX_goal_nw_scene_helmet_black
+  x = 205 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_manpower = 2500 army_experience = 10 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_USA_embassy_liberty_sentry
+  prerequisite = { focus = NW_USA_embassy_liberty }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 209 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
 }

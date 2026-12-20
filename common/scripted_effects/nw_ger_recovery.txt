@@ -1,0 +1,101 @@
+# Called before annexation. Mark actual administrations, never a list of presumed losers.
+nwa_record_loss = {
+    every_owned_state = {
+        limit = { is_core_of = GER }
+        set_state_flag = nwa_split_office
+    }
+}
+# Only release a reserve committed to state 28. Other orders keep their own timer.
+nwa_leave_alsace = {
+    save_event_target_as = nwa_alsace_command
+    if = {
+        limit = { 28 = { has_dynamic_modifier = { modifier = nwb_push scope = event_target:nwa_alsace_command } } }
+        28 = { remove_dynamic_modifier = { modifier = nwb_push scope = event_target:nwa_alsace_command } }
+        clr_country_flag = nwb_busyfront
+    }
+}
+nwa_clear_front = {
+    clr_country_flag = nwb_busyfront
+    save_event_target_as = nwa_former_command
+    every_state = {
+        limit = { has_dynamic_modifier = { modifier = nwb_push scope = event_target:nwa_former_command } }
+        remove_dynamic_modifier = { modifier = nwb_push scope = event_target:nwa_former_command }
+    }
+}
+# Run before nwb_end_front clears political and regional flags.
+nwa_victory = {
+    set_country_flag = nwa_survivor
+    set_country_flag = nwb_budget
+    clr_country_flag = nwa_separate
+    set_country_flag = nwa_victory
+    if = { limit = { tag = GER NOT = { has_country_flag = nwb_dynamic_front } NOT = { nwa_held = yes } } set_variable = { nwb_delegation = 1 } }
+    if = {
+        limit = { tag = GER NOT = { has_country_flag = nwb_dynamic_front } NOT = { has_country_flag = nwb_settled } }
+        set_country_flag = nwb_succession
+    }
+    if = {
+        limit = { FRA = { has_country_flag = nwb_recovered owns_state = 28 } }
+        set_country_flag = nwa_intervention
+    }
+    army_experience = 25
+    add_timed_idea = { idea = nwa_shops days = 450 }
+    add_timed_idea = { idea = nwa_ranks days = 360 }
+    if = { limit = { nwa_cut_off = yes } add_timed_idea = { idea = nwa_cut days = 450 } }
+    every_owned_state = {
+        limit = { has_state_flag = nwa_split_office }
+        clr_state_flag = nwa_split_office
+        add_dynamic_modifier = { modifier = nwa_partition days = 360 }
+    }
+    every_state = {
+        limit = { has_state_flag = nwa_split_office }
+        clr_state_flag = nwa_split_office
+    }
+}
+# A limited revolt must not replay the September verdict or reset a national programme.
+nwa_armistice = {
+    if = {
+        limit = { NOT = { has_country_flag = nwa_survivor } }
+        set_country_flag = nwa_survivor
+        if = { limit = { NOT = { tag = GER } } set_country_flag = nwa_separate }
+    }
+    if = { limit = { NOT = { has_idea = nwa_ranks } } add_timed_idea = { idea = nwa_ranks days = 120 } }
+    if = {
+        limit = {
+            tag = GER NOT = { has_idea = nwa_cut }
+            OR = { NOT = { owns_state = 53 } NOT = { owns_state = 52 } NOT = { owns_state = 65 } }
+        }
+        add_timed_idea = { idea = nwa_cut days = 180 }
+    }
+}
+nwa_register = {
+    custom_effect_tooltip = nwa_register_tt
+    hidden_effect = {
+        every_owned_state = {
+            limit = { is_controlled_by = ROOT has_dynamic_modifier = { modifier = nwa_partition } }
+            remove_dynamic_modifier = { modifier = nwa_partition }
+        }
+    }
+}
+nwa_factories = {
+    if = { limit = { has_idea = nwa_shops } remove_ideas = nwa_shops }
+    if = { limit = { has_idea = nwa_cut } remove_ideas = nwa_cut }
+}
+nwa_roll = {
+    if = { limit = { has_idea = nwa_ranks } remove_ideas = nwa_ranks }
+}
+nwa_restitution = {
+    set_country_flag = { flag = nwa_wait days = 180 }
+    FRA = { country_event = { id = nwrepair.2 } }
+}
+nwa_handback = {
+    if = {
+        limit = { FRA = { owns_state = 28 } }
+        transfer_state = 28
+        clr_country_flag = nwa_intervention
+        if = { limit = { tag = GER } nwb_upper = yes nwb_regions = yes }
+        if = { limit = { NOT = { nwa_cut_off = yes } has_idea = nwa_cut } remove_ideas = nwa_cut }
+        country_event = { id = nwrepair.4 }
+    }
+    if = { limit = { has_country_flag = nwa_limited has_war_with = FRA } white_peace = FRA }
+    clr_country_flag = nwa_limited
+}

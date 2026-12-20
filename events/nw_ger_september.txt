@@ -25,7 +25,7 @@ country_event = {
     desc = nwsept.202.d
     picture = GFX_report_event_german_reichstag_gathering
     is_triggered_only = yes
-    option = { name = nwsept.202.a ai_chance = { factor = 65 } add_political_power = 20 }
+    option = { name = nwsept.202.a ai_chance = { factor = 65 } add_political_power = 20 nwd_resolve = yes }
 }
 country_event = {
     id = nwsept.201
@@ -39,7 +39,7 @@ country_event = {
         add_to_variable = { var = nwb_risk value = -1 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         add_political_power = -35
-        country_event = { id = nwsept.203 days = 9 }
+        country_event = { id = nwsept.203 days = 3 }
     }
     option = {
         name = nwsept.201.b
@@ -47,7 +47,7 @@ country_event = {
         add_to_variable = { var = nwb_risk value = 2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         set_country_flag = nwb_polish
-        country_event = { id = nwsept.203 days = 9 }
+        country_event = { id = nwsept.203 days = 3 }
     }
     option = {
         name = nwsept.201.c
@@ -55,7 +55,7 @@ country_event = {
         add_to_variable = { var = nwb_risk value = 3 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         set_country_flag = nwb_army
-        country_event = { id = nwsept.203 days = 9 }
+        country_event = { id = nwsept.203 days = 3 }
     }
 }
 country_event = {
@@ -71,7 +71,7 @@ country_event = {
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         set_country_flag = nwb_pact
         add_political_power = -30
-        country_event = { id = nwsept.204 days = 10 }
+        country_event = { id = nwsept.204 days = 3 }
     }
     option = {
         name = nwsept.203.b
@@ -79,7 +79,7 @@ country_event = {
         add_to_variable = { var = nwb_risk value = 1 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         set_country_flag = nwb_army
-        country_event = { id = nwsept.204 days = 10 }
+        country_event = { id = nwsept.204 days = 3 }
     }
     option = {
         name = nwsept.203.c
@@ -87,7 +87,7 @@ country_event = {
         add_to_variable = { var = nwb_risk value = 3 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         set_country_flag = nwb_polish
-        country_event = { id = nwsept.204 days = 10 }
+        country_event = { id = nwsept.204 days = 3 }
     }
 }
 country_event = {
@@ -103,7 +103,7 @@ country_event = {
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
         clr_country_flag = nwb_polish
         add_political_power = -20
-        country_event = { id = nwsept.205 days = 10 }
+        country_event = { id = nwsept.205 days = 3 }
     }
     option = {
         name = nwsept.204.b
@@ -111,7 +111,7 @@ country_event = {
         set_country_flag = nwb_polish
         add_to_variable = { var = nwb_risk value = 2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
-        country_event = { id = nwsept.205 days = 10 }
+        country_event = { id = nwsept.205 days = 3 }
     }
     option = {
         name = nwsept.204.c
@@ -119,7 +119,7 @@ country_event = {
         set_country_flag = nwb_army
         add_to_variable = { var = nwb_risk value = 2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
-        country_event = { id = nwsept.205 days = 10 }
+        country_event = { id = nwsept.205 days = 3 }
     }
 }
 country_event = {
@@ -129,14 +129,25 @@ country_event = {
     picture = GFX_report_event_german_politician_speech
     is_triggered_only = yes
     option = {
+        name = nwsept.205.pledge
+        trigger = { has_country_flag = nwd_challenge }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = nwd_side_tt
+        add_to_variable = { var = nwb_risk value = -1 }
+        clamp_variable = { var = nwb_risk min = 0 max = 100 }
+        country_event = { id = nwsept.206 days = 3 }
+    }
+    option = {
         name = nwsept.205.a
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 65 }
         add_to_variable = { var = nwb_risk value = -1 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.205.b
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_insurrection
         add_to_variable = { var = nwb_risk value = 1 }
@@ -145,6 +156,7 @@ country_event = {
     }
     option = {
         name = nwsept.205.c
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_martial
         add_to_variable = { var = nwb_risk value = 1 }
@@ -153,12 +165,13 @@ country_event = {
     }
     option = {
         name = nwsept.205.d
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_usurp
         set_variable = { nwb_allegiance = 15 }
         add_to_variable = { var = nwb_risk value = 2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
 }
 country_event = {
@@ -168,24 +181,43 @@ country_event = {
     picture = GFX_report_event_german_reichstag_gathering
     is_triggered_only = yes
     option = {
+        name = nwsept.206.pledge
+        trigger = { has_country_flag = nwd_challenge }
+        ai_chance = { factor = 70 }
+        custom_effect_tooltip = nwd_break_tt
+        nwb_breakup = yes
+    }
+    option = {
+        name = nwsept.206.armed
+        trigger = { has_country_flag = nwd_challenge }
+        ai_chance = { factor = 30 }
+        set_country_flag = nwb_army
+        add_to_variable = { var = nwb_risk value = 4 }
+        custom_effect_tooltip = nwd_side_tt
+        custom_effect_tooltip = nwd_break_tt
+        nwb_breakup = yes
+    }
+    option = {
         name = nwsept.206.a
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 65 }
-        if = { limit = { check_variable = { nwb_risk > 3 } } nwb_breakup = yes }
+        if = { limit = { OR = { check_variable = { nwb_risk > 3 } has_country_flag = nwd_challenge } } custom_effect_tooltip = nwd_break_tt nwb_breakup = yes }
         else = { country_event = { id = nwsept.207 } }
     }
     option = {
         name = nwsept.206.b
-        trigger = { has_country_flag = nwb_pact has_political_power > 79 }
+        trigger = { NOT = { has_country_flag = nwd_challenge } has_country_flag = nwb_pact has_political_power > 79 }
         ai_chance = { factor = 25 }
         add_political_power = -80
         add_stability = -0.04
         add_to_variable = { var = nwb_risk value = -2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
-        if = { limit = { check_variable = { nwb_risk > 3 } } nwb_breakup = yes }
+        if = { limit = { OR = { check_variable = { nwb_risk > 3 } has_country_flag = nwd_challenge } } custom_effect_tooltip = nwd_break_tt nwb_breakup = yes }
         else = { country_event = { id = nwsept.207 } }
     }
     option = {
         name = nwsept.206.c
+        trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_risk value = 4 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
@@ -218,7 +250,7 @@ country_event = {
         set_country_flag = nw_coal_fvp
         set_country_flag = nw_coal_kpd
         set_country_flag = nw_coal_christ
-        nwb_form_spd = yes
+        nwd_resolve = yes
         set_country_flag = nwb_election
     }
     option = {
@@ -230,9 +262,8 @@ country_event = {
         clr_country_flag = nwb_bloc
         set_variable = { nw_tension = 25 }
         set_country_flag = nwb_sept_resolved
-        if = { limit = { check_variable = { nwb_allegiance = 1 } } nwb_form_kpd = yes }
-        else_if = { limit = { check_variable = { nwb_allegiance = 2 } } nwb_form_spd = yes }
-        else = { nwb_form_council = yes }
+        if = { limit = { check_variable = { nwb_allegiance = 2 } } set_variable = { nwd_candidate = 2 } set_country_flag = nwd_promised clr_country_flag = nwd_officers nwd_resolve = yes }
+        else = { custom_effect_tooltip = nwd_break_tt nwb_breakup = yes }
     }
     option = {
         name = nwsept.207.c
@@ -244,7 +275,9 @@ country_event = {
         set_variable = { nw_tension = 25 }
         set_country_flag = nwb_sept_resolved
         set_country_flag = nwb_decree
-        nwb_form_dnvp = yes
+        set_variable = { nwd_candidate = 5 }
+        set_country_flag = nwd_promised
+        nwd_resolve = yes
         add_timed_idea = { idea = nwb_strike days = 90 }
     }
     option = {
@@ -256,7 +289,7 @@ country_event = {
         clr_country_flag = nwb_bloc
         set_variable = { nw_tension = 25 }
         set_country_flag = nwb_sept_resolved
-        nwb_form_union = yes
+        custom_effect_tooltip = nwd_break_tt nwb_breakup = yes
         add_stability = -0.06
     }
 }
@@ -290,11 +323,32 @@ country_event = {
     desc = nwsept.211.d
     picture = GFX_report_event_german_politician_speech
     is_triggered_only = yes
+    immediate = { add_political_power = 60 }
     option = {
         name = nwsept.211.a
-        ai_chance = { factor = 65 }
+        custom_effect_tooltip = nwa_losses_tt
+        ai_chance = { factor = 45 modifier = { factor = 2 has_government = democratic } }
         add_stability = 0.05
-        add_political_power = 60
+        add_timed_idea = { idea = nwa_relief days = 180 }
+        set_country_flag = nwa_amnesty
+    }
+    option = {
+        name = nwsept.211.b
+        custom_effect_tooltip = nwa_losses_tt
+        ai_chance = { factor = 35 }
+        add_stability = 0.02
+        add_timed_idea = { idea = nwa_tribunal days = 180 }
+        army_experience = 15
+        set_country_flag = nwa_hearings
+    }
+    option = {
+        name = nwsept.211.c
+        custom_effect_tooltip = nwa_losses_tt
+        ai_chance = { factor = 20 modifier = { factor = 2 has_government = fascism } }
+        add_stability = -0.035
+        add_political_power = 45
+        add_war_support = 0.03
+        set_country_flag = nwa_ban
     }
 }
 
@@ -308,20 +362,23 @@ country_event = {
         name = nwsept.212.a
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 1 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.212.b
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 2 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.212.c
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 13 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
+    option = { name = nwsept.212.earth ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 14 } country_event = { id = nwsept.206 days = 3 } }
+    option = { name = nwsept.212.labour ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 12 } country_event = { id = nwsept.206 days = 3 } }
+    option = { name = nwsept.212.national ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 16 } country_event = { id = nwsept.206 days = 3 } }
 }
 
 country_event = {
@@ -334,12 +391,12 @@ country_event = {
         name = nwsept.213.a
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 18 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.213.b
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 19 }
-        country_event = { id = nwsept.206 days = 9 }
+        country_event = { id = nwsept.206 days = 3 }
     }
 }

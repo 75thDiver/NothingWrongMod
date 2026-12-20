@@ -1,0 +1,99 @@
+add_namespace = nweucharter
+
+# ROOT is the invited state. A focus, a later release or an older save can open talks.
+country_event = {
+ id = nweucharter.1
+ title = nweucharter.1.t
+ desc = { trigger = { tag = GER nwg_congress = yes } text = nweucharter.1.berlin }
+ desc = { trigger = { NOT = { AND = { tag = GER nwg_congress = yes } } } text = nweucharter.1.d }
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { has_country_flag = nw_eu_charter_pending }
+ option = {
+  name = nweucharter.1.a
+  trigger = { nw_eu_charter_live = yes }
+  ai_chance = {
+   factor = 12
+   modifier = { factor = 2 nw_eu_prepared_delegation = yes }
+   modifier = { factor = 3 is_in_faction_with = SOV }
+   modifier = { factor = 2 has_opinion = { target = SOV value > 49 } }
+   modifier = { factor = 0.25 is_major = yes }
+   modifier = { factor = 0.25 is_faction_leader = yes }
+  }
+  custom_effect_tooltip = nw_eu_charter_join_tt
+  hidden_effect = {
+   if = {
+    limit = { nw_eu_charter_live = yes }
+    set_country_flag = nw_eu_charter_signed
+    clr_country_flag = nw_eu_charter_pending
+    SOV = {
+     country_event = { id = nweucharter.5 }
+     annex_country = { target = ROOT transfer_troops = yes }
+    }
+   }
+   else = { clr_country_flag = nw_eu_charter_pending }
+  }
+ }
+ option = {
+  name = nweucharter.1.b
+  trigger = { nw_eu_charter_live = yes }
+  ai_chance = { factor = 88 }
+  hidden_effect = {
+   if = {
+    limit = { nw_eu_charter_live = yes }
+    set_country_flag = nw_eu_charter_declined
+    nw_eu_settle_refusal = yes
+    if = {
+     limit = { has_country_flag = nw_eu_charter_deferred }
+     SOV = { country_event = { id = nweucharter.4 } }
+    }
+   }
+   clr_country_flag = nw_eu_charter_pending
+  }
+ }
+ option = {
+  name = nweucharter.1.c
+  trigger = { nw_eu_charter_live = no }
+  ai_chance = { factor = 1 }
+  hidden_effect = { clr_country_flag = nw_eu_charter_pending }
+ }
+}
+
+# Restore the respondent as ROOT after the Soviet daily check.
+country_event = {
+ id = nweucharter.2
+ hidden = yes
+ is_triggered_only = yes
+ trigger = { has_country_flag = nw_eu_charter_deferred }
+ immediate = {
+  clr_country_flag = nw_eu_charter_deferred
+  nw_eu_settle_refusal = yes
+ }
+}
+
+country_event = {
+ id = nweucharter.3
+ title = nweucharter.3.t
+ desc = nweucharter.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nweucharter.3.a }
+}
+
+country_event = {
+ id = nweucharter.4
+ title = nweucharter.4.t
+ desc = nweucharter.4.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nweucharter.4.a }
+}
+
+country_event = {
+ id = nweucharter.5
+ title = nweucharter.5.t
+ desc = nweucharter.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = { name = nweucharter.5.a }
+}

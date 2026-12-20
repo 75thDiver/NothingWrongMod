@@ -86,7 +86,7 @@ def check_fronts():
         assert val(target, "state") == sector.key.split("_")[-1]
     sources = [*ROOT.glob("common/**/nw_ger*.txt"), *ROOT.glob("events/nw_ger*.txt")]
     scripts = "\n".join(read(p) for p in sources)
-    calls = set(re.findall(r"country_event\s*=\s*\{\s*id\s*=\s*(nw(?:sept|ber|lands|bills|register|overseas)\.\d+)", scripts))
+    calls = set(re.findall(r"country_event\s*=\s*\{\s*id\s*=\s*(nw(?:sept|ber|lands|bills|register|bound|repair|overseas|compact)\.\d+)", scripts))
     definitions = [val(n, "id") for p in ROOT.glob("events/nw_ger*.txt")
                    for n in vals(parse(read(p)), "country_event")]
     assert len(set(definitions)) == len(definitions)
@@ -94,12 +94,13 @@ def check_fronts():
 
 
 
-def german_views(tree):
+def german_views(tree, *, postwar=False):
     """Evaluate the tree's allow_branch guards for each legal set of flags."""
     fs = {val(f, "id"): f for f in vals(tree, "focus")}
     governments = parse(read("common/scripted_effects/nw_ger_parliament.txt"))
     cases = {"start": Counter(nwb_head=2), "budget": Counter(nwb_budget=True),
-             "kaiser": Counter(nwb_crown=True, nwb_budget=True)}
+             "kaiser": Counter(nwb_crown=True, nwb_budget=True),
+             "staff": Counter(nwb_crown=True, nwb_budget=True, nwd_staff=True)}
     for effect in governments:
         if not effect.key.startswith("nwb_form_"):
             continue
@@ -107,6 +108,8 @@ def german_views(tree):
         head = int(val(val(effect.value, "set_variable"), "nwb_head"))
         cases[effect.key[9:]] = Counter({"nwb_budget": True, course.replace("_course", ""): True,
                                          "nwb_head": head})
+    cases["uspd"] = cases["spd"].copy()
+    cases["uspd"]["nwg_independents"] = True
     regions = {"bvp", "rhein", "city", "polish", "saxony", "wur"}
     for side in "kpd spd fvp centre dnvp bvp rhein farm westarp nlp city christ council peace union nation north silesia polish court saxony wur".split():
         cases["front_" + side] = Counter({"nwb_belligerent": True, "nwb_front_" + side: True,
@@ -115,6 +118,8 @@ def german_views(tree):
     for case, flags in cases.items():
         if case not in ("start", "budget") and not flags["nwb_belligerent"]:
             flags.update({"nwb_intro_done": True, "nwb_settled": True})
+            if postwar:
+                flags["nwa_victory"] = True
         visible = set()
         for key, focus in fs.items():
             if ballot(val(focus, "allow_branch", []), flags):
@@ -126,10 +131,23 @@ def german_views(tree):
             if remaining == visible:
                 break
             visible = remaining
-        if case in ("start", "budget"):
-            assert not set(visible).intersection({"NW_GER_world", "NW_GER_vienna", "NW_GER_sea", "NW_GER_vosges", "NW_GER_house"})
         views[case] = sorted(visible)
-    assert set.union(*(set(v) for v in views.values())) == set(fs), "Unreachable German focus"
+    # A signed order, a reading and even a budget cannot appoint a government.
+    for case in ("start", "budget"):
+        assert not views[case], (case, views[case])
+    for case, flags in cases.items():
+        if case in ("start", "budget") or case.startswith("front_"):
+            continue
+        parties = {k.split("_")[3] for k in views[case]
+                   if k.startswith("NW_DE_p_")}
+        assert parties == {case}, (case, parties)
+        premature = flags.copy()
+        premature["nwb_settled"] = False
+        for key in views[case]:
+            assert not ballot(val(fs[key], "allow_branch"), premature), (case, key)
+    reached = set.union(*(set(v) for v in views.values()))
+    recovery = {k for k in fs if k.startswith("NW_DE_restore_")}
+    assert reached == (set(fs) if postwar else set(fs) - recovery), "Unreachable German focus"
     return views
 
 
@@ -171,141 +189,93 @@ def check_bills():
         assert "nwb_commission" not in read(path)
 
 
-# Political modules share a country prefix with the opening and development focuses.
-POLITICAL = tuple(f"NW_GER_{kind}_" for kind in (
-    "campaign", "emergency", "front", "land", "muster", "policy", "program", "relief",
-))
-
-
-def check_path_choices(fs, case, visible, position):
-    """Count only playable programme nodes, excluding the common constitutional tree."""
-    active = {k for k in visible if k.startswith(POLITICAL)}
-    if case in {"start", "budget"}:
-        assert not active
-        return
-    civil = case.startswith("front_")
-    for key in active:
-        gate = val(fs[key], "allow_branch")
-        assert gate and val(fs[key], "completion_reward"), key
-        assert ("nwb_belligerent" in vals(gate, "has_country_flag")) == civil, key
-    pairs = []
-    for key in sorted(active):
-        for exclusion in vals(fs[key], "mutually_exclusive"):
-            for other in vals(exclusion, "focus"):
-                assert other in active and any(key in vals(n, "focus")
-                    for n in vals(fs[other], "mutually_exclusive")), (case, key, other)
-                if key < other:
-                    pairs.append((key, other))
-    if civil:
-        expected = 2 if case in {"front_kpd", "front_council"} else 1
-    else:
-        expected = 2 if case in {"centre", "nlp", "council"} else 3
-    assert len(pairs) == expected, case
+def check_routes(fs, keys, goal, minimum, *, political=False):
+    """Trace choices including multi-focus detours, rejecting stranded branches."""
+    keys = set(keys)
+    rows = {k: int(val(fs[k], "y")) for k in keys}
+    dependencies = {k: [set(vals(g, "focus")) for g in vals(fs[k], "prerequisite")] for k in keys}
+    choices = {k: set(vals(val(fs[k], "mutually_exclusive", []), "focus")) for k in keys}
+    for key in keys:
+        assert len(choices[key]) <= 1
+        for other in choices[key]:
+            assert choices[other] == {key}
+        for group in dependencies[key]:
+            assert group and group <= keys and all(rows[a] < rows[key] for a in group), key
+    pairs = [(k, other) for k in keys for other in choices[k] if k < other]
+    if political:
+        roots = [k for k in keys if not dependencies[k]]
+        assert len(roots) == 1 and roots[0].endswith("_mandate"), roots
+        assert pairs, goal
+        # The final settlement must descend from all the policy and foreign affairs arms.
+        visited = {goal}
+        for k in sorted(keys, key=rows.get, reverse=True):
+            if k in visited:
+                visited.update(*dependencies[k])
+        optional = {"NW_DE_p_uspd_moscow", "NW_DE_p_uspd_cargo"} if goal == "NW_DE_p_uspd_settlement" else set()
+        assert keys - visited == optional, keys - visited
+    reachable = set()
     for skipped in product(*pairs):
         done = set()
-        for key in sorted(active - set(skipped), key=lambda k: position[k][1]):
-            for group in vals(fs[key], "prerequisite"):
-                assert done.intersection(vals(group, "focus")), (case, key, skipped)
-            done.add(key)
-        assert len(done) >= 30, (case, len(done))
-        if not civil:
-            assert f"NW_GER_policy_{case}_29" in done
+        for k in sorted(keys - set(skipped), key=rows.get):
+            # Descendants of an excluded policy can stay closed up to an OR junction.
+            if all(group & done for group in dependencies[k]):
+                done.add(k)
+        assert goal in done and len(done) >= minimum, (goal, len(done), skipped)
+        blocked = keys - set(skipped) - done
+        # All other programmes have immediate junctions and must remain fully playable.
+        if goal == "NW_DE_p_kaiser_settlement":
+            lane = ("manifest", "watch", "soundings") if "NW_DE_p_kaiser_c3" in skipped else ("cartel", "scheldt", "ultimatum")
+            assert blocked == {"NW_DE_p_kaiser_" + suffix for suffix in lane}, (skipped, blocked)
         else:
-            assert f"NW_GER_campaign_{case[6:]}_8" in done
-
-
-def check_development(fs, position, views):
-    """Both procurement policies and both naval doctrines must reach their finales."""
-    loc = read("localisation/russian/nw_focus_ger_l_russian.yml")
-    for branch, count, last in (("works", 34, "finish"), ("heer", 30, "command"),
-                                ("marine", 26, "finish"), ("luft", 25, "finish")):
-        prefix = f"NW_GER_{branch}_"
-        keys = {k for k in fs if k.startswith(prefix)}
-        assert len(keys) == count
-        for case, visible in views.items():
-            assert keys.intersection(visible) == (set() if case.startswith("front_") else keys), case
-        alternatives = {}
-        for k in keys:
-            assert f" {k}:0 " in loc and f" {k}_desc:0 " in loc and val(fs[k], "completion_reward"), k
-            for other in vals(val(fs[k], "mutually_exclusive", []), "focus"):
-                alternatives[k] = other
-        assert len(alternatives) == 2 and all(alternatives[v] == k for k, v in alternatives.items())
-        for excluded in alternatives:
-            done = set()
-            for k in sorted(keys - {excluded}, key=lambda k: position[k][1]):
-                if all(done.intersection(vals(gr, "focus")) for gr in vals(fs[k], "prerequisite")):
-                    done.add(k)
-            # Selecting a fleet doctrine also excludes the other doctrine's training course.
-            assert len(done) == count - (2 if branch == "marine" else 1), keys - done
-            assert prefix + last in done, excluded
+            assert not blocked, (skipped, blocked)
+        reachable.update(done)
+    assert reachable == keys, ("unreachable", keys - reachable)
 
 
 def check_programmes():
     tree = val(parse(read("common/national_focus/nw_ger.txt")), "focus_tree")
     fs = {val(f, "id"): f for f in vals(tree, "focus")}
-    loc = read("localisation/russian/nw_ger_mandates_l_russian.yml") + read("localisation/russian/nw_ger_programmes_l_russian.yml") + read("localisation/russian/nw_ger_kingdoms_l_russian.yml")
-    position = {}
-
-    def coordinates(k):
-        if k not in position:
-            focus = fs[k]
-            parent = val(focus, "relative_position_id")
-            origin = coordinates(parent) if parent else (0, 0)
-            offsets = vals(focus, "offset")
-            assert len(offsets) <= 1, k
-            position[k] = tuple(base + int(val(focus, axis)) + sum(int(val(o, axis)) for o in offsets)
-                                for base, axis in zip(origin, ("x", "y")))
-        return position[k]
-
-    for key in fs:
-        coordinates(key)
-        if key.startswith(POLITICAL):
-            assert f" {key}:0 " in loc and f" {key}_desc:0 " in loc
-    governments = parse(read("common/scripted_effects/nw_ger_parliament.txt"))
-    debug = read("common/decisions/nw_ger_debug.txt")
-    normal = [k for k in fs if not k.startswith(POLITICAL) and
-              not re.fullmatch(r"NW_GER_(crown|emergency|house|republic|labour|soviet|union|nation)\d?", k)]
-    def check_layout(visible):
-        cells = sorted((position[k][1], position[k][0], k) for k in visible)
-        for (y, x, a), (v, u, b) in zip(cells, cells[1:]):
-            assert v != y or u - x >= 2, (a, b, x, u, y)
-
+    loc = set()
+    for file in ("focus_ger", "ger_mandates", "ger_programmes", "ger_recovery"):
+        loc.update(re.findall(r"^ (NW_DE_\w+):0 ", read(f"localisation/russian/nw_{file}_l_russian.yml"), re.M))
+    for k, f in fs.items():
+        assert k.startswith("NW_DE_") and {k, k + "_desc"} <= loc, k
+        assert val(f, "completion_reward") and val(f, "allow_branch"), k
+        assert val(val(val(f, "available"), "hidden_trigger"), "nwp_play_ger") == "yes", k
     views = german_views(tree)
-    check_development(fs, position, views)
+    recovery = {k for k in fs if k.startswith("NW_DE_restore_")}
     layouts = set()
-    for case, visible in views.items():
-        check_layout(visible)
-        check_path_choices(fs, case, visible, position)
-        if case not in {"start", "budget"} and not case.startswith("front_"):
-            layout = frozenset(position[k] for k in visible if k.startswith(POLITICAL))
-            assert len(layout) == 33 and layout not in layouts, case
-            layouts.add(layout)
-        occupied = {position[k] for k in visible}
-        for key in visible:
-            assert not vals(fs[key], "offset"), key
-            for group in vals(fs[key], "prerequisite"):
-                for parent in vals(group, "focus"):
-                    if parent in visible:
-                        assert position[parent][1] < position[key][1], (case, key, parent)
-                        if key.startswith("NW_GER_policy_"):
-                            for y in range(position[parent][1] + 1, position[key][1]):
-                                for x in (position[parent][0], position[key][0]):
-                                    assert (x, y) not in occupied, (case, key, parent, x, y)
-    check_layout(normal)
-    for effect in governments:
-        if not effect.key.startswith("nwb_form_"):
+    for case, visible in german_views(tree, postwar=True).items():
+        cells = sorted((int(val(fs[k], "y")), int(val(fs[k], "x")), k) for k in visible)
+        for (y, x, a), (v, u, b) in zip(cells, cells[1:]):
+            assert v != y or u - x >= 2, (case, a, b, x, u, y)
+        if case in {"start", "budget"}:
             continue
-        party = effect.key.removeprefix("nwb_form_")
-        course = next(e.key.removeprefix("nwb_course_") for e in effect.value if e.key.startswith("nwb_course_"))
-        assert f"nwb_test_{party} =" in debug
-        active = [k for k in fs if k.startswith(f"NW_GER_program_{party}_") or re.fullmatch(rf"NW_GER_{course}\d?", k)]
-        assert len(active) == 12, party
-        check_layout(normal + active)
-    regions = {"bvp", "rhein", "city", "polish", "saxony", "wur"}
-    for side in "kpd spd fvp centre dnvp bvp rhein farm westarp nlp city christ council peace union nation north silesia polish court saxony wur".split():
-        active = [k for k in fs if k.startswith(f"NW_GER_front_{side}_")]
-        assert len(active) == 4, side
-        check_layout(active + ([f"NW_GER_land_{i}" for i in range(4)] if side in regions else []))
+        if case.startswith("front_"):
+            side = case[6:]
+            assert set(visible) == set(views[case])
+            assert all(k.startswith(("NW_DE_war_" + side + "_", "NW_DE_war_county_",
+                                     "NW_DE_war_arms_", "NW_DE_war_aid_")) for k in visible)
+            assert ("NW_DE_war_county_0" in visible) == (side in {"bvp", "rhein", "city", "polish", "saxony", "wur"})
+            assert sum("_dispatch" in k for k in visible) == (2 if side in {"kpd", "council"} else 0)
+            check_routes(fs, visible, f"NW_DE_war_{side}_end", 30)
+            continue
+        assert set(visible) - set(views[case]) == recovery, case
+        policy = {k for k in visible if k.startswith("NW_DE_p_")}
+        check_routes(fs, policy, f"NW_DE_p_{case}_settlement", 40, political=True)
+        layout = frozenset((y, x) for y, x, k in cells if k in policy)
+        assert layout not in layouts, case
+        layouts.add(layout)
+        plans = set(views[case]) - policy
+        assert all(not k.startswith("NW_DE_war_") for k in plans)
+        for sector, minimum in (("army", 20), ("industry", 22), ("sea", 16), ("sky", 16)):
+            programme = {k for k in plans if k.startswith("NW_DE_" + sector + "_")}
+            end, = (k for k in programme if k.endswith("_end"))
+            check_routes(fs, programme, end, minimum)
+        credit, = (k for k in plans if k.startswith("NW_DE_credit_") and k.endswith("_end"))
+        check_routes(fs, plans, credit, 80)
+    assert len(layouts) == 16
+    debug = read("common/decisions/nw_ger_debug.txt")
     assert "nwb_land0" not in read("common/scripted_effects/nw_ger_september.txt")
     for i in range(1, 4):
         assert f"nwb_test_corps{i} =" in debug

@@ -1,0 +1,209 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Фокусы и события · Nothing Wrong</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7e8e2;background:#141e25;font:14px/1.48 system-ui,sans-serif;--gold:#ffcc7a;--l:#394752;--muted:#a3b9c9}button,select,input{font:inherit;color:inherit;background:#20313c;border:1px solid #495a66;padding:6px 9px;border-radius:4px;max-width:100%;min-width:0}button,select{cursor:pointer}button:hover,button:focus,select:focus,input:focus{border-color:var(--gold);outline:none;color:var(--gold)}b,strong,h1,h2{color:var(--gold)}header,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--l)}header strong{letter-spacing:.11em;font-size:12px;padding-right:10px}header{background:#101820}header select{max-width:min(23vw,370px)}header #q{flex:1;min-width:145px}body{height:100dvh;display:flex;flex-direction:column}main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(375px,34vw,670px)}section{min-height:0;display:flex;flex-direction:column;position:relative}aside{border-left:1px solid var(--l);padding:17px 19px;overflow:auto;background:#18242d;overflow-wrap:anywhere}#map{flex:1;overflow:auto;background:#101920;min-height:0}#map svg{vertical-align:top;user-select:none;cursor:grab}h1{font-size:22px;line-height:1.24;margin:6px 0 10px}h2{font-size:16px;margin:17px 0 6px}p{margin:7px 0 11px}summary{cursor:pointer;font-weight:600;color:#d0dfeb}details{border-top:1px solid var(--l);padding:9px 0}pre{white-space:pre-wrap;word-break:break-word;background:#111b23;font:12px/1.5 monospace;padding:10px;tab-size:3}small,.dim,footer{font-size:12px;color:var(--muted)}code,.mono{font:12px/1.45 monospace;color:#84cecf}a{color:#8ed6df}footer{padding:9px 14px;border-top:1px solid var(--l)}#matches{position:absolute;z-index:2;right:10px;top:5px;width:min(98%,550px);max-height:80%;background:#172530;overflow:auto;padding:13px;border:1px solid #57717e;box-shadow:0 10px 40px #0009}.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--l);background:transparent;padding:7px 5px}.bar{font-size:13px;padding:8px 11px}.bar select{max-width:245px}.tag{display:inline-block;margin:1px 3px 2px 0;padding:2px 7px;border-radius:4px;background:#283d49;color:#bce1de;font-size:12px}.red{color:#f3a596}.mini{font-size:12px;padding:3px 6px;margin:2px 2px 2px 0;text-align:left;overflow-wrap:anywhere}
+g[data-n]{cursor:pointer}g[data-n]:hover rect{stroke:#fff;stroke-width:3}path{fill:none}svg text{font:13px system-ui;pointer-events:none;fill:#edf3f7}svg .num{font:bold 10px system-ui;fill:#a5c9d6;letter-spacing:1px}#legend{color:#adc3ce}#warn{color:#ffbfc0}#state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#stat{margin-left:auto}input::placeholder{color:#afc2d0}
+@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}aside{border-top:1px solid var(--l)}header strong{display:none}header select{max-width:46%}.bar{gap:4px;padding:5px}.bar select{max-width:36%}footer{font-size:11px}}
+</style>
+<header><strong>NW / ИССЛЕДОВАНИЯ</strong><select id="projects" aria-label="Источник"></select><select id="trees" aria-label="Древо"></select><input id="q" type="search" placeholder="ID или название в этом источнике" aria-label="Поиск"><button id="find">Найти</button><button id="example">Примеры</button><button id="back">← Назад</button></header>
+<main><section><div class="bar"><button id="minus">−</button><button id="plus">+</button><button id="fit">Всё древо</button><button id="center">К фокусу</button><select id="topics" aria-label="Подсветка"></select><button id="next">Дальше →</button><button id="save">SVG</button><span id="stat"></span></div>
+<div id="matches" hidden></div><div id="map"></div>
+<footer><div id="state">Читаю каталог…</div><div id="legend">Сплошная линия требует фокус. Пунктир даёт альтернативу в группе. Красный соединяет исключения. Звёздочка означает возможный сдвиг.</div><div id="warn"></div></footer></section><aside id="panel">Статические схемы по исходникам HOI4. Варианты DLC и политические пути могут занимать одно место.</aside></main>
+<script>
+const catalog=__CATALOG__, $=x=>document.getElementById(x),panel=$('panel'),box=$('map'),P=$('projects'),T=$('trees'),Q=$('q'),H=$('topics'),results=$('matches'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),txt=s=>esc(String(s??'').replace(/§./g,'')).replace(/\\n|\n/g,'<br>'),brief=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s,
+types={F:'Фокус',E:'Событие',A:'Автоматический вызов',S:'Эффект',T:'Триггер',G:'Окно',L:'Текст',D:'Решение',C:'Категория',I:'Идея',M:'Модификатор',B:'Древо'}, cache=new Map(), awaiting=new Map()
+function problem(e){$('warn').textContent=String(e)}
+addEventListener('unhandledrejection',e=>problem(e.reason))
+function chunk(name){
+ if(cache.has(name))return cache.get(name)
+ if(awaiting.has(name))return awaiting.get(name).job
+ if(!/^[A-Za-z0-9]+\/(?:[ctf]-?\d+|index)$/.test(name))throw Error('Неизвестный раздел')
+ let ok,no,job=new Promise((yes,fail)=>{ok=yes;no=fail})
+ const s=document.createElement('script');s.src='data/'+name+'.js';s.onerror=()=>{no(Error('Нет доступа к data/'+name+'.js. Открыть index.html в Firefox рядом с папкой data.'));awaiting.delete(name)};awaiting.set(name,{job,ok,no,s});document.head.append(s);return job
+}
+async function register(k,b){
+ const r=awaiting.get(k);try{
+ const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ cache.set(k,data);while(cache.size>12)cache.delete(cache.keys().next().value);r.ok(data)
+ }catch(e){r.no(e)}finally{awaiting.delete(k);r.s.remove()}
+}
+let p,idx,all,marks,info,dict,tree,places,xy,which,scale=1,w,h,active=0,shown=0,stack=[],selection=[],rev=0,seq=0
+const chip=(s)=>'<span class="tag">'+esc(s)+'</span>', sel=(n,label,cl='mini')=>'<button class="'+cl+'" data-go="'+n+'">'+esc(label)+'</button>',desc=i=>idx[i]?.[2]||idx[i]?.[1]||String(i), fold=(t,s,open=false)=>s?'<details '+(open?'open':'')+'><summary>'+esc(t)+'</summary>'+s+'</details>':''
+function link(k,i){let ids=dict.get(k+'|'+i);return ids?ids.map(n=>sel(n,i+(ids.length>1?' #'+n:''))).join(''):'<code>'+esc(i)+'</code>'}
+function buildLookup(){
+ dict=new Map()
+ for(let n=1;n<idx.length;n++)if(idx[n]){
+  let s=idx[n][0]+'|'+idx[n][1];if(!dict.has(s))dict.set(s,[]);dict.get(s).push(n)
+ }
+}
+function remember(){if(shown)stack.push([p,tree,shown,active,scale,box.scrollLeft,box.scrollTop]);if(stack.length>120)stack.shift()}
+function kind(k){
+ if(['S','T'].includes(k))return k
+ if(k=='event')return 'E'
+ if(/^(has_focus_tree|load_focus_tree)$/.test(k))return 'B'
+ if(/^(has_completed_focus|complete_national_focus|uncomplete_national_focus|focus_progress|reduce_focus_completion_cost|has_active_focus|is_focus_available)$/.test(k))return 'F'
+ if(k.includes('decision')||k.includes('mission'))return 'D'
+ if(k.includes('modifier'))return 'M'
+ if(k.includes('idea'))return 'I'
+ return ''
+}
+async function setup(pr,b,n){
+ const token=++rev;results.hidden=true;$('warn').textContent='';P.value=pr;$('state').textContent='Открываю '+pr+'…'
+ let [i,a,f,c]=await chunk(pr+'/index')
+ if(token!==rev)return
+ p=pr;idx=i;all=a;marks=f;info=c;T.replaceChildren();H.replaceChildren(new Option('Все направления',''));buildLookup()
+ for(const topic of Object.keys(info.topics).sort((a,b)=>a.localeCompare(b,'ru')))H.add(new Option(topic+' · '+info.topics[topic],topic))
+ let best=[...all].filter(x=>x[2]=='focus_tree').sort((x,y)=>y[3]-x[3])[0]||all[0]
+ for(let [key,id,mode,total] of all)T.add(new Option((mode=='loose'?'Резерв · ':mode=='continuous_focus_palette'?'Постоянные · ':'')+id+' · '+total,key))
+ if(n&&typeof n=='string')n=dict.get('F|'+n)?.[0]
+ await mapTree(b||idx[n]?.[3][0]||best[0],n)
+}
+async function mapTree(b,n){
+ let token=++seq;T.value=b;results.hidden=true
+ let [details,pl]=await chunk(p+'/t'+b)
+ if(token!==seq)return
+ if(pl.some(v=>v[0]<0)){let base=(await chunk(info.base+'/index'))[0];for(let [u] of pl)if(u<0)idx[u]=base[-u]}
+ tree=+b;places=pl;which=new Map(pl.map(v=>[v[0],v]));xy=new Map();let minX=Infinity,minY=Infinity,unresolved=0
+ for(let [v,x,y] of pl)if(x!=null){minX=Math.min(minX,x);minY=Math.min(minY,y)}else unresolved++
+ let maxX=0,maxY=0
+ for(let [v,x,y] of pl)if(x!=null){
+  let a=(x-minX)*190+104,d=(y-minY)*122+68
+  maxX=Math.max(maxX,a);maxY=Math.max(maxY,d);xy.set(v,[a,d])
+ }
+ w=maxX+105;h=maxY+70;scale=.86
+ $('state').textContent=pl.length+' узл. · '+all.find(t=>t[0]==b)[4]+' · cost × '+info.days+(unresolved?' · без опоры '+unresolved:'')+(details.missing.length?' · внешние входы '+details.missing.join(', '):'')
+ let first=n||pl.find(z=>z[3].includes('вход')&&xy.has(z[0]))?.[0]||pl[0]?.[0]||b
+ active=which.has(first)?first:0
+ draw();if(first)await card(first,false);else panel.textContent='У схемы нет собственных фокусов.'
+}
+function draw(){
+ let own=new Map(places.map(z=>[idx[z[0]][1],z[0]])),edges='',rects='',both=new Set(),adj=new Set(),hits=[],list=''
+ for(let [key,x,y,roles] of places){
+  let r=idx[key], groups=r[6], ex=r[7]
+  if(!H.value||r[4].split('|').includes(H.value))hits.push(key)
+  if(!xy.has(key))continue
+  let [u,v]=xy.get(key)
+  for(const [ids,exclusive] of [...groups.map(g=>[g,false]),[ex,true]])for(const prev of ids){
+   let j=own.get(prev);if(!xy.has(j)||j==key)continue
+   let pair=[j,key].sort().join(',')
+   if(exclusive&&both.has(pair))continue
+   if(exclusive)both.add(pair)
+   let [a,b]=xy.get(j),near=key==active||j==active
+   if(near)adj.add(key==active?j:key)
+   let mid=(v+b)/2,d=exclusive?'M'+a+' '+b+'L'+u+' '+v:'M'+a+' '+b+' V'+mid+' H'+u+' V'+v
+   edges+='<path d="'+d+'" stroke="'+(exclusive?'#df8178':near?'#faca7b':'#607e90')+'" stroke-width="'+(near?3:1.6)+'" '+(exclusive?'stroke-dasharray="7 3"':ids.length>1?'stroke-dasharray="3 4"':'')+'/>'
+  }
+ }
+ selection=hits
+ for(let [key,x,y,roles,notes,flags] of places){
+  if(!xy.has(key))continue
+  let [u,v]=xy.get(key),r=idx[key],main=active==key,mark=H.value&&hits.includes(key),near=adj.has(key)
+  let t=(r[2]||r[1]).replace(/§./g,''),f=t.slice(0,22).lastIndexOf(' '),len=t.length<=22?t.length:f>=11?f:21
+  let line=r[5]!=null?r[5]+' ДН.':r[3].length&&roles.includes('постоянный')?'ПОКА ВЫБРАН':'—'
+  rects+='<g data-n="'+key+'" transform="translate('+u+','+v+')" opacity="'+(!H.value||mark||main||near?1:.32)+'"><title>'+esc(r[1]+' · '+t+' · '+roles)+'</title><rect x="-87" y="-39" width="174" height="78" rx="6" fill="'+(main?'#52422c':mark?'#21535a':'#1c303c')+'" stroke="'+(main?'#ffd391':mark?'#77e1d7':near?'#e4af67':'#486271')+'" stroke-width="'+(main?3:1.4)+'"/><text class="num" text-anchor="middle" y="-19">'+esc(roles.split('|')[0].toUpperCase()+' · '+line+(flags.includes('сдвиг')?' *':''))+'</text><text text-anchor="middle" y="4">'+esc(t.slice(0,len))+'</text><text text-anchor="middle" y="22">'+esc(brief(t.slice(len).trim(),22))+'</text></g>'
+ }
+ box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><style>text{font:13px sans-serif;fill:#edf3f7}.num{font:bold 10px sans-serif;fill:#a5c9d6}path{fill:none}</style><rect width="100%" height="100%" fill="#101920"/>'+edges+rects+'</svg>'
+ size();$('stat').textContent=hits.length+' / '+places.length
+}
+function size(){box.firstChild.setAttribute('width',w*scale);box.firstChild.setAttribute('height',h*scale)}
+function zoom(v){const x=(box.scrollLeft+box.clientWidth/2)/scale,y=(box.scrollTop+box.clientHeight/2)/scale;scale=Math.max(.006,Math.min(3,v));size();box.scrollTo(x*scale-box.clientWidth/2,y*scale-box.clientHeight/2)}
+function center(){if(xy.has(active)){let [x,y]=xy.get(active);box.scrollTo(x*scale-box.clientWidth/2,y*scale-box.clientHeight/2)}}
+
+let ticket=0
+function entries(a){return a.map(([v,k,ph,demo])=>sel(v,(demo?'Показ · ':'')+k+' '+ph+' → '+idx[v][1],'row')).join('')}
+async function card(n,save=true){
+ if(save)remember()
+ let r=idx[n];if(!r)return
+ if(r[0]=='F'&&!which.has(n)&&r[3].length){return mapTree(r[3][0],n)}
+ results.hidden=true
+ shown=n;let id=++ticket,k=r[0],source=n<0?info.base:p
+ if(k=='F'){active=n;draw();center()}else if(!active&&places.length){active=places[0][0];draw();center()}
+ const [path,a,b,title,body,m,raw,links,t,incoming,analysis]=(await chunk(source+'/c'+Math.floor(Math.abs(n)/240)))[Math.abs(n)]
+ if(id!==ticket)return
+ let pl=which.get(n),html='<div class="dim">'+esc(types[k]+' · '+source+' / '+a+'–'+b)+'</div><h1>'+txt(title||r[1])+'</h1><code>'+esc(r[1])+'</code><p class="dim">'+esc(path)+'</p>'
+ if(k=='B'&&n!=tree)html+='<button data-tree="'+n+'">Перейти к древу</button>'
+ if(k=='D'&&t)html+='<p>Категория '+link('C',t)+'</p>'
+ if(k=='F'){
+  if(tree>0)html+=sel(tree,'Условия выбора древа')
+  html+=r[3].filter(x=>x!=tree).map(v=>'<button class="mini" data-tree="'+v+'">'+esc(all.find(x=>x[0]==v)?.[1])+'</button>').join('')
+  if(pl)html+='<p>'+pl[3].split('|').map(chip).join('')+chip('X '+(pl[1]??'?')+' · Y '+(pl[2]??'?'))+(r[5]!=null?chip('cost '+m.cost+' · ≈ '+r[5]+' дн.'):chip(m.idea?'Пока выбран':'Срок не задан'))+'</p><p>'+esc(pl[4])+'</p><div class="dim">'+esc(pl[5].split('|').join(' · '))+'</div>'
+  if(m.rel)html+='<p>Опора '+link('F',m.rel)+' Δ ('+esc(m.x||0)+', '+esc(m.y||0)+')</p>'
+  if(m.req.length)html+='<h2>Что требуется</h2>'+m.req.map(g=>'<div>'+g.map(i=>link('F',i)).join(' или ')+'</div>').join('<b>и</b>')
+  if(m.ex.length)html+='<p class="red">Исключения</p>'+m.ex.map(i=>link('F',i)).join('')
+  let kids=places.filter(x=>idx[x[0]][6].flat().includes(r[1]))
+  if(kids.length)html+='<h2>Продолжение</h2>'+kids.map(x=>sel(x[0],desc(x[0]))).join('')
+  html+='<h2>Логика и последствия</h2><p>'+esc(analysis)+'</p>'+r[4].split('|').filter(Boolean).map(chip).join('')
+  if(m.variant)html+='<p><button id="compare">Тот же ID в ваниле</button></p>'
+  if(m.fallback||m.fallbackBody)html+='<p class="dim">Часть текста подставлена по совпадению ключа из ванили.</p>'
+ }
+ if(body)html+=fold('Текст из источника','<p>'+txt(body)+'</p>',k=='E')
+ if(k=='F'&&n>0&&!m.variant&&p!='V'&&info.base!='V')html+='<div class="dim">Дополнение к '+esc(info.base)+'. Внешние вызовы надо сверить с базовым модом.</div>'
+ if(m.opts?.length)html+='<h2>Ответы</h2>'+m.opts.map(([q,v],j)=>'<p>'+esc(j+1)+'. '+txt(v||q)+'<br><code>'+esc(q)+'</code></p>').join('')+(m.repeat?'<p class="red">У нескольких ответов совпал ключ. Сравнить блоки option в исходнике.</p>':'')
+ let actions='',others='',flagSet=new Set()
+ for(const [cmd,v,ph,scope,more,demo,group] of links){
+  let target=kind(cmd),flag=cmd.match(/_(country|global|state|character)_flag$/),value=target?link(target,v):'<code>'+esc(v)+'</code>'
+  if(flag){
+   let key=flag[1]+'_flag:'+v
+   if(marks[key]!=null){value='<button class="mini" data-flag="'+esc(key)+'">'+esc(v)+'</button>';flagSet.add(key)}
+  }
+  let one='<p><small>'+esc((demo||cmd.endsWith('tooltip')?'Показ · ':'')+(ph||'')+' '+(ph!=scope?scope:''))+'</small><br>'+esc(cmd)+' '+value+(more?' <small>'+esc(more)+'</small>':'')+'</p>'
+  if(!demo&&(cmd=='event'||target=='S'||target=='D'||target=='B'||['союз','война','повод','зависимость','земли','мир','разрыв','претензии','окно'].includes(group)))actions+=one
+  else others+=one
+ }
+ html+=fold('События, скрипты и действия',actions,true)+fold('Проверки, флаги, эффекты и показ',others)+fold('Кто ссылается · '+incoming.length,n>0?entries(incoming):'')
+ html+=fold('Исходный блок','<pre>'+esc(raw)+'</pre>',k!='F'&&k!='E')+'<p class="dim">Переходы условны. Проверяйте область действия, limit и ответы другой стороны. Скрытые пути и дополнительные смещения показаны вместе. Совпадение ID флага не доказывает совпадение страны.</p>'
+ if(!xy.has(active)||places.length!=xy.size)html+=fold('Без однозначной позиции',places.filter(z=>!xy.has(z[0])).map(z=>sel(z[0],desc(z[0]))).join(''))
+ panel.innerHTML=html;panel.scrollTop=0
+ if($('compare'))$('compare').onclick=()=>{remember();setup('V',null,r[1])}
+ document.title=r[1]+' · '+p+' · NW'
+ history.replaceState(null,'','#'+[p,tree,n].join('/'))
+}
+const examples=[["V", "GER_anschluss", "Два входа и ответ Австрии"], ["RT56", "GER_anschluss", "Те же намерения после смены опоры"], ["RT56", "AUS_begin_election_campaigns", "Выборы во время фокуса"], ["KRG", "BEL_A_Neutral_Bloc", "Вступление с правом отказа"], ["KX", "AFG_join_reichspakt", "Уступка в обмен на участие"], ["YUG", "CRO_allies_across_the_adriatic", "Договор с лидером или новый блок"], ["CZE", "CZE_central_european_defense_treaty", "От ассамблеи к военному договору"], ["AUS", "AUS_austria_or_germany", "Разрыв с сюзереном"], ["MD", "FRA_history_allies", "Режим и новая коалиция"], ["TGWR", "FRC_first_five_year_plan", "Миссия после ответа"], ["TNO", "AMR_three_decades_of_exile_avenged", "Возобновляемая мобилизация"], ["EAW", "AET_archonate_help", "Отложенная помощь"], ["OWB", "COM_sol_election_day", "Выборы и автоматический итог"], ["TFR", "APA_form_a_united_front", "Изменение целей альянса"], ["CWIC", "ADR_60s_Attempt_to_Overtake_the_West_Austrian_Economy", "Соревнование экономик"], ["HUN", "HUN_export_economy", "Как сократить срок общей программы"], ["ROM", "ROM_the_might_of_romanian_democracy", "Ветка смещается после победы"], ["RF", "ARC_our_friends_the_nationals", "Событие засчитывает выбор"], ["ALB", "ALB_war_for_italy", "Война или повод в зависимости от цели"], ["JAP", "JAP_Seize_The_Crown_Jewel", "Расходы на экспансию"], ["FRA", "FRA_central_african_independence", "Раздел колониального наследства"], ["USA", "CSA_enter_the_conflict", "Две цели во время кризиса"], ["TGWX", "GER_czech_commune", "Требование соседней республике"], ["DBR", "ENG_restore_hannover", "Разные владельцы спорных земель"]]
+$('example').onclick=()=>{
+ results.hidden=false
+ results.innerHTML='<b>Как устроена ветка</b>'+examples.map(([pr,key,text],j)=>'<button data-example="'+j+'" class="row">'+esc(pr+' · '+text)+'</button>').join('')
+}
+function search(){
+ let q=Q.value.trim().toLowerCase(),a=[],prefix=q.split(':',1)[0].toUpperCase()
+ let f=q.includes(':')&&types[prefix]?prefix:''
+ if(f)q=q.slice(2)
+ for(let n=1;n<idx.length;n++){
+  let r=idx[n];if(!r||(f&&r[0]!=f))continue
+  if(r[1].toLowerCase()===q)a.unshift(n)
+  else if((r[1]+' '+r[2]).toLowerCase().includes(q)&&a.length<120)a.push(n)
+ }
+ results.hidden=false
+ results.innerHTML='<small>До 120 результатов. Префиксы F: фокус, E: событие, D: решение, S: эффект, T: триггер, G: интерфейс.</small>'+a.map(n=>sel(n,types[idx[n][0]]+' · '+idx[n][1]+' '+idx[n][2],'row')).join('')+(!a.length?'<p>Совпадений нет.</p>':'')
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('button,[data-n]')
+ if(el?.dataset.example!=null){
+ const [id,focus]=examples[+el.dataset.example]
+ remember();Q.value=focus;setup(id,null,focus)
+ }else if(el?.dataset.go)card(+el.dataset.go)
+ else if(el?.dataset.n&&!moved)card(+el.dataset.n)
+ else if(el?.dataset.tree){remember();mapTree(+el.dataset.tree,idx[shown]?.[0]=='F'?active:0)}
+ else if(el?.dataset.flag){
+  const key=el.dataset.flag,ls=(await chunk(p+'/f'+marks[key]))[key]
+  results.hidden=false;results.innerHTML='<b>'+esc(key)+'</b><p>Все упоминания, включая проверки и сбросы</p>'+entries(ls)
+ }else if(!results.contains(e.target)&&e.target!=$('find')&&e.target!=$('example')&&e.target!=Q)results.hidden=true
+})
+let origin,moved=false
+box.onpointerdown=e=>{moved=false;origin=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop]}
+window.onpointerup=()=>origin=null
+window.onpointermove=e=>{if(origin){let dx=e.clientX-origin[0],dy=e.clientY-origin[1];if(Math.abs(dx)+Math.abs(dy)>4){moved=true;box.scrollTo(origin[2]-dx,origin[3]-dy)}}}
+$('find').onclick=search;Q.onkeydown=e=>{if(e.key=='Enter')search()}
+window.onkeydown=e=>{if(e.key=='Escape')results.hidden=true}
+$('back').onclick=async()=>{if(stack.length){let [pr,b,n,a,z,x,y]=stack.pop();if(pr!=p||tree!=b)await setup(pr,b,a);active=a;scale=z;draw();await card(n,false);box.scrollTo(x,y)}}
+P.onchange=()=>{remember();Q.value='';setup(P.value)}
+T.onchange=()=>{remember();mapTree(+T.value)}
+$('plus').onclick=()=>zoom(scale*1.25);$('minus').onclick=()=>zoom(scale/1.25)
+$('fit').onclick=()=>zoom(Math.min(box.clientWidth/w,box.clientHeight/h))
+$('center').onclick=()=>{zoom(1);center()}
+H.onchange=()=>{draw();if(selection.length)card(selection[0])}
+$('next').onclick=()=>{if(selection.length)card(selection[(selection.indexOf(active)+1)%selection.length])}
+$('save').onclick=()=>{let a=document.createElement('a'),e=box.firstChild.cloneNode(true);e.setAttribute('width',w);e.setAttribute('height',h);a.download=p+'-'+tree+'.svg';a.href=URL.createObjectURL(new Blob([e.outerHTML],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+for(let [id,name,count] of catalog)P.add(new Option(name+' · '+count,id))
+let [src,b,n]=location.hash.slice(1).split('/')
+if(catalog.some(a=>a[0]==src)&&Number.isInteger(+b)&&Number.isInteger(+n))setup(src,+b,+n)
+else setup('V',null,'GER_anschluss')
+</script></html>

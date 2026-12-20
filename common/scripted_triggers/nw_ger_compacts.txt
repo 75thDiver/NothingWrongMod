@@ -1,0 +1,42 @@
+# Germany sends an offer. The recipient checks again before accepting.
+nwg_chair = {
+    is_subject = no
+    has_capitulated = no
+    NOT = { has_country_flag = nwb_belligerent }
+    OR = { is_in_faction = no is_faction_leader = yes }
+}
+nwg_congress = {
+    has_country_flag = nwb_labour
+    check_variable = { nwb_head = 2 }
+    has_country_flag = nwg_independents
+    NOT = { has_country_flag = nwb_belligerent }
+}
+nwg_socialist_block = {
+    SOV = {
+        exists = yes
+        has_completed_focus = NW_RP_socialists
+        has_country_flag = nw_rp_mandate_socialist
+        has_government = democratic
+        has_capitulated = no
+        is_subject = no
+        NOT = { has_country_flag = nwb_belligerent }
+    }
+}
+nwg_open_moscow = {
+    nwg_congress = yes
+    nwg_socialist_block = yes
+    is_subject = no
+    has_capitulated = no
+    NOT = { has_war_with = SOV }
+    NOT = { is_in_faction_with = SOV }
+    OR = {
+        AND = { is_in_faction = no SOV = { is_faction_leader = yes has_completed_focus = NW_RP_soc_moscow_pact } }
+        AND = { OR = { is_in_faction = no is_faction_leader = yes } SOV = { is_in_faction = no } }
+    }
+}
+nwg_red_bloc = {
+    has_country_flag = nwb_soviet
+    has_government = communism
+    OR = { check_variable = { nwb_head = 1 } check_variable = { nwb_head = 13 } }
+    NOT = { has_country_flag = nwb_belligerent }
+}

@@ -1,12 +1,12 @@
 ideas = {
  country = {
 nw_sov_unbroken_growth = {
- picture = generic_production_bonus
+ picture = nw_sov_unbroken_growth
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  production_speed_industrial_complex_factor = 0.05
-  industrial_capacity_factory = -0.10
+  production_speed_industrial_complex_factor = 0.03
+  industrial_capacity_factory = -0.12
   production_factory_efficiency_gain_factor = -0.12
   production_speed_arms_factory_factor = -0.10
  }
@@ -39,12 +39,13 @@ nw_sov_restless_borderlands = {
  }
 }
 nw_ger_continental_workshop = {
- picture = generic_production_bonus
+ picture = nw_ger_continental_workshop
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  industrial_capacity_factory = 0.08
-  production_speed_industrial_complex_factor = 0.05
+  industrial_capacity_factory = 0.06
+  production_speed_industrial_complex_factor = 0.04
+  consumer_goods_factor = 0.02
  }
 }
 nw_ger_crown_and_reichstag = {
@@ -122,7 +123,7 @@ nw_tur_german_machinery = {
  }
 }
 nw_fra_paying_bonds = {
- picture = generic_foreign_capital
+ picture = nw_fra_paying_bonds
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
@@ -158,7 +159,7 @@ nw_eng_imperial_retreat = {
  }
 }
 nw_eng_eastern_anchor = {
- picture = generic_sea_focused_navy
+ picture = nw_eng_eastern_anchor
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
@@ -352,7 +353,7 @@ nw_brm_unfinished_independence = {
  removal_cost = -1
  modifier = {
   stability_factor = -0.05
-  political_power_factor = -0.05
+  mobilization_speed = -0.12
  }
 }
 nw_shx_provincial_bargain = {
@@ -496,7 +497,7 @@ nw_bul_third_war_defeat = {
  removal_cost = -1
  modifier = {
   stability_factor = -0.07
-  production_speed_buildings_factor = -0.05
+  production_speed_arms_factory_factor = -0.08
  }
 }
 nw_rom_legionary_regime = {
@@ -518,6 +519,7 @@ nw_rom_oil_diplomacy = {
  }
 }
 nw_ser_defeated_kingdom = {
+ cancel = { NOT = { is_subject_of = AUS } }
  picture = generic_king_handled
  allowed = { always = yes }
  removal_cost = -1
@@ -602,9 +604,9 @@ nw_egy_empire_of_the_nile = {
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  stability_factor = 0.05
-  political_power_factor = 0.05
-  supply_consumption_factor = -0.05
+  stability_factor = 0.03
+  political_power_factor = 0.03
+  supply_consumption_factor = 0.05
  }
 }
 nw_irq_mosul_question = {
@@ -620,6 +622,7 @@ nw_syr_french_supervision = {
  picture = generic_constitutional_guarantees
  allowed = { always = yes }
  removal_cost = -1
+ cancel = { NOT = { is_subject_of = FRA } }
  modifier = {
   political_power_factor = -0.1
   stability_factor = -0.04
@@ -629,6 +632,7 @@ nw_leb_coastal_compromise = {
  picture = generic_coastal_navy
  allowed = { always = yes }
  removal_cost = -1
+ cancel = { NOT = { is_subject_of = FRA } }
  modifier = {
   industrial_capacity_factory = 0.03
   political_power_factor = -0.05
@@ -720,7 +724,7 @@ nw_ast_formal_dominion = {
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  political_power_factor = 0.04
+  industrial_capacity_dockyard = 0.05
   consumer_goods_factor = 0.02
  }
 }
@@ -738,7 +742,7 @@ nw_saf_republic_outside_union = {
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  war_support_factor = 0.04
+  mobilization_speed = 0.05
   stability_factor = -0.04
  }
 }
@@ -764,8 +768,9 @@ nw_lag_joint_interest = {
  picture = generic_foreign_capital
  allowed = { always = yes }
  removal_cost = -1
+ cancel = { NOT = { is_subject_of = ENG } }
  modifier = {
-  industrial_capacity_factory = 0.04
+  production_speed_naval_base_factor = 0.12
   political_power_factor = -0.1
  }
 }
@@ -773,8 +778,9 @@ nw_sie_new_patron = {
  picture = generic_deal_with_the_devil2
  allowed = { always = yes }
  removal_cost = -1
+ cancel = { NOT = { is_subject_of = FRA } }
  modifier = {
-  production_speed_buildings_factor = 0.03
+  production_speed_naval_base_factor = 0.10
   political_power_factor = -0.08
  }
 }
@@ -782,8 +788,9 @@ nw_gam_new_patron = {
  picture = generic_deal_with_the_devil2
  allowed = { always = yes }
  removal_cost = -1
+ cancel = { NOT = { is_subject_of = FRA } }
  modifier = {
-  production_speed_buildings_factor = 0.03
+  production_speed_infrastructure_factor = 0.08
   political_power_factor = -0.08
  }
 }
@@ -828,7 +835,7 @@ nw_bel_congo_pressure = {
  allowed = { always = yes }
  removal_cost = -1
  modifier = {
-  local_resources_factor = 0.03
+  production_speed_infrastructure_factor = 0.04
   political_power_gain = -0.03
  }
 }
@@ -921,6 +928,27 @@ nw_man_commission_statute = {
  production_speed_arms_factory_factor = -0.12
  recruitable_population_factor = -0.2
 }
+}
+nw_egy_regency = {
+ picture = generic_king_handled
+ allowed = { original_tag = EGY }
+ removal_cost = -1
+ cancel = { NOT = { has_country_leader = { character = nw_egy_farouk ruling_only = yes } } }
+ modifier = { political_power_factor = -0.08 }
+}
+nw_swe_ore_orders = {
+ picture = generic_exploit_mines
+ allowed = { original_tag = SWE }
+ removal_cost = -1
+ cancel = { OR = { has_war_with = GER NOT = { country_exists = GER } } }
+ modifier = { local_resources_factor = 0.05 trade_opinion_factor = 0.05 }
+}
+nw_bel_liege_orders = {
+ picture = generic_production_bonus
+ allowed = { original_tag = BEL }
+ removal_cost = -1
+ cancel = { OR = { has_war_with = GER NOT = { country_exists = GER } } }
+ modifier = { industrial_capacity_factory = 0.04 consumer_goods_factor = 0.02 }
 }
 }
 }

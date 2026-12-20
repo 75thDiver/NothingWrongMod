@@ -5,6 +5,7 @@ nw_eu_diplomacy_category = {
   target_trigger = {
    FROM = {
     nw_eu_open_landholder = yes
+    NOT = { original_tag = SWI nw_eu_mainland_country = yes }
     nw_rpr_can_join_confederation = yes
     NOT = { has_country_flag = nw_rpr_confederation_invited has_country_flag = nw_rpr_pending }
    }
@@ -18,7 +19,11 @@ nw_eu_diplomacy_category = {
   icon = GFX_decision_generic_political_discourse
   target_root_trigger = { has_completed_focus = NW_RP_soc_moscow_pact }
   target_trigger = {
-   FROM = { nw_eu_open_landholder = yes nw_rpr_can_receive_note = yes }
+   FROM = {
+    nw_eu_open_landholder = yes
+    NOT = { original_tag = SWI nw_eu_mainland_country = yes }
+    nw_rpr_can_receive_note = yes
+   }
   }
   available = { NOT = { has_wargoal_against = FROM has_non_aggression_pact_with = FROM } }
   cost = 25
@@ -32,6 +37,7 @@ nw_eu_diplomacy_category = {
   target_trigger = {
    FROM = {
     nw_eu_open_landholder = yes
+    NOT = { original_tag = SWI }
     is_subject = yes
     nw_rp_can_challenge_country = yes
     overlord = { NOT = { is_in_faction_with = SOV has_non_aggression_pact_with = SOV } }

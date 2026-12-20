@@ -29,6 +29,14 @@ def validate(scan):
     def load(path):
         return parse(path.read_text(encoding="utf-8-sig"))
 
+    # Unexpanded dollar arguments broke focus loading on Operation Postern.
+    # Check only script tokens, ignoring comments and localised string values.
+    for path in sorted((MOD / "common/scripted_effects").glob("nw_*.txt")):
+        for n in walk(load(path)):
+            for token in (n.key, n.value):
+                if isinstance(token, str) and re.fullmatch(r"\$[a-zA-Z_0-9]+\$", token):
+                    check(f"{path.name}: unresolved scripted effect token {token}", False)
+
     # Only direct children of an ideology group's types block register as subtypes.
     subtypes = {}
     for path in sorted((MOD / "common/ideologies").glob("*.txt")):
@@ -132,7 +140,15 @@ def validate(scan):
         position(focus_id)
 
     for tree_id, tree in trees.items():
-        if tree_id == "NW_GER_tree":
+        if tree_id in ("NW_POL_tree", "NW_POL_free_tree"):
+            from poland_views import polish_views
+
+            layouts = polish_views(tree_id, tree, focuses, actual, positions)
+        elif tree_id == "NW_AUS_tree":
+            from danube_views import austrian_views
+
+            layouts = austrian_views(tree, positions)
+        elif tree_id == "NW_GER_tree":
             from validate_ger_parliament import german_views
 
             layouts = (
@@ -162,7 +178,7 @@ def validate(scan):
                 check(
                     f"{tree_id} {case}: New Russia visibility",
                     set(actual).intersection(layout)
-                    == (set(contracts) if case == "civil_war" else set()),
+                    == (set(contracts) if case.split("/")[0] == "civil_war" else set()),
                 )
                 if tree_id == "NW_SOV_tree":
                     post = case in ("republic", "communes")

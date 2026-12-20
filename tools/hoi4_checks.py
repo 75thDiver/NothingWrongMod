@@ -259,6 +259,12 @@ class Scan:
             key = n.key
             if not key:
                 continue
+            # HOI4 1.20.2.1 rejected these spellings even in valid blocks.
+            if rel.startswith(("events/", "common/national_focus/", "common/decisions/")):
+                if key == "add_army_experience":
+                    self.errors.append(f"{at(n)}: use army_experience, not {key}")
+                if key == "political_power" and n.op in ("<", ">", "<=", ">="):
+                    self.errors.append(f"{at(n)}: compare has_political_power, not {key}")
             if isinstance(n.value, list):
                 if key in ("add_ideas", "remove_ideas"):
                     for item in n.value:

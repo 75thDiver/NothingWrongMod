@@ -1,0 +1,93 @@
+nwd_diet = {
+ nwd_talk = {
+  icon = generic_political_actions
+  visible = { nwd_berlin = yes }
+  available = { any_subject_country = { nwd_member = yes check_variable = { nwd_trust < 65 } } }
+  days_re_enable = 60
+  cost = 40
+  complete_effect = {
+   every_subject_country = { limit = { nwd_member = yes check_variable = { nwd_trust < 65 } } add_to_variable = { nwd_trust = 8 } }
+   nwd_recount = yes
+  }
+  ai_will_do = { factor = 4 }
+ }
+ nwd_rifles = {
+  icon = generic_political_actions
+  target_root_trigger = { nwd_berlin = yes }
+  target_trigger = { FROM = { nwd_member = yes has_country_flag = nwd_petition has_country_flag = nwd_need_rifles } }
+  cost = 0
+  available = { nwd_berlin = yes FROM = { nwd_member = yes has_country_flag = nwd_petition } has_equipment = { infantry_equipment > 499 } }
+  complete_effect = {
+   send_equipment = { target = FROM type = infantry_equipment amount = 500 old_prioritised = yes }
+   custom_effect_tooltip = nwd_yes_tt
+   hidden_effect = {
+    FROM = { add_to_variable = { nwd_trust = 12 } nwd_close = yes }
+    nwd_recount = yes
+   }
+  }
+  ai_will_do = { factor = 10 }
+ }
+ nwd_credit = {
+  icon = generic_political_actions
+  target_root_trigger = { nwd_berlin = yes }
+  target_trigger = { FROM = { nwd_member = yes has_country_flag = nwd_petition has_country_flag = nwd_need_credit } }
+  cost = 45
+  available = { nwd_berlin = yes FROM = { nwd_member = yes has_country_flag = nwd_petition }  }
+  complete_effect = {
+   FROM = { set_country_flag = { flag = nwd_building days = 121 } country_event = { id = nwbound.10 days = 120 } }
+   custom_effect_tooltip = nwd_yes_tt
+   hidden_effect = {
+    FROM = { add_to_variable = { nwd_trust = 12 } nwd_close = yes }
+    nwd_recount = yes
+   }
+  }
+  ai_will_do = { factor = 10 }
+ }
+ nwd_peace = {
+  icon = generic_political_actions
+  target_root_trigger = { nwd_berlin = yes }
+  target_trigger = { FROM = { nwd_member = yes has_country_flag = nwd_petition has_country_flag = nwd_need_peace } }
+  cost = 25
+  available = { nwd_berlin = yes FROM = { nwd_member = yes has_country_flag = nwd_petition }  }
+  complete_effect = {
+   FROM = { add_stability = 0.055 }
+   custom_effect_tooltip = nwd_yes_tt
+   hidden_effect = {
+    FROM = { add_to_variable = { nwd_trust = 12 } nwd_close = yes }
+    nwd_recount = yes
+   }
+  }
+  ai_will_do = { factor = 10 }
+ }
+ nwd_refuse = {
+  icon = generic_political_actions
+  target_root_trigger = { nwd_berlin = yes }
+  target_trigger = { FROM = { nwd_member = yes has_country_flag = nwd_petition  } }
+  cost = 0
+  available = { nwd_berlin = yes FROM = { nwd_member = yes has_country_flag = nwd_petition }  }
+  complete_effect = {
+   custom_effect_tooltip = nwd_no_tt
+   hidden_effect = {
+    FROM = { add_to_variable = { nwd_trust = -8 } nwd_close = yes }
+    nwd_recount = yes
+   }
+  }
+  ai_will_do = { factor = 0 }
+ }
+
+ nwd_mutual = {
+  icon = generic_political_actions
+  target_root_trigger = { nwd_member = yes has_equipment = { infantry_equipment > 799 } }
+  target_trigger = { FROM = { NOT = { tag = ROOT } nwd_member = yes has_country_flag = nwd_petition has_country_flag = nwd_need_rifles } }
+  available = { has_equipment = { infantry_equipment > 799 } FROM = { has_country_flag = nwd_petition has_country_flag = nwd_need_rifles } }
+  cost = 0
+  complete_effect = {
+   send_equipment = { target = FROM type = infantry_equipment amount = 500 old_prioritised = yes }
+   add_political_power = 20
+   add_to_variable = { nwd_trust = 5 }
+   FROM = { add_to_variable = { nwd_trust = 12 } nwd_close = yes }
+   event_target:nwd_capital = { nwd_recount = yes }
+  }
+  ai_will_do = { factor = 4 }
+ }
+}

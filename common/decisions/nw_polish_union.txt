@@ -1,0 +1,35 @@
+nwpl_council = {
+    nwpl_lwow_vote = {
+        icon = generic_political_actions
+        visible = { nwpl_emergency = yes }
+        available = { nwpl_emergency = yes NOT = { has_country_flag = nwpl_negotiating } }
+        cost = 35
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = nwpl_negotiating value = 1 days = 60 }
+            country_event = { id = nwpol.1 }
+        }
+        ai_will_do = { factor = 4 modifier = { factor = 3 POL = { nwpl_free = yes } } }
+    }
+    nwpl_hold = {
+        icon = generic_civil_war
+        activation = { always = no }
+        available = { always = no }
+        selectable_mission = no
+        is_good = yes
+        days_mission_timeout = 365
+        cancel_trigger = {
+            OR = { is_subject = yes has_capitulated = yes NOT = { has_country_flag = nwpl_fighting } }
+        }
+        cancel_effect = { if = { limit = { has_country_flag = nwpl_fighting } nwpl_failed = yes } }
+        timeout_effect = { nwpl_armistice = yes }
+    }
+    nwpl_delegates = {
+        icon = generic_political_actions
+        visible = { nwpl_free = yes }
+        available = { nwpl_three = yes NOT = { has_global_flag = nwpl_convened } NOT = { has_global_flag = nwpl_recess } }
+        cost = 0
+        complete_effect = { POL = { nwpl_invite = yes } }
+        ai_will_do = { factor = 0 }
+    }
+}

@@ -1,0 +1,484 @@
+add_namespace = nw_coast
+
+country_event = {
+ id = nw_coast.1
+ title = nw_coast.1.t
+ desc = nw_coast.1.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.1.a
+  ai_chance = { factor = 50 }
+  if = { limit = { 850 = { is_owned_by = ROOT is_controlled_by = ROOT infrastructure < 5 } } 850 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+   add_political_power = -20
+   set_country_flag = nw_shore_uphill
+  set_country_flag = nws_venice mark_focus_tree_layout_dirty = yes
+ }
+ option = {
+  name = nw_coast.1.b
+  ai_chance = { factor = 50 }
+  add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT }
+   navy_experience = 10
+   set_country_flag = nw_shore_inlet
+  set_country_flag = nws_venice mark_focus_tree_layout_dirty = yes
+ }
+}
+
+country_event = {
+ id = nw_coast.2
+ title = nw_coast.2.t
+ desc = nw_coast.2.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.2.a
+  ai_chance = { factor = 65 }
+  if = { limit = { AUS = { exists = yes has_capitulated = no NOT = { has_war_with = LBV } } } AUS = { country_event = { id = nw_coast.3 } } } else = { add_political_power = 30 }
+ }
+ option = {
+  name = nw_coast.2.b
+  ai_chance = { factor = 35 }
+  add_political_power = -25
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = ROOT }
+   add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = nw_coast.3
+ title = nw_coast.3.t
+ desc = nw_coast.3.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { LBV = { exists = yes } }
+ option = {
+  name = nw_coast.3.a
+  ai_chance = { factor = 70 }
+  add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = ROOT } LBV = { country_event = { id = nw_coast.4 } }
+ }
+ option = {
+  name = nw_coast.3.b
+  ai_chance = { factor = 30 }
+  add_political_power = 25 LBV = { country_event = { id = nw_coast.5 } }
+ }
+}
+
+country_event = {
+ id = nw_coast.4
+ title = nw_coast.4.t
+ desc = nw_coast.4.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.4.a
+  ai_chance = { factor = 100 }
+  add_ideas = nw_shore_toll
+ }
+}
+
+country_event = {
+ id = nw_coast.5
+ title = nw_coast.5.t
+ desc = nw_coast.5.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.5.a
+  ai_chance = { factor = 100 }
+  add_political_power = 20
+   add_equipment_to_stockpile = { type = train_equipment_1 amount = 2 producer = ROOT }
+ }
+}
+
+country_event = {
+ id = nw_coast.6
+ title = nw_coast.6.t
+ desc = nw_coast.6.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.6.a
+  ai_chance = { factor = 60 }
+  add_political_power = -30
+   add_manpower = 1200
+   add_stability = 0.02
+ }
+ option = {
+  name = nw_coast.6.b
+  ai_chance = { factor = 40 }
+  navy_experience = 15
+   add_political_power = 20
+ }
+}
+
+country_event = {
+ id = nw_coast.11
+ title = nw_coast.11.t
+ desc = nw_coast.11.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.11.a
+  ai_chance = { factor = 55 }
+  add_political_power = -25
+   add_stability = 0.03
+   set_country_flag = nw_shore_payroll
+ }
+ option = {
+  name = nw_coast.11.b
+  ai_chance = { factor = 45 }
+  add_political_power = 30
+   add_stability = -0.01
+   set_country_flag = nw_shore_hearing
+ }
+}
+
+country_event = {
+ id = nw_coast.12
+ title = nw_coast.12.t
+ desc = nw_coast.12.d
+ picture = GFX_report_event_election_vote
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.12.a
+  ai_chance = { factor = 65 }
+  add_political_power = 50
+   add_stability = 0.01
+ }
+ option = {
+  name = nw_coast.12.b
+  ai_chance = { factor = 35 }
+  trigger = { has_government = democratic has_character = IRE_william_norton }
+  add_country_leader_role = { character = IRE_william_norton promote_leader = yes country_leader = { ideology = nw_democratic_socialism expire = "2000.1.1" } } nw_sync_subideology_effects = yes set_party_name = { ideology = democratic name = nw_shore_labour long_name = nw_shore_labour_long } add_political_power = -25
+   add_stability = 0.04
+   set_country_flag = nw_shore_labour
+ }
+}
+
+country_event = {
+ id = nw_coast.13
+ title = nw_coast.13.t
+ desc = nw_coast.13.d
+ picture = GFX_report_event_generic_factory
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.13.a
+  ai_chance = { factor = 55 }
+  add_political_power = -40
+   add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT }
+   navy_experience = 15
+ }
+ option = {
+  name = nw_coast.13.b
+  ai_chance = { factor = 45 }
+  add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT }
+   add_political_power = 15
+ }
+}
+
+country_event = {
+ id = nw_coast.14
+ title = nw_coast.14.t
+ desc = nw_coast.14.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.14.a
+  ai_chance = { factor = 60 }
+  add_political_power = -15
+   add_stability = 0.02
+   navy_experience = 10
+ }
+ option = {
+  name = nw_coast.14.b
+  ai_chance = { factor = 40 }
+  navy_experience = 20
+   add_war_support = 0.01
+ }
+}
+
+country_event = {
+ id = nw_coast.21
+ title = nw_coast.21.t
+ desc = nw_coast.21.d
+ picture = GFX_report_event_election_vote
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { tag = SPR has_government = democratic has_civil_war = no }
+ option = {
+  name = nw_coast.21.a
+  ai_chance = { factor = 65 }
+  add_stability = 0.03
+   add_political_power = -20
+   set_country_flag = nw_shore_amnesty
+   custom_effect_tooltip = nw_shore_july
+ }
+ option = {
+  name = nw_coast.21.b
+  ai_chance = { factor = 35 }
+  add_political_power = 35
+   add_stability = -0.01
+   set_country_flag = nw_shore_magistrates
+   custom_effect_tooltip = nw_shore_july
+ }
+}
+
+country_event = {
+ id = nw_coast.22
+ title = nw_coast.22.t
+ desc = nw_coast.22.d
+ picture = GFX_report_event_spain_civil_war_soldiers
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { tag = SPR has_government = democratic has_civil_war = no NOT = { has_global_flag = nw_shore_settled } }
+ immediate = {
+  if = { limit = { has_idea = nw_shore_plot } remove_ideas = nw_shore_plot }
+ }
+ option = {
+  name = nw_coast.22.a
+  ai_chance = { factor = 88 }
+  trigger = { has_completed_focus = NW_SPR_garrisons has_completed_focus = NW_SPR_lines has_political_power > 49 }
+  add_political_power = -50
+   add_stability = -0.02 set_global_flag = nw_shore_settled country_event = { id = nw_coast.23 }
+ }
+ option = {
+  name = nw_coast.22.b
+  ai_chance = { factor = 12 }
+  custom_effect_tooltip = nw_shore_split
+  set_global_flag = nw_shore_uprising
+    mark_focus_tree_layout_dirty = yes
+  if = { limit = { has_dlc = "La Resistance" has_character = SPA_francisco_franco }
+   add_country_leader_role = { character = SPA_francisco_franco promote_leader = yes country_leader = { ideology = fascism_ideology expire = "1965.1.1" } }
+  }
+  if = { limit = { has_completed_focus = NW_SPR_garrisons has_completed_focus = NW_SPR_lines } start_civil_war = { ideology = fascism size = 0.25 } }
+  else_if = { limit = { OR = { has_completed_focus = NW_SPR_garrisons has_completed_focus = NW_SPR_lines } } start_civil_war = { ideology = fascism size = 0.35 } }
+  else = { start_civil_war = { ideology = fascism size = 0.45 } }
+  random_other_country = {
+   limit = { original_tag = SPR has_government = fascism has_war_with = ROOT }
+   load_focus_tree = { tree = NW_SPR_tree keep_completed = yes }
+   set_cosmetic_tag = SPR_nationalist_spain
+   set_party_name = { ideology = fascism name = nw_shore_junta long_name = nw_shore_junta_long } if = { limit = { has_idea = nw_shore_plot } remove_ideas = nw_shore_plot }
+   nw_sync_subideology_effects = yes
+  }
+ }
+}
+
+country_event = {
+ id = nw_coast.23
+ title = nw_coast.23.t
+ desc = nw_coast.23.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.23.a
+  ai_chance = { factor = 60 }
+  add_political_power = 25
+   add_stability = 0.01
+ }
+ option = {
+  name = nw_coast.23.b
+  ai_chance = { factor = 40 }
+  add_command_power = 20
+   army_experience = 10
+ }
+}
+
+country_event = {
+ id = nw_coast.24
+ title = nw_coast.24.t
+ desc = nw_coast.24.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { original_tag = SPR }
+ option = {
+  name = nw_coast.24.a
+  ai_chance = { factor = 55 }
+  add_stability = 0.03
+   add_political_power = -15
+ }
+ option = {
+  name = nw_coast.24.b
+  ai_chance = { factor = 45 }
+  add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = ROOT }
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = ROOT }
+ }
+}
+
+country_event = {
+ id = nw_coast.25
+ title = nw_coast.25.t
+ desc = nw_coast.25.d
+ picture = GFX_report_event_generic_strike
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.25.a
+  ai_chance = { factor = 60 }
+  add_political_power = -30
+   add_ideas = nw_shore_miners
+ }
+ option = {
+  name = nw_coast.25.b
+  ai_chance = { factor = 40 }
+  add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = ROOT }
+   add_political_power = 35
+ }
+}
+
+country_event = {
+ id = nw_coast.26
+ title = nw_coast.26.t
+ desc = nw_coast.26.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.26.a
+  ai_chance = { factor = 55 }
+  add_political_power = -25
+   add_stability = 0.03
+ }
+ option = {
+  name = nw_coast.26.b
+  ai_chance = { factor = 45 }
+  add_political_power = 30
+   add_stability = -0.01
+ }
+}
+
+country_event = {
+ id = nw_coast.31
+ title = nw_coast.31.t
+ desc = nw_coast.31.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.31.a
+  ai_chance = { factor = 50 }
+  add_political_power = 30
+   add_stability = -0.01
+  set_country_flag = nws_belgrade mark_focus_tree_layout_dirty = yes set_country_flag = nws_hearing
+ }
+ option = {
+  name = nw_coast.31.b
+  ai_chance = { factor = 50 }
+  add_stability = 0.02
+   add_political_power = -15
+  set_country_flag = nws_belgrade mark_focus_tree_layout_dirty = yes set_country_flag = nws_relief
+ }
+}
+
+country_event = {
+ id = nw_coast.32
+ title = nw_coast.32.t
+ desc = nw_coast.32.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.32.a
+  ai_chance = { factor = 60 }
+  add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = ROOT }
+   add_war_support = 0.02
+   set_country_flag = nw_shore_receipts
+ }
+ option = {
+  name = nw_coast.32.b
+  ai_chance = { factor = 40 }
+  add_stability = 0.02
+   add_political_power = 25
+   set_country_flag = nw_shore_trial
+ }
+}
+
+country_event = {
+ id = nw_coast.33
+ title = nw_coast.33.t
+ desc = nw_coast.33.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ trigger = { SER = { exists = yes is_subject_of = AUS } }
+ option = {
+  name = nw_coast.33.a
+  ai_chance = { factor = 36 }
+  end_puppet = SER
+  SER = { if = { limit = { has_idea = nw_ser_defeated_kingdom } remove_ideas = nw_ser_defeated_kingdom } country_event = { id = nw_coast.34 } } add_political_power = 35
+ }
+ option = {
+  name = nw_coast.33.b
+  ai_chance = { factor = 44 }
+  SER = { country_event = { id = nw_coast.35 } } add_political_power = 20
+ }
+ option = {
+  name = nw_coast.33.c
+  ai_chance = { factor = 20 }
+  SER = { country_event = { id = nw_coast.36 } }
+ }
+}
+
+country_event = {
+ id = nw_coast.34
+ title = nw_coast.34.t
+ desc = nw_coast.34.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.34.a
+  ai_chance = { factor = 100 }
+  if = { limit = { has_idea = nw_ser_defeated_kingdom } remove_ideas = nw_ser_defeated_kingdom }
+   add_political_power = 50
+   add_stability = 0.02
+ }
+}
+
+country_event = {
+ id = nw_coast.35
+ title = nw_coast.35.t
+ desc = nw_coast.35.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.35.a
+  ai_chance = { factor = 100 }
+  if = { limit = { has_idea = nw_ser_defeated_kingdom } remove_ideas = nw_ser_defeated_kingdom }
+   set_country_flag = nw_shore_concession
+   add_political_power = 20
+ }
+}
+
+country_event = {
+ id = nw_coast.36
+ title = nw_coast.36.t
+ desc = nw_coast.36.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.36.a
+  ai_chance = { factor = 40 }
+  add_war_support = 0.03
+   add_political_power = 25
+   set_country_flag = nw_shore_refused
+ }
+ option = {
+  name = nw_coast.36.b
+  ai_chance = { factor = 60 }
+  add_stability = 0.02
+   set_country_flag = nw_shore_refused
+ }
+}
+
+country_event = {
+ id = nw_coast.37
+ title = nw_coast.37.t
+ desc = nw_coast.37.d
+ picture = GFX_report_event_generic_parliament
+ is_triggered_only = yes
+ option = {
+  name = nw_coast.37.a
+  ai_chance = { factor = 55 }
+  add_political_power = -20
+   add_stability = 0.03
+ }
+ option = {
+  name = nw_coast.37.b
+  ai_chance = { factor = 45 }
+  add_political_power = 30
+ }
+}

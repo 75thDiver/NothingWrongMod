@@ -1,0 +1,118 @@
+add_namespace = nwcompact
+
+country_event = {
+    id = nwcompact.1
+    title = nwcompact.1.t
+    desc = nwcompact.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = {
+        has_country_flag = nwb_labour
+        check_variable = { nwb_head = 2 }
+        NOT = { has_country_flag = nwg_independents }
+        NOT = { has_country_flag = nwb_belligerent }
+    }
+    option = {
+        name = nwcompact.1.a
+        ai_chance = { factor = 65 modifier = { factor = 0.5 has_country_flag = nwx_banks } modifier = { factor = 0.5 has_country_flag = nwx_veto } }
+        if = { limit = { has_country_flag = nwx_banks has_country_flag = nwx_veto } add_political_power = -25 } else = { add_political_power = 25 }
+        add_stability = 0.02
+        set_country_flag = nwg_wels
+        mark_focus_tree_layout_dirty = yes
+    }
+    option = {
+        name = nwcompact.1.b
+        ai_chance = { factor = 35 modifier = { factor = 2 has_country_flag = nwx_banks } modifier = { factor = 2 has_country_flag = nwx_veto } }
+        if = { limit = { has_country_flag = nwx_banks has_country_flag = nwx_veto } add_stability = 0.015 } else = { add_political_power = -20 }
+        add_stability = -0.035
+        set_country_flag = nwg_independents
+        set_party_name = { ideology = democratic name = nwg_uspd long_name = nwg_uspd_long }
+        if = {
+            limit = { has_dlc = "Gotterdammerung" }
+            create_country_leader = {
+                name = "Отто Гротеволь"
+                picture = "gfx/leaders/GER/portrait_GER_otto_grotewohl.dds"
+                ideology = nw_democratic_socialism
+                expire = "2000.1.1"
+                traits = { }
+            }
+        }
+        else = {
+            create_country_leader = {
+                name = "Отто Гротеволь"
+                picture = "gfx/leaders/GER/Portrait_Germany_Generic_2.dds"
+                ideology = nw_democratic_socialism
+                expire = "2000.1.1"
+                traits = { }
+            }
+        }
+        custom_effect_tooltip = nwg_split_tt
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+country_event = {
+    id = nwcompact.2
+    title = nwcompact.2.t
+    desc = nwcompact.2.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = {
+        name = nwcompact.2.a
+        trigger = {
+            is_in_faction = no is_subject = no has_capitulated = no
+            NOT = { has_war_with = FROM }
+            FROM = { nwg_chair = yes has_government = ROOT }
+        }
+        ai_chance = { factor = 72 }
+        FROM = { nwg_found = yes add_to_faction = ROOT }
+    }
+    option = {
+        name = nwcompact.2.b
+        ai_chance = { factor = 28 }
+        set_country_flag = { flag = nwg_declined days = 365 }
+        if = {
+            limit = { has_country_flag = nwx_kpd_contact has_government = communism FROM = { nwg_red_bloc = yes check_variable = { nwb_head = 1 } } }
+            FROM = { country_event = { id = nwcourse.15 } }
+        }
+    }
+}
+
+country_event = {
+    id = nwcompact.3
+    title = nwcompact.3.t
+    desc = nwcompact.3.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = {
+        name = nwcompact.3.a
+        trigger = { FROM = { nwg_open_moscow = yes } }
+        ai_chance = { factor = 75 }
+        if = { limit = { is_faction_leader = yes } add_to_faction = FROM }
+        else = { FROM = { nwg_found = yes add_to_faction = ROOT } }
+        FROM = { country_event = { id = nwcompact.4 } }
+    }
+    option = {
+        name = nwcompact.3.b
+        ai_chance = { factor = 25 }
+        FROM = { country_event = { id = nwcompact.5 } }
+    }
+}
+
+country_event = {
+    id = nwcompact.4
+    title = nwcompact.4.t
+    desc = nwcompact.4.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nwcompact.4.a add_political_power = 15 }
+}
+
+country_event = {
+    id = nwcompact.5
+    title = nwcompact.5.t
+    desc = nwcompact.5.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nwcompact.5.a add_political_power = 15 }
+}

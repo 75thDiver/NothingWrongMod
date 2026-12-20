@@ -1,0 +1,166 @@
+add_namespace = nwrepair
+
+country_event = {
+    id = nwrepair.1
+    title = nwrepair.1.t
+    desc = nwrepair.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { has_country_flag = nwa_survivor FRA = { owns_state = 28 } }
+    option = {
+        name = nwrepair.1.a
+        ai_chance = { factor = 65 }
+        add_political_power = 20
+    }
+    option = {
+        name = nwrepair.1.b
+        ai_chance = { factor = 35 }
+        add_political_power = -25
+        add_stability = 0.025
+    }
+}
+
+country_event = {
+    id = nwrepair.2
+    title = nwrepair.2.t
+    desc = nwrepair.2.d
+    picture = GFX_report_event_germany_politician_handshake
+    is_triggered_only = yes
+    trigger = {
+        tag = FRA
+        owns_state = 28
+        controls_state = 28
+        FROM = { exists = yes has_country_flag = nwa_survivor }
+        NOT = { has_war_with = FROM }
+    }
+    option = {
+        name = nwrepair.2.a
+        trigger = { owns_state = 28 controls_state = 28 NOT = { has_war_with = FROM } FROM = { exists = yes } }
+        ai_chance = {
+            factor = 15
+            modifier = { factor = 3 has_war = yes }
+            modifier = { factor = 0.2 has_government = fascism }
+        }
+        FROM = { nwa_handback = yes }
+        add_political_power = 35
+    }
+    option = {
+        name = nwrepair.2.b
+        ai_chance = { factor = 85 }
+        FROM = { country_event = { id = nwrepair.3 } }
+    }
+}
+
+country_event = {
+    id = nwrepair.3
+    title = nwrepair.3.t
+    desc = nwrepair.3.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { has_country_flag = nwa_survivor FRA = { owns_state = 28 } }
+    option = {
+        name = nwrepair.3.a
+        ai_chance = { factor = 60 }
+    }
+    option = {
+        name = nwrepair.3.b
+        trigger = {
+            is_subject = no
+            NOT = { has_country_flag = nwb_belligerent }
+            NOT = { has_country_flag = nwd_union }
+            FRA = { exists = yes owns_state = 28 controls_state = 28 is_subject = no }
+            NOT = { is_in_faction_with = FRA }
+            NOT = { has_war_with = FRA }
+        }
+        ai_chance = {
+            factor = 40
+            modifier = { factor = 0 has_war = yes }
+            modifier = { factor = 0.25 has_government = democratic }
+        }
+        custom_effect_tooltip = nwa_limited_tt
+        set_country_flag = nwa_limited
+        declare_war_on = { target = FRA type = annex_everything }
+    }
+}
+
+country_event = {
+    id = nwrepair.4
+    title = nwrepair.4.t
+    desc = nwrepair.4.d
+    picture = GFX_report_event_germany_politician_handshake
+    is_triggered_only = yes
+    trigger = { owns_state = 28 }
+    option = { name = nwrepair.4.a ai_chance = { factor = 100 } }
+}
+
+country_event = {
+    id = nwrepair.5
+    title = nwrepair.5.t
+    desc = nwrepair.5.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwrepair.5.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.035 add_political_power = -20
+    }
+    option = {
+        name = nwrepair.5.b
+        ai_chance = { factor = 45 }
+        add_political_power = 35 add_stability = -0.01
+    }
+}
+
+country_event = {
+    id = nwrepair.6
+    title = nwrepair.6.t
+    desc = nwrepair.6.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwrepair.6.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.025 add_political_power = -15
+    }
+    option = {
+        name = nwrepair.6.b
+        ai_chance = { factor = 45 }
+        add_political_power = -30 add_timed_idea = { idea = nwa_contracts days = 120 }
+    }
+}
+
+country_event = {
+    id = nwrepair.7
+    title = nwrepair.7.t
+    desc = nwrepair.7.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwrepair.7.a
+        ai_chance = { factor = 55 }
+        set_country_flag = nwb_confirmed add_political_power = -20 add_stability = 0.03
+    }
+    option = {
+        name = nwrepair.7.b
+        ai_chance = { factor = 45 }
+        set_country_flag = nwb_confirmed add_political_power = 20 add_stability = -0.01
+    }
+}
+
+country_event = {
+    id = nwrepair.8
+    title = nwrepair.8.t
+    desc = nwrepair.8.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwrepair.8.a
+        ai_chance = { factor = 55 }
+        set_country_flag = nwb_law add_political_power = -20 add_stability = 0.02
+    }
+    option = {
+        name = nwrepair.8.b
+        ai_chance = { factor = 45 }
+        set_country_flag = nwb_law add_political_power = 15 add_stability = -0.01
+    }
+}

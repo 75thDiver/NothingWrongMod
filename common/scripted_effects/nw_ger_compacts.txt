@@ -1,0 +1,45 @@
+# Called in the scope of the proposing German cabinet only after an acceptance.
+nwg_found = {
+    if = {
+        limit = { is_in_faction = no }
+        set_rule = { can_create_factions = yes }
+        if = { limit = { nwg_red_bloc = yes } create_faction = nwg_workers_front }
+        else_if = { limit = { nwg_congress = yes } create_faction = nwg_socialist_alliance }
+        else_if = { limit = { has_country_flag = nwb_nation } create_faction = nwg_free_republics }
+        else_if = { limit = { has_country_flag = nwb_republic } create_faction = nwg_peace_league }
+        else = { create_faction = nwg_democratic_league }
+    }
+}
+# Recipient scope. ROOT is the government completing the focus.
+nwg_invite = {
+    if = {
+        limit = {
+            ROOT = { nwg_chair = yes }
+            exists = yes is_subject = no is_in_faction = no has_capitulated = no
+            OR = {
+                has_government = democratic
+                AND = { has_government = communism ROOT = { nwg_red_bloc = yes } }
+            }
+            NOT = { has_war_with = ROOT }
+            NOT = { has_country_flag = nwg_letter }
+            NOT = { has_country_flag = nwg_declined }
+        }
+        set_country_flag = { flag = nwg_letter days = 30 }
+        country_event = { id = nwcompact.2 }
+    }
+}
+nwg_workers = {
+    if = {
+        limit = { has_government = communism }
+        nwg_invite = yes
+    }
+    else_if = {
+        limit = {
+            exists = yes is_subject = no has_capitulated = no
+            NOT = { is_in_faction_with = ROOT }
+            NOT = { has_war_with = ROOT }
+            ROOT = { nwg_red_bloc = yes is_subject = no NOT = { has_wargoal_against = PREV } }
+        }
+        ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+    }
+}

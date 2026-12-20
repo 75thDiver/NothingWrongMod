@@ -1,0 +1,31 @@
+add_namespace = nw_nile
+
+# 28 April on the game's 365-day calendar. Never restore a deposed dynasty.
+country_event = {
+ id = nw_nile.1
+ hidden = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  tag = EGY
+  has_government = neutrality
+  has_country_leader = { character = nw_egy_fuad ruling_only = yes }
+ }
+ immediate = {
+  retire_character = nw_egy_fuad
+  promote_character = nw_egy_farouk
+  add_timed_idea = { idea = nw_egy_regency days = 457 }
+  news_event = { id = nw_nile.2 }
+ }
+}
+
+news_event = {
+ id = nw_nile.2
+ major = yes
+ is_triggered_only = yes
+ fire_only_once = yes
+ title = nw_nile.2.t
+ desc = nw_nile.2.d
+ picture = GFX_news_event_generic_funeral
+ option = { name = nw_nile.2.a }
+}

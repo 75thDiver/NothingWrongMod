@@ -66,6 +66,21 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("synchronized token", self.inspect_file(path, "coal = yes"))
         self.assertIn("top-level", self.inspect_file("common/ideas/nw_sample.txt", "coal"))
 
+    def test_event_power_and_experience_spellings(self):
+        source = (
+            "add_namespace = nw_a country_event = { id = nw_a.1 "
+            "trigger = { political_power > 49 } "
+            "immediate = { add_army_experience = 10 } }"
+        )
+        path = "events/nw_a.txt"
+        result = self.inspect_file(path, source)
+        self.assertIn("has_political_power", result)
+        self.assertIn("use army_experience", result)
+        corrected = source.replace("political_power", "has_political_power").replace(
+            "add_army_experience", "army_experience"
+        )
+        self.assertFalse(self.inspect_file(path, corrected))
+
     def test_valid_colour_and_state_trigger(self):
         self.assertFalse(
             self.inspect_file("common/countries/nw_a.txt", "color = rgb { 1 2 3 }")

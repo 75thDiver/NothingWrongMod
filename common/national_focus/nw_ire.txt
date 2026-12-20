@@ -1,0 +1,3375 @@
+focus_tree = {
+ id = NW_IRE_tree
+ default = no
+ reset_on_civilwar = no
+ country = { factor = 0 modifier = { add = 200000 tag = IRE } }
+ continuous_focus_position = { x = 50 y = 1040 }
+
+ focus = {
+  id = NW_IRE_cheque
+  icon = GFX_goal_nw_shore_stormont
+  x = 7 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   country_event = { id = nw_coast.11 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_teachers
+  icon = GFX_goal_nw_shore_class_green
+  relative_position_id = NW_IRE_cheque
+  x = -3 y = 1
+  prerequisite = { focus = NW_IRE_cheque }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_political_power = 20
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_inspectors
+  icon = GFX_goal_nw_scene_code_green
+  relative_position_id = NW_IRE_cheque
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_cheque }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 35
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_local
+  icon = GFX_goal_nw_scene_mandate_green
+  relative_position_id = NW_IRE_teachers
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_teachers }
+  mutually_exclusive = { focus = NW_IRE_judge }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_ideas = nw_shore_counties
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_judge
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_IRE_inspectors
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_inspectors }
+  mutually_exclusive = { focus = NW_IRE_local }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_ideas = nw_shore_bench
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_bill
+  icon = GFX_goal_nw_shore_celtic
+  relative_position_id = NW_IRE_local
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_local focus = NW_IRE_judge }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   if = { limit = { has_country_flag = nw_shore_payroll } add_political_power = 20 } else_if = { limit = { has_country_flag = nw_shore_hearing } add_stability = 0.02 }
+   if = { limit = { has_government = democratic } country_event = { id = nw_coast.12 } } else = { add_political_power = 50 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_census
+  icon = GFX_goal_nw_scene_ballot_green
+  relative_position_id = NW_IRE_bill
+  x = -4 y = 1
+  prerequisite = { focus = NW_IRE_bill }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_manpower = 1100
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_insurance
+  icon = GFX_goal_nw_scene_centre
+  relative_position_id = NW_IRE_bill
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_bill }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 6
+  completion_reward = {
+   if = { limit = { has_country_flag = nw_shore_labour } add_stability = 0.02 } else = { add_political_power = 25 }
+   add_stability = 0.01
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_council
+  icon = GFX_goal_nw_scene_accord_green
+  relative_position_id = NW_IRE_bill
+  x = 4 y = 1
+  prerequisite = { focus = NW_IRE_bill }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  cost = 6
+  completion_reward = {
+   add_political_power = 25
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_vote
+  icon = GFX_goal_nw_scene_justice_green
+  relative_position_id = NW_IRE_census
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_census }
+  prerequisite = { focus = NW_IRE_insurance }
+  search_filters = { FOCUS_FILTER_STABILITY }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_ferry
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_IRE_insurance
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_insurance }
+  prerequisite = { focus = NW_IRE_council }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 4 producer = ROOT }
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_island
+  icon = GFX_goal_nw_shore_harp
+  relative_position_id = NW_IRE_vote
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_vote }
+  prerequisite = { focus = NW_IRE_ferry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = { limit = { has_idea = nw_ire_thirty_two_counties } remove_ideas = nw_ire_thirty_two_counties }
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_river
+  icon = GFX_goal_nw_shore_turbine
+  x = 22 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 25
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_west
+  icon = GFX_goal_nw_scene_plough_green
+  relative_position_id = NW_IRE_river
+  x = -4 y = 1
+  prerequisite = { focus = NW_IRE_river }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 134 = { is_owned_by = ROOT is_controlled_by = ROOT infrastructure < 5 } } 134 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { add_political_power = 35 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_loom
+  icon = GFX_goal_nw_shore_linen_blue
+  relative_position_id = NW_IRE_river
+  x = 4 y = 1
+  prerequisite = { focus = NW_IRE_river }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_loom bonus = 1 uses = 1 category = industry }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_milk
+  icon = GFX_goal_nw_scene_mill_green
+  relative_position_id = NW_IRE_west
+  x = -2 y = 1
+  prerequisite = { focus = NW_IRE_west }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 135 = { is_owned_by = ROOT is_controlled_by = ROOT } } 135 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_peat
+  icon = GFX_goal_generic_construct_infrastructure
+  relative_position_id = NW_IRE_west
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_west }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 55 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_thread
+  icon = GFX_goal_generic_production
+  relative_position_id = NW_IRE_loom
+  x = -2 y = 1
+  prerequisite = { focus = NW_IRE_loom }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_credit
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_IRE_loom
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_loom }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 119 = { is_owned_by = ROOT is_controlled_by = ROOT } } 119 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_fair
+  icon = GFX_goal_generic_positive_trade_relations
+  relative_position_id = NW_IRE_milk
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_milk }
+  prerequisite = { focus = NW_IRE_peat }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 35
+   add_equipment_to_stockpile = { type = convoy_1 amount = 3 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_order
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_thread
+  x = 2 y = 1
+  prerequisite = { focus = NW_IRE_thread }
+  prerequisite = { focus = NW_IRE_credit }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_ideas = nw_shore_linen
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_mains
+  icon = GFX_goal_generic_construct_civ_factory
+  relative_position_id = NW_IRE_fair
+  x = 4 y = 1
+  prerequisite = { focus = NW_IRE_fair }
+  prerequisite = { focus = NW_IRE_order }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 113 = { is_owned_by = ROOT is_controlled_by = ROOT } } 113 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { nw_econ_build_industrial_complex_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_wire
+  icon = GFX_goal_generic_radar
+  relative_position_id = NW_IRE_mains
+  x = -3 y = 1
+  prerequisite = { focus = NW_IRE_mains }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_wire bonus = 1 uses = 1 category = electronics }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_lathes
+  icon = GFX_goal_generic_construct_mil_factory
+  relative_position_id = NW_IRE_mains
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_mains }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 7
+  completion_reward = {
+   if = { limit = { 113 = { is_owned_by = ROOT is_controlled_by = ROOT } } 113 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } } else = { nw_econ_build_arms_factory_1 = yes }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_dublin
+  icon = GFX_goal_generic_scientific_exchange
+  relative_position_id = NW_IRE_wire
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_wire }
+  prerequisite = { focus = NW_IRE_lathes }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 10
+  completion_reward = {
+   add_research_slot = 1
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_pier
+  icon = GFX_goal_nw_shore_belfast
+  x = 37 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_keel
+  icon = GFX_goal_generic_construct_naval_dockyard
+  relative_position_id = NW_IRE_pier
+  x = -3 y = 1
+  prerequisite = { focus = NW_IRE_pier }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 8
+  completion_reward = {
+   if = { limit = { 119 = { is_owned_by = ROOT is_controlled_by = ROOT } } 119 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } } else = { navy_experience = 20 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_owners
+  icon = GFX_goal_generic_trade
+  relative_position_id = NW_IRE_pier
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_pier }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_choice
+  icon = GFX_goal_nw_scene_anchor
+  relative_position_id = NW_IRE_keel
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_keel }
+  prerequisite = { focus = NW_IRE_owners }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_coast.13 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_patrol
+  icon = GFX_goal_generic_navy_anti_submarine
+  relative_position_id = NW_IRE_choice
+  x = -4 y = 1
+  prerequisite = { focus = NW_IRE_choice }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_patrol bonus = 1 uses = 1 category = dd_tech }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_law
+  icon = GFX_goal_generic_neutrality_focus
+  relative_position_id = NW_IRE_choice
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_choice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_ideas = nw_shore_neutral
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_radio
+  icon = GFX_goal_nw_shore_lamp_blue
+  relative_position_id = NW_IRE_choice
+  x = 4 y = 1
+  prerequisite = { focus = NW_IRE_choice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 10
+   air_experience = 10
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_rescue
+  icon = GFX_goal_nw_scene_anchor_green
+  relative_position_id = NW_IRE_radio
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_radio }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_coast.14 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_stores
+  icon = GFX_goal_generic_navy_doctrines_tactics
+  relative_position_id = NW_IRE_patrol
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_patrol }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   navy_experience = 20
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_beacons
+  icon = GFX_goal_nw_shore_lighthouse
+  relative_position_id = NW_IRE_stores
+  x = 4 y = 1
+  prerequisite = { focus = NW_IRE_stores }
+  prerequisite = { focus = NW_IRE_law }
+  prerequisite = { focus = NW_IRE_rescue }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_shore_watch
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_line
+  icon = GFX_goal_nw_scene_helmet_green
+  x = 51 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   army_experience = 10
+   add_manpower = 800
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_rifles
+  icon = GFX_goal_generic_small_arms
+  relative_position_id = NW_IRE_line
+  x = -3 y = 1
+  prerequisite = { focus = NW_IRE_line }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_motor
+  icon = GFX_goal_generic_army_motorized
+  relative_position_id = NW_IRE_line
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_line }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 65 producer = ROOT }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_ranges
+  icon = GFX_goal_generic_army_doctrines
+  relative_position_id = NW_IRE_rifles
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_rifles }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_ranges bonus = 1 uses = 1 category = infantry_weapons }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_columns
+  icon = GFX_goal_generic_position_armies
+  relative_position_id = NW_IRE_motor
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_motor }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_columns bonus = 1 uses = 1 category = motorized_equipment }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_school
+  icon = GFX_goal_nw_scene_helmet_gold
+  relative_position_id = NW_IRE_ranges
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_ranges }
+  prerequisite = { focus = NW_IRE_columns }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   army_experience = 25
+   add_command_power = 15
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_fields
+  icon = GFX_goal_generic_build_airforce
+  relative_position_id = NW_IRE_school
+  x = 0 y = 1
+  prerequisite = { focus = NW_IRE_school }
+  search_filters = { FOCUS_FILTER_INDUSTRY }
+  cost = 6
+  completion_reward = {
+   if = { limit = { 113 = { is_owned_by = ROOT is_controlled_by = ROOT air_base < 10 } } 113 = { add_building_construction = { type = air_base level = 1 instant_build = yes } } } else = { air_experience = 15 }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_sea
+  icon = GFX_goal_generic_air_naval_bomber
+  relative_position_id = NW_IRE_fields
+  x = -3 y = 1
+  prerequisite = { focus = NW_IRE_fields }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 6
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_sea bonus = 1 uses = 1 category = naval_air }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_fighter
+  icon = GFX_goal_generic_air_fighter
+  relative_position_id = NW_IRE_fields
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_fields }
+  search_filters = { FOCUS_FILTER_RESEARCH }
+  cost = 7
+  completion_reward = {
+   add_tech_bonus = { name = NW_IRE_fighter bonus = 1 uses = 1 category = light_air }
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ focus = {
+  id = NW_IRE_alarm
+  icon = GFX_goal_generic_air_doctrine
+  relative_position_id = NW_IRE_sea
+  x = 3 y = 1
+  prerequisite = { focus = NW_IRE_sea }
+  prerequisite = { focus = NW_IRE_fighter }
+  search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+  cost = 8
+  completion_reward = {
+   air_experience = 25
+   add_war_support = 0.02
+  }
+  ai_will_do = { factor = 5 }
+ }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_IRE_council_agenda
+  icon = GFX_goal_nw_scene_ballot_green
+  x = 98 y = 0
+  available = { has_completed_focus = NW_IRE_bill }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_sitting_dev
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -17 y = 1
+  prerequisite = { focus = NW_IRE_council_agenda }
+  available = { custom_trigger_tooltip = { tooltip = nw_cabinet_dev NOT = { has_country_flag = nw_shore_labour } } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.121 }
+   if = { limit = { has_completed_focus = NW_IRE_council_opening_belfast } add_political_power = 30 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_mandate_province
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 2
+  prerequisite = { focus = NW_IRE_council_sitting_dev }
+  mutually_exclusive = { focus = NW_IRE_council_mandate_president }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.121.a_req has_country_flag = nw_council_ire_backs_province } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015
+   hidden_effect = { clr_country_flag = nw_council_ire_dev_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -27 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_province }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -23 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_province }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_settlement
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 4
+  prerequisite = { focus = NW_IRE_council_province_ballot }
+  prerequisite = { focus = NW_IRE_council_province_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ire_province
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 5
+  prerequisite = { focus = NW_IRE_council_province_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 6
+  prerequisite = { focus = NW_IRE_council_province_charter_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 6
+  prerequisite = { focus = NW_IRE_council_province_charter_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 7
+  prerequisite = { focus = NW_IRE_council_province_charter_hearings }
+  prerequisite = { focus = NW_IRE_council_province_charter_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 8
+  prerequisite = { focus = NW_IRE_council_province_charter_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 9
+  prerequisite = { focus = NW_IRE_council_province_charter_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_charter days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 12
+  prerequisite = { focus = NW_IRE_council_province_agreement focus = NW_IRE_council_province_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 13
+  prerequisite = { focus = NW_IRE_council_province_federal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 14
+  prerequisite = { focus = NW_IRE_council_province_federal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 15
+  prerequisite = { focus = NW_IRE_council_province_federal_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 16
+  prerequisite = { focus = NW_IRE_council_province_federal_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_federal_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 18
+  prerequisite = { focus = NW_IRE_council_province_teachers_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_federal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 14
+  prerequisite = { focus = NW_IRE_council_province_federal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 15
+  prerequisite = { focus = NW_IRE_council_province_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 16
+  prerequisite = { focus = NW_IRE_council_province_teachers_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 17
+  prerequisite = { focus = NW_IRE_council_province_federal_reading }
+  prerequisite = { focus = NW_IRE_council_province_teachers_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 18
+  prerequisite = { focus = NW_IRE_council_province_teachers_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_teachers_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 19
+  prerequisite = { focus = NW_IRE_council_province_federal_act }
+  prerequisite = { focus = NW_IRE_council_province_teachers_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_teachers days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 5
+  prerequisite = { focus = NW_IRE_council_province_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -27 y = 6
+  prerequisite = { focus = NW_IRE_council_province_minority_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -23 y = 6
+  prerequisite = { focus = NW_IRE_council_province_minority_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = -27 y = 7
+  prerequisite = { focus = NW_IRE_council_province_minority_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -23 y = 7
+  prerequisite = { focus = NW_IRE_council_province_minority_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_minority_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 8
+  prerequisite = { focus = NW_IRE_council_province_minority_articles }
+  prerequisite = { focus = NW_IRE_council_province_minority_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_minority days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -31 y = 10
+  prerequisite = { focus = NW_IRE_council_province_charter_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.51 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -33 y = 11
+  prerequisite = { focus = NW_IRE_council_province_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_province_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.51.a_req has_country_flag = nw_cabinet_ire_province_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -29 y = 11
+  prerequisite = { focus = NW_IRE_council_province_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_province_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.51.b_req has_country_flag = nw_cabinet_ire_province_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_motion
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 9
+  prerequisite = { focus = NW_IRE_council_province_minority_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_hearings
+  icon = GFX_goal_nw_scene_imperial_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -27 y = 10
+  prerequisite = { focus = NW_IRE_council_province_faith_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_delegates
+  icon = GFX_goal_nw_scene_cathedral_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 10
+  prerequisite = { focus = NW_IRE_council_province_faith_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_articles
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -23 y = 10
+  prerequisite = { focus = NW_IRE_council_province_faith_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 11
+  prerequisite = { focus = NW_IRE_council_province_faith_hearings }
+  prerequisite = { focus = NW_IRE_council_province_faith_delegates }
+  prerequisite = { focus = NW_IRE_council_province_faith_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_faith_act
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 12
+  prerequisite = { focus = NW_IRE_council_province_faith_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_faith days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -19 y = 5
+  prerequisite = { focus = NW_IRE_council_province_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -19 y = 6
+  prerequisite = { focus = NW_IRE_council_province_localcourt_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_IRE_council_agenda
+  x = -21 y = 7
+  prerequisite = { focus = NW_IRE_council_province_localcourt_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -17 y = 7
+  prerequisite = { focus = NW_IRE_council_province_localcourt_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -17 y = 8
+  prerequisite = { focus = NW_IRE_council_province_localcourt_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_localcourt_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -19 y = 9
+  prerequisite = { focus = NW_IRE_council_province_localcourt_delegates }
+  prerequisite = { focus = NW_IRE_council_province_localcourt_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_localcourt days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_province_charter
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -25 y = 20
+  prerequisite = { focus = NW_IRE_council_province_teachers_act }
+  prerequisite = { focus = NW_IRE_council_province_faith_act }
+  prerequisite = { focus = NW_IRE_council_province_localcourt_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ire_province add_idea = nw_charter_ire_province }
+   if = { limit = { has_completed_focus = NW_IRE_council_province_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_mandate_president
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 2
+  prerequisite = { focus = NW_IRE_council_sitting_dev }
+  mutually_exclusive = { focus = NW_IRE_council_mandate_province }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.121.b_req has_country_flag = nw_council_ire_backs_president } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 40
+   hidden_effect = { clr_country_flag = nw_council_ire_dev_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_oath
+  icon = GFX_goal_nw_scene_crown_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -11 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_president }
+  mutually_exclusive = { focus = NW_IRE_council_president_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 12 add_stability = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -7 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_president }
+  mutually_exclusive = { focus = NW_IRE_council_president_oath }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_settlement
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 4
+  prerequisite = { focus = NW_IRE_council_president_oath focus = NW_IRE_council_president_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ire_president
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 5
+  prerequisite = { focus = NW_IRE_council_president_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 6
+  prerequisite = { focus = NW_IRE_council_president_referendum_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 7
+  prerequisite = { focus = NW_IRE_council_president_referendum_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 8
+  prerequisite = { focus = NW_IRE_council_president_referendum_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 9
+  prerequisite = { focus = NW_IRE_council_president_referendum_articles }
+  prerequisite = { focus = NW_IRE_council_president_radio_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_referendum_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 11
+  prerequisite = { focus = NW_IRE_council_president_radio_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_referendum days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 5
+  prerequisite = { focus = NW_IRE_council_president_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 6
+  prerequisite = { focus = NW_IRE_council_president_radio_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 7
+  prerequisite = { focus = NW_IRE_council_president_radio_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 8
+  prerequisite = { focus = NW_IRE_council_president_radio_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 10
+  prerequisite = { focus = NW_IRE_council_president_referendum_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_radio_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 11
+  prerequisite = { focus = NW_IRE_council_president_radio_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_radio days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 12
+  prerequisite = { focus = NW_IRE_council_president_referendum_act }
+  prerequisite = { focus = NW_IRE_council_president_radio_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 13
+  prerequisite = { focus = NW_IRE_council_president_citizen_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 13
+  prerequisite = { focus = NW_IRE_council_president_citizen_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 14
+  prerequisite = { focus = NW_IRE_council_president_citizen_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 15
+  prerequisite = { focus = NW_IRE_council_president_citizen_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_citizen_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 16
+  prerequisite = { focus = NW_IRE_council_president_citizen_hearings }
+  prerequisite = { focus = NW_IRE_council_president_citizen_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_citizen days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 17
+  prerequisite = { focus = NW_IRE_council_president_citizen_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.52 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 18
+  prerequisite = { focus = NW_IRE_council_president_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_president_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.52.a_req has_country_flag = nw_cabinet_ire_president_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 18
+  prerequisite = { focus = NW_IRE_council_president_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_president_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.52.b_req has_country_flag = nw_cabinet_ire_president_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 19
+  prerequisite = { focus = NW_IRE_council_president_agreement focus = NW_IRE_council_president_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_hearings
+  mutually_exclusive = { focus = NW_IRE_council_president_cabinet_delegates }
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 20
+  prerequisite = { focus = NW_IRE_council_president_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_delegates
+  mutually_exclusive = { focus = NW_IRE_council_president_cabinet_hearings }
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 20
+  prerequisite = { focus = NW_IRE_council_president_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 21
+  prerequisite = { focus = NW_IRE_council_president_cabinet_hearings focus = NW_IRE_council_president_cabinet_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 22
+  prerequisite = { focus = NW_IRE_council_president_cabinet_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_cabinet_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 23
+  prerequisite = { focus = NW_IRE_council_president_cabinet_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 24
+  prerequisite = { focus = NW_IRE_council_president_cabinet_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 25
+  prerequisite = { focus = NW_IRE_council_president_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 25
+  prerequisite = { focus = NW_IRE_council_president_legal_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 26
+  prerequisite = { focus = NW_IRE_council_president_legal_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 26
+  prerequisite = { focus = NW_IRE_council_president_legal_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_legal_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 27
+  prerequisite = { focus = NW_IRE_council_president_legal_articles }
+  prerequisite = { focus = NW_IRE_council_president_legal_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_legal days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 28
+  prerequisite = { focus = NW_IRE_council_president_legal_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 29
+  prerequisite = { focus = NW_IRE_council_president_veto_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_IRE_council_agenda
+  x = -13 y = 30
+  prerequisite = { focus = NW_IRE_council_president_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 30
+  prerequisite = { focus = NW_IRE_council_president_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -5 y = 30
+  prerequisite = { focus = NW_IRE_council_president_veto_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_veto_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 31
+  prerequisite = { focus = NW_IRE_council_president_veto_delegates }
+  prerequisite = { focus = NW_IRE_council_president_veto_articles }
+  prerequisite = { focus = NW_IRE_council_president_veto_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_veto days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_president_charter
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = -9 y = 32
+  prerequisite = { focus = NW_IRE_council_president_veto_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ire_president add_idea = nw_charter_ire_president }
+   if = { limit = { has_completed_focus = NW_IRE_council_president_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_sitting_norton
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 17 y = 1
+  prerequisite = { focus = NW_IRE_council_agenda }
+  available = { custom_trigger_tooltip = { tooltip = nw_cabinet_norton has_country_flag = nw_shore_labour } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.122 }
+   if = { limit = { has_completed_focus = NW_IRE_council_opening_belfast } add_political_power = 30 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_mandate_dock
+  icon = GFX_goal_nw_scene_guild_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 2
+  prerequisite = { focus = NW_IRE_council_sitting_norton }
+  mutually_exclusive = { focus = NW_IRE_council_mandate_farm }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.122.a_req has_country_flag = nw_council_ire_backs_dock } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025
+   hidden_effect = { clr_country_flag = nw_council_ire_norton_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_unions
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 5 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_dock }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 9 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_dock }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_settlement
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 4
+  prerequisite = { focus = NW_IRE_council_dock_unions }
+  prerequisite = { focus = NW_IRE_council_dock_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ire_dock
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_IRE_council_agenda
+  x = 1 y = 5
+  prerequisite = { focus = NW_IRE_council_dock_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_IRE_council_agenda
+  x = -1 y = 6
+  prerequisite = { focus = NW_IRE_council_dock_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 1 y = 6
+  prerequisite = { focus = NW_IRE_council_dock_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 3 y = 6
+  prerequisite = { focus = NW_IRE_council_dock_worker_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 1 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_worker_hearings }
+  prerequisite = { focus = NW_IRE_council_dock_worker_delegates }
+  prerequisite = { focus = NW_IRE_council_dock_worker_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_worker_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 1 y = 8
+  prerequisite = { focus = NW_IRE_council_dock_worker_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_worker days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_motion
+  icon = GFX_focus_generic_worker_administration
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 5
+  prerequisite = { focus = NW_IRE_council_dock_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_hearings
+  icon = GFX_goal_nw_scene_fist_red
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 6
+  prerequisite = { focus = NW_IRE_council_dock_strike_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_delegates
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 5 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_reading
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 9 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_strike_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_strike_act
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 8
+  prerequisite = { focus = NW_IRE_council_dock_strike_delegates }
+  prerequisite = { focus = NW_IRE_council_dock_strike_articles }
+  prerequisite = { focus = NW_IRE_council_dock_strike_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_strike days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_motion
+  icon = GFX_goal_nw_scene_anchor_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 11
+  prerequisite = { focus = NW_IRE_council_dock_agreement focus = NW_IRE_council_dock_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   navy_experience = 5
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_hearings
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 12
+  prerequisite = { focus = NW_IRE_council_dock_sea_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_delegates
+  icon = GFX_goal_nw_scene_beacon_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 5 y = 13
+  prerequisite = { focus = NW_IRE_council_dock_sea_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   navy_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_articles
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 9 y = 13
+  prerequisite = { focus = NW_IRE_council_dock_sea_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_reading
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 14
+  prerequisite = { focus = NW_IRE_council_dock_sea_delegates }
+  prerequisite = { focus = NW_IRE_council_dock_sea_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_sea_act
+  icon = GFX_goal_nw_scene_beacon_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 15
+  prerequisite = { focus = NW_IRE_council_dock_sea_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_sea days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 13 y = 5
+  prerequisite = { focus = NW_IRE_council_dock_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 13 y = 6
+  prerequisite = { focus = NW_IRE_council_dock_town_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 11 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_town_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 11 y = 8
+  prerequisite = { focus = NW_IRE_council_dock_town_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 11 y = 9
+  prerequisite = { focus = NW_IRE_council_dock_town_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_town_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 11 y = 11
+  prerequisite = { focus = NW_IRE_council_dock_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_town days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 9
+  prerequisite = { focus = NW_IRE_council_dock_strike_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.53 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 5 y = 10
+  prerequisite = { focus = NW_IRE_council_dock_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_dock_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.53.a_req has_country_flag = nw_cabinet_ire_dock_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 9 y = 10
+  prerequisite = { focus = NW_IRE_council_dock_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_dock_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.53.b_req has_country_flag = nw_cabinet_ire_dock_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 15 y = 7
+  prerequisite = { focus = NW_IRE_council_dock_town_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 15 y = 8
+  prerequisite = { focus = NW_IRE_council_dock_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_IRE_council_agenda
+  x = 15 y = 9
+  prerequisite = { focus = NW_IRE_council_dock_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 13 y = 10
+  prerequisite = { focus = NW_IRE_council_dock_town_reading }
+  prerequisite = { focus = NW_IRE_council_dock_coalition_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 15 y = 11
+  prerequisite = { focus = NW_IRE_council_dock_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 13 y = 12
+  prerequisite = { focus = NW_IRE_council_dock_town_act }
+  prerequisite = { focus = NW_IRE_council_dock_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_IRE_council_dock_worker_act }
+  prerequisite = { focus = NW_IRE_council_dock_sea_act }
+  prerequisite = { focus = NW_IRE_council_dock_coalition_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_hearings
+  mutually_exclusive = { focus = NW_IRE_council_dock_reliefcorps_delegates }
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 3 y = 17
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_delegates
+  mutually_exclusive = { focus = NW_IRE_council_dock_reliefcorps_hearings }
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 11 y = 17
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 18
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_hearings focus = NW_IRE_council_dock_reliefcorps_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 19
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_reliefcorps_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 20
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_reliefcorps days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_dock_charter
+  icon = GFX_goal_nw_scene_carnation_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 7 y = 21
+  prerequisite = { focus = NW_IRE_council_dock_reliefcorps_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ire_dock add_idea = nw_charter_ire_dock }
+   if = { limit = { has_completed_focus = NW_IRE_council_dock_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_mandate_farm
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 2
+  prerequisite = { focus = NW_IRE_council_sitting_norton }
+  mutually_exclusive = { focus = NW_IRE_council_mandate_dock }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.122.b_req has_country_flag = nw_council_ire_backs_farm } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02
+   hidden_effect = { clr_country_flag = nw_council_ire_norton_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_farm }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 29 y = 3
+  prerequisite = { focus = NW_IRE_council_mandate_farm }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_settlement
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 4
+  prerequisite = { focus = NW_IRE_council_farm_office }
+  prerequisite = { focus = NW_IRE_council_farm_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_ire_farm
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 5
+  prerequisite = { focus = NW_IRE_council_farm_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 6
+  prerequisite = { focus = NW_IRE_council_farm_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 21 y = 7
+  prerequisite = { focus = NW_IRE_council_farm_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 7
+  prerequisite = { focus = NW_IRE_council_farm_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 7
+  prerequisite = { focus = NW_IRE_council_farm_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 8
+  prerequisite = { focus = NW_IRE_council_farm_tenants_delegates }
+  prerequisite = { focus = NW_IRE_council_farm_tenants_articles }
+  prerequisite = { focus = NW_IRE_council_farm_tenants_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 11
+  prerequisite = { focus = NW_IRE_council_farm_agreement focus = NW_IRE_council_farm_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 21 y = 12
+  prerequisite = { focus = NW_IRE_council_farm_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 12
+  prerequisite = { focus = NW_IRE_council_farm_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 21 y = 13
+  prerequisite = { focus = NW_IRE_council_farm_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 13
+  prerequisite = { focus = NW_IRE_council_farm_village_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_village_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 14
+  prerequisite = { focus = NW_IRE_council_farm_village_articles }
+  prerequisite = { focus = NW_IRE_council_farm_village_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_village days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 5
+  prerequisite = { focus = NW_IRE_council_farm_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 29 y = 6
+  prerequisite = { focus = NW_IRE_council_farm_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 29 y = 7
+  prerequisite = { focus = NW_IRE_council_farm_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 29 y = 8
+  prerequisite = { focus = NW_IRE_council_farm_coops_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 33 y = 6
+  prerequisite = { focus = NW_IRE_council_farm_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_coops_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 9
+  prerequisite = { focus = NW_IRE_council_farm_coops_articles }
+  prerequisite = { focus = NW_IRE_council_farm_coops_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coops days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_motion
+  icon = GFX_goal_nw_scene_dove_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 15
+  prerequisite = { focus = NW_IRE_council_farm_village_act }
+  prerequisite = { focus = NW_IRE_council_farm_coops_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_hearings
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 16
+  prerequisite = { focus = NW_IRE_council_farm_poor_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_delegates
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 24 y = 17
+  prerequisite = { focus = NW_IRE_council_farm_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 30 y = 17
+  prerequisite = { focus = NW_IRE_council_farm_poor_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_war_support = 0.005
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_reading
+  icon = GFX_goal_nw_scene_union_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 30 y = 18
+  prerequisite = { focus = NW_IRE_council_farm_poor_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_poor_act
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 19
+  prerequisite = { focus = NW_IRE_council_farm_poor_delegates }
+  prerequisite = { focus = NW_IRE_council_farm_poor_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_poor days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 9
+  prerequisite = { focus = NW_IRE_council_farm_tenants_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.54 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 21 y = 10
+  prerequisite = { focus = NW_IRE_council_farm_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_farm_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.54.a_req has_country_flag = nw_cabinet_ire_farm_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 10
+  prerequisite = { focus = NW_IRE_council_farm_dispute }
+  mutually_exclusive = { focus = NW_IRE_council_farm_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.54.b_req has_country_flag = nw_cabinet_ire_farm_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 20
+  prerequisite = { focus = NW_IRE_council_farm_poor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_hearings
+  mutually_exclusive = { focus = NW_IRE_council_farm_district_delegates }
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 21 y = 21
+  prerequisite = { focus = NW_IRE_council_farm_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_delegates
+  mutually_exclusive = { focus = NW_IRE_council_farm_district_hearings }
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 25 y = 21
+  prerequisite = { focus = NW_IRE_council_farm_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 22
+  prerequisite = { focus = NW_IRE_council_farm_district_hearings focus = NW_IRE_council_farm_district_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 23
+  prerequisite = { focus = NW_IRE_council_farm_district_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_district_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 23 y = 24
+  prerequisite = { focus = NW_IRE_council_farm_district_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_district days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 20
+  prerequisite = { focus = NW_IRE_council_farm_poor_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 29 y = 21
+  prerequisite = { focus = NW_IRE_council_farm_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_IRE_council_agenda
+  x = 33 y = 21
+  prerequisite = { focus = NW_IRE_council_farm_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 22
+  prerequisite = { focus = NW_IRE_council_farm_delegation_hearings }
+  prerequisite = { focus = NW_IRE_council_farm_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 23
+  prerequisite = { focus = NW_IRE_council_farm_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 31 y = 24
+  prerequisite = { focus = NW_IRE_council_farm_delegation_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_farm_charter
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_IRE_council_agenda
+  x = 27 y = 25
+  prerequisite = { focus = NW_IRE_council_farm_district_act }
+  prerequisite = { focus = NW_IRE_council_farm_delegation_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_ire_farm add_idea = nw_charter_ire_farm }
+   if = { limit = { has_completed_focus = NW_IRE_council_farm_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_IRE_council_after_charter
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = -17 y = 33
+  prerequisite = { focus = NW_IRE_council_province_charter focus = NW_IRE_council_president_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_after_union
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 17 y = 26
+  prerequisite = { focus = NW_IRE_council_dock_charter focus = NW_IRE_council_farm_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02 add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_after_london
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 0 y = 34
+  prerequisite = { focus = NW_IRE_council_after_charter focus = NW_IRE_council_after_union }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { ENG = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_ire_london }
+    ENG = { country_event = { id = nw_conference.240 } }
+    custom_effect_tooltip = nw_agreement_ire_london
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_IRE_council_after_family
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_IRE_council_agenda
+  x = 0 y = 35
+  prerequisite = { focus = NW_IRE_council_after_london }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ire_london_signed has_country_flag = nw_contact_ire_london_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_ire_london_refused has_country_flag = nw_contact_ire_london_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_IRE_council_opening_belfast
+  relative_position_id = NW_IRE_council_agenda
+  prerequisite = { focus = NW_IRE_council_agenda }
+  icon = GFX_goal_nw_scene_code_green
+  x = 0 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_president
+  available = { OR = { has_completed_focus = NW_IRE_council_president_settlement has_completed_focus = NW_IRE_council_province_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 143 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_president_ally
+  prerequisite = { focus = NW_IRE_embassy_president }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 141 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { if = { limit = { USA = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } USA = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_president_sentry
+  prerequisite = { focus = NW_IRE_embassy_president }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 145 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_dock
+  available = { OR = { has_completed_focus = NW_IRE_council_dock_settlement has_completed_focus = NW_IRE_council_farm_settlement } }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 153 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_dock_reserve
+  prerequisite = { focus = NW_IRE_embassy_dock }
+  icon = GFX_goal_nw_scene_helmet_black
+  x = 151 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_manpower = 2500 army_experience = 10 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_IRE_embassy_dock_sentry
+  prerequisite = { focus = NW_IRE_embassy_dock }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 155 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
+ }
+}

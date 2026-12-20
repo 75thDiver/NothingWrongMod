@@ -1,0 +1,373 @@
+nwd_military = {
+ set_country_flag = nwd_staff
+ clr_country_flag = nw_parliament_active
+ set_country_flag = nwb_budget
+ set_country_flag = nwb_date9
+ clr_country_flag = nwb_reading_open
+ clr_country_flag = nwb_petition_live
+ add_ideas = nwd_generals
+ mark_focus_tree_layout_dirty = yes
+}
+# Called in the member's scope. Membership is never inferred from being a German puppet.
+nwd_admit = {
+ if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = event_target:nwd_capital } } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+ if = { limit = { is_subject = yes NOT = { is_subject_of = event_target:nwd_capital } } overlord = { end_puppet = PREV } }
+ set_country_flag = nwd_land
+ if = { limit = { NOT = { is_subject_of = event_target:nwd_capital } } event_target:nwd_capital = { puppet = { target = PREV end_wars = no end_civil_wars = no } } }
+ event_target:nwd_capital = { set_autonomy = { target = PREV autonomy_state = autonomy_nw_bund_land freedom_level = 0.95 } }
+ set_variable = { nwd_trust = 55 }
+ set_country_flag = { flag = nwd_cooldown days = 90 }
+ load_focus_tree = { tree = NW_GER_land_tree keep_completed = no }
+ if = { limit = { event_target:nwd_capital = { has_idea = nwd_league } } add_ideas = nwd_league }
+ if = { limit = { event_target:nwd_capital = { has_idea = nwd_high } } add_ideas = nwd_high }
+ event_target:nwd_capital = { nwd_recount = yes }
+}
+nwd_found = {
+ custom_effect_tooltip = nwd_division_tt
+ hidden_effect = {
+  set_country_flag = nwd_union
+  set_capital = { state = 64 remember_old_capital = no }
+  save_global_event_target_as = nwd_capital
+  clr_country_flag = nw_parliament_active
+  clr_country_flag = nw_pan_europe
+  clr_country_flag = nwb_reading_open
+  clr_country_flag = nwb_petition_live
+  clr_country_flag = nwb_republic
+  remove_ideas = nwb_republic
+  set_cosmetic_tag = NWD_BUND
+  set_party_name = { ideology = democratic name = nwd_party long_name = nwd_party_long }
+  load_focus_tree = { tree = NW_GER_bund_tree keep_completed = no }
+  if = {
+   limit = { NOT = { country_exists = BAY } OR = { owns_state = 53 owns_state = 52 owns_state = 54 } }
+   if = { limit = { owns_state = 53 } 53 = { transfer_state_to = BAY } }
+   if = { limit = { owns_state = 52 } 52 = { transfer_state_to = BAY } }
+   if = { limit = { owns_state = 54 } 54 = { transfer_state_to = BAY } }
+   BAY = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   BAY = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = WUR } OR = { owns_state = 50 } }
+   if = { limit = { owns_state = 50 } 50 = { transfer_state_to = WUR } }
+   WUR = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   WUR = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = BAD } OR = { owns_state = 978 } }
+   if = { limit = { owns_state = 978 } 978 = { transfer_state_to = BAD } }
+   BAD = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   BAD = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = SAX } OR = { owns_state = 65 } }
+   if = { limit = { owns_state = 65 } 65 = { transfer_state_to = SAX } }
+   SAX = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   SAX = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = THU } OR = { owns_state = 60 } }
+   if = { limit = { owns_state = 60 } 60 = { transfer_state_to = THU } }
+   THU = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   THU = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = HES } OR = { owns_state = 55 } }
+   if = { limit = { owns_state = 55 } 55 = { transfer_state_to = HES } }
+   HES = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   HES = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = RHI } OR = { owns_state = 42 owns_state = 51 } }
+   if = { limit = { owns_state = 42 } 42 = { transfer_state_to = RHI } }
+   if = { limit = { owns_state = 51 } 51 = { transfer_state_to = RHI } }
+   RHI = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   RHI = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = HAN } OR = { owns_state = 59 owns_state = 56 owns_state = 57 } }
+   if = { limit = { owns_state = 59 } 59 = { transfer_state_to = HAN } }
+   if = { limit = { owns_state = 56 } 56 = { transfer_state_to = HAN } }
+   if = { limit = { owns_state = 57 } 57 = { transfer_state_to = HAN } }
+   HAN = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   HAN = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = MEK } OR = { owns_state = 61 } }
+   if = { limit = { owns_state = 61 } 61 = { transfer_state_to = MEK } }
+   MEK = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   MEK = { set_country_flag = nwd_initial_corps }
+  }
+  if = {
+   limit = { NOT = { country_exists = SHL } OR = { owns_state = 58 owns_state = 909 owns_state = 912 } }
+   if = { limit = { owns_state = 58 } 58 = { transfer_state_to = SHL } }
+   if = { limit = { owns_state = 909 } 909 = { transfer_state_to = SHL } }
+   if = { limit = { owns_state = 912 } 912 = { transfer_state_to = SHL } }
+   SHL = { set_politics = { ruling_party = democratic elections_allowed = no } set_popularities = { democratic = 65 neutrality = 25 communism = 5 fascism = 5 } nwd_admit = yes }
+   SHL = { set_country_flag = nwd_initial_corps }
+  }
+  country_event = { id = nwbound.23 days = 1 }
+  nwd_recount = yes
+  mark_focus_tree_layout_dirty = yes
+ }
+}
+
+nwd_recount = {
+ set_variable = { global.nwd_yes = 0 }
+ set_variable = { global.nwd_total = 0 }
+ every_subject_country = {
+  limit = { nwd_member = yes }
+  clamp_variable = { var = nwd_trust min = 0 max = 100 }
+  if = { limit = { has_country_flag = nwd_walloon } event_target:nwd_capital = { set_variable = { global.nwd_delegate_WAL = PREV } set_variable = { global.nwd_score_WAL = PREV.nwd_trust } } }
+  if = { limit = { original_tag = BAY } event_target:nwd_capital = { set_variable = { global.nwd_delegate_BAY = PREV } set_variable = { global.nwd_score_BAY = PREV.nwd_trust } } }
+  if = { limit = { original_tag = WUR } event_target:nwd_capital = { set_variable = { global.nwd_delegate_WUR = PREV } set_variable = { global.nwd_score_WUR = PREV.nwd_trust } } }
+  if = { limit = { original_tag = BAD } event_target:nwd_capital = { set_variable = { global.nwd_delegate_BAD = PREV } set_variable = { global.nwd_score_BAD = PREV.nwd_trust } } }
+  if = { limit = { original_tag = SAX } event_target:nwd_capital = { set_variable = { global.nwd_delegate_SAX = PREV } set_variable = { global.nwd_score_SAX = PREV.nwd_trust } } }
+  if = { limit = { original_tag = THU } event_target:nwd_capital = { set_variable = { global.nwd_delegate_THU = PREV } set_variable = { global.nwd_score_THU = PREV.nwd_trust } } }
+  if = { limit = { original_tag = HES } event_target:nwd_capital = { set_variable = { global.nwd_delegate_HES = PREV } set_variable = { global.nwd_score_HES = PREV.nwd_trust } } }
+  if = { limit = { original_tag = RHI } event_target:nwd_capital = { set_variable = { global.nwd_delegate_RHI = PREV } set_variable = { global.nwd_score_RHI = PREV.nwd_trust } } }
+  if = { limit = { original_tag = HAN } event_target:nwd_capital = { set_variable = { global.nwd_delegate_HAN = PREV } set_variable = { global.nwd_score_HAN = PREV.nwd_trust } } }
+  if = { limit = { original_tag = MEK } event_target:nwd_capital = { set_variable = { global.nwd_delegate_MEK = PREV } set_variable = { global.nwd_score_MEK = PREV.nwd_trust } } }
+  if = { limit = { original_tag = SHL } event_target:nwd_capital = { set_variable = { global.nwd_delegate_SHL = PREV } set_variable = { global.nwd_score_SHL = PREV.nwd_trust } } }
+  if = { limit = { original_tag = AUS } event_target:nwd_capital = { set_variable = { global.nwd_delegate_AUS = PREV } set_variable = { global.nwd_score_AUS = PREV.nwd_trust } } }
+  if = { limit = { original_tag = SWI } event_target:nwd_capital = { set_variable = { global.nwd_delegate_SWI = PREV } set_variable = { global.nwd_score_SWI = PREV.nwd_trust } } }
+  if = { limit = { original_tag = HOL } event_target:nwd_capital = { set_variable = { global.nwd_delegate_HOL = PREV } set_variable = { global.nwd_score_HOL = PREV.nwd_trust } } }
+  if = { limit = { original_tag = BEL NOT = { has_country_flag = nwd_walloon } } event_target:nwd_capital = { set_variable = { global.nwd_delegate_BEL = PREV } set_variable = { global.nwd_score_BEL = PREV.nwd_trust } } }
+  if = { limit = { original_tag = LUX } event_target:nwd_capital = { set_variable = { global.nwd_delegate_LUX = PREV } set_variable = { global.nwd_score_LUX = PREV.nwd_trust } } }
+  if = { limit = { original_tag = DEN } event_target:nwd_capital = { set_variable = { global.nwd_delegate_DEN = PREV } set_variable = { global.nwd_score_DEN = PREV.nwd_trust } } }
+  if = { limit = { original_tag = NOR } event_target:nwd_capital = { set_variable = { global.nwd_delegate_NOR = PREV } set_variable = { global.nwd_score_NOR = PREV.nwd_trust } } }
+  if = { limit = { original_tag = SWE } event_target:nwd_capital = { set_variable = { global.nwd_delegate_SWE = PREV } set_variable = { global.nwd_score_SWE = PREV.nwd_trust } } }
+  if = { limit = { original_tag = ICE } event_target:nwd_capital = { set_variable = { global.nwd_delegate_ICE = PREV } set_variable = { global.nwd_score_ICE = PREV.nwd_trust } } }
+  if = { limit = { original_tag = ENG } event_target:nwd_capital = { set_variable = { global.nwd_delegate_ENG = PREV } set_variable = { global.nwd_score_ENG = PREV.nwd_trust } } }
+  event_target:nwd_capital = { add_to_variable = { global.nwd_total = 1 } }
+  if = { limit = { check_variable = { nwd_trust > 49 } } event_target:nwd_capital = { add_to_variable = { global.nwd_yes = 1 } } }
+ }
+}
+nwd_close = {
+ clr_country_flag = nwd_petition
+ clr_country_flag = nwd_need_rifles
+ clr_country_flag = nwd_need_credit
+ clr_country_flag = nwd_need_peace
+ event_target:nwd_capital = { clr_country_flag = nwd_pending set_country_flag = { flag = nwd_recess days = 45 } }
+}
+nwd_session = {
+ if = {
+  limit = { has_country_flag = nwd_pending }
+  if = {
+   limit = { NOT = { any_subject_country = { nwd_member = yes has_country_flag = nwd_petition } } }
+   clr_country_flag = nwd_pending
+  }
+  else_if = {
+   limit = { NOT = { has_country_flag = nwd_deadline } }
+   every_subject_country = { limit = { nwd_member = yes has_country_flag = nwd_petition } add_to_variable = { nwd_trust = -8 } nwd_close = yes }
+  }
+ }
+ else_if = {
+  limit = { NOT = { has_country_flag = nwd_recess } }
+  random_subject_country = {
+   limit = {
+    nwd_member = yes has_capitulated = no NOT = { has_country_flag = nwd_cooldown }
+    OR = { has_stability < 0.50 NOT = { has_equipment = { infantry_equipment > 299 } } num_of_civilian_factories < 3 }
+   }
+   if = { limit = { has_stability < 0.50 } set_country_flag = nwd_need_peace }
+   else_if = { limit = { NOT = { has_equipment = { infantry_equipment > 299 } } } set_country_flag = nwd_need_rifles }
+   else = { set_country_flag = nwd_need_credit }
+   set_country_flag = nwd_petition
+   set_country_flag = { flag = nwd_cooldown days = 180 }
+   event_target:nwd_capital = {
+    set_country_flag = nwd_pending
+    set_country_flag = { flag = nwd_deadline days = 60 }
+   }
+  }
+ }
+ nwd_recount = yes
+}
+
+nwd_mobilise = {
+ every_subject_country = { limit = { nwd_member = yes } add_to_variable = { nwd_trust = -6 } }
+ nwd_recount = yes
+}
+nwd_campaign = {
+ if = {
+  limit = { nwd_target = yes }
+  ROOT = { nwd_mobilise = yes }
+  set_country_flag = nwd_wartime
+  if = { limit = { NOT = { has_war_with = ROOT } } ROOT = { declare_war_on = { target = PREV type = annex_everything } } }
+ }
+}
+# State scope. The first occupied homeland district creates the new Land.
+# Later districts use the *same* country even if a different Land takes them.
+nwd_take_district = {
+ save_event_target_as = nwd_seat
+ owner = { save_event_target_as = nwd_enemy }
+ if = {
+  limit = { owner = { has_variable = nwd_successor var:nwd_successor = { exists = yes nwd_member = yes } } }
+  owner = { var:nwd_successor = { save_global_event_target_as = nwd_recipient } }
+  add_core_of = event_target:nwd_recipient
+  transfer_state_to = event_target:nwd_recipient
+ }
+ else = {
+  owner = {
+   create_dynamic_country = { original_tag = THIS reserve_dynamic_country = yes save_global_event_target_as = nwd_recipient }
+   if = { limit = { has_event_target = nwd_recipient } set_variable = { nwd_successor = event_target:nwd_recipient } }
+  }
+  if = {
+   limit = { has_event_target = nwd_recipient }
+   add_core_of = event_target:nwd_recipient
+   transfer_state_to = event_target:nwd_recipient
+   event_target:nwd_recipient = {
+    set_capital = { state = event_target:nwd_seat remember_old_capital = no }
+    set_research_slots = 3
+    set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+    add_manpower = 7000
+    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 }
+    set_politics = { ruling_party = democratic elections_allowed = no }
+    set_popularities = { democratic = 55 neutrality = 25 communism = 10 fascism = 10 }
+    if = { limit = { original_tag = BEL } set_cosmetic_tag = BEL_flanders }
+    nwd_admit = yes
+    set_variable = { nwd_trust = 42 }
+    reserve_dynamic_country = no
+    if = {
+     limit = { event_target:nwd_enemy = { exists = yes has_capitulated = no has_war_with = event_target:nwd_capital } NOT = { has_war_with = event_target:nwd_enemy } }
+     add_to_war = { targeted_alliance = event_target:nwd_capital enemy = event_target:nwd_enemy hostility_reason = asked_to_join single_target_only = yes }
+    }
+   }
+  }
+ }
+ clear_global_event_target = nwd_recipient
+}
+nwd_finish_campaign = {
+ clr_country_flag = nwd_wartime
+ if = { limit = { has_war_with = event_target:nwd_capital } white_peace = event_target:nwd_capital }
+ if = {
+  limit = { tag = BEL OR = { owns_state = 34 owns_state = 980 } }
+  set_cosmetic_tag = NWD_WALLONIA
+  set_country_flag = nwd_walloon
+  nwd_admit = yes
+ }
+ event_target:nwd_capital = { nwd_recount = yes }
+}
+nwd_recover_alsace = {
+ if = { limit = { owns_state = 28 } 28 = { transfer_state_to = event_target:nwd_capital } }
+ clr_country_flag = nwd_french_war
+ if = { limit = { has_war_with = event_target:nwd_capital } white_peace = event_target:nwd_capital }
+}
+nwd_front = {
+ every_enemy_country = {
+  limit = { has_country_flag = nwd_wartime }
+  every_owned_state = {
+   limit = { nwd_homeland = yes controller = { nwd_participant = yes } is_fully_controlled_by = CONTROLLER is_capital = no }
+   nwd_take_district = yes
+  }
+  if = {
+   limit = {
+    NOT = { any_owned_state = { nwd_homeland = yes } }
+    OR = {
+     NOT = { tag = BEL }
+     NOT = { any_owned_state = { OR = { state = 34 state = 980 } NOT = { controller = { nwd_participant = yes } is_fully_controlled_by = CONTROLLER } } }
+    }
+   }
+   nwd_finish_campaign = yes
+  }
+ }
+ if = {
+  limit = { has_war_with = FRA FRA = { has_country_flag = nwd_french_war owns_state = 28 } 28 = { is_fully_controlled_by = CONTROLLER controller = { nwd_participant = yes } } }
+  FRA = { nwd_recover_alsace = yes }
+ }
+}
+
+nwd_western_war = {
+ if = {
+  limit = { country_exists = FRA NOT = { is_in_faction_with = FRA } }
+  nwd_mobilise = yes
+  FRA = { set_country_flag = nwd_french_war }
+  if = { limit = { NOT = { has_war_with = FRA } } declare_war_on = { target = FRA type = annex_everything } }
+ }
+}
+
+
+nwd_prefer = {
+ if = {
+  limit = { NOT = { has_country_flag = nwb_settled } NOT = { has_country_flag = nwb_sept_check } NOT = { has_country_flag = nwd_challenge } }
+  set_variable = { nwd_candidate = nwd_nominee }
+  set_country_flag = nwd_promised
+  custom_effect_tooltip = nwd_pledge_tt
+ }
+}
+nwd_struggle = {
+ if = {
+  limit = { NOT = { has_country_flag = nwb_settled } NOT = { has_country_flag = nwb_sept_check } }
+  set_country_flag = nwd_challenge
+  set_variable = { nwd_candidate = nwd_nominee }
+  custom_effect_tooltip = nwd_dissent_tt
+ }
+}
+nwd_resolve = {
+ if = {
+  limit = {
+   tag = GER has_country_flag = nwb_sept_check
+   NOT = { has_country_flag = nwb_belligerent }
+   NOT = { has_country_flag = nwb_settled }
+   NOT = { has_country_flag = nwd_result_sent }
+  }
+  set_country_flag = nwd_result_sent
+  if = { limit = { has_country_flag = nwd_officers } set_variable = { nwd_candidate = 17 } }
+  else_if = {
+   limit = {
+    has_country_flag = nwd_promised
+    check_variable = { nwd_candidate = 0 }
+    has_country_flag = nwb_signed has_country_flag = nwb_budget
+    check_variable = { nwb_support > 198 }
+   }
+   set_variable = { nwd_candidate = 0 }
+  }
+  else_if = {
+   limit = { OR = { NOT = { has_country_flag = nwd_promised } check_variable = { nwd_candidate = 0 } } }
+   if = { limit = { has_country_flag = nwb_jobs has_country_flag = nwb_rights } set_variable = { nwd_candidate = 2 } }
+   else_if = { limit = { has_country_flag = nwb_decree } set_variable = { nwd_candidate = 5 } }
+   else = { set_variable = { nwd_candidate = 4 } }
+  }
+  country_event = { id = nwbound.20 }
+ }
+}
+
+nwd_mutiny_1 = {
+ if = {
+  limit = { NOT = { has_country_flag = nwb_belligerent } }
+  set_country_flag = nwd_mutinous
+  set_country_flag = nwd_mutiny_1
+  set_variable = { nwb_land1 = 74 }
+  country_event = { id = nwbound.22 }
+ }
+}
+
+nwd_mutiny_2 = {
+ if = {
+  limit = { NOT = { has_country_flag = nwb_belligerent } }
+  set_country_flag = nwd_mutinous
+  set_country_flag = nwd_mutiny_2
+  set_variable = { nwb_land2 = 74 }
+  country_event = { id = nwbound.22 }
+ }
+}
+
+nwd_mutiny_3 = {
+ if = {
+  limit = { NOT = { has_country_flag = nwb_belligerent } }
+  set_country_flag = nwd_mutinous
+  set_country_flag = nwd_mutiny_3
+  set_variable = { nwb_land3 = 74 }
+  country_event = { id = nwbound.22 }
+ }
+}
+
+nwd_corps = {
+ if = { limit = { BAY = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = BAY size = 0 army_ratio = 0.075 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } BAY = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { WUR = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = WUR size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } WUR = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { BAD = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = BAD size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } BAD = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { SAX = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = SAX size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } SAX = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { THU = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = THU size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } THU = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { HES = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = HES size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } HES = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { RHI = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = RHI size = 0 army_ratio = 0.075 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } RHI = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { HAN = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = HAN size = 0 army_ratio = 0.075 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } HAN = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { MEK = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = MEK size = 0 army_ratio = 0.04 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } MEK = { clr_country_flag = nwd_initial_corps } }
+ if = { limit = { SHL = { nwd_member = yes has_country_flag = nwd_initial_corps } } transfer_units_fraction = { target = SHL size = 0 army_ratio = 0.075 navy_ratio = 0 air_ratio = 0 stockpile_ratio = 0.025 keep_unit_leaders_trigger = { always = yes } } SHL = { clr_country_flag = nwd_initial_corps } }
+}

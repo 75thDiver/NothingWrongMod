@@ -1,760 +1,2401 @@
 focus_tree = {
- id = NW_POL_tree
- default = no
- country = { factor = 0 modifier = { add = 200000 tag = POL } }
- continuous_focus_position = { x = 50 y = 1500 }
+    id = NW_POL_tree
+    default = no
+    country = { factor = 0 modifier = { add = 200000 tag = POL } }
+    continuous_focus_position = { x = 3260 y = 1000 }
+    shared_focus = NW_POL_mills
+    shared_focus = NW_POL_roll
+    shared_focus = NW_POL_hangar
 
- focus = {
-  id = NW_POL_sejm
-  icon = GFX_goal_nw_scene_reichstag_gold
-  x = 9 y = 0
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   country_event = { id = nw_crowns.1 }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_sejm
+        icon = GFX_goal_nw_scene_reichstag_gold
+        x = 12 y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_crowns.1 } }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_school
-  icon = GFX_focus_generic_education
-  relative_position_id = NW_POL_sejm
-  x = -5 y = 1
-  prerequisite = { focus = NW_POL_sejm }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   add_political_power = 30 add_stability = 0.015
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_oath
+        icon = GFX_goal_nw_scene_crown_gold
+        relative_position_id = NW_POL_sejm
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_sejm }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_crowns.2 } }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_oath
-  icon = GFX_goal_nw_scene_mandate_blue
-  relative_position_id = NW_POL_sejm
-  x = 5 y = 1
-  prerequisite = { focus = NW_POL_sejm }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   country_event = { id = nw_crowns.2 }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_files
+        icon = GFX_goal_nw_scene_code_black
+        relative_position_id = NW_POL_sejm
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_sejm }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_crowns.3 } }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_normal
-  icon = GFX_focus_generic_education
-  relative_position_id = NW_POL_school
-  x = -2 y = 1
-  prerequisite = { focus = NW_POL_school }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_normal bonus = 1 uses = 1 category = electronics }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_military
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_sejm
+        x = -6 y = 1
+        prerequisite = { focus = NW_POL_sejm }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { army_experience = 12 }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_county
-  icon = GFX_goal_nw_scene_code_green
-  relative_position_id = NW_POL_school
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_school }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   add_stability = 0.03
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_cadres
+        icon = GFX_focus_generic_diverse_army
+        relative_position_id = NW_POL_military
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_military }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_crown
-  icon = GFX_goal_nw_scene_crown
-  relative_position_id = NW_POL_oath
-  x = -2 y = 1
-  prerequisite = { focus = NW_POL_oath }
-  mutually_exclusive = { focus = NW_POL_local }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_crown
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_statute
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_cadres
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_cadres }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_ideas = nw_crown_pl_statute }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_local
-  icon = GFX_goal_nw_scene_ballot_blue
-  relative_position_id = NW_POL_oath
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_oath }
-  mutually_exclusive = { focus = NW_POL_crown }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_local
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_petition
+        icon = GFX_goal_nw_scene_accord_blue
+        relative_position_id = NW_POL_statute
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_statute }
+        available = { is_subject_of = SOV has_war = no SOV = { has_war = no NOT = { has_country_flag = nw_rus_war_started } } }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { custom_effect_tooltip = nw_crown_treaty_hint SOV = { country_event = { id = nw_home_rule.1 days = 1 } } }
+        ai_will_do = { factor = 1 }
+    }
 
- focus = {
-  id = NW_POL_classes
-  icon = GFX_goal_nw_scene_justice_gold
-  relative_position_id = NW_POL_normal
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_normal }
-  prerequisite = { focus = NW_POL_county }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   add_political_power = 55
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_agenda
+        icon = GFX_goal_nw_scene_ballot_gold
+        relative_position_id = NW_POL_oath
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_oath }
+        prerequisite = { focus = NW_POL_files }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nwpol.20 } }
+        ai_will_do = { factor = 15 }
+    }
 
- focus = {
-  id = NW_POL_files
-  icon = GFX_focus_generic_public_meetings
-  relative_position_id = NW_POL_crown
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_crown focus = NW_POL_local }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 5
-  completion_reward = {
-   country_event = { id = nw_crowns.3 }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_sitting_crown
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_council_agenda
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_agenda }
+        allow_branch = { has_country_flag = nwpl_crown }
+        available = { has_country_flag = nwpl_crown }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_coalition.181 } }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_compact
-  icon = GFX_goal_nw_scene_accord_gold
-  relative_position_id = NW_POL_classes
-  x = 5 y = 1
-  prerequisite = { focus = NW_POL_classes }
-  prerequisite = { focus = NW_POL_files }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 10
-  completion_reward = {
-   add_political_power = 30 add_stability = 0.015
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_sitting_local
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_council_agenda
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_agenda }
+        allow_branch = { has_country_flag = nwpl_local }
+        available = { has_country_flag = nwpl_local }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_coalition.182 } }
+        ai_will_do = { factor = 12 }
+    }
 
- focus = {
-  id = NW_POL_customs
-  icon = GFX_focus_generic_currency_reforms
-  relative_position_id = NW_POL_compact
-  x = -3 y = 1
-  prerequisite = { focus = NW_POL_compact }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 7
-  completion_reward = {
-   if = { limit = { is_subject_of = SOV } SOV = { add_political_power = 15 } add_political_power = 35 } else = { add_political_power = 25 } add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_mandate_national
+        icon = GFX_focus_generic_education
+        relative_position_id = NW_POL_council_sitting_crown
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_sitting_crown }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        available = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { clr_country_flag = nw_council_pol_crown_floor add_political_power = 30 }
+        ai_will_do = { factor = 10 }
+    }
 
- focus = {
-  id = NW_POL_levy
-  icon = GFX_goal_nw_scene_helmet_blue
-  relative_position_id = NW_POL_compact
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_compact }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 7
-  completion_reward = {
-   add_manpower = 3500 army_experience = 10 if = { limit = { is_subject_of = SOV } SOV = { army_experience = 5 } }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_settlement
+        icon = GFX_goal_nw_scene_keys_gold
+        relative_position_id = NW_POL_council_mandate_national
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_mandate_national }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_ideas = nw_settlement_pol_national country_event = { id = nwcourse.61 } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_statute
-  icon = GFX_goal_nw_scene_mandate_gold
-  relative_position_id = NW_POL_customs
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_customs }
-  prerequisite = { focus = NW_POL_levy }
-  available = { is_subject_of = SOV }
-  bypass = { NOT = { is_subject_of = SOV } }
-  search_filters = { FOCUS_FILTER_POLITICAL }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_statute
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_0
+        icon = GFX_focus_generic_education
+        relative_position_id = NW_POL_council_national_settlement
+        x = -8 y = 1
+        prerequisite = { focus = NW_POL_council_national_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_mills
-  icon = GFX_goal_nw_scene_mill_green
-  x = 25 y = 0
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 5
-  completion_reward = {
-   add_political_power = 55
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_national_schools_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_textile
-  icon = GFX_focus_generic_industry_3
-  relative_position_id = NW_POL_mills
-  x = -3 y = 1
-  prerequisite = { focus = NW_POL_mills }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 7
-  completion_reward = {
-   nw_econ_build_industrial_complex_1 = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_2
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_national_schools_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_ore
-  icon = GFX_goal_nw_scene_guild_black
-  relative_position_id = NW_POL_mills
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_mills }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_ore bonus = 1 uses = 1 category = industry }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_3
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_national_schools_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_bank
-  icon = GFX_focus_generic_currency_reforms
-  relative_position_id = NW_POL_textile
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_textile }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_bank
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_4
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_national_schools_2
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_press
-  icon = GFX_focus_generic_improve_roads
-  relative_position_id = NW_POL_ore
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_ore }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 10
-  completion_reward = {
-   nw_econ_build_arms_factory_1 = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_schools_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_national_schools_3
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_3 }
+        prerequisite = { focus = NW_POL_council_national_schools_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_junction
-  icon = GFX_goal_nw_scene_express_green
-  relative_position_id = NW_POL_bank
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_bank }
-  prerequisite = { focus = NW_POL_press }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_0
+        icon = GFX_goal_nw_scene_reichstag_gold
+        relative_position_id = NW_POL_council_national_settlement
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_roads
-  icon = GFX_focus_generic_improve_roads
-  relative_position_id = NW_POL_junction
-  x = -4 y = 1
-  prerequisite = { focus = NW_POL_junction }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 5
-  completion_reward = {
-   nw_econ_other_roads = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_national_caucus_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_caucus_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_cars
-  icon = GFX_goal_generic_army_motorized
-  relative_position_id = NW_POL_junction
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_junction }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 220 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_2
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_national_caucus_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_caucus_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_lab
-  icon = GFX_focus_generic_education
-  relative_position_id = NW_POL_junction
-  x = 4 y = 1
-  prerequisite = { focus = NW_POL_junction }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_lab bonus = 1 uses = 1 category = electronics }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_3
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_national_caucus_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_caucus_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_land
-  icon = GFX_goal_nw_scene_plough_green
-  relative_position_id = NW_POL_roads
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_roads }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 7
-  completion_reward = {
-   nw_econ_build_industrial_complex_1 = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_4
+        icon = GFX_focus_generic_limited_social_mobilization
+        relative_position_id = NW_POL_council_national_caucus_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_caucus_1 }
+        prerequisite = { focus = NW_POL_council_national_caucus_2 }
+        prerequisite = { focus = NW_POL_council_national_caucus_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_optics
-  icon = GFX_goal_nw_scene_code_blue
-  relative_position_id = NW_POL_lab
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_lab }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_caucus_act
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_national_caucus_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_caucus_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_district
-  icon = GFX_goal_nw_scene_mill_gold
-  relative_position_id = NW_POL_land
-  x = 4 y = 1
-  prerequisite = { focus = NW_POL_land }
-  prerequisite = { focus = NW_POL_cars }
-  prerequisite = { focus = NW_POL_optics }
-  search_filters = { FOCUS_FILTER_INDUSTRY }
-  cost = 10
-  completion_reward = {
-   nw_econ_build_arms_factory_2 = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_0
+        icon = GFX_goal_nw_scene_guild_gold
+        relative_position_id = NW_POL_council_national_settlement
+        x = 8 y = 1
+        prerequisite = { focus = NW_POL_council_national_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_chairs
-  icon = GFX_focus_generic_education
-  relative_position_id = NW_POL_district
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_district }
-  search_filters = { FOCUS_FILTER_RESEARCH }
-  cost = 10
-  completion_reward = {
-   add_research_slot = 1
-   set_country_flag = nw_crown_university
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_1
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_national_trade_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_trade_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_roll
-  icon = GFX_goal_nw_scene_helmet_gold
-  x = 40 y = 0
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 5
-  completion_reward = {
-   army_experience = 20
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_national_trade_1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_trade_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_horse
-  icon = GFX_goal_nw_scene_rider_black
-  relative_position_id = NW_POL_roll
-  x = -5 y = 1
-  prerequisite = { focus = NW_POL_roll }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 5
-  completion_reward = {
-   add_manpower = 3500 army_experience = 10
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_3
+        icon = GFX_goal_generic_army_motorized
+        relative_position_id = NW_POL_council_national_trade_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_trade_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_orders
-  icon = GFX_goal_nw_scene_code_black
-  relative_position_id = NW_POL_roll
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_roll }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 4
-  completion_reward = {
-   add_command_power = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_4
+        icon = GFX_goal_generic_construct_civ_factory
+        relative_position_id = NW_POL_council_national_trade_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_trade_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_fort
-  icon = GFX_focus_generic_home_defense
-  relative_position_id = NW_POL_roll
-  x = 5 y = 1
-  prerequisite = { focus = NW_POL_roll }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_fort bonus = 1 uses = 1 category = engineers_tech }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_trade_act
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_national_trade_2
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_trade_2 }
+        prerequisite = { focus = NW_POL_council_national_trade_3 }
+        prerequisite = { focus = NW_POL_council_national_trade_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_harness
-  icon = GFX_goal_nw_scene_rider_green
-  relative_position_id = NW_POL_horse
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_horse }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_dispute
+        icon = GFX_focus_generic_court
+        relative_position_id = NW_POL_council_national_schools_act
+        x = 8 y = 1
+        prerequisite = { focus = NW_POL_council_national_schools_act }
+        prerequisite = { focus = NW_POL_council_national_caucus_act }
+        prerequisite = { focus = NW_POL_council_national_trade_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_ministry.80 } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_reserve
-  icon = GFX_goal_nw_scene_ballot_green
-  relative_position_id = NW_POL_orders
-  x = -2 y = 1
-  prerequisite = { focus = NW_POL_orders }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 5
-  completion_reward = {
-   add_manpower = 8000
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_agreement
+        icon = GFX_goal_nw_scene_accord_green
+        relative_position_id = NW_POL_council_national_dispute
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        available = { has_country_flag = nw_cabinet_pol_national_agreement }
+        mutually_exclusive = { focus = NW_POL_council_national_order }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_guns
-  icon = GFX_goal_generic_army_artillery
-  relative_position_id = NW_POL_orders
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_orders }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_guns bonus = 1 uses = 1 category = artillery }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_order
+        icon = GFX_goal_nw_scene_code_black
+        relative_position_id = NW_POL_council_national_dispute
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        available = { has_country_flag = nw_cabinet_pol_national_order }
+        mutually_exclusive = { focus = NW_POL_council_national_agreement }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_bridge
-  icon = GFX_focus_generic_improve_roads
-  relative_position_id = NW_POL_fort
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_fort }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_0
+        icon = GFX_goal_nw_scene_mandate_gold
+        x = 4 y = 12
+        prerequisite = { focus = NW_POL_council_national_agreement focus = NW_POL_council_national_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_mobile
-  icon = GFX_goal_generic_army_motorized
-  relative_position_id = NW_POL_harness
-  x = 2 y = 1
-  prerequisite = { focus = NW_POL_harness }
-  prerequisite = { focus = NW_POL_reserve }
-  mutually_exclusive = { focus = NW_POL_line }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_mobile
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_national_posen_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_line
-  icon = GFX_goal_nw_scene_helmet_black
-  relative_position_id = NW_POL_bridge
-  x = -2 y = 1
-  prerequisite = { focus = NW_POL_bridge }
-  prerequisite = { focus = NW_POL_guns }
-  mutually_exclusive = { focus = NW_POL_mobile }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   add_ideas = nw_crown_pl_line
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_2
+        icon = GFX_goal_nw_scene_express
+        relative_position_id = NW_POL_council_national_posen_1
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nwpl_medical = yes }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_plan
-  icon = GFX_goal_nw_scene_mandate_black
-  relative_position_id = NW_POL_mobile
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_mobile focus = NW_POL_line }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 5
-  completion_reward = {
-   army_experience = 20
-   add_war_support = 0.035
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_3
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_national_posen_1
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_rifles
-  icon = GFX_focus_generic_commonwealth_build_infantry
-  relative_position_id = NW_POL_plan
-  x = -3 y = 1
-  prerequisite = { focus = NW_POL_plan }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_4
+        icon = GFX_goal_generic_army_doctrines
+        relative_position_id = NW_POL_council_national_posen_2
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_2 }
+        prerequisite = { focus = NW_POL_council_national_posen_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { army_experience = 12 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_signals
-  icon = GFX_focus_generic_radio_communication
-  relative_position_id = NW_POL_plan
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_plan }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_signals bonus = 1 uses = 1 category = electronics }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_posen_act
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_council_national_posen_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 if = { limit = { has_country_flag = nwx_schools } add_political_power = 25 } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_guard
-  available = { is_subject_of = SOV }
-  icon = GFX_goal_nw_scene_imperial_green
-  relative_position_id = NW_POL_rifles
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_rifles }
-  prerequisite = { focus = NW_POL_signals }
-  search_filters = { FOCUS_FILTER_ARMY_XP }
-  cost = 10
-  completion_reward = {
-   army_experience = 20
-   add_command_power = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_0
+        icon = GFX_goal_nw_scene_danube
+        x = 12 y = 12
+        prerequisite = { focus = NW_POL_council_national_agreement focus = NW_POL_council_national_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_hangar
-  icon = GFX_focus_generic_air_research_boost
-  x = 54 y = 0
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 5
-  completion_reward = {
-   air_experience = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_national_lwow_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_lwow_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_frame
-  icon = GFX_goal_generic_air_fighter
-  relative_position_id = NW_POL_hangar
-  x = -3 y = 1
-  prerequisite = { focus = NW_POL_hangar }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_frame bonus = 1 uses = 1 category = light_air }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_2
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_national_lwow_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_lwow_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_schoolair
-  icon = GFX_goal_nw_scene_code_red
-  relative_position_id = NW_POL_hangar
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_hangar }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 5
-  completion_reward = {
-   air_experience = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_national_lwow_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_lwow_1 }
+        prerequisite = { focus = NW_POL_council_national_lwow_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_engine
-  icon = GFX_goal_nw_scene_guild_blue
-  relative_position_id = NW_POL_frame
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_frame }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 10
-  completion_reward = {
-   nw_econ_build_arms_factory_1 = yes
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_4
+        icon = GFX_focus_generic_railroad
+        relative_position_id = NW_POL_council_national_lwow_3
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_lwow_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_spot
-  icon = GFX_focus_generic_cas_aircraft
-  relative_position_id = NW_POL_schoolair
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_schoolair }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 10
-  completion_reward = {
-   add_tech_bonus = { name = NW_POL_spot bonus = 1 uses = 1 category = medium_air }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_lwow_act
+        icon = GFX_goal_nw_scene_danube
+        relative_position_id = NW_POL_council_national_lwow_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_lwow_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 if = { limit = { has_country_flag = nwx_library } add_stability = 0.015 } }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_pair
-  icon = GFX_focus_generic_air_research_boost
-  relative_position_id = NW_POL_engine
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_engine }
-  prerequisite = { focus = NW_POL_spot }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 10
-  completion_reward = {
-   air_experience = 25
-   add_war_support = 0.035
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_0
+        icon = GFX_goal_nw_scene_justice
+        x = 20 y = 12
+        prerequisite = { focus = NW_POL_council_national_agreement focus = NW_POL_council_national_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_river
-  icon = GFX_goal_nw_scene_rhine_blue
-  relative_position_id = NW_POL_pair
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_pair }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 5
-  completion_reward = {
-   navy_experience = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_national_rights_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_national_rights_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_launch
-  icon = GFX_goal_nw_scene_battle_green
-  relative_position_id = NW_POL_river
-  x = -3 y = 1
-  prerequisite = { focus = NW_POL_river }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 7
-  completion_reward = {
-   add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_2
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_national_rights_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_rights_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_lights
-  icon = GFX_focus_generic_radio_communication
-  relative_position_id = NW_POL_river
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_river }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 4
-  completion_reward = {
-   add_command_power = 25
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_3
+        icon = GFX_goal_nw_scene_battle_black
+        relative_position_id = NW_POL_council_national_rights_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_rights_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_war_support = 0.025 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_vistula
-  icon = GFX_goal_nw_scene_rhine_gold
-  relative_position_id = NW_POL_launch
-  x = 3 y = 1
-  prerequisite = { focus = NW_POL_launch }
-  prerequisite = { focus = NW_POL_lights }
-  search_filters = { FOCUS_FILTER_AIR_XP }
-  cost = 7
-  completion_reward = {
-   navy_experience = 25
-   add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = ROOT }
-  }
-  ai_will_do = { factor = 6 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_4
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_national_rights_2
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_national_rights_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
 
- focus = {
-  id = NW_POL_petition
-  icon = GFX_goal_nw_scene_accord_gold
-  relative_position_id = NW_POL_statute
-  x = 0 y = 1
-  prerequisite = { focus = NW_POL_statute }
-  available = { is_subject_of = SOV has_war = no SOV = { has_war = no NOT = { has_country_flag = nw_rus_war_started } } }
-  cost = 10
-  completion_reward = {
-   custom_effect_tooltip = nw_crown_treaty_hint
-   SOV = { country_event = { id = nw_home_rule.1 days = 1 } }
-  }
-  ai_will_do = { factor = 1 }
- }
+    focus = {
+        id = NW_POL_council_national_rights_act
+        icon = GFX_goal_nw_scene_imperial_gold
+        relative_position_id = NW_POL_council_national_rights_3
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_national_rights_3 }
+        prerequisite = { focus = NW_POL_council_national_rights_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } } SOV = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_national_charter
+        icon = GFX_goal_nw_scene_union_gold
+        relative_position_id = NW_POL_council_national_posen_act
+        x = 8 y = 1
+        prerequisite = { focus = NW_POL_council_national_posen_act }
+        prerequisite = { focus = NW_POL_council_national_lwow_act }
+        prerequisite = { focus = NW_POL_council_national_rights_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_national }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_national add_idea = nw_charter_pol_national } add_political_power = 40 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_mandate_loyal
+        icon = GFX_goal_nw_scene_crown_gold
+        relative_position_id = NW_POL_council_sitting_crown
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_sitting_crown }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        available = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { clr_country_flag = nw_council_pol_crown_floor add_political_power = 30 }
+        ai_will_do = { factor = 10 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_settlement
+        icon = GFX_goal_nw_scene_keys_gold
+        relative_position_id = NW_POL_council_mandate_loyal
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_mandate_loyal }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_ideas = nw_settlement_pol_loyal country_event = { id = nwcourse.62 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_0
+        icon = GFX_goal_nw_scene_crown_gold
+        relative_position_id = NW_POL_council_loyal_settlement
+        x = -5 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_loyal_court_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_2
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_loyal_court_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_3
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_loyal_court_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_4
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_loyal_court_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_1 }
+        prerequisite = { focus = NW_POL_council_loyal_court_2 }
+        prerequisite = { focus = NW_POL_council_loyal_court_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_court_act
+        icon = GFX_goal_nw_scene_imperial_gold
+        relative_position_id = NW_POL_council_loyal_court_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } } SOV = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_0
+        icon = GFX_focus_generic_soldier_salute
+        relative_position_id = NW_POL_council_loyal_settlement
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { army_experience = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_1
+        icon = GFX_goal_generic_small_arms
+        relative_position_id = NW_POL_council_loyal_guard_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_guard_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_2
+        icon = GFX_focus_generic_limited_social_mobilization
+        relative_position_id = NW_POL_council_loyal_guard_1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_guard_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_loyal_guard_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_guard_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_4
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_loyal_guard_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_guard_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_guard_act
+        icon = GFX_goal_nw_scene_battle_black
+        relative_position_id = NW_POL_council_loyal_guard_2
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_guard_2 }
+        prerequisite = { focus = NW_POL_council_loyal_guard_3 }
+        prerequisite = { focus = NW_POL_council_loyal_guard_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_war_support = 0.025 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_dispute
+        icon = GFX_focus_generic_court
+        relative_position_id = NW_POL_council_loyal_court_act
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_court_act }
+        prerequisite = { focus = NW_POL_council_loyal_guard_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_ministry.81 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_agreement
+        icon = GFX_goal_nw_scene_accord_green
+        relative_position_id = NW_POL_council_loyal_dispute
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        available = { has_country_flag = nw_cabinet_pol_loyal_agreement }
+        mutually_exclusive = { focus = NW_POL_council_loyal_order }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_order
+        icon = GFX_goal_nw_scene_code_black
+        relative_position_id = NW_POL_council_loyal_dispute
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        available = { has_country_flag = nw_cabinet_pol_loyal_order }
+        mutually_exclusive = { focus = NW_POL_council_loyal_agreement }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_0
+        icon = GFX_focus_generic_farmland
+        x = 7 y = 12
+        prerequisite = { focus = NW_POL_council_loyal_agreement focus = NW_POL_council_loyal_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_loyal_restoration_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_2
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_loyal_restoration_1
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_3
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_loyal_restoration_1
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_4
+        icon = GFX_goal_generic_construct_civ_factory
+        relative_position_id = NW_POL_council_loyal_restoration_2
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_2 }
+        prerequisite = { focus = NW_POL_council_loyal_restoration_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_restoration_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_loyal_restoration_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_0
+        icon = GFX_goal_nw_scene_code_blue
+        x = 17 y = 12
+        prerequisite = { focus = NW_POL_council_loyal_agreement focus = NW_POL_council_loyal_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_loyal_censor_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_censor_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_loyal_censor_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_censor_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_3
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_loyal_censor_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_censor_1 }
+        prerequisite = { focus = NW_POL_council_loyal_censor_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_4
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_loyal_censor_3
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_censor_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_censor_act
+        icon = GFX_goal_nw_scene_ballot_gold
+        relative_position_id = NW_POL_council_loyal_censor_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_censor_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_0
+        icon = GFX_goal_nw_scene_express_gold
+        relative_position_id = NW_POL_council_loyal_restoration_act
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_act }
+        prerequisite = { focus = NW_POL_council_loyal_censor_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_1
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_loyal_rail_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_2
+        icon = GFX_goal_generic_army_motorized
+        relative_position_id = NW_POL_council_loyal_rail_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_loyal_rail_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_4
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = NW_POL_council_loyal_rail_2
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_arms_factory_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_rail_act
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_loyal_rail_3
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_3 }
+        prerequisite = { focus = NW_POL_council_loyal_rail_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_0
+        icon = GFX_focus_generic_welfare
+        relative_position_id = NW_POL_council_loyal_restoration_act
+        x = 10 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_restoration_act }
+        prerequisite = { focus = NW_POL_council_loyal_censor_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_1
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_loyal_charity_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_charity_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_2
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_loyal_charity_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_charity_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_3
+        icon = GFX_focus_generic_limited_social_mobilization
+        relative_position_id = NW_POL_council_loyal_charity_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_charity_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_4
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_loyal_charity_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_charity_1 }
+        prerequisite = { focus = NW_POL_council_loyal_charity_2 }
+        prerequisite = { focus = NW_POL_council_loyal_charity_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charity_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_loyal_charity_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_charity_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_loyal_charter
+        icon = GFX_goal_nw_scene_imperial_gold
+        relative_position_id = NW_POL_council_loyal_rail_act
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_loyal_rail_act }
+        prerequisite = { focus = NW_POL_council_loyal_charity_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_loyal }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_loyal add_idea = nw_charter_pol_loyal } add_political_power = 40 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_mandate_village
+        icon = GFX_focus_generic_farmland
+        relative_position_id = NW_POL_council_sitting_local
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_sitting_local }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        available = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { clr_country_flag = nw_council_pol_local_floor add_political_power = 30 }
+        ai_will_do = { factor = 10 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_settlement
+        icon = GFX_goal_nw_scene_keys_gold
+        relative_position_id = NW_POL_council_mandate_village
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_mandate_village }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_ideas = nw_settlement_pol_village country_event = { id = nwcourse.63 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_0
+        icon = GFX_focus_generic_farmland
+        relative_position_id = NW_POL_council_village_settlement
+        x = -8 y = 1
+        prerequisite = { focus = NW_POL_council_village_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_village_plots_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_plots_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_village_plots_1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_plots_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_3
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_village_plots_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_plots_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_4
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_village_plots_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_plots_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_plots_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_village_plots_2
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_plots_2 }
+        prerequisite = { focus = NW_POL_council_village_plots_3 }
+        prerequisite = { focus = NW_POL_council_village_plots_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_0
+        icon = GFX_goal_generic_positive_trade_relations
+        relative_position_id = NW_POL_council_village_settlement
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_1
+        icon = GFX_goal_generic_construct_civ_factory
+        relative_position_id = NW_POL_council_village_market_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_market_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_2
+        icon = GFX_goal_nw_scene_ballot_gold
+        relative_position_id = NW_POL_council_village_market_1
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_council_village_market_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_3
+        icon = GFX_goal_generic_army_motorized
+        relative_position_id = NW_POL_council_village_market_1
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_village_market_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_4
+        icon = GFX_focus_generic_railroad
+        relative_position_id = NW_POL_council_village_market_2
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_village_market_2 }
+        prerequisite = { focus = NW_POL_council_village_market_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_market_act
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_village_market_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_market_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_0
+        icon = GFX_focus_generic_currency_reforms
+        relative_position_id = NW_POL_council_village_settlement
+        x = 8 y = 1
+        prerequisite = { focus = NW_POL_council_village_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_1
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_village_tax_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_tax_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_village_tax_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_tax_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_3
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_village_tax_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_tax_1 }
+        prerequisite = { focus = NW_POL_council_village_tax_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_4
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_village_tax_3
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_tax_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_tax_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_village_tax_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_tax_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_dispute
+        icon = GFX_focus_generic_court
+        relative_position_id = NW_POL_council_village_plots_act
+        x = 8 y = 2
+        prerequisite = { focus = NW_POL_council_village_plots_act }
+        prerequisite = { focus = NW_POL_council_village_market_act }
+        prerequisite = { focus = NW_POL_council_village_tax_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_ministry.82 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_agreement
+        icon = GFX_goal_nw_scene_accord_green
+        relative_position_id = NW_POL_council_village_dispute
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        available = { has_country_flag = nw_cabinet_pol_village_agreement }
+        mutually_exclusive = { focus = NW_POL_council_village_order }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_order
+        icon = GFX_goal_nw_scene_code_black
+        relative_position_id = NW_POL_council_village_dispute
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        available = { has_country_flag = nw_cabinet_pol_village_order }
+        mutually_exclusive = { focus = NW_POL_council_village_agreement }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_0
+        icon = GFX_focus_generic_welfare
+        x = 7 y = 13
+        prerequisite = { focus = NW_POL_council_village_agreement focus = NW_POL_council_village_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_1
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_village_rural_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_village_rural_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_3
+        icon = GFX_focus_generic_limited_social_mobilization
+        relative_position_id = NW_POL_council_village_rural_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_4
+        icon = GFX_goal_generic_army_doctrines
+        relative_position_id = NW_POL_council_village_rural_2
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { army_experience = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_rural_act
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_village_rural_3
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_3 }
+        prerequisite = { focus = NW_POL_council_village_rural_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_0
+        icon = GFX_goal_nw_scene_guild_green
+        x = 17 y = 13
+        prerequisite = { focus = NW_POL_council_village_agreement focus = NW_POL_council_village_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_village_carpathia_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_carpathia_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_2
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_village_carpathia_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_carpathia_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_village_carpathia_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_carpathia_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_4
+        icon = GFX_goal_nw_scene_express
+        relative_position_id = NW_POL_council_village_carpathia_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_carpathia_1 }
+        prerequisite = { focus = NW_POL_council_village_carpathia_2 }
+        prerequisite = { focus = NW_POL_council_village_carpathia_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nwpl_medical = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_carpathia_act
+        icon = GFX_goal_nw_scene_danube
+        relative_position_id = NW_POL_council_village_carpathia_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_carpathia_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_0
+        icon = GFX_goal_nw_scene_ballot_green
+        relative_position_id = NW_POL_council_village_rural_act
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_village_rural_act }
+        prerequisite = { focus = NW_POL_council_village_carpathia_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_village_seats_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_2
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_village_seats_1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_3
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_village_seats_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_4
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_village_seats_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_seats_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_village_seats_2
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_2 }
+        prerequisite = { focus = NW_POL_council_village_seats_3 }
+        prerequisite = { focus = NW_POL_council_village_seats_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_village_charter
+        icon = GFX_goal_nw_scene_union_gold
+        relative_position_id = NW_POL_council_village_seats_act
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_village_seats_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_village }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_village add_idea = nw_charter_pol_village } add_political_power = 40 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_mandate_cities
+        icon = GFX_focus_generic_workers
+        relative_position_id = NW_POL_council_sitting_local
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_sitting_local }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        available = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { clr_country_flag = nw_council_pol_local_floor add_political_power = 30 }
+        ai_will_do = { factor = 10 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_settlement
+        icon = GFX_goal_nw_scene_keys_gold
+        relative_position_id = NW_POL_council_mandate_cities
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_mandate_cities }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_ideas = nw_settlement_pol_cities country_event = { id = nwcourse.64 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_0
+        icon = GFX_focus_generic_workers
+        relative_position_id = NW_POL_council_cities_settlement
+        x = -5 y = 1
+        prerequisite = { focus = NW_POL_council_cities_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_1
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_cities_lodz_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_lodz_1
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_cities_lodz_1
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_4
+        icon = GFX_goal_generic_army_motorized
+        relative_position_id = NW_POL_council_cities_lodz_2
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_2 }
+        prerequisite = { focus = NW_POL_council_cities_lodz_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_lodz_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_cities_lodz_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_0
+        icon = GFX_focus_generic_public_works
+        relative_position_id = NW_POL_council_cities_settlement
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_cities_settlement }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_1
+        icon = GFX_goal_nw_scene_ballot_gold
+        relative_position_id = NW_POL_council_cities_utilities_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_utilities_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_utilities_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_utilities_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_3
+        icon = GFX_goal_generic_construct_civ_factory
+        relative_position_id = NW_POL_council_cities_utilities_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_utilities_1 }
+        prerequisite = { focus = NW_POL_council_cities_utilities_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_industrial_complex_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_4
+        icon = GFX_focus_generic_railroad
+        relative_position_id = NW_POL_council_cities_utilities_3
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_utilities_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_utilities_act
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_cities_utilities_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_utilities_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_dispute
+        icon = GFX_focus_generic_court
+        relative_position_id = NW_POL_council_cities_lodz_act
+        x = 5 y = 1
+        prerequisite = { focus = NW_POL_council_cities_lodz_act }
+        prerequisite = { focus = NW_POL_council_cities_utilities_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { country_event = { id = nw_ministry.83 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_agreement
+        icon = GFX_goal_nw_scene_accord_green
+        relative_position_id = NW_POL_council_cities_dispute
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        available = { has_country_flag = nw_cabinet_pol_cities_agreement }
+        mutually_exclusive = { focus = NW_POL_council_cities_order }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_order
+        icon = GFX_goal_nw_scene_code_black
+        relative_position_id = NW_POL_council_cities_dispute
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_dispute }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        available = { has_country_flag = nw_cabinet_pol_cities_order }
+        mutually_exclusive = { focus = NW_POL_council_cities_agreement }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_0
+        icon = GFX_focus_generic_printing_press
+        x = 4 y = 13
+        prerequisite = { focus = NW_POL_council_cities_agreement focus = NW_POL_council_cities_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_1
+        icon = GFX_goal_nw_scene_justice
+        relative_position_id = NW_POL_council_cities_press_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_press_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_3
+        icon = GFX_goal_nw_scene_ballot_gold
+        relative_position_id = NW_POL_council_cities_press_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_4
+        icon = GFX_goal_nw_scene_helmet_gold
+        relative_position_id = NW_POL_council_cities_press_2
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_2 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_command_power = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_press_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_cities_press_3
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_3 }
+        prerequisite = { focus = NW_POL_council_cities_press_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_0
+        icon = GFX_goal_nw_scene_guild_gold
+        x = 12 y = 13
+        prerequisite = { focus = NW_POL_council_cities_agreement focus = NW_POL_council_cities_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_1
+        icon = GFX_goal_nw_scene_code_blue
+        relative_position_id = NW_POL_council_cities_finance_0
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_finance_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 10 add_stability = 0.005 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_2
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_finance_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_finance_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_3
+        icon = GFX_goal_generic_army_motorized
+        relative_position_id = NW_POL_council_cities_finance_0
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_finance_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_4
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = NW_POL_council_cities_finance_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_finance_1 }
+        prerequisite = { focus = NW_POL_council_cities_finance_2 }
+        prerequisite = { focus = NW_POL_council_cities_finance_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_build_arms_factory_1 = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_finance_act
+        icon = GFX_goal_generic_construct_infrastructure
+        relative_position_id = NW_POL_council_cities_finance_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_finance_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nw_econ_other_roads = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_0
+        icon = GFX_focus_generic_self_management
+        x = 20 y = 13
+        prerequisite = { focus = NW_POL_council_cities_agreement focus = NW_POL_council_cities_order }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.01 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_1
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_labour_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_labour_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_2
+        icon = GFX_focus_generic_limited_social_mobilization
+        relative_position_id = NW_POL_council_cities_labour_1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_labour_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_manpower = 6500 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_3
+        icon = GFX_goal_generic_production
+        relative_position_id = NW_POL_council_cities_labour_1
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_labour_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_4
+        icon = GFX_goal_generic_army_doctrines
+        relative_position_id = NW_POL_council_cities_labour_1
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_labour_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { army_experience = 12 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_labour_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_cities_labour_2
+        x = 2 y = 1
+        prerequisite = { focus = NW_POL_council_cities_labour_2 }
+        prerequisite = { focus = NW_POL_council_cities_labour_3 }
+        prerequisite = { focus = NW_POL_council_cities_labour_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_0
+        icon = GFX_goal_nw_scene_union_gold
+        relative_position_id = NW_POL_council_cities_press_act
+        x = 8 y = 1
+        prerequisite = { focus = NW_POL_council_cities_press_act }
+        prerequisite = { focus = NW_POL_council_cities_finance_act }
+        prerequisite = { focus = NW_POL_council_cities_labour_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_1
+        icon = GFX_goal_nw_scene_danube
+        relative_position_id = NW_POL_council_cities_league_0
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_0 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_2
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_council_cities_league_1
+        x = -3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_3
+        icon = GFX_goal_nw_scene_express
+        relative_position_id = NW_POL_council_cities_league_1
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_1 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { nwpl_medical = yes }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_4
+        icon = GFX_goal_nw_scene_guild_green
+        relative_position_id = NW_POL_council_cities_league_2
+        x = 3 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_2 }
+        prerequisite = { focus = NW_POL_council_cities_league_3 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_political_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_league_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_POL_council_cities_league_4
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_4 }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_cities_charter
+        icon = GFX_goal_nw_scene_union_gold
+        relative_position_id = NW_POL_council_cities_league_act
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_cities_league_act }
+        allow_branch = { has_country_flag = nw_council_pol_backs_cities }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_cities add_idea = nw_charter_pol_cities } add_political_power = 40 }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_after_tongue
+        icon = GFX_goal_nw_scene_accord_blue
+        x = 12 y = 23
+        prerequisite = { focus = NW_POL_council_national_charter focus = NW_POL_council_loyal_charter focus = NW_POL_council_village_charter focus = NW_POL_council_cities_charter }
+        offset = { x = 0 y = -5 trigger = { has_country_flag = nw_council_pol_backs_national } }
+        offset = { x = 0 y = -1 trigger = { has_country_flag = nw_council_pol_backs_loyal } }
+        offset = { x = 0 y = -1 trigger = { has_country_flag = nw_council_pol_backs_village } }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { if = { limit = { GER = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } hidden_effect = { save_event_target_as = nw_contact_pol_tongue } GER = { country_event = { id = nw_conference.330 } } custom_effect_tooltip = nw_agreement_pol_tongue effect_tooltip = { add_political_power = 30 add_stability = 0.02 } } else = { add_political_power = 20 } }
+        ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_POL_council_after_union
+        icon = GFX_goal_nw_scene_mandate_gold
+        relative_position_id = NW_POL_council_after_tongue
+        x = 0 y = 1
+        prerequisite = { focus = NW_POL_council_after_tongue }
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = { add_stability = 0.025 add_political_power = 40 add_command_power = 15 }
+        ai_will_do = { factor = 5 }
+    }
 }

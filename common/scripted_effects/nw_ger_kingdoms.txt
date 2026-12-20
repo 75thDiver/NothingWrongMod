@@ -3,7 +3,6 @@ nwb_local_settlement = {
     clr_global_flag = nw_september_war
     every_country = {
         limit = { has_country_flag = nwb_local_side }
-        clr_country_flag = nwb_local_side
         clr_country_flag = nwb_belligerent
         clr_country_flag = nw_fragment
         clr_country_flag = nwb_local_clock
@@ -12,7 +11,9 @@ nwb_local_settlement = {
             if = { limit = { has_country_flag = nwb_restore_chamber } set_country_flag = nw_parliament_active clr_country_flag = nwb_restore_chamber }
         }
         else = { set_rule = { can_join_factions = yes can_create_factions = yes } }
+        nwa_armistice = yes
         nwb_end_front = yes
+        clr_country_flag = nwb_local_side
     }
 }
 nwb_rebel_1 = {
@@ -29,6 +30,7 @@ nwb_rebel_1 = {
         if = { limit = { has_country_flag = nw_parliament_active } set_country_flag = nwb_restore_chamber clr_country_flag = nw_parliament_active }
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
+        nwb_field_command = yes
         if = {
             limit = { BAY = { exists = no } }
             BAY = { save_global_event_target_as = nwb_local }
@@ -54,6 +56,7 @@ nwb_rebel_1 = {
             set_party_name = { ideology = neutrality name = nw_royal_house_BAY long_name = nw_royal_house_BAY }
             set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
             nwb_prepare_land_1 = yes
+            nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
             if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }
@@ -77,6 +80,7 @@ nwb_rebel_2 = {
         if = { limit = { has_country_flag = nw_parliament_active } set_country_flag = nwb_restore_chamber clr_country_flag = nw_parliament_active }
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
+        nwb_field_command = yes
         if = {
             limit = { SAX = { exists = no } }
             SAX = { save_global_event_target_as = nwb_local }
@@ -100,6 +104,7 @@ nwb_rebel_2 = {
             set_party_name = { ideology = neutrality name = nw_royal_house_SAX long_name = nw_royal_house_SAX }
             set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
             nwb_prepare_land_2 = yes
+            nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
             if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }
@@ -123,6 +128,7 @@ nwb_rebel_3 = {
         if = { limit = { has_country_flag = nw_parliament_active } set_country_flag = nwb_restore_chamber clr_country_flag = nw_parliament_active }
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
+        nwb_field_command = yes
         if = {
             limit = { WUR = { exists = no } }
             WUR = { save_global_event_target_as = nwb_local }
@@ -146,6 +152,7 @@ nwb_rebel_3 = {
             set_party_name = { ideology = neutrality name = nw_royal_house_WUR long_name = nw_royal_house_WUR }
             set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
             nwb_prepare_land_3 = yes
+            nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
             if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }

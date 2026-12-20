@@ -2,7 +2,7 @@ on_actions = {
     on_daily_GER = {
         effect = {
             if = {
-                limit = { date > 1937.08.14 NOT = { has_country_flag = nwb_date200 } }
+                limit = { NOT = { has_country_flag = nwd_union } date > 1937.08.14 NOT = { has_country_flag = nwb_date200 } }
                 set_country_flag = nwb_date200
                 if = {
                     limit = {
@@ -18,9 +18,10 @@ on_actions = {
             }
             if = {
                 limit = {
+                    NOT = { has_country_flag = nwd_union }
                     NOT = { has_country_flag = nwb_sept_check }
                     date > 1937.09.11
-                    date < 1937.10.01
+                    NOT = { has_country_flag = nwb_settled }
                     tag = GER
                     exists = yes
                     has_capitulated = no
@@ -33,6 +34,8 @@ on_actions = {
                 if = {
                     limit = {
                         OR = {
+                            has_country_flag = nwd_challenge
+                            has_country_flag = nwd_mutinous
                             has_stability < 0.40
                             check_variable = { nw_tension > 69 }
                             check_variable = { nwb_fails > 2 }
@@ -41,6 +44,13 @@ on_actions = {
                         }
                     }
                     nwb_all_lists = yes
+                    if = {
+                        limit = { has_country_flag = nwd_mutinous }
+                        add_to_variable = { nwb_risk = 2 }
+                        set_country_flag = nwb_army
+                        if = { limit = { has_country_flag = nwd_mutiny_1 } set_country_flag = nwb_movement_bvp }
+                    }
+                    if = { limit = { has_country_flag = nwd_challenge } set_variable = { nwb_allegiance = nwd_candidate } }
                     country_event = { id = nwsept.201 }
                 }
                 else = { country_event = { id = nwsept.202 } }
@@ -49,6 +59,13 @@ on_actions = {
     }
     on_capitulation = {
         effect = {
+            if = {
+                limit = { tag = FRA owns_state = 28 }
+                every_enemy_country = {
+                    limit = { has_country_flag = nwa_limited }
+                    nwa_handback = yes
+                }
+            }
             if = {
                 limit = { has_country_flag = nwb_belligerent owns_state = 28 FRA = { exists = yes has_country_flag = nwb_intervention } }
                 FRA = { nwb_recover = yes }
@@ -59,15 +76,50 @@ on_actions = {
                     has_country_flag = nwb_belligerent
                     NOT = { AND = { tag = GER has_global_flag = nwb_local_war } }
                     NOT = { has_country_flag = nwb_annexed }
-                    FROM = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                    OR = {
+                        FROM = { has_country_flag = nwb_belligerent has_war_with = ROOT }
+                        AND = {
+                            FROM = { OR = { tag = FRA has_country_flag = nwpl_helping_west } }
+                            any_enemy_country = { has_country_flag = nwb_belligerent has_capitulated = no }
+                        }
+                    }
                 }
+                if = { limit = { has_global_flag = nw_september_lines } nwa_record_loss = yes }
                 set_country_flag = nwb_annexed
-                FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+                if = { limit = { has_country_flag = nwpl_fighting } nwpl_failed = yes }
+                if = {
+                    limit = { FROM = { has_country_flag = nwb_belligerent } }
+                    FROM = { annex_country = { target = ROOT transfer_troops = yes } }
+                }
+                else = {
+                    # Foreign intervention cannot make Paris or Warsaw Berlin's successor.
+                    if = {
+                        limit = { capital_scope = { controller = { has_country_flag = nwb_belligerent has_capitulated = no has_war_with = ROOT } } }
+                        capital_scope = { controller = { annex_country = { target = ROOT transfer_troops = yes } } }
+                    }
+                    else = {
+                        random_enemy_country = {
+                            limit = { has_country_flag = nwb_belligerent has_capitulated = no }
+                            annex_country = { target = ROOT transfer_troops = yes }
+                        }
+                    }
+                }
             }
         }
     }
     on_daily = {
         effect = {
+            if = {
+                limit = { has_country_flag = nwa_limited }
+                if = {
+                    limit = { OR = { NOT = { has_war_with = FRA } NOT = { FRA = { owns_state = 28 } } } }
+                    clr_country_flag = nwa_limited
+                }
+                else_if = {
+                    limit = { 28 = { is_fully_controlled_by = ROOT } }
+                    nwa_handback = yes
+                }
+            }
             if = {
                 limit = { tag = GER has_global_flag = nwb_local_war }
                 if = {
@@ -112,13 +164,15 @@ on_actions = {
                     has_capitulated = no
                     NOT = { any_other_country = { exists = yes has_country_flag = nwb_belligerent has_capitulated = no } }
                 }
+                if = { limit = { has_country_flag = nwpl_posen } nwpl_withdraw = yes }
+                nwa_victory = yes
                 clr_global_flag = nw_september_war
                 clr_global_flag = nw_september_lines
                 clr_country_flag = nwb_belligerent
                 clr_country_flag = nw_fragment
                 set_rule = { can_join_factions = yes can_create_factions = yes }
                 if = {
-                    limit = { tag = GER NOT = { has_country_flag = nwb_soviet } }
+                    limit = { tag = GER NOT = { has_country_flag = nwb_dynamic_front } NOT = { has_country_flag = nwb_soviet } }
                     set_country_flag = nw_parliament_active
                     set_country_flag = nwb_talk
                     set_country_flag = nwb_election
@@ -126,6 +180,7 @@ on_actions = {
                 }
                 nwb_end_front = yes
                 country_event = { id = nwsept.211 }
+                if = { limit = { has_country_flag = nwa_intervention } country_event = { id = nwrepair.1 days = 4 } }
             }
         }
     }

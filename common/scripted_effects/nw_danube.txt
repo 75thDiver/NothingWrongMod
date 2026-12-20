@@ -1,0 +1,28 @@
+nwdc_enter = {
+    set_country_flag = nwdc_constituent
+    clr_country_flag = nwdc_notice
+    mark_focus_tree_layout_dirty = yes
+}
+nwdc_check_release = {
+    if = {
+        limit = {
+            nw_danube_crown = yes
+            has_country_flag = nwdc_constituent
+            is_subject = no
+            NOT = { has_country_flag = nwpl_fighting }
+            NOT = { has_country_flag = nwdc_notice }
+        }
+        set_country_flag = { flag = nwdc_notice value = 1 days = 45 }
+        country_event = { id = nw_danube.1 days = 1 }
+    }
+}
+nwdc_watch = {
+    if = {
+        limit = { exists = yes }
+        if = {
+            limit = { nw_danube_land = yes NOT = { has_country_flag = nwdc_constituent } }
+            nwdc_enter = yes
+        }
+        else_if = { limit = { has_country_flag = nwdc_constituent } nwdc_check_release = yes }
+    }
+}

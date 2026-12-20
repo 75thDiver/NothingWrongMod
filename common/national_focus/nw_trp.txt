@@ -10,9 +10,10 @@ focus_tree = {
 
  focus = {
   id = NW_TRP_congress
+  available = { hidden_trigger = { nwp_play_trp = yes } }
   icon = GFX_goal_nw_scene_ballot_gold
   x = 8 y = 0
-  allow_branch = { NOT = { has_country_flag = nw_anatolian_liaison } }
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_trp_active } NOT = { has_country_flag = nw_anatolian_liaison } } has_country_flag = nwp_trp_rival } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -229,8 +230,10 @@ focus_tree = {
   id = NW_TRP_erzum
   icon = GFX_goal_nw_scene_helmet_black
   x = 71 y = 0
-  allow_branch = { tag = TRP NOT = { has_country_flag = nw_anatolian_liaison } }
-  available = { has_war_with = TUR }
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_trp_active } tag = TRP NOT = { has_country_flag = nw_anatolian_liaison } } has_country_flag = nwp_trp_rival } }
+  available = { has_war_with = TUR
+   hidden_trigger = { nwp_play_trp = yes }
+  }
   search_filters = { FOCUS_FILTER_ARMY_XP }
   cost = 2
   completion_reward = {
@@ -287,9 +290,10 @@ focus_tree = {
 
  focus = {
   id = NW_TRP_liaison
+  available = { hidden_trigger = { nwp_play_trp = yes } }
   icon = GFX_goal_nw_scene_beacon_gold
   x = 18 y = 0
-  allow_branch = { tag = TRP has_country_flag = nw_anatolian_liaison }
+  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_trp_active } tag = TRP has_country_flag = nw_anatolian_liaison } has_country_flag = nwp_trp_liaison } }
   search_filters = { FOCUS_FILTER_INDUSTRY }
   cost = 2
   completion_reward = {
@@ -340,5 +344,2764 @@ focus_tree = {
    add_political_power = 30 add_stability = 0.015
   }
   ai_will_do = { factor = 6 }
+ }
+
+ # Политические программы и их парламентские развязки.
+
+ focus = {
+  id = NW_TRP_council_agenda
+  icon = GFX_goal_nw_scene_code_gold
+  x = 120 y = 0
+  available = { has_completed_focus = NW_TRP_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 30
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_sitting_kemal
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -17 y = 2
+  prerequisite = { focus = NW_TRP_council_opening_chair }
+  mutually_exclusive = { focus = NW_TRP_council_sitting_opposition }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.171 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_mandate_school
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 3
+  prerequisite = { focus = NW_TRP_council_sitting_kemal }
+  mutually_exclusive = { focus = NW_TRP_council_mandate_chief }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.171.a_req has_country_flag = nw_council_trp_backs_school } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 25 add_stability = 0.01
+   hidden_effect = { clr_country_flag = nw_council_trp_kemal_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -29 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_school }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_school }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_settlement
+  icon = GFX_goal_nw_scene_reichstag_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 5
+  prerequisite = { focus = NW_TRP_council_school_ballot }
+  prerequisite = { focus = NW_TRP_council_school_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_trp_school
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 8
+  prerequisite = { focus = NW_TRP_council_school_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 9
+  prerequisite = { focus = NW_TRP_council_school_secular_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = -30 y = 10
+  prerequisite = { focus = NW_TRP_council_school_secular_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -24 y = 10
+  prerequisite = { focus = NW_TRP_council_school_secular_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 11
+  prerequisite = { focus = NW_TRP_council_school_secular_delegates }
+  prerequisite = { focus = NW_TRP_council_school_secular_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_secular_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 12
+  prerequisite = { focus = NW_TRP_council_school_secular_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_secular days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -33 y = 13
+  prerequisite = { focus = NW_TRP_council_school_secular_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -35 y = 14
+  prerequisite = { focus = NW_TRP_council_school_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = -35 y = 15
+  prerequisite = { focus = NW_TRP_council_school_teachers_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -35 y = 16
+  prerequisite = { focus = NW_TRP_council_school_teachers_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -31 y = 14
+  prerequisite = { focus = NW_TRP_council_school_teachers_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_teachers_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -33 y = 17
+  prerequisite = { focus = NW_TRP_council_school_teachers_articles }
+  prerequisite = { focus = NW_TRP_council_school_teachers_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_teachers days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 13
+  prerequisite = { focus = NW_TRP_council_school_secular_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -29 y = 14
+  prerequisite = { focus = NW_TRP_council_school_women_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 14
+  prerequisite = { focus = NW_TRP_council_school_women_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -29 y = 15
+  prerequisite = { focus = NW_TRP_council_school_women_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 15
+  prerequisite = { focus = NW_TRP_council_school_women_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_women_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 16
+  prerequisite = { focus = NW_TRP_council_school_women_articles }
+  prerequisite = { focus = NW_TRP_council_school_women_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_women days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 17
+  prerequisite = { focus = NW_TRP_council_school_women_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.76 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -29 y = 18
+  prerequisite = { focus = NW_TRP_council_school_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_school_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.76.a_req has_country_flag = nw_cabinet_trp_school_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 18
+  prerequisite = { focus = NW_TRP_council_school_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_school_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.76.b_req has_country_flag = nw_cabinet_trp_school_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 19
+  prerequisite = { focus = NW_TRP_council_school_agreement focus = NW_TRP_council_school_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -29 y = 20
+  prerequisite = { focus = NW_TRP_council_school_students_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 20
+  prerequisite = { focus = NW_TRP_council_school_students_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 21
+  prerequisite = { focus = NW_TRP_council_school_students_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -25 y = 22
+  prerequisite = { focus = NW_TRP_council_school_students_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_students_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 23
+  prerequisite = { focus = NW_TRP_council_school_students_hearings }
+  prerequisite = { focus = NW_TRP_council_school_students_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_students days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -21 y = 13
+  prerequisite = { focus = NW_TRP_council_school_secular_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -21 y = 14
+  prerequisite = { focus = NW_TRP_council_school_merit_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = -23 y = 15
+  prerequisite = { focus = NW_TRP_council_school_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -23 y = 16
+  prerequisite = { focus = NW_TRP_council_school_merit_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -23 y = 17
+  prerequisite = { focus = NW_TRP_council_school_merit_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_merit_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -23 y = 19
+  prerequisite = { focus = NW_TRP_council_school_citizen_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_merit days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_motion
+  icon = GFX_goal_nw_scene_dove_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -19 y = 15
+  prerequisite = { focus = NW_TRP_council_school_merit_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -19 y = 16
+  prerequisite = { focus = NW_TRP_council_school_citizen_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_delegates
+  icon = GFX_goal_nw_scene_accord_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -19 y = 17
+  prerequisite = { focus = NW_TRP_council_school_citizen_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_articles
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -21 y = 18
+  prerequisite = { focus = NW_TRP_council_school_merit_reading }
+  prerequisite = { focus = NW_TRP_council_school_citizen_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_reading
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -19 y = 19
+  prerequisite = { focus = NW_TRP_council_school_citizen_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_citizen_act
+  icon = GFX_focus_generic_diplomatic_treaty
+  relative_position_id = NW_TRP_council_agenda
+  x = -21 y = 20
+  prerequisite = { focus = NW_TRP_council_school_merit_act }
+  prerequisite = { focus = NW_TRP_council_school_citizen_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_citizen days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_school_charter
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -27 y = 24
+  prerequisite = { focus = NW_TRP_council_school_teachers_act }
+  prerequisite = { focus = NW_TRP_council_school_students_act }
+  prerequisite = { focus = NW_TRP_council_school_citizen_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_trp_school add_idea = nw_charter_trp_school }
+   if = { limit = { has_completed_focus = NW_TRP_council_school_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_mandate_chief
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 3
+  prerequisite = { focus = NW_TRP_council_sitting_kemal }
+  mutually_exclusive = { focus = NW_TRP_council_mandate_school }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.171.b_req has_country_flag = nw_council_trp_backs_chief } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_political_power = 40
+   hidden_effect = { clr_country_flag = nw_council_trp_kemal_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_inquiry
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_chief }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_command_power = 18 add_political_power = 20
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_office
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 5
+  prerequisite = { focus = NW_TRP_council_chief_inquiry }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_settlement
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 6
+  prerequisite = { focus = NW_TRP_council_chief_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_trp_chief
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 9
+  prerequisite = { focus = NW_TRP_council_chief_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 10
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -13 y = 11
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_TRP_council_agenda
+  x = -13 y = 12
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_TRP_council_agenda
+  x = -13 y = 13
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_cabinet_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -13 y = 15
+  prerequisite = { focus = NW_TRP_council_chief_party_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -9 y = 11
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -9 y = 12
+  prerequisite = { focus = NW_TRP_council_chief_party_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_TRP_council_agenda
+  x = -9 y = 13
+  prerequisite = { focus = NW_TRP_council_chief_party_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 14
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_reading }
+  prerequisite = { focus = NW_TRP_council_chief_party_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -9 y = 15
+  prerequisite = { focus = NW_TRP_council_chief_party_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_party_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 16
+  prerequisite = { focus = NW_TRP_council_chief_cabinet_act }
+  prerequisite = { focus = NW_TRP_council_chief_party_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_party days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_motion
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 9
+  prerequisite = { focus = NW_TRP_council_chief_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_hearings
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -5 y = 10
+  prerequisite = { focus = NW_TRP_council_chief_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_delegates
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = -1 y = 10
+  prerequisite = { focus = NW_TRP_council_chief_offices_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_articles
+  icon = GFX_goal_nw_scene_reichstag_black
+  relative_position_id = NW_TRP_council_agenda
+  x = -1 y = 11
+  prerequisite = { focus = NW_TRP_council_chief_offices_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_reading
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_TRP_council_agenda
+  x = -1 y = 12
+  prerequisite = { focus = NW_TRP_council_chief_offices_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_offices_act
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 13
+  prerequisite = { focus = NW_TRP_council_chief_offices_hearings }
+  prerequisite = { focus = NW_TRP_council_chief_offices_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_offices days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_dispute
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 26
+  prerequisite = { focus = NW_TRP_council_chief_youth_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.77 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 27
+  prerequisite = { focus = NW_TRP_council_chief_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_chief_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.77.a_req has_country_flag = nw_cabinet_trp_chief_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 27
+  prerequisite = { focus = NW_TRP_council_chief_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_chief_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.77.b_req has_country_flag = nw_cabinet_trp_chief_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 17
+  prerequisite = { focus = NW_TRP_council_chief_party_act }
+  prerequisite = { focus = NW_TRP_council_chief_offices_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 18
+  prerequisite = { focus = NW_TRP_council_chief_radio_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 18
+  prerequisite = { focus = NW_TRP_council_chief_radio_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 19
+  prerequisite = { focus = NW_TRP_council_chief_radio_hearings }
+  prerequisite = { focus = NW_TRP_council_chief_radio_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 20
+  prerequisite = { focus = NW_TRP_council_chief_radio_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_radio_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 21
+  prerequisite = { focus = NW_TRP_council_chief_radio_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_radio days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 22
+  prerequisite = { focus = NW_TRP_council_chief_radio_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 23
+  prerequisite = { focus = NW_TRP_council_chief_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 23
+  prerequisite = { focus = NW_TRP_council_chief_youth_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 24
+  prerequisite = { focus = NW_TRP_council_chief_youth_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 24
+  prerequisite = { focus = NW_TRP_council_chief_youth_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_youth_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 25
+  prerequisite = { focus = NW_TRP_council_chief_youth_articles }
+  prerequisite = { focus = NW_TRP_council_chief_youth_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_youth days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_motion
+  icon = GFX_goal_nw_scene_helmet_black
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 28
+  prerequisite = { focus = NW_TRP_council_chief_agreement focus = NW_TRP_council_chief_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_hearings
+  icon = GFX_goal_nw_scene_keys_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 29
+  prerequisite = { focus = NW_TRP_council_chief_security_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   army_experience = 6
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_delegates
+  icon = GFX_goal_nw_scene_battle_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -11 y = 30
+  prerequisite = { focus = NW_TRP_council_chief_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_articles
+  icon = GFX_goal_nw_scene_helmet_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 30
+  prerequisite = { focus = NW_TRP_council_chief_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_command_power = 12
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_reading
+  icon = GFX_goal_generic_national_unity
+  relative_position_id = NW_TRP_council_agenda
+  x = -3 y = 30
+  prerequisite = { focus = NW_TRP_council_chief_security_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_security_act
+  icon = GFX_focus_generic_national_security
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 31
+  prerequisite = { focus = NW_TRP_council_chief_security_delegates }
+  prerequisite = { focus = NW_TRP_council_chief_security_articles }
+  prerequisite = { focus = NW_TRP_council_chief_security_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_security days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_chief_charter
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = -7 y = 32
+  prerequisite = { focus = NW_TRP_council_chief_security_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_trp_chief add_idea = nw_charter_trp_chief }
+   if = { limit = { has_completed_focus = NW_TRP_council_chief_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_sitting_opposition
+  icon = GFX_goal_nw_scene_plough_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 17 y = 2
+  prerequisite = { focus = NW_TRP_council_opening_ballot }
+  mutually_exclusive = { focus = NW_TRP_council_sitting_kemal }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   country_event = { id = nw_coalition.172 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_mandate_counties
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 9 y = 3
+  prerequisite = { focus = NW_TRP_council_sitting_opposition }
+  mutually_exclusive = { focus = NW_TRP_council_mandate_law }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.172.a_req has_country_flag = nw_council_trp_backs_counties } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.02
+   hidden_effect = { clr_country_flag = nw_council_trp_opposition_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_counties }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_office
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_counties }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_settlement
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 9 y = 5
+  prerequisite = { focus = NW_TRP_council_counties_ballot }
+  prerequisite = { focus = NW_TRP_council_counties_office }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_trp_counties
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 8
+  prerequisite = { focus = NW_TRP_council_counties_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 3 y = 9
+  prerequisite = { focus = NW_TRP_council_counties_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 9
+  prerequisite = { focus = NW_TRP_council_counties_district_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 3 y = 10
+  prerequisite = { focus = NW_TRP_council_counties_district_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 10
+  prerequisite = { focus = NW_TRP_council_counties_district_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_district_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 11
+  prerequisite = { focus = NW_TRP_council_counties_district_articles }
+  prerequisite = { focus = NW_TRP_council_counties_district_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_district days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_motion
+  icon = GFX_focus_generic_improve_the_administration
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 14
+  prerequisite = { focus = NW_TRP_council_counties_agreement focus = NW_TRP_council_counties_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_hearings
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 3 y = 15
+  prerequisite = { focus = NW_TRP_council_counties_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_delegates
+  icon = GFX_focus_generic_education
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 15
+  prerequisite = { focus = NW_TRP_council_counties_delegation_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 16
+  prerequisite = { focus = NW_TRP_council_counties_delegation_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_reading
+  icon = GFX_goal_nw_scene_centre_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 17
+  prerequisite = { focus = NW_TRP_council_counties_delegation_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_delegation_act
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 18
+  prerequisite = { focus = NW_TRP_council_counties_delegation_hearings }
+  prerequisite = { focus = NW_TRP_council_counties_delegation_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_delegation days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 19
+  prerequisite = { focus = NW_TRP_council_counties_delegation_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 20
+  prerequisite = { focus = NW_TRP_council_counties_village_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 3 y = 21
+  prerequisite = { focus = NW_TRP_council_counties_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 21
+  prerequisite = { focus = NW_TRP_council_counties_village_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 22
+  prerequisite = { focus = NW_TRP_council_counties_village_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_village_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 23
+  prerequisite = { focus = NW_TRP_council_counties_village_delegates }
+  prerequisite = { focus = NW_TRP_council_counties_village_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_village days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 8
+  prerequisite = { focus = NW_TRP_council_counties_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 9
+  prerequisite = { focus = NW_TRP_council_counties_tenants_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 10
+  prerequisite = { focus = NW_TRP_council_counties_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 11
+  prerequisite = { focus = NW_TRP_council_counties_tenants_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 12
+  prerequisite = { focus = NW_TRP_council_counties_tenants_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_tenants_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 14
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_tenants days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 5 y = 12
+  prerequisite = { focus = NW_TRP_council_counties_district_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.78 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 3 y = 13
+  prerequisite = { focus = NW_TRP_council_counties_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_counties_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.78.a_req has_country_flag = nw_cabinet_trp_counties_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 7 y = 13
+  prerequisite = { focus = NW_TRP_council_counties_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_counties_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.78.b_req has_country_flag = nw_cabinet_trp_counties_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 15 y = 10
+  prerequisite = { focus = NW_TRP_council_counties_tenants_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 15 y = 11
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_TRP_council_agenda
+  x = 15 y = 12
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 13
+  prerequisite = { focus = NW_TRP_council_counties_tenants_reading }
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 15 y = 14
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_localcourt_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 15
+  prerequisite = { focus = NW_TRP_council_counties_tenants_act }
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_localcourt days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_motion
+  icon = GFX_goal_nw_scene_plough_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 16
+  prerequisite = { focus = NW_TRP_council_counties_localcourt_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_hearings
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 17
+  prerequisite = { focus = NW_TRP_council_counties_coops_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_delegates
+  icon = GFX_goal_nw_scene_guild_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 11 y = 18
+  prerequisite = { focus = NW_TRP_council_counties_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 15 y = 18
+  prerequisite = { focus = NW_TRP_council_counties_coops_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_reading
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 19
+  prerequisite = { focus = NW_TRP_council_counties_coops_delegates }
+  prerequisite = { focus = NW_TRP_council_counties_coops_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_coops_act
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 13 y = 20
+  prerequisite = { focus = NW_TRP_council_counties_coops_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coops days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_counties_charter
+  icon = GFX_goal_nw_scene_oak_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 9 y = 24
+  prerequisite = { focus = NW_TRP_council_counties_village_act }
+  prerequisite = { focus = NW_TRP_council_counties_coops_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_trp_counties add_idea = nw_charter_trp_counties }
+   if = { limit = { has_completed_focus = NW_TRP_council_counties_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_mandate_law
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 3
+  prerequisite = { focus = NW_TRP_council_sitting_opposition }
+  mutually_exclusive = { focus = NW_TRP_council_mandate_counties }
+  available = { custom_trigger_tooltip = { tooltip = nw_coalition.172.b_req has_country_flag = nw_council_trp_backs_law } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 10
+   hidden_effect = { clr_country_flag = nw_council_trp_opposition_floor }
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_justice
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 23 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_law }
+  mutually_exclusive = { focus = NW_TRP_council_law_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 27 y = 4
+  prerequisite = { focus = NW_TRP_council_mandate_law }
+  mutually_exclusive = { focus = NW_TRP_council_law_justice }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 8 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_settlement
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 5
+  prerequisite = { focus = NW_TRP_council_law_justice focus = NW_TRP_council_law_ballot }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   add_ideas = nw_settlement_trp_law
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 8
+  prerequisite = { focus = NW_TRP_council_law_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_hearings
+  mutually_exclusive = { focus = NW_TRP_council_law_election_delegates }
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 19 y = 9
+  prerequisite = { focus = NW_TRP_council_law_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = -20 add_stability = 0.02 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_delegates
+  mutually_exclusive = { focus = NW_TRP_council_law_election_hearings }
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_TRP_council_agenda
+  x = 23 y = 9
+  prerequisite = { focus = NW_TRP_council_law_election_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = { add_political_power = 25 add_war_support = 0.005 }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 10
+  prerequisite = { focus = NW_TRP_council_law_election_hearings focus = NW_TRP_council_law_election_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 11
+  prerequisite = { focus = NW_TRP_council_law_election_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_election_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 12
+  prerequisite = { focus = NW_TRP_council_law_election_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_election days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 15
+  prerequisite = { focus = NW_TRP_council_law_agreement focus = NW_TRP_council_law_order }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 16
+  prerequisite = { focus = NW_TRP_council_law_coalition_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_TRP_council_agenda
+  x = 19 y = 17
+  prerequisite = { focus = NW_TRP_council_law_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 23 y = 17
+  prerequisite = { focus = NW_TRP_council_law_coalition_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 18
+  prerequisite = { focus = NW_TRP_council_law_coalition_delegates }
+  prerequisite = { focus = NW_TRP_council_law_coalition_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_coalition_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 19
+  prerequisite = { focus = NW_TRP_council_law_coalition_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_coalition days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_motion
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 8
+  prerequisite = { focus = NW_TRP_council_law_settlement }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_hearings
+  icon = GFX_focus_generic_printing_press
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 9
+  prerequisite = { focus = NW_TRP_council_law_press_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_war_support = 0.01
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_delegates
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 27 y = 10
+  prerequisite = { focus = NW_TRP_council_law_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_articles
+  icon = GFX_focus_generic_public_meetings
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 10
+  prerequisite = { focus = NW_TRP_council_law_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_reading
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 31 y = 10
+  prerequisite = { focus = NW_TRP_council_law_press_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_command_power = 8
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_press_act
+  icon = GFX_goal_generic_propaganda
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 11
+  prerequisite = { focus = NW_TRP_council_law_press_delegates }
+  prerequisite = { focus = NW_TRP_council_law_press_articles }
+  prerequisite = { focus = NW_TRP_council_law_press_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_press days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_dispute
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 13
+  prerequisite = { focus = NW_TRP_council_law_election_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   country_event = { id = nw_ministry.79 }
+  }
+  ai_will_do = { factor = 10 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_agreement
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 19 y = 14
+  prerequisite = { focus = NW_TRP_council_law_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_law_order }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.79.a_req has_country_flag = nw_cabinet_trp_law_agreement } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.02
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_order
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 23 y = 14
+  prerequisite = { focus = NW_TRP_council_law_dispute }
+  mutually_exclusive = { focus = NW_TRP_council_law_agreement }
+  available = { custom_trigger_tooltip = { tooltip = nw_ministry.79.b_req has_country_flag = nw_cabinet_trp_law_order } }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_war_support = 0.02 add_command_power = 10
+  }
+  ai_will_do = { factor = 14 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_motion
+  icon = GFX_goal_nw_scene_ballot_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 12
+  prerequisite = { focus = NW_TRP_council_law_press_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_hearings
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 27 y = 13
+  prerequisite = { focus = NW_TRP_council_law_ballot_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_delegates
+  icon = GFX_focus_generic_democratic_europe
+  relative_position_id = NW_TRP_council_agenda
+  x = 31 y = 13
+  prerequisite = { focus = NW_TRP_council_law_ballot_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_articles
+  icon = GFX_goal_nw_scene_code_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 27 y = 14
+  prerequisite = { focus = NW_TRP_council_law_ballot_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_reading
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 31 y = 14
+  prerequisite = { focus = NW_TRP_council_law_ballot_delegates }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_ballot_act
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 15
+  prerequisite = { focus = NW_TRP_council_law_ballot_articles }
+  prerequisite = { focus = NW_TRP_council_law_ballot_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_ballot days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 20
+  prerequisite = { focus = NW_TRP_council_law_coalition_act }
+  prerequisite = { focus = NW_TRP_council_law_ballot_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 21
+  prerequisite = { focus = NW_TRP_council_law_jury_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 21
+  prerequisite = { focus = NW_TRP_council_law_jury_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 21
+  prerequisite = { focus = NW_TRP_council_law_jury_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 22
+  prerequisite = { focus = NW_TRP_council_law_jury_hearings }
+  prerequisite = { focus = NW_TRP_council_law_jury_delegates }
+  prerequisite = { focus = NW_TRP_council_law_jury_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_jury_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 23
+  prerequisite = { focus = NW_TRP_council_law_jury_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_jury days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_motion
+  icon = GFX_goal_nw_scene_justice_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 24
+  prerequisite = { focus = NW_TRP_council_law_jury_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_hearings
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 25
+  prerequisite = { focus = NW_TRP_council_law_civil_motion }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_delegates
+  icon = GFX_focus_generic_freedom_council
+  relative_position_id = NW_TRP_council_agenda
+  x = 21 y = 26
+  prerequisite = { focus = NW_TRP_council_law_civil_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.01 add_political_power = -10
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_articles
+  icon = GFX_goal_nw_scene_keys_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 26
+  prerequisite = { focus = NW_TRP_council_law_civil_hearings }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 3
+  completion_reward = {
+   add_political_power = 10 add_stability = 0.0025
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_reading
+  icon = GFX_goal_nw_scene_mandate_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 29 y = 27
+  prerequisite = { focus = NW_TRP_council_law_civil_articles }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 4
+  completion_reward = {
+   add_stability = 0.0075
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_civil_act
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 28
+  prerequisite = { focus = NW_TRP_council_law_civil_delegates }
+  prerequisite = { focus = NW_TRP_council_law_civil_reading }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 8
+  completion_reward = {
+   add_timed_idea = { idea = nw_statute_civil days = 210 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_law_charter
+  icon = GFX_goal_nw_scene_justice_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 25 y = 29
+  prerequisite = { focus = NW_TRP_council_law_civil_act }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   swap_ideas = { remove_idea = nw_settlement_trp_law add_idea = nw_charter_trp_law }
+   if = { limit = { has_completed_focus = NW_TRP_council_law_agreement } add_stability = 0.025 }
+   else = { add_political_power = 45 }
+  }
+  ai_will_do = { factor = 12 }
+ }
+
+ focus = {
+  id = NW_TRP_council_after_capital
+  icon = GFX_goal_nw_scene_mandate_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = -17 y = 33
+  prerequisite = { focus = NW_TRP_council_school_charter focus = NW_TRP_council_chief_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = {
+   add_political_power = 45
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_after_district
+  icon = GFX_goal_nw_scene_reichstag_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 17 y = 30
+  prerequisite = { focus = NW_TRP_council_counties_charter focus = NW_TRP_council_law_charter }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_after_basic
+  icon = GFX_goal_nw_scene_code_gold
+  relative_position_id = NW_TRP_council_agenda
+  x = 0 y = 34
+  prerequisite = { focus = NW_TRP_council_after_capital focus = NW_TRP_council_after_district }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  completion_reward = {
+   add_stability = 0.025 add_political_power = -15
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_after_mission
+  icon = GFX_goal_nw_scene_accord_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 0 y = 35
+  prerequisite = { focus = NW_TRP_council_after_basic }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  completion_reward = {
+   if = {
+    limit = { GRE = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } }
+    hidden_effect = { save_event_target_as = nw_contact_trp_mission }
+    GRE = { country_event = { id = nw_conference.320 } }
+    custom_effect_tooltip = nw_agreement_trp_mission
+    effect_tooltip = { add_political_power = 30 add_stability = 0.02 }
+   }
+   else = { add_political_power = 20 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+ focus = {
+  id = NW_TRP_council_after_civil
+  icon = GFX_goal_nw_scene_ballot_blue
+  relative_position_id = NW_TRP_council_agenda
+  x = 0 y = 36
+  prerequisite = { focus = NW_TRP_council_after_mission }
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 6
+  completion_reward = {
+   add_stability = 0.015 add_political_power = 15
+   if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_trp_mission_signed has_country_flag = nw_contact_trp_mission_signed } } add_stability = 0.015 }
+   else_if = { limit = { custom_trigger_tooltip = { tooltip = nw_contact_trp_mission_refused has_country_flag = nw_contact_trp_mission_refused } } add_political_power = 10 }
+  }
+  ai_will_do = { factor = 7 }
+ }
+
+focus = {
+  id = NW_TRP_council_opening_chair
+  relative_position_id = NW_TRP_council_agenda
+  prerequisite = { focus = NW_TRP_council_agenda }
+  mutually_exclusive = { focus = NW_TRP_council_opening_ballot }
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = -4 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_political_power = 35 }
+  ai_will_do = { factor = 9 }
+ }
+focus = {
+  id = NW_TRP_council_opening_ballot
+  relative_position_id = NW_TRP_council_agenda
+  prerequisite = { focus = NW_TRP_council_agenda }
+  mutually_exclusive = { focus = NW_TRP_council_opening_chair }
+  icon = GFX_goal_nw_scene_ballot_blue
+  x = 4 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  completion_reward = { add_stability = 0.02 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_school
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 163 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_TRP_council_school_settlement focus = NW_TRP_council_chief_settlement }
+        offset = { x = -60 y = 7 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_school_ally
+  prerequisite = { focus = NW_TRP_embassy_school }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 161 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -60 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } SOV = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_school_war
+  available = { OR = { has_completed_focus = NW_TRP_council_school_settlement has_completed_focus = NW_TRP_council_chief_settlement } hidden_trigger = { nwp_play_trp = yes } }
+  prerequisite = { focus = NW_TRP_embassy_school }
+  icon = GFX_goal_nw_scene_battle_red
+  x = 165 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 10
+  offset = { x = -60 y = 7 trigger = { always = yes } }
+        completion_reward = { if = { limit = { tag = TUR has_country_flag = nw_anatolian_nation } country_event = { id = nwcourse.54 } }
+        else_if = { limit = { tag = TRP has_country_flag = nw_anatolian_liaison } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 600 producer = ROOT } army_experience = 15 }
+        else_if = { limit = { tag = TRP has_war_with = TUR } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = ROOT } add_command_power = 15 }
+        else_if = { limit = { tag = TRP NOT = { TUR = { has_country_flag = nw_anatolian_nation } } is_subject = no TUR = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = TUR } NOT = { has_war_with = TUR } NOT = { has_wargoal_against = TUR } } TUR = { country_event = { id = nwcourse.55 } } }
+        else = { add_stability = 0.02 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_counties
+  icon = GFX_goal_nw_scene_mandate_gold
+  x = 173 y = 0
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 5
+  prerequisite = { focus = NW_TRP_council_counties_settlement focus = NW_TRP_council_law_settlement }
+        offset = { x = -36 y = 6 trigger = { always = yes } }
+        completion_reward = { add_command_power = 15 }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_counties_ally
+  prerequisite = { focus = NW_TRP_embassy_counties }
+  icon = GFX_goal_nw_scene_accord_blue
+  x = 171 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -36 y = 6 trigger = { always = yes } }
+        completion_reward = { if = { limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ENG = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
+  ai_will_do = { factor = 9 }
+ }
+
+ focus = {
+  id = NW_TRP_embassy_counties_sentry
+  prerequisite = { focus = NW_TRP_embassy_counties }
+  icon = GFX_goal_nw_scene_beacon_green
+  x = 175 y = 1
+  search_filters = { FOCUS_FILTER_POLITICAL }
+  cost = 7
+  offset = { x = -36 y = 6 trigger = { always = yes } }
+        completion_reward = { add_war_support = 0.02 army_experience = 15 }
+  ai_will_do = { factor = 9 }
  }
 }

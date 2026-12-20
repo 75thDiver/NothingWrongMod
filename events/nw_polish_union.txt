@@ -1,0 +1,238 @@
+add_namespace = nwpol
+
+country_event = {
+    id = nwpol.1
+    title = nwpol.1.t
+    desc = nwpol.1.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { nwpl_emergency = yes }
+    option = {
+        name = nwpol.1.a
+        ai_chance = { factor = 55 }
+        AUS = { country_event = { id = nwpol.2 } }
+    }
+    option = {
+        name = nwpol.1.b
+        ai_chance = { factor = 35 }
+        nwpl_break = yes
+    }
+    option = {
+        name = nwpol.1.c
+        ai_chance = { factor = 10 }
+        clr_country_flag = nwpl_negotiating
+        set_country_flag = { flag = nwpl_cooling value = 1 days = 180 }
+        add_stability = 0.02
+    }
+}
+
+country_event = {
+    id = nwpol.2
+    title = nwpol.2.t
+    desc = nwpol.2.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { tag = AUS GAL = { is_subject_of = AUS has_country_flag = nwpl_negotiating } }
+    option = {
+        name = nwpol.2.a
+        ai_chance = { factor = 30 modifier = { factor = 4 surrender_progress > 0.25 } }
+        if = {
+            limit = { GAL = { is_subject_of = AUS } }
+            end_puppet = GAL
+            GAL = {
+                clr_country_flag = nwpl_negotiating
+                if = { limit = { is_in_faction_with = AUS } leave_faction = yes }
+                nwdc_check_release = yes
+            }
+            add_political_power = -45
+        }
+    }
+    option = {
+        name = nwpol.2.b
+        ai_chance = { factor = 70 }
+        GAL = { country_event = { id = nwpol.3 days = 2 } }
+    }
+}
+country_event = {
+    id = nwpol.3
+    title = nwpol.3.t
+    desc = nwpol.3.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { tag = GAL is_subject_of = AUS }
+    option = {
+        name = nwpol.3.a
+        ai_chance = { factor = 75 }
+        nwpl_break = yes
+    }
+    option = {
+        name = nwpol.3.b
+        ai_chance = { factor = 25 }
+        clr_country_flag = nwpl_negotiating
+        set_country_flag = { flag = nwpl_cooling value = 1 days = 180 }
+        add_political_power = -20
+    }
+}
+
+country_event = {
+    id = nwpol.4
+    title = nwpol.4.t
+    desc = nwpol.4.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nwpol.4.a }
+}
+country_event = {
+    id = nwpol.5
+    title = nwpol.5.t
+    desc = nwpol.5.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nwpol.5.a }
+}
+country_event = {
+    id = nwpol.6
+    title = nwpol.6.t
+    desc = nwpol.6.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nwpol.6.a add_stability = 0.04 }
+}
+
+country_event = {
+    id = nwpol.10
+    title = nwpol.10.t
+    desc = nwpol.10.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    timeout_days = 12
+    trigger = { nwpl_three = yes has_country_flag = nwpl_chair }
+    option = {
+        name = nwpol.10.a
+        ai_chance = { factor = 60 }
+        clr_country_flag = nwpl_army
+        set_country_flag = nwpl_federation
+        nwpl_send = yes
+    }
+    option = {
+        name = nwpol.10.b
+        ai_chance = { factor = 40 }
+        clr_country_flag = nwpl_federation
+        set_country_flag = nwpl_army
+        nwpl_send = yes
+    }
+    option = {
+        name = nwpol.10.c
+        ai_chance = { factor = 0 }
+        nwpl_close = yes
+    }
+}
+
+country_event = {
+    id = nwpol.11
+    title = nwpol.11.t
+    desc = { trigger = { event_target:nwpl_president = { has_country_flag = nwpl_federation } } text = nwpol.11.f }
+    desc = { trigger = { event_target:nwpl_president = { has_country_flag = nwpl_army } } text = nwpol.11.m }
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    timeout_days = 10
+    trigger = { nwpl_three = yes NOT = { has_country_flag = nwpl_chair } }
+    option = {
+        name = nwpol.11.a
+        ai_chance = { factor = 80 }
+        set_country_flag = { flag = nwpl_yes value = 1 days = 50 }
+    }
+    option = {
+        name = nwpol.11.b
+        trigger = { OR = { is_ai = no event_target:nwpl_president = { is_ai = yes } } }
+        ai_chance = { factor = 20 modifier = { factor = 0.5 event_target:nwpl_president = { has_country_flag = nwpl_federation } } }
+        set_country_flag = { flag = nwpl_no value = 1 days = 50 }
+    }
+}
+country_event = {
+    id = nwpol.12
+    title = nwpol.12.t
+    desc = { trigger = { nwpl_ratification = yes } text = nwpol.12.y }
+    desc = { trigger = { nwpl_ratification = no } text = nwpol.12.n }
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    timeout_days = 10
+    trigger = { has_country_flag = nwpl_chair NOT = { has_global_flag = nwpl_union_done } }
+    option = {
+        name = nwpol.12.a
+        trigger = { nwpl_ratification = yes }
+        ai_chance = { factor = 100 }
+        nwpl_merge = yes
+    }
+    option = {
+        name = nwpol.12.b
+        ai_chance = { factor = 0 modifier = { add = 100 nwpl_ratification = no } }
+        nwpl_close = yes
+    }
+}
+
+country_event = {
+    id = nwpol.20
+    title = nwpol.20.t
+    desc = nwpol.20.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { has_focus_tree = NW_POL_tree is_subject_of = SOV }
+    option = {
+        name = nwpol.20.a
+        ai_chance = { factor = 50 }
+        set_country_flag = nwpl_crown
+        add_ideas = nw_crown_pl_crown
+        mark_focus_tree_layout_dirty = yes
+    }
+    option = {
+        name = nwpol.20.b
+        ai_chance = { factor = 50 }
+        set_country_flag = nwpl_local
+        add_ideas = nw_crown_pl_local
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+country_event = {
+    id = nwpol.21
+    title = nwpol.21.t
+    desc = nwpol.21.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { has_focus_tree = NW_POL_free_tree }
+    option = {
+        name = nwpol.21.a
+        ai_chance = { factor = 55 }
+        set_country_flag = nwpl_sejm
+        add_ideas = nw_crown_pl_sejm
+        mark_focus_tree_layout_dirty = yes
+    }
+    option = {
+        name = nwpol.21.b
+        ai_chance = { factor = 45 modifier = { factor = 2 has_war = yes } }
+        set_country_flag = nwpl_army_rule
+        add_ideas = nw_crown_pl_chief
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+country_event = {
+    id = nwpol.22
+    title = nwpol.22.t
+    desc = nwpol.22.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = {
+        name = nwpol.22.a
+        ai_chance = { factor = 55 }
+        add_stability = 0.03
+        add_political_power = -15
+    }
+    option = {
+        name = nwpol.22.b
+        ai_chance = { factor = 45 }
+        add_political_power = 55
+        add_stability = -0.015
+    }
+}
