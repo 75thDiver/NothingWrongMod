@@ -120,15 +120,17 @@ class PolishUnion(unittest.TestCase):
         self.assertEqual(atoms(val(self.effects, 'nwpl_merge'), 'nwpl_ratification'), ['yes'])
         self.assertEqual(atoms(val(self.effects, 'nwpl_absorb'), 'has_country_flag'), ['nwpl_chair', 'nwpl_yes'])
 
-    def test_no_hidden_programme_without_exact_backer(self):
-        for file, slug in [('pol', 'pol'), ('pol_free', 'pol_free')]:
-            tree = val(read(f'common/national_focus/nw_{file}.txt'), 'focus_tree')
-            all_nodes = vals(tree, 'focus')
-            mandates = [f for f in all_nodes if '_council_mandate_' in val(f, 'id')]
+    def test_programmes_are_visible_before_mandate(self):
+        for file in ("pol", "pol_free"):
+            tree = val(read(f"common/national_focus/nw_{file}.txt"), "focus_tree")
+            nodes = vals(tree, "focus")
+            mandates = [f for f in nodes if "_council_mandate_" in val(f, "id")]
             self.assertEqual(len(mandates), 4)
             for m in mandates:
-                backer = f"nw_council_{slug}_backs_{val(m, 'id').split('_')[-1]}"
-                self.assertEqual(val(val(m, 'allow_branch'), 'has_country_flag'), backer)
-                self.assertEqual(val(val(m, 'available'), 'has_country_flag'), backer)
-                self.assertGreaterEqual(sum(backer in atoms(val(f, 'allow_branch', []), 'has_country_flag')
-                                            for f in all_nodes), 41)
+                backer = f"nw_council_{file}_backs_{val(m, 'id').split('_')[-1]}"
+                self.assertIn(backer, atoms(val(m, "completion_reward"), "set_country_flag"))
+                self.assertNotIn(backer, atoms(val(m, "available", []), "has_country_flag"))
+                self.assertTrue(val(m, "mutually_exclusive"))
+            for f in nodes:
+                if "_council_" in val(f, "id"):
+                    self.assertIsNone(val(f, "allow_branch"), val(f, "id"))

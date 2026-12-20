@@ -8,7 +8,7 @@ focus_tree = {
  focus = {
   id = NW_SER_budget
   icon = GFX_goal_nw_shore_assembly
-  x = 8 y = 0
+  x = 99 y = 0
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -21,7 +21,6 @@ focus_tree = {
  focus = {
   id = NW_SER_widows
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_belgrade has_completed_focus = NW_SER_widows } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_dove_blue
   relative_position_id = NW_SER_budget
   x = -4 y = 1
@@ -37,7 +36,6 @@ focus_tree = {
  focus = {
   id = NW_SER_list
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_belgrade has_completed_focus = NW_SER_list } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_shore_satchel_red
   relative_position_id = NW_SER_budget
   x = 4 y = 1
@@ -53,7 +51,6 @@ focus_tree = {
  focus = {
   id = NW_SER_oath
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_belgrade has_completed_focus = NW_SER_oath } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_widows
   x = 0 y = 1
@@ -69,7 +66,6 @@ focus_tree = {
  focus = {
   id = NW_SER_union
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_belgrade has_completed_focus = NW_SER_union } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_shore_exchange_blue
   relative_position_id = NW_SER_list
   x = 0 y = 1
@@ -87,7 +83,6 @@ focus_tree = {
  focus = {
   id = NW_SER_trust
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_belgrade has_completed_focus = NW_SER_trust } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_oath
   x = 4 y = 1
@@ -95,17 +90,13 @@ focus_tree = {
   prerequisite = { focus = NW_SER_union }
   search_filters = { FOCUS_FILTER_STABILITY }
   cost = 5
-  completion_reward = {
-   add_political_power = 30
-   add_stability = 0.01
-   country_event = { id = nw_session.6 }
-  }
+  completion_reward = { set_country_flag = nws_serbia add_political_power = 30 add_stability = 0.01 }
   ai_will_do = { factor = 5 }
  }
 
  focus = {
   id = NW_SER_house
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_house has_completed_focus = NW_SER_house } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_trust
   x = -3 y = 1
@@ -116,17 +107,15 @@ focus_tree = {
   }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   if = { limit = { OR = { has_government = neutrality has_government = democratic } has_character = nw_ser_grol } set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = nw_ser_grol set_party_name = { ideology = democratic name = nw_shore_grol_party long_name = nw_shore_grol_party_long } nw_sync_subideology_effects = yes }
-   add_ideas = nw_shore_assembly
-  }
+  completion_reward = { if = { limit = { OR = { has_government = neutrality has_government = democratic } has_character = nw_ser_grol } set_politics = { ruling_party = democratic elections_allowed = yes } promote_character = nw_ser_grol set_party_name = { ideology = democratic name = nw_shore_grol_party long_name = nw_shore_grol_party_long } nw_sync_subideology_effects = yes }
+   add_ideas = nw_shore_assembly set_country_flag = nws_serbia hidden_effect = { set_country_flag = nws_house mark_focus_tree_layout_dirty = yes } if = { limit = { has_country_flag = nws_hearing } add_political_power = 20 } }
   ai_will_do = { factor = 5 }
  }
 
  focus = {
   id = NW_SER_province
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_province has_completed_focus = NW_SER_province } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_code_green
   relative_position_id = NW_SER_trust
   x = 3 y = 1
@@ -134,16 +123,14 @@ focus_tree = {
   mutually_exclusive = { focus = NW_SER_house }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   add_ideas = nw_shore_districts
-  }
+  completion_reward = { add_ideas = nw_shore_districts set_country_flag = nws_serbia hidden_effect = { set_country_flag = nws_province mark_focus_tree_layout_dirty = yes } if = { limit = { has_country_flag = nws_relief } add_stability = 0.015 } }
   ai_will_do = { factor = 5 }
  }
 
  focus = {
   id = NW_SER_minutes
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_house has_completed_focus = NW_SER_minutes } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_justice_green
   relative_position_id = NW_SER_house
   x = 0 y = 1
@@ -160,7 +147,7 @@ focus_tree = {
  focus = {
   id = NW_SER_levy
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_province has_completed_focus = NW_SER_levy } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_plough_green
   relative_position_id = NW_SER_province
   x = 0 y = 1
@@ -177,7 +164,6 @@ focus_tree = {
  focus = {
   id = NW_SER_note
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_serbia has_completed_focus = NW_SER_note } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_shore_eagle
   relative_position_id = NW_SER_minutes
   x = 3 y = 1
@@ -194,7 +180,6 @@ focus_tree = {
 
  focus = {
   id = NW_SER_consuls
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_serbia has_completed_focus = NW_SER_consuls } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_shore_treaty
   relative_position_id = NW_SER_note
   x = -3 y = 1
@@ -211,7 +196,6 @@ focus_tree = {
 
  focus = {
   id = NW_SER_limits
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_serbia has_completed_focus = NW_SER_limits } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_justice_black
   relative_position_id = NW_SER_note
   x = 3 y = 1
@@ -228,7 +212,6 @@ focus_tree = {
  focus = {
   id = NW_SER_peace
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_serbia has_completed_focus = NW_SER_peace } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_dove_gold
   relative_position_id = NW_SER_consuls
   x = 3 y = 1
@@ -690,16 +673,15 @@ focus_tree = {
 
  focus = {
   id = NW_SER_council_agenda
-  offset = { x = -91 y = 9 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_serbia } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_helmet_black
-  x = 99 y = 0
+  x = 99 y = 7
   available = { has_completed_focus = NW_SER_trust
    hidden_trigger = { nwp_play_ser = yes }
   }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
-  completion_reward = {
+  prerequisite = { focus = NW_SER_note }
+        completion_reward = {
    add_political_power = 30
   }
   ai_will_do = { factor = 14 }
@@ -707,8 +689,7 @@ focus_tree = {
 
  focus = {
   id = NW_SER_council_sitting_hall
-  offset = { x = 16 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_house } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_blue
   relative_position_id = NW_SER_council_agenda
   x = -16 y = 1
@@ -719,38 +700,29 @@ focus_tree = {
   }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   country_event = { id = nw_coalition.101 }
-  }
+  completion_reward = { if = { limit = { has_country_flag = nws_hearing } add_stability = 0.025 } else = { add_political_power = -15 } add_political_power = 25 }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_mandate_witness
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
   x = -24 y = 2
   prerequisite = { focus = NW_SER_council_sitting_hall }
   mutually_exclusive = { focus = NW_SER_council_mandate_court }
-  available = { custom_trigger_tooltip = { tooltip = nw_coalition.101.a_req has_country_flag = nw_council_ser_backs_witness }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { has_completed_focus = NW_SER_minutes hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_stability = 0.015 add_political_power = 10
-   hidden_effect = { clr_country_flag = nw_council_ser_hall_floor }
-  }
+  completion_reward = { add_stability = 0.015 add_political_power = 10 set_country_flag = nw_council_ser_backs_witness }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_witness_justice
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
   x = -26 y = 3
@@ -766,8 +738,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_ballot
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
   x = -22 y = 3
@@ -783,8 +754,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_settlement
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
   x = -24 y = 4
@@ -801,11 +771,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_public_meetings
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 5
+  x = -24 y = 7
   prerequisite = { focus = NW_SER_council_witness_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -818,11 +787,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_printing_press
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 6
+  x = -25 y = 8
   prerequisite = { focus = NW_SER_council_witness_press_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -835,11 +803,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 6
+  x = -23 y = 8
   prerequisite = { focus = NW_SER_council_witness_press_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -852,12 +819,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_public_meetings
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 7
-  prerequisite = { focus = NW_SER_council_witness_press_delegates }
+  x = -24 y = 9
+  prerequisite = { focus = NW_SER_council_witness_press_hearings }
+        prerequisite = { focus = NW_SER_council_witness_press_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -869,11 +836,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 8
+  x = -24 y = 10
   prerequisite = { focus = NW_SER_council_witness_press_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -886,12 +852,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_press_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_generic_propaganda
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 9
-  prerequisite = { focus = NW_SER_council_witness_press_hearings }
+  x = -24 y = 11
   prerequisite = { focus = NW_SER_council_witness_press_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -904,12 +868,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -28 y = 10
-  prerequisite = { focus = NW_SER_council_witness_press_act }
+  x = -26 y = 14
+  prerequisite = { focus = NW_SER_council_witness_agreement focus = NW_SER_council_witness_order }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -921,11 +884,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -30 y = 11
+  x = -27 y = 15
   prerequisite = { focus = NW_SER_council_witness_justice_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -938,11 +900,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_freedom_council
   relative_position_id = NW_SER_council_agenda
-  x = -26 y = 11
+  x = -25 y = 15
   prerequisite = { focus = NW_SER_council_witness_justice_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -955,13 +916,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = -28 y = 12
+  x = -26 y = 16
   prerequisite = { focus = NW_SER_council_witness_justice_hearings }
-  prerequisite = { focus = NW_SER_council_witness_justice_delegates }
+        prerequisite = { focus = NW_SER_council_witness_justice_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -973,11 +933,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -28 y = 13
+  x = -26 y = 17
   prerequisite = { focus = NW_SER_council_witness_justice_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -990,29 +949,25 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_justice_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
-  x = -28 y = 14
+  x = -26 y = 18
   prerequisite = { focus = NW_SER_council_witness_justice_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_justice days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_justice days = 210 } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = ROOT } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_witness_jury_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -20 y = 12
-  prerequisite = { focus = NW_SER_council_witness_agreement focus = NW_SER_council_witness_order }
+  x = -26 y = 19
+  prerequisite = { focus = NW_SER_council_witness_justice_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -1024,11 +979,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_jury_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -22 y = 13
+  x = -27 y = 20
   prerequisite = { focus = NW_SER_council_witness_jury_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1041,11 +995,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_jury_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_freedom_council
   relative_position_id = NW_SER_council_agenda
-  x = -20 y = 13
+  x = -25 y = 20
   prerequisite = { focus = NW_SER_council_witness_jury_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1058,12 +1011,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_jury_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = -18 y = 13
-  prerequisite = { focus = NW_SER_council_witness_jury_motion }
+  x = -26 y = 21
+  prerequisite = { focus = NW_SER_council_witness_jury_hearings }
+        prerequisite = { focus = NW_SER_council_witness_jury_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -1075,13 +1028,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_jury_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -20 y = 14
-  prerequisite = { focus = NW_SER_council_witness_jury_hearings }
-  prerequisite = { focus = NW_SER_council_witness_jury_delegates }
+  x = -26 y = 22
   prerequisite = { focus = NW_SER_council_witness_jury_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1094,11 +1044,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_jury_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
-  x = -20 y = 15
+  x = -26 y = 23
   prerequisite = { focus = NW_SER_council_witness_jury_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
@@ -1111,70 +1060,55 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_dispute
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_reichstag_blue
   relative_position_id = NW_SER_council_agenda
-  x = -20 y = 10
+  x = -24 y = 12
   prerequisite = { focus = NW_SER_council_witness_press_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
-  completion_reward = {
-   country_event = { id = nw_ministry.43 }
-  }
+  completion_reward = { add_political_power = 20 }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_witness_agreement
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = -22 y = 11
+  x = -26 y = 13
   prerequisite = { focus = NW_SER_council_witness_dispute }
   mutually_exclusive = { focus = NW_SER_council_witness_order }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.43.a_req has_country_flag = nw_cabinet_ser_witness_agreement }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_stability = 0.02
-  }
+  completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_ser_witness_agreement }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_witness_order
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -18 y = 11
+  x = -22 y = 13
   prerequisite = { focus = NW_SER_council_witness_dispute }
   mutually_exclusive = { focus = NW_SER_council_witness_agreement }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.43.b_req has_country_flag = nw_cabinet_ser_witness_order }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_war_support = 0.02 add_command_power = 10
-  }
+  completion_reward = { add_war_support = 0.02 add_command_power = 10 set_country_flag = nw_cabinet_ser_witness_order }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_witness_civil_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 16
-  prerequisite = { focus = NW_SER_council_witness_justice_act }
-  prerequisite = { focus = NW_SER_council_witness_jury_act }
+  x = -22 y = 14
+  prerequisite = { focus = NW_SER_council_witness_agreement focus = NW_SER_council_witness_order }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -1186,11 +1120,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_civil_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 17
+  x = -22 y = 15
   prerequisite = { focus = NW_SER_council_witness_civil_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1203,11 +1136,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_civil_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_freedom_council
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 18
+  x = -22 y = 16
   prerequisite = { focus = NW_SER_council_witness_civil_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1220,12 +1152,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_civil_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 18
-  prerequisite = { focus = NW_SER_council_witness_civil_hearings }
+  x = -23 y = 17
+  prerequisite = { focus = NW_SER_council_witness_civil_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -1237,12 +1168,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_civil_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 18
-  prerequisite = { focus = NW_SER_council_witness_civil_hearings }
+  x = -21 y = 17
+  prerequisite = { focus = NW_SER_council_witness_civil_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -1254,14 +1184,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_civil_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 19
-  prerequisite = { focus = NW_SER_council_witness_civil_delegates }
+  x = -22 y = 23
   prerequisite = { focus = NW_SER_council_witness_civil_articles }
-  prerequisite = { focus = NW_SER_council_witness_civil_reading }
+        prerequisite = { focus = NW_SER_council_witness_civil_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
   completion_reward = {
@@ -1273,12 +1201,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_dove_gold
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 20
-  prerequisite = { focus = NW_SER_council_witness_civil_act }
+  x = -24 y = 24
+  prerequisite = { focus = NW_SER_council_witness_jury_act }
+        prerequisite = { focus = NW_SER_council_witness_civil_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -1290,12 +1218,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   mutually_exclusive = { focus = NW_SER_council_witness_memory_delegates }
   icon = GFX_goal_nw_scene_guild_blue
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 21
+  x = -25 y = 25
   prerequisite = { focus = NW_SER_council_witness_memory_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1306,12 +1233,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   mutually_exclusive = { focus = NW_SER_council_witness_memory_hearings }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 21
+  x = -23 y = 25
   prerequisite = { focus = NW_SER_council_witness_memory_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1322,11 +1248,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 22
+  x = -22 y = 26
   prerequisite = { focus = NW_SER_council_witness_memory_hearings focus = NW_SER_council_witness_memory_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -1339,11 +1264,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_union_gold
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 23
+  x = -22 y = 27
   prerequisite = { focus = NW_SER_council_witness_memory_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1356,11 +1280,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_memory_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_dove_blue
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 24
+  x = -22 y = 30
   prerequisite = { focus = NW_SER_council_witness_memory_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -1373,12 +1296,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_improve_the_administration
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 25
-  prerequisite = { focus = NW_SER_council_witness_memory_act }
+  x = -26 y = 26
+  prerequisite = { focus = NW_SER_council_witness_memory_hearings focus = NW_SER_council_witness_memory_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -1390,11 +1312,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 26
+  x = -26 y = 27
   prerequisite = { focus = NW_SER_council_witness_delegation_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1407,11 +1328,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_focus_generic_education
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 27
+  x = -26 y = 28
   prerequisite = { focus = NW_SER_council_witness_delegation_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1424,11 +1344,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_code_blue
   relative_position_id = NW_SER_council_agenda
-  x = -27 y = 28
+  x = -27 y = 29
   prerequisite = { focus = NW_SER_council_witness_delegation_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -1441,12 +1360,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_centre_gold
   relative_position_id = NW_SER_council_agenda
-  x = -21 y = 26
-  prerequisite = { focus = NW_SER_council_witness_delegation_motion }
+  x = -25 y = 29
+  prerequisite = { focus = NW_SER_council_witness_delegation_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -1458,66 +1376,52 @@ focus_tree = {
  focus = {
   id = NW_SER_council_witness_delegation_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 29
+  x = -26 y = 30
   prerequisite = { focus = NW_SER_council_witness_delegation_articles }
-  prerequisite = { focus = NW_SER_council_witness_delegation_reading }
+        prerequisite = { focus = NW_SER_council_witness_delegation_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_delegation days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_delegation days = 210 } if = { limit = { has_country_flag = nwsava_pass } add_stability = 0.025 } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_witness_charter
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
-  x = -24 y = 30
+  x = -24 y = 31
   prerequisite = { focus = NW_SER_council_witness_delegation_act }
+        prerequisite = { focus = NW_SER_council_witness_memory_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   swap_ideas = { remove_idea = nw_settlement_ser_witness add_idea = nw_charter_ser_witness }
-   if = { limit = { has_completed_focus = NW_SER_council_witness_agreement } add_stability = 0.025 }
-   else = { add_political_power = 45 }
-  }
+  completion_reward = { swap_ideas = { remove_idea = nw_settlement_ser_witness add_idea = nw_charter_ser_witness } if = { limit = { has_completed_focus = NW_SER_council_witness_agreement } add_manpower = 2800 add_stability = 0.02 } else = { army_experience = 18 add_command_power = 15 } }
   ai_will_do = { factor = 12 }
  }
 
  focus = {
   id = NW_SER_council_mandate_court
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
   x = -8 y = 2
   prerequisite = { focus = NW_SER_council_sitting_hall }
   mutually_exclusive = { focus = NW_SER_council_mandate_witness }
-  available = { custom_trigger_tooltip = { tooltip = nw_coalition.101.b_req has_country_flag = nw_council_ser_backs_court }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_command_power = 10 add_stability = 0.01
-   hidden_effect = { clr_country_flag = nw_council_ser_hall_floor }
-  }
+  completion_reward = { add_command_power = 10 add_stability = 0.01 set_country_flag = nw_council_ser_backs_court }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_court_oath
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
   x = -10 y = 3
@@ -1534,8 +1438,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_office
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
   x = -6 y = 3
@@ -1552,8 +1455,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_settlement
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_imperial_gold
   relative_position_id = NW_SER_council_agenda
   x = -8 y = 4
@@ -1569,11 +1471,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
-  x = -12 y = 5
+  x = -8 y = 7
   prerequisite = { focus = NW_SER_council_court_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
@@ -1586,11 +1487,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_imperial_gold
   relative_position_id = NW_SER_council_agenda
-  x = -12 y = 6
+  x = -8 y = 8
   prerequisite = { focus = NW_SER_council_court_palace_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1603,11 +1503,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_cathedral_gold
   relative_position_id = NW_SER_council_agenda
-  x = -14 y = 7
+  x = -8 y = 9
   prerequisite = { focus = NW_SER_council_court_palace_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1620,11 +1519,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = -14 y = 8
+  x = -6 y = 10
   prerequisite = { focus = NW_SER_council_court_palace_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -1637,11 +1535,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -14 y = 9
+  x = -6 y = 11
   prerequisite = { focus = NW_SER_council_court_palace_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1654,12 +1551,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_palace_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -14 y = 11
-  prerequisite = { focus = NW_SER_council_court_dynasty_articles }
+  x = -6 y = 12
+  prerequisite = { focus = NW_SER_council_court_palace_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
   completion_reward = {
@@ -1671,12 +1567,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
-  x = -10 y = 7
-  prerequisite = { focus = NW_SER_council_court_palace_hearings }
+  x = -11 y = 10
+  prerequisite = { focus = NW_SER_council_court_palace_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -1688,11 +1583,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_imperial_gold
   relative_position_id = NW_SER_council_agenda
-  x = -10 y = 8
+  x = -11 y = 11
   prerequisite = { focus = NW_SER_council_court_dynasty_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1705,11 +1599,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_cathedral_gold
   relative_position_id = NW_SER_council_agenda
-  x = -10 y = 9
+  x = -11 y = 12
   prerequisite = { focus = NW_SER_council_court_dynasty_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1722,12 +1615,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = -12 y = 10
-  prerequisite = { focus = NW_SER_council_court_palace_reading }
+  x = -11 y = 13
   prerequisite = { focus = NW_SER_council_court_dynasty_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -1740,11 +1631,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -10 y = 11
+  x = -11 y = 14
   prerequisite = { focus = NW_SER_council_court_dynasty_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1757,12 +1647,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dynasty_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -12 y = 12
-  prerequisite = { focus = NW_SER_council_court_palace_act }
+  x = -11 y = 15
   prerequisite = { focus = NW_SER_council_court_dynasty_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
@@ -1775,69 +1663,55 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_dispute
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 10
-  prerequisite = { focus = NW_SER_council_court_faith_act }
+  x = -6 y = 13
+  prerequisite = { focus = NW_SER_council_court_palace_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
-  completion_reward = {
-   country_event = { id = nw_ministry.44 }
-  }
+  completion_reward = { add_stability = 0.015 }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_court_agreement
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = -6 y = 11
+  x = -8 y = 14
   prerequisite = { focus = NW_SER_council_court_dispute }
   mutually_exclusive = { focus = NW_SER_council_court_order }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.44.a_req has_country_flag = nw_cabinet_ser_court_agreement }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_stability = 0.02
-  }
+  completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_ser_court_agreement }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_court_order
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -2 y = 11
+  x = -4 y = 14
   prerequisite = { focus = NW_SER_council_court_dispute }
   mutually_exclusive = { focus = NW_SER_council_court_agreement }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.44.b_req has_country_flag = nw_cabinet_ser_court_order }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_war_support = 0.02 add_command_power = 10
-  }
+  completion_reward = { add_war_support = 0.02 add_command_power = 10 set_country_flag = nw_cabinet_ser_court_order }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_court_faith_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 5
-  prerequisite = { focus = NW_SER_council_court_settlement }
+  x = -11 y = 16
+  prerequisite = { focus = NW_SER_council_court_dynasty_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -1849,11 +1723,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_faith_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_imperial_gold
   relative_position_id = NW_SER_council_agenda
-  x = -6 y = 6
+  x = -12 y = 17
   prerequisite = { focus = NW_SER_council_court_faith_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1866,11 +1739,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_faith_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_cathedral_gold
   relative_position_id = NW_SER_council_agenda
-  x = -2 y = 6
+  x = -10 y = 17
   prerequisite = { focus = NW_SER_council_court_faith_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1883,13 +1755,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_faith_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 7
+  x = -11 y = 18
   prerequisite = { focus = NW_SER_council_court_faith_hearings }
-  prerequisite = { focus = NW_SER_council_court_faith_delegates }
+        prerequisite = { focus = NW_SER_council_court_faith_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -1901,11 +1772,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_faith_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 8
+  x = -11 y = 19
   prerequisite = { focus = NW_SER_council_court_faith_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1918,28 +1788,24 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_faith_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 9
+  x = -11 y = 20
   prerequisite = { focus = NW_SER_council_court_faith_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_faith days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_faith days = 210 } add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = ROOT } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_court_oath_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 12
+  x = -6 y = 15
   prerequisite = { focus = NW_SER_council_court_agreement focus = NW_SER_council_court_order }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
@@ -1952,11 +1818,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_oath_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_imperial_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 13
+  x = -6 y = 16
   prerequisite = { focus = NW_SER_council_court_oath_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1969,11 +1834,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_oath_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_cathedral_gold
   relative_position_id = NW_SER_council_agenda
-  x = -6 y = 14
+  x = -6 y = 17
   prerequisite = { focus = NW_SER_council_court_oath_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -1986,12 +1850,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_oath_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = -2 y = 14
-  prerequisite = { focus = NW_SER_council_court_oath_hearings }
+  x = -6 y = 18
+  prerequisite = { focus = NW_SER_council_court_oath_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2003,12 +1866,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_oath_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 15
-  prerequisite = { focus = NW_SER_council_court_oath_delegates }
+  x = -6 y = 19
   prerequisite = { focus = NW_SER_council_court_oath_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2021,11 +1882,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_oath_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = -4 y = 16
+  x = -6 y = 20
   prerequisite = { focus = NW_SER_council_court_oath_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
@@ -2038,13 +1898,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = -8 y = 17
-  prerequisite = { focus = NW_SER_council_court_dynasty_act }
-  prerequisite = { focus = NW_SER_council_court_oath_act }
+  x = -8 y = 21
+  prerequisite = { focus = NW_SER_council_court_faith_act }
+        prerequisite = { focus = NW_SER_council_court_oath_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2056,11 +1915,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = -11 y = 18
+  x = -9 y = 22
   prerequisite = { focus = NW_SER_council_court_cabinet_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2073,11 +1931,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_focus_generic_improve_the_administration
   relative_position_id = NW_SER_council_agenda
-  x = -5 y = 18
+  x = -7 y = 22
   prerequisite = { focus = NW_SER_council_court_cabinet_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2090,12 +1947,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_reichstag_black
   relative_position_id = NW_SER_council_agenda
-  x = -5 y = 19
-  prerequisite = { focus = NW_SER_council_court_cabinet_delegates }
+  x = -8 y = 23
+  prerequisite = { focus = NW_SER_council_court_cabinet_hearings }
+        prerequisite = { focus = NW_SER_council_court_cabinet_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2107,11 +1964,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_focus_generic_printing_press
   relative_position_id = NW_SER_council_agenda
-  x = -5 y = 20
+  x = -8 y = 24
   prerequisite = { focus = NW_SER_council_court_cabinet_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2124,29 +1980,24 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_cabinet_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = -8 y = 21
-  prerequisite = { focus = NW_SER_council_court_cabinet_hearings }
+  x = -8 y = 25
   prerequisite = { focus = NW_SER_council_court_cabinet_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_cabinet days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_cabinet days = 210 } if = { limit = { AUS = { exists = yes has_capitulated = no is_in_faction_with = ROOT NOT = { has_war_with = ROOT } } } army_experience = 20 } else = { add_command_power = 10 } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_court_reconcile_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_dove_gold
   relative_position_id = NW_SER_council_agenda
-  x = -8 y = 22
+  x = -8 y = 26
   prerequisite = { focus = NW_SER_council_court_cabinet_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -2159,11 +2010,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_reconcile_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_guild_blue
   relative_position_id = NW_SER_council_agenda
-  x = -11 y = 23
+  x = -9 y = 27
   prerequisite = { focus = NW_SER_council_court_reconcile_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2176,11 +2026,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_reconcile_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -5 y = 23
+  x = -7 y = 27
   prerequisite = { focus = NW_SER_council_court_reconcile_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2193,12 +2042,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_reconcile_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
-  x = -11 y = 24
+  x = -9 y = 28
   prerequisite = { focus = NW_SER_council_court_reconcile_hearings }
+        prerequisite = { focus = NW_SER_council_court_reconcile_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -2210,12 +2059,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_reconcile_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_union_gold
   relative_position_id = NW_SER_council_agenda
-  x = -5 y = 24
-  prerequisite = { focus = NW_SER_council_court_reconcile_delegates }
+  x = -7 y = 28
+  prerequisite = { focus = NW_SER_council_court_reconcile_hearings }
+        prerequisite = { focus = NW_SER_council_court_reconcile_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -2227,13 +2076,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_reconcile_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_dove_blue
   relative_position_id = NW_SER_council_agenda
-  x = -8 y = 25
+  x = -8 y = 29
   prerequisite = { focus = NW_SER_council_court_reconcile_articles }
-  prerequisite = { focus = NW_SER_council_court_reconcile_reading }
+        prerequisite = { focus = NW_SER_council_court_reconcile_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
   completion_reward = {
@@ -2245,26 +2093,20 @@ focus_tree = {
  focus = {
   id = NW_SER_council_court_charter
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court } } has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_crown_gold
   relative_position_id = NW_SER_council_agenda
-  x = -8 y = 26
+  x = -8 y = 30
   prerequisite = { focus = NW_SER_council_court_reconcile_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   swap_ideas = { remove_idea = nw_settlement_ser_court add_idea = nw_charter_ser_court }
-   if = { limit = { has_completed_focus = NW_SER_council_court_agreement } add_stability = 0.025 }
-   else = { add_political_power = 45 }
-  }
+  completion_reward = { swap_ideas = { remove_idea = nw_settlement_ser_court add_idea = nw_charter_ser_court } if = { limit = { has_completed_focus = NW_SER_council_court_agreement } add_manpower = 4300 } else = { add_command_power = 20 add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = ROOT } } }
   ai_will_do = { factor = 12 }
  }
 
  focus = {
   id = NW_SER_council_sitting_district
-  offset = { x = -16 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nws_province } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_plough_blue
   relative_position_id = NW_SER_council_agenda
   x = 16 y = 1
@@ -2275,38 +2117,29 @@ focus_tree = {
   }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   country_event = { id = nw_coalition.102 }
-  }
+  completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = ROOT } }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_mandate_watch
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_plough_gold
   relative_position_id = NW_SER_council_agenda
   x = 8 y = 2
   prerequisite = { focus = NW_SER_council_sitting_district }
   mutually_exclusive = { focus = NW_SER_council_mandate_officers }
-  available = { custom_trigger_tooltip = { tooltip = nw_coalition.102.a_req has_country_flag = nw_council_ser_backs_watch }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_stability = 0.02
-   hidden_effect = { clr_country_flag = nw_council_ser_district_floor }
-  }
+  completion_reward = { add_stability = 0.02 set_country_flag = nw_council_ser_backs_watch }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_watch_ballot
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
   x = 6 y = 3
@@ -2322,8 +2155,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_corps
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
   x = 10 y = 3
@@ -2339,8 +2171,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_settlement
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_oak_gold
   relative_position_id = NW_SER_council_agenda
   x = 8 y = 4
@@ -2357,11 +2188,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_plough_gold
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 5
+  x = 6 y = 8
   prerequisite = { focus = NW_SER_council_watch_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -2374,11 +2204,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_code_blue
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 6
+  x = 6 y = 9
   prerequisite = { focus = NW_SER_council_watch_village_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2391,11 +2220,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_guild_blue
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 7
+  x = 6 y = 10
   prerequisite = { focus = NW_SER_council_watch_village_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2408,12 +2236,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_focus_generic_public_meetings
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 7
-  prerequisite = { focus = NW_SER_council_watch_village_hearings }
+  x = 5 y = 13
+  prerequisite = { focus = NW_SER_council_watch_guard_hearings }
+        prerequisite = { focus = NW_SER_council_watch_guard_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2425,12 +2253,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = 6 y = 7
-  prerequisite = { focus = NW_SER_council_watch_village_hearings }
+  x = 7 y = 13
+  prerequisite = { focus = NW_SER_council_watch_guard_hearings }
+        prerequisite = { focus = NW_SER_council_watch_guard_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -2442,14 +2270,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_village_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_oak_gold
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 8
-  prerequisite = { focus = NW_SER_council_watch_village_delegates }
+  x = 6 y = 14
   prerequisite = { focus = NW_SER_council_watch_village_articles }
-  prerequisite = { focus = NW_SER_council_watch_village_reading }
+        prerequisite = { focus = NW_SER_council_watch_village_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
   completion_reward = {
@@ -2461,12 +2287,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 9
-  prerequisite = { focus = NW_SER_council_watch_village_act }
+  x = 6 y = 11
+  prerequisite = { focus = NW_SER_council_watch_village_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2478,11 +2303,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 10
+  x = 5 y = 12
   prerequisite = { focus = NW_SER_council_watch_guard_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2495,11 +2319,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 6 y = 10
+  x = 7 y = 12
   prerequisite = { focus = NW_SER_council_watch_guard_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2512,12 +2335,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 11
-  prerequisite = { focus = NW_SER_council_watch_guard_hearings }
+  x = 5 y = 15
+  prerequisite = { focus = NW_SER_council_watch_village_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -2529,12 +2351,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 6 y = 11
-  prerequisite = { focus = NW_SER_council_watch_guard_delegates }
+  x = 7 y = 15
+  prerequisite = { focus = NW_SER_council_watch_village_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -2546,30 +2367,26 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_guard_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 12
+  x = 6 y = 16
   prerequisite = { focus = NW_SER_council_watch_guard_articles }
-  prerequisite = { focus = NW_SER_council_watch_guard_reading }
+        prerequisite = { focus = NW_SER_council_watch_guard_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_guard days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_guard days = 210 } add_manpower = 1400 }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_watch_district_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_plough_gold
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 15
-  prerequisite = { focus = NW_SER_council_watch_agreement focus = NW_SER_council_watch_order }
+  x = 11 y = 8
+  prerequisite = { focus = NW_SER_council_watch_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2581,11 +2398,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_district_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_code_blue
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 16
+  x = 11 y = 9
   prerequisite = { focus = NW_SER_council_watch_district_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2598,11 +2414,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_district_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_guild_blue
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 17
+  x = 11 y = 10
   prerequisite = { focus = NW_SER_council_watch_district_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2615,11 +2430,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_district_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_focus_generic_public_meetings
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 18
+  x = 10 y = 11
   prerequisite = { focus = NW_SER_council_watch_district_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -2632,12 +2446,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_district_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = 6 y = 16
-  prerequisite = { focus = NW_SER_council_watch_district_motion }
+  x = 12 y = 11
+  prerequisite = { focus = NW_SER_council_watch_district_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -2649,30 +2462,26 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_district_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_oak_gold
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 19
+  x = 11 y = 12
   prerequisite = { focus = NW_SER_council_watch_district_articles }
-  prerequisite = { focus = NW_SER_council_watch_district_reading }
+        prerequisite = { focus = NW_SER_council_watch_district_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_district days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_district days = 210 } add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = ROOT } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_watch_localcourt_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 5
-  prerequisite = { focus = NW_SER_council_watch_settlement }
+  x = 11 y = 13
+  prerequisite = { focus = NW_SER_council_watch_district_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
   completion_reward = {
@@ -2684,12 +2493,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_localcourt_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   mutually_exclusive = { focus = NW_SER_council_watch_localcourt_delegates }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = 10 y = 6
+  x = 10 y = 14
   prerequisite = { focus = NW_SER_council_watch_localcourt_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2700,12 +2508,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_localcourt_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   mutually_exclusive = { focus = NW_SER_council_watch_localcourt_hearings }
   icon = GFX_focus_generic_freedom_council
   relative_position_id = NW_SER_council_agenda
-  x = 14 y = 6
+  x = 12 y = 14
   prerequisite = { focus = NW_SER_council_watch_localcourt_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2716,11 +2523,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_localcourt_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 7
+  x = 11 y = 15
   prerequisite = { focus = NW_SER_council_watch_localcourt_hearings focus = NW_SER_council_watch_localcourt_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -2733,11 +2539,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_localcourt_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 8
+  x = 11 y = 16
   prerequisite = { focus = NW_SER_council_watch_localcourt_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2750,11 +2555,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_localcourt_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_justice_gold
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 9
+  x = 11 y = 18
   prerequisite = { focus = NW_SER_council_watch_localcourt_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 8
@@ -2767,69 +2571,56 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_dispute
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_reichstag_blue
   relative_position_id = NW_SER_council_agenda
-  x = 4 y = 13
+  x = 6 y = 17
   prerequisite = { focus = NW_SER_council_watch_guard_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
-  completion_reward = {
-   country_event = { id = nw_ministry.45 }
-  }
+  completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT } }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_watch_agreement
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = 2 y = 14
+  x = 4 y = 18
   prerequisite = { focus = NW_SER_council_watch_dispute }
   mutually_exclusive = { focus = NW_SER_council_watch_order }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.45.a_req has_country_flag = nw_cabinet_ser_watch_agreement }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_stability = 0.02
-  }
+  completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_ser_watch_agreement }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_watch_order
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = 6 y = 14
+  x = 8 y = 18
   prerequisite = { focus = NW_SER_council_watch_dispute }
   mutually_exclusive = { focus = NW_SER_council_watch_agreement }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.45.b_req has_country_flag = nw_cabinet_ser_watch_order }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_war_support = 0.02 add_command_power = 10
-  }
+  completion_reward = { add_war_support = 0.02 add_command_power = 10 set_country_flag = nw_cabinet_ser_watch_order }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_watch_security_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 10
-  prerequisite = { focus = NW_SER_council_watch_localcourt_act }
+  x = 6 y = 19
+  prerequisite = { focus = NW_SER_council_watch_agreement focus = NW_SER_council_watch_order }
+        prerequisite = { focus = NW_SER_council_watch_localcourt_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2841,11 +2632,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_security_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 11
+  x = 6 y = 20
   prerequisite = { focus = NW_SER_council_watch_security_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2858,11 +2648,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_security_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 10 y = 12
+  x = 6 y = 21
   prerequisite = { focus = NW_SER_council_watch_security_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2875,11 +2664,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_security_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 10 y = 13
+  x = 6 y = 22
   prerequisite = { focus = NW_SER_council_watch_security_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -2892,11 +2680,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_security_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 10 y = 14
+  x = 6 y = 23
   prerequisite = { focus = NW_SER_council_watch_security_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2909,12 +2696,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_security_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 10 y = 16
-  prerequisite = { focus = NW_SER_council_watch_reliefcorps_articles }
+  x = 6 y = 24
+  prerequisite = { focus = NW_SER_council_watch_security_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
   completion_reward = {
@@ -2926,12 +2712,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_dove_gold
   relative_position_id = NW_SER_council_agenda
-  x = 14 y = 12
-  prerequisite = { focus = NW_SER_council_watch_security_hearings }
+  x = 10 y = 19
+  prerequisite = { focus = NW_SER_council_watch_agreement focus = NW_SER_council_watch_order }
+        prerequisite = { focus = NW_SER_council_watch_localcourt_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -2943,11 +2729,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_guild_blue
   relative_position_id = NW_SER_council_agenda
-  x = 14 y = 13
+  x = 10 y = 20
   prerequisite = { focus = NW_SER_council_watch_reliefcorps_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2960,11 +2745,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = 14 y = 14
+  x = 10 y = 21
   prerequisite = { focus = NW_SER_council_watch_reliefcorps_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -2977,12 +2761,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 15
-  prerequisite = { focus = NW_SER_council_watch_security_reading }
+  x = 10 y = 22
   prerequisite = { focus = NW_SER_council_watch_reliefcorps_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -2995,11 +2777,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_union_gold
   relative_position_id = NW_SER_council_agenda
-  x = 14 y = 16
+  x = 10 y = 23
   prerequisite = { focus = NW_SER_council_watch_reliefcorps_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3012,12 +2793,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_reliefcorps_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_dove_blue
   relative_position_id = NW_SER_council_agenda
-  x = 12 y = 17
-  prerequisite = { focus = NW_SER_council_watch_security_act }
+  x = 10 y = 24
   prerequisite = { focus = NW_SER_council_watch_reliefcorps_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -3030,49 +2809,37 @@ focus_tree = {
  focus = {
   id = NW_SER_council_watch_charter
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -8 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch } }
   icon = GFX_goal_nw_scene_oak_gold
   relative_position_id = NW_SER_council_agenda
-  x = 8 y = 20
-  prerequisite = { focus = NW_SER_council_watch_district_act }
-  prerequisite = { focus = NW_SER_council_watch_reliefcorps_act }
+  x = 8 y = 25
+  prerequisite = { focus = NW_SER_council_watch_security_act }
+        prerequisite = { focus = NW_SER_council_watch_reliefcorps_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   swap_ideas = { remove_idea = nw_settlement_ser_watch add_idea = nw_charter_ser_watch }
-   if = { limit = { has_completed_focus = NW_SER_council_watch_agreement } add_stability = 0.025 }
-   else = { add_political_power = 45 }
-  }
+  completion_reward = { swap_ideas = { remove_idea = nw_settlement_ser_watch add_idea = nw_charter_ser_watch } if = { limit = { has_country_flag = nwsava_pass CRO = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = ROOT } add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 90 producer = ROOT } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 550 producer = ROOT } } }
   ai_will_do = { factor = 12 }
  }
 
  focus = {
   id = NW_SER_council_mandate_officers
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_gold
   relative_position_id = NW_SER_council_agenda
   x = 24 y = 2
   prerequisite = { focus = NW_SER_council_sitting_district }
   mutually_exclusive = { focus = NW_SER_council_mandate_watch }
-  available = { custom_trigger_tooltip = { tooltip = nw_coalition.102.b_req has_country_flag = nw_council_ser_backs_officers }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { has_completed_focus = NW_SER_levy hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_war_support = 0.02 add_stability = -0.01
-   hidden_effect = { clr_country_flag = nw_council_ser_district_floor }
-  }
+  completion_reward = { add_war_support = 0.02 add_stability = -0.01 set_country_flag = nw_council_ser_backs_officers }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_officers_inquiry
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
   x = 22 y = 3
@@ -3088,8 +2855,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_rally
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_beacon_gold
   relative_position_id = NW_SER_council_agenda
   x = 26 y = 3
@@ -3105,8 +2871,7 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_settlement
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
   x = 24 y = 4
@@ -3123,11 +2888,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 5
+  x = 22 y = 8
   prerequisite = { focus = NW_SER_council_officers_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -3140,11 +2904,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 6
+  x = 22 y = 9
   prerequisite = { focus = NW_SER_council_officers_veteran_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3157,11 +2920,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 7
+  x = 22 y = 10
   prerequisite = { focus = NW_SER_council_officers_veteran_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3174,11 +2936,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 8
+  x = 21 y = 11
   prerequisite = { focus = NW_SER_council_officers_veteran_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -3191,12 +2952,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 6
-  prerequisite = { focus = NW_SER_council_officers_veteran_motion }
+  x = 23 y = 11
+  prerequisite = { focus = NW_SER_council_officers_veteran_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -3208,13 +2968,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_veteran_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 9
+  x = 22 y = 12
   prerequisite = { focus = NW_SER_council_officers_veteran_articles }
-  prerequisite = { focus = NW_SER_council_officers_veteran_reading }
+        prerequisite = { focus = NW_SER_council_officers_veteran_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
   completion_reward = {
@@ -3226,12 +2985,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 12
-  prerequisite = { focus = NW_SER_council_officers_agreement focus = NW_SER_council_officers_order }
+  x = 26 y = 8
+  prerequisite = { focus = NW_SER_council_officers_settlement }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -3243,12 +3001,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   mutually_exclusive = { focus = NW_SER_council_officers_command_delegates }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 13
+  x = 25 y = 9
   prerequisite = { focus = NW_SER_council_officers_command_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3259,12 +3016,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   mutually_exclusive = { focus = NW_SER_council_officers_command_hearings }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 13
+  x = 27 y = 9
   prerequisite = { focus = NW_SER_council_officers_command_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3275,11 +3031,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 14
+  x = 26 y = 10
   prerequisite = { focus = NW_SER_council_officers_command_hearings focus = NW_SER_council_officers_command_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
@@ -3292,11 +3047,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 15
+  x = 26 y = 11
   prerequisite = { focus = NW_SER_council_officers_command_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3309,29 +3063,25 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_command_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 16
+  x = 26 y = 12
   prerequisite = { focus = NW_SER_council_officers_command_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_command days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_command days = 210 } add_equipment_to_stockpile = { type = train_equipment_1 amount = 2 producer = ROOT } }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_officers_safety_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 17
-  prerequisite = { focus = NW_SER_council_officers_command_act }
+  x = 22 y = 19
+  prerequisite = { focus = NW_SER_council_officers_cadres_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -3343,11 +3093,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_safety_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 18
+  x = 21 y = 20
   prerequisite = { focus = NW_SER_council_officers_safety_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3360,11 +3109,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_safety_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 18
+  x = 23 y = 20
   prerequisite = { focus = NW_SER_council_officers_safety_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3377,12 +3125,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_safety_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 19
-  prerequisite = { focus = NW_SER_council_officers_safety_delegates }
+  x = 22 y = 21
+  prerequisite = { focus = NW_SER_council_officers_safety_hearings }
+        prerequisite = { focus = NW_SER_council_officers_safety_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -3394,11 +3142,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_safety_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 20
+  x = 22 y = 22
   prerequisite = { focus = NW_SER_council_officers_safety_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3411,12 +3158,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_safety_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 21
-  prerequisite = { focus = NW_SER_council_officers_safety_hearings }
+  x = 22 y = 23
   prerequisite = { focus = NW_SER_council_officers_safety_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -3429,69 +3174,56 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_dispute
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 10
-  prerequisite = { focus = NW_SER_council_officers_veteran_act }
+  x = 22 y = 24
+  prerequisite = { focus = NW_SER_council_officers_safety_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
-  completion_reward = {
-   country_event = { id = nw_ministry.46 }
-  }
+  completion_reward = { army_experience = 20 }
   ai_will_do = { factor = 10 }
  }
 
  focus = {
   id = NW_SER_council_officers_agreement
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = 18 y = 11
+  x = 20 y = 25
   prerequisite = { focus = NW_SER_council_officers_dispute }
   mutually_exclusive = { focus = NW_SER_council_officers_order }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.46.a_req has_country_flag = nw_cabinet_ser_officers_agreement }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_stability = 0.02
-  }
+  completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_ser_officers_agreement }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_officers_order
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_code_gold
   relative_position_id = NW_SER_council_agenda
-  x = 22 y = 11
+  x = 24 y = 25
   prerequisite = { focus = NW_SER_council_officers_dispute }
   mutually_exclusive = { focus = NW_SER_council_officers_agreement }
-  available = { custom_trigger_tooltip = { tooltip = nw_ministry.46.b_req has_country_flag = nw_cabinet_ser_officers_order }
-   hidden_trigger = { nwp_play_ser = yes }
-  }
+  available = { hidden_trigger = { nwp_play_ser = yes } }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
-  completion_reward = {
-   add_war_support = 0.02 add_command_power = 10
-  }
+  completion_reward = { add_war_support = 0.02 add_command_power = 10 set_country_flag = nw_cabinet_ser_officers_order }
   ai_will_do = { factor = 14 }
  }
 
  focus = {
   id = NW_SER_council_officers_cadres_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = 28 y = 5
-  prerequisite = { focus = NW_SER_council_officers_settlement }
+  x = 24 y = 13
+  prerequisite = { focus = NW_SER_council_officers_veteran_act }
+        prerequisite = { focus = NW_SER_council_officers_command_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -3503,11 +3235,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_cadres_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = 28 y = 6
+  x = 24 y = 14
   prerequisite = { focus = NW_SER_council_officers_cadres_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3520,11 +3251,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_cadres_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_improve_the_administration
   relative_position_id = NW_SER_council_agenda
-  x = 26 y = 7
+  x = 24 y = 15
   prerequisite = { focus = NW_SER_council_officers_cadres_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3537,11 +3267,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_cadres_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_reichstag_black
   relative_position_id = NW_SER_council_agenda
-  x = 26 y = 8
+  x = 24 y = 16
   prerequisite = { focus = NW_SER_council_officers_cadres_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -3554,11 +3283,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_cadres_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_printing_press
   relative_position_id = NW_SER_council_agenda
-  x = 26 y = 9
+  x = 24 y = 17
   prerequisite = { focus = NW_SER_council_officers_cadres_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3571,29 +3299,25 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_cadres_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 26 y = 11
-  prerequisite = { focus = NW_SER_council_officers_censor_articles }
+  x = 24 y = 18
+  prerequisite = { focus = NW_SER_council_officers_cadres_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  completion_reward = {
-   add_timed_idea = { idea = nw_statute_cadres days = 210 }
-  }
+  completion_reward = { add_timed_idea = { idea = nw_statute_cadres days = 210 } army_experience = 15 }
   ai_will_do = { factor = 7 }
  }
 
  focus = {
   id = NW_SER_council_officers_censor_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_mandate_gold
   relative_position_id = NW_SER_council_agenda
-  x = 30 y = 7
-  prerequisite = { focus = NW_SER_council_officers_cadres_hearings }
+  x = 27 y = 19
+  prerequisite = { focus = NW_SER_council_officers_cadres_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -3605,11 +3329,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_censor_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_blue
   relative_position_id = NW_SER_council_agenda
-  x = 30 y = 8
+  x = 27 y = 20
   prerequisite = { focus = NW_SER_council_officers_censor_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3622,11 +3345,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_censor_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_improve_the_administration
   relative_position_id = NW_SER_council_agenda
-  x = 30 y = 9
+  x = 27 y = 21
   prerequisite = { focus = NW_SER_council_officers_censor_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3639,12 +3361,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_censor_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_reichstag_black
   relative_position_id = NW_SER_council_agenda
-  x = 28 y = 10
-  prerequisite = { focus = NW_SER_council_officers_cadres_reading }
+  x = 27 y = 22
   prerequisite = { focus = NW_SER_council_officers_censor_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
@@ -3657,11 +3377,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_censor_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_printing_press
   relative_position_id = NW_SER_council_agenda
-  x = 30 y = 11
+  x = 27 y = 23
   prerequisite = { focus = NW_SER_council_officers_censor_articles }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3674,12 +3393,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_censor_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 28 y = 12
-  prerequisite = { focus = NW_SER_council_officers_cadres_act }
+  x = 27 y = 25
   prerequisite = { focus = NW_SER_council_officers_censor_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -3692,13 +3409,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_motion
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_black
   relative_position_id = NW_SER_council_agenda
-  x = 24 y = 22
-  prerequisite = { focus = NW_SER_council_officers_safety_act }
-  prerequisite = { focus = NW_SER_council_officers_censor_act }
+  x = 24 y = 26
+  prerequisite = { focus = NW_SER_council_officers_agreement focus = NW_SER_council_officers_order }
+        prerequisite = { focus = NW_SER_council_officers_censor_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   completion_reward = {
@@ -3710,11 +3426,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_hearings
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_keys_gold
   relative_position_id = NW_SER_council_agenda
-  x = 24 y = 23
+  x = 24 y = 27
   prerequisite = { focus = NW_SER_council_officers_martial_motion }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3727,11 +3442,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_delegates
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_battle_gold
   relative_position_id = NW_SER_council_agenda
-  x = 20 y = 24
+  x = 24 y = 28
   prerequisite = { focus = NW_SER_council_officers_martial_hearings }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
@@ -3744,12 +3458,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_articles
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 24 y = 24
-  prerequisite = { focus = NW_SER_council_officers_martial_hearings }
+  x = 23 y = 29
+  prerequisite = { focus = NW_SER_council_officers_martial_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 3
   completion_reward = {
@@ -3761,12 +3474,11 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_reading
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_generic_national_unity
   relative_position_id = NW_SER_council_agenda
-  x = 28 y = 24
-  prerequisite = { focus = NW_SER_council_officers_martial_hearings }
+  x = 25 y = 29
+  prerequisite = { focus = NW_SER_council_officers_martial_delegates }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 4
   completion_reward = {
@@ -3778,14 +3490,12 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_martial_act
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_focus_generic_national_security
   relative_position_id = NW_SER_council_agenda
-  x = 24 y = 25
-  prerequisite = { focus = NW_SER_council_officers_martial_delegates }
+  x = 24 y = 30
   prerequisite = { focus = NW_SER_council_officers_martial_articles }
-  prerequisite = { focus = NW_SER_council_officers_martial_reading }
+        prerequisite = { focus = NW_SER_council_officers_martial_reading }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
   completion_reward = {
@@ -3797,31 +3507,24 @@ focus_tree = {
  focus = {
   id = NW_SER_council_officers_charter
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -24 y = 0 trigger = { always = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_gold
   relative_position_id = NW_SER_council_agenda
-  x = 24 y = 26
+  x = 24 y = 31
   prerequisite = { focus = NW_SER_council_officers_martial_act }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  completion_reward = {
-   swap_ideas = { remove_idea = nw_settlement_ser_officers add_idea = nw_charter_ser_officers }
-   if = { limit = { has_completed_focus = NW_SER_council_officers_agreement } add_stability = 0.025 }
-   else = { add_political_power = 45 }
-  }
+  completion_reward = { swap_ideas = { remove_idea = nw_settlement_ser_officers add_idea = nw_charter_ser_officers } if = { limit = { is_subject = no } army_experience = 30 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 650 producer = ROOT } } else = { add_command_power = 15 add_war_support = 0.025 } }
   ai_will_do = { factor = 12 }
  }
 
  focus = {
   id = NW_SER_council_after_assembly
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 16 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_court } has_country_flag = nwp_ser_court } } }
-  offset = { x = 16 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_witness } has_country_flag = nwp_ser_witness } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_justice_blue
   relative_position_id = NW_SER_council_agenda
-  x = -16 y = 31
+  x = -16 y = 32
   prerequisite = { focus = NW_SER_council_witness_charter focus = NW_SER_council_court_charter }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -3834,12 +3537,10 @@ focus_tree = {
  focus = {
   id = NW_SER_council_after_front
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = -16 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_officers } has_country_flag = nwp_ser_officers } } }
-  offset = { x = -16 y = -6 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_watch } has_country_flag = nwp_ser_watch } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_officers has_country_flag = nw_council_ser_backs_watch } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_helmet_blue
   relative_position_id = NW_SER_council_agenda
-  x = 16 y = 27
+  x = 16 y = 32
   prerequisite = { focus = NW_SER_council_watch_charter focus = NW_SER_council_officers_charter }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
@@ -3852,14 +3553,9 @@ focus_tree = {
  focus = {
   id = NW_SER_council_after_commission
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_court } has_country_flag = nwp_ser_court } } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_officers } has_country_flag = nwp_ser_officers } } }
-  offset = { x = 0 y = -10 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_watch } has_country_flag = nwp_ser_watch } } }
-  offset = { x = 0 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_witness } has_country_flag = nwp_ser_witness } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_officers has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_accord_blue
   relative_position_id = NW_SER_council_agenda
-  x = 0 y = 32
+  x = 0 y = 33
   prerequisite = { focus = NW_SER_council_after_assembly focus = NW_SER_council_after_front }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
@@ -3879,14 +3575,9 @@ focus_tree = {
  focus = {
   id = NW_SER_council_after_records
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_court } has_country_flag = nwp_ser_court } } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_officers } has_country_flag = nwp_ser_officers } } }
-  offset = { x = 0 y = -10 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_watch } has_country_flag = nwp_ser_watch } } }
-  offset = { x = 0 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_witness } has_country_flag = nwp_ser_witness } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_officers has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_mandate_blue
   relative_position_id = NW_SER_council_agenda
-  x = -3 y = 33
+  x = -3 y = 34
   prerequisite = { focus = NW_SER_council_after_commission }
   mutually_exclusive = { focus = NW_SER_council_after_return }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3902,14 +3593,9 @@ focus_tree = {
  focus = {
   id = NW_SER_council_after_return
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_court } has_country_flag = nwp_ser_court } } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_officers } has_country_flag = nwp_ser_officers } } }
-  offset = { x = 0 y = -10 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_watch } has_country_flag = nwp_ser_watch } } }
-  offset = { x = 0 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_witness } has_country_flag = nwp_ser_witness } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_officers has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
-  x = 3 y = 33
+  x = 3 y = 34
   prerequisite = { focus = NW_SER_council_after_commission }
   mutually_exclusive = { focus = NW_SER_council_after_records }
   search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3925,14 +3611,9 @@ focus_tree = {
  focus = {
   id = NW_SER_council_after_kin
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_court } has_country_flag = nwp_ser_court } } }
-  offset = { x = 0 y = -4 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_officers } has_country_flag = nwp_ser_officers } } }
-  offset = { x = 0 y = -10 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_watch } has_country_flag = nwp_ser_watch } } }
-  offset = { x = 0 y = 0 trigger = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nw_council_ser_backs_witness } has_country_flag = nwp_ser_witness } } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_officers has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_active } }
   icon = GFX_goal_nw_scene_ballot_blue
   relative_position_id = NW_SER_council_agenda
-  x = 0 y = 34
+  x = 0 y = 35
   prerequisite = { focus = NW_SER_council_after_records focus = NW_SER_council_after_return }
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 6
@@ -3947,28 +3628,26 @@ focus_tree = {
  focus = {
   id = NW_SER_embassy_court
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   icon = GFX_goal_nw_scene_mandate_gold
-  x = 42 y = 0
+  x = -16 y = 5
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   prerequisite = { focus = NW_SER_council_court_settlement focus = NW_SER_council_witness_settlement }
-        offset = { x = -26 y = 5 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
-        completion_reward = { add_command_power = 15 }
+        completion_reward = { if = { limit = { has_country_flag = nwsava_pass } add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = ROOT } add_stability = 0.01 } else = { navy_experience = 10 add_political_power = 10 } }
   ai_will_do = { factor = 9 }
  }
 
  focus = {
   id = NW_SER_embassy_court_ally
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   prerequisite = { focus = NW_SER_embassy_court }
   icon = GFX_goal_nw_scene_accord_blue
-  x = 40 y = 1
+  x = -19 y = 6
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  offset = { x = -26 y = 5 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
         completion_reward = { if = { limit = { AUS = { exists = yes NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } AUS = { country_event = { id = nw_fleet.80 } } } else = { add_political_power = 25 } }
   ai_will_do = { factor = 9 }
@@ -3977,43 +3656,40 @@ focus_tree = {
  focus = {
   id = NW_SER_embassy_court_sentry
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_court has_country_flag = nw_council_ser_backs_witness } } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_witness has_country_flag = nwp_ser_court } }
   prerequisite = { focus = NW_SER_embassy_court }
   icon = GFX_goal_nw_scene_beacon_green
-  x = 44 y = 1
+  x = -13 y = 6
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  offset = { x = -26 y = 5 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
-        completion_reward = { add_war_support = 0.02 army_experience = 15 }
+        completion_reward = { add_war_support = 0.02 army_experience = 15 if = { limit = { has_country_flag = nwsava_pass CRO = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } add_equipment_to_stockpile = { type = support_equipment_1 amount = 95 producer = ROOT } } }
   ai_will_do = { factor = 9 }
  }
 
  focus = {
   id = NW_SER_embassy_watch
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   icon = GFX_goal_nw_scene_mandate_gold
-  x = 52 y = 0
+  x = 16 y = 5
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 5
   prerequisite = { focus = NW_SER_council_watch_settlement focus = NW_SER_council_officers_settlement }
-        offset = { x = -36 y = 5 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
-        completion_reward = { add_command_power = 15 }
+        completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = ROOT } add_command_power = 8 }
   ai_will_do = { factor = 9 }
  }
 
  focus = {
   id = NW_SER_embassy_watch_ally
   available = { hidden_trigger = { nwp_play_ser = yes } }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   prerequisite = { focus = NW_SER_embassy_watch }
   icon = GFX_goal_nw_scene_accord_blue
-  x = 50 y = 1
+  x = 16 y = 6
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 7
-  offset = { x = -36 y = 5 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
         completion_reward = { if = { limit = { SOV = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } SOV = { country_event = { id = nwcourse.52 } } } else = { add_political_power = 15 } }
   ai_will_do = { factor = 9 }
@@ -4025,13 +3701,12 @@ focus_tree = {
   available = { is_subject = no BUL = { exists = yes NOT = { is_subject_of = ROOT } } NOT = { is_in_faction_with = BUL } OR = { has_completed_focus = NW_SER_council_watch_settlement has_completed_focus = NW_SER_council_officers_settlement }
    hidden_trigger = { nwp_play_ser = yes }
   }
-  allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ser_active } OR = { has_country_flag = nw_council_ser_backs_watch has_country_flag = nw_council_ser_backs_officers } } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
+  allow_branch = { OR = { NOT = { has_country_flag = nwp_ser_active } has_country_flag = nwp_ser_watch has_country_flag = nwp_ser_officers } }
   prerequisite = { focus = NW_SER_embassy_watch_ally }
   icon = GFX_goal_nw_scene_battle_red
-  x = 54 y = 1
+  x = 16 y = 7
   search_filters = { FOCUS_FILTER_POLITICAL }
   cost = 10
-  offset = { x = -41 y = 6 trigger = { always = yes } }
         relative_position_id = NW_SER_council_agenda
         completion_reward = { if = { limit = { is_subject = no BUL = { exists = yes is_subject = no has_capitulated = no } NOT = { is_in_faction_with = BUL } NOT = { has_war_with = BUL } NOT = { has_wargoal_against = BUL } } BUL = { country_event = { id = nwcourse.53 } } } else = { army_experience = 10 } }
   ai_will_do = { factor = 9 }

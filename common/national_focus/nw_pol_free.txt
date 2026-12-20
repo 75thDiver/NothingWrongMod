@@ -2,7 +2,7 @@ focus_tree = {
     id = NW_POL_free_tree
     default = no
     country = { factor = 0 }
-    continuous_focus_position = { x = 3260 y = 1000 }
+    continuous_focus_position = { x = 3260 y = 4810 }
     shared_focus = NW_NR_cooperation
     shared_focus = NW_POL_mills
     shared_focus = NW_POL_roll
@@ -11,7 +11,7 @@ focus_tree = {
     focus = {
         id = NW_POL_free_warrant
         icon = GFX_goal_nw_scene_mandate_gold
-        x = 12 y = 0
+        x = 100 y = 0
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { country_event = { id = nwpol.22 } }
@@ -34,7 +34,7 @@ focus_tree = {
         id = NW_POL_free_front
         icon = GFX_goal_nw_scene_battle_red
         relative_position_id = NW_POL_free_warrant
-        x = -7 y = 1
+        x = -16 y = 1
         prerequisite = { focus = NW_POL_free_warrant }
         allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
         cost = 5
@@ -104,7 +104,7 @@ focus_tree = {
         prerequisite = { focus = NW_POL_free_cabinet }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nwpol.21 } }
+        completion_reward = { add_stability = 0.02 }
         ai_will_do = { factor = 15 }
     }
 
@@ -112,13 +112,12 @@ focus_tree = {
         id = NW_POL_FREE_council_sitting_sejm
         icon = GFX_goal_nw_scene_mandate_gold
         relative_position_id = NW_POL_FREE_council_agenda
-        x = 0 y = 1
+        x = -18 y = 1
         prerequisite = { focus = NW_POL_FREE_council_agenda }
-        allow_branch = { has_country_flag = nwpl_sejm }
-        available = { has_country_flag = nwpl_sejm }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_coalition.191 } }
+        mutually_exclusive = { focus = NW_POL_FREE_council_sitting_army }
+        completion_reward = { set_country_flag = nwpl_sejm add_ideas = nw_crown_pl_sejm }
         ai_will_do = { factor = 12 }
     }
 
@@ -126,13 +125,12 @@ focus_tree = {
         id = NW_POL_FREE_council_sitting_army
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_agenda
-        x = 0 y = 1
+        x = 18 y = 1
         prerequisite = { focus = NW_POL_FREE_council_agenda }
-        allow_branch = { has_country_flag = nwpl_army_rule }
-        available = { has_country_flag = nwpl_army_rule }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_coalition.192 } }
+        mutually_exclusive = { focus = NW_POL_FREE_council_sitting_sejm }
+        completion_reward = { set_country_flag = nwpl_army_rule add_ideas = nw_crown_pl_chief if = { limit = { has_completed_focus = NW_POL_free_reserves } add_command_power = 20 } else = { add_stability = -0.02 } }
         ai_will_do = { factor = 12 }
     }
 
@@ -140,13 +138,12 @@ focus_tree = {
         id = NW_POL_FREE_council_mandate_union
         icon = GFX_goal_nw_scene_code_black
         relative_position_id = NW_POL_FREE_council_sitting_sejm
-        x = 0 y = 1
+        x = -10 y = 1
         prerequisite = { focus = NW_POL_FREE_council_sitting_sejm }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
-        available = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { clr_country_flag = nw_council_pol_free_sejm_floor add_political_power = 30 }
+        mutually_exclusive = { focus = NW_POL_FREE_council_mandate_diet }
+        completion_reward = { add_political_power = 30 set_country_flag = nw_council_pol_free_backs_union if = { limit = { has_war = yes } add_war_support = 0.03 } else = { add_political_power = 20 } }
         ai_will_do = { factor = 10 }
     }
 
@@ -156,7 +153,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_mandate_union
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_mandate_union }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_ideas = nw_settlement_pol_free_union }
@@ -167,9 +163,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_citizen_0
         icon = GFX_goal_nw_scene_code_black
         relative_position_id = NW_POL_FREE_council_union_settlement
-        x = -5 y = 1
+        x = -3 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -180,9 +175,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_citizen_1
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_union_citizen_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -193,9 +187,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_citizen_2
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_union_citizen_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -206,10 +199,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_citizen_3
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_union_citizen_1
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_1 }
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -222,7 +214,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_citizen_3
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -233,9 +224,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_citizen_act
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_union_citizen_4
-        x = 0 y = 1
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_union_citizen_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -246,9 +236,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_abroad_0
         icon = GFX_goal_generic_positive_trade_relations
         relative_position_id = NW_POL_FREE_council_union_settlement
-        x = 5 y = 1
+        x = 2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -259,9 +248,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_abroad_1
         icon = GFX_goal_generic_construct_civ_factory
         relative_position_id = NW_POL_FREE_council_union_abroad_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_industrial_complex_1 = yes }
@@ -272,9 +260,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_abroad_2
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_union_abroad_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -287,7 +274,7 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_abroad_1
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        prerequisite = { focus = NW_POL_FREE_council_union_abroad_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -299,8 +286,8 @@ focus_tree = {
         icon = GFX_goal_generic_army_motorized
         relative_position_id = NW_POL_FREE_council_union_abroad_2
         x = 0 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_union_abroad_1 }
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
@@ -311,10 +298,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_abroad_act
         icon = GFX_goal_nw_scene_express
         relative_position_id = NW_POL_FREE_council_union_abroad_3
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_3 }
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nwpl_medical = yes }
@@ -325,13 +311,11 @@ focus_tree = {
         id = NW_POL_FREE_council_union_dispute
         icon = GFX_focus_generic_court
         relative_position_id = NW_POL_FREE_council_union_citizen_act
-        x = 5 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_citizen_act }
+        x = 5 y = -1
         prerequisite = { focus = NW_POL_FREE_council_union_abroad_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_ministry.84 } }
+        completion_reward = { add_war_support = 0.02 }
         ai_will_do = { factor = 5 }
     }
 
@@ -341,12 +325,10 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_dispute
         x = -2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
-        available = { has_country_flag = nw_cabinet_pol_free_union_agreement }
         mutually_exclusive = { focus = NW_POL_FREE_council_union_order }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_stability = 0.02 }
+        completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_pol_free_union_agreement }
         ai_will_do = { factor = 5 }
     }
 
@@ -356,21 +338,19 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_dispute
         x = 2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
-        available = { has_country_flag = nw_cabinet_pol_free_union_order }
         mutually_exclusive = { focus = NW_POL_FREE_council_union_agreement }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_command_power = 12 }
+        completion_reward = { add_command_power = 12 set_country_flag = nw_cabinet_pol_free_union_order }
         ai_will_do = { factor = 5 }
     }
 
     focus = {
         id = NW_POL_FREE_council_union_border_0
         icon = GFX_goal_generic_defence
-        x = 7 y = 13
+        x = 72 y = 12
+        prerequisite = { focus = NW_POL_FREE_council_union_citizen_act }
         prerequisite = { focus = NW_POL_FREE_council_union_agreement focus = NW_POL_FREE_council_union_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -381,9 +361,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_border_1
         icon = GFX_goal_generic_small_arms
         relative_position_id = NW_POL_FREE_council_union_border_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_border_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -394,9 +373,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_border_2
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_union_border_0
-        x = 0 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_border_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -407,9 +385,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_border_3
         icon = GFX_goal_generic_army_doctrines
         relative_position_id = NW_POL_FREE_council_union_border_0
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_border_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        x = 2 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_union_border_1 }
+        prerequisite = { focus = NW_POL_FREE_council_union_border_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -420,11 +398,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_border_4
         icon = GFX_goal_generic_construct_infrastructure
         relative_position_id = NW_POL_FREE_council_union_border_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_border_1 }
-        prerequisite = { focus = NW_POL_FREE_council_union_border_2 }
+        x = 3 y = 2
         prerequisite = { focus = NW_POL_FREE_council_union_border_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_other_roads = yes }
@@ -435,9 +410,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_border_act
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_union_border_4
-        x = 0 y = 1
+        x = 0 y = 9
         prerequisite = { focus = NW_POL_FREE_council_union_border_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -447,9 +421,9 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_union_external_0
         icon = GFX_goal_nw_scene_accord_blue
-        x = 17 y = 13
-        prerequisite = { focus = NW_POL_FREE_council_union_agreement focus = NW_POL_FREE_council_union_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        x = 70 y = 14
+        prerequisite = { focus = NW_POL_FREE_council_union_border_1 }
+        prerequisite = { focus = NW_POL_FREE_council_union_border_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -462,7 +436,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_external_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_external_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 }
@@ -473,9 +446,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_external_2
         icon = GFX_goal_nw_scene_danube
         relative_position_id = NW_POL_FREE_council_union_external_1
-        x = -2 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_external_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
@@ -486,9 +458,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_external_3
         icon = GFX_focus_generic_railroad
         relative_position_id = NW_POL_FREE_council_union_external_1
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_external_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        x = -1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_union_external_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
@@ -499,9 +470,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_external_4
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_union_external_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_external_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        x = 1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_union_external_2 }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -512,11 +482,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_external_act
         icon = GFX_goal_nw_scene_union_gold
         relative_position_id = NW_POL_FREE_council_union_external_2
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_external_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_union_external_3 }
         prerequisite = { focus = NW_POL_FREE_council_union_external_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { nwpl_three = yes } POL = { nwpl_invite = yes } } if = { limit = { has_global_flag = nwpl_union_done } add_stability = 0.025 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { add_stability = 0.025 } }
@@ -527,10 +495,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_port_0
         icon = GFX_goal_nw_scene_anchor_green
         relative_position_id = NW_POL_FREE_council_union_border_act
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_border_act }
+        x = -4 y = -5
         prerequisite = { focus = NW_POL_FREE_council_union_external_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_other_roads = yes }
@@ -543,7 +509,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_port_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_port_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -554,9 +519,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_port_2
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_union_port_1
-        x = -3 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_port_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -567,9 +531,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_port_3
         icon = GFX_goal_generic_army_motorized
         relative_position_id = NW_POL_FREE_council_union_port_1
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_port_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_union_port_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
@@ -580,10 +543,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_port_4
         icon = GFX_goal_generic_production
         relative_position_id = NW_POL_FREE_council_union_port_2
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_port_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_union_port_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -596,7 +557,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_port_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_port_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { LAT = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } LAT = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } if = { limit = { EST = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } EST = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -607,10 +567,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_service_0
         icon = GFX_focus_generic_soldier_salute
         relative_position_id = NW_POL_FREE_council_union_border_act
-        x = 10 y = 1
+        x = -2 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_union_port_act }
         prerequisite = { focus = NW_POL_FREE_council_union_border_act }
-        prerequisite = { focus = NW_POL_FREE_council_union_external_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -621,9 +580,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_service_1
         icon = GFX_goal_generic_army_doctrines
         relative_position_id = NW_POL_FREE_council_union_service_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_service_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -634,9 +592,8 @@ focus_tree = {
         id = NW_POL_FREE_council_union_service_2
         icon = GFX_goal_generic_construct_mil_factory
         relative_position_id = NW_POL_FREE_council_union_service_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_service_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_arms_factory_1 = yes }
@@ -647,10 +604,9 @@ focus_tree = {
         id = NW_POL_FREE_council_union_service_3
         icon = GFX_goal_generic_small_arms
         relative_position_id = NW_POL_FREE_council_union_service_1
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_service_1 }
         prerequisite = { focus = NW_POL_FREE_council_union_service_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -663,7 +619,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_service_3
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_service_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -676,7 +631,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_union_service_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_union_service_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -687,13 +641,11 @@ focus_tree = {
         id = NW_POL_FREE_council_union_charter
         icon = GFX_goal_nw_scene_union_gold
         relative_position_id = NW_POL_FREE_council_union_port_act
-        x = 5 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_union_port_act }
+        x = 2 y = 6
         prerequisite = { focus = NW_POL_FREE_council_union_service_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_union }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_union add_idea = nw_charter_pol_free_union } add_political_power = 40 }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_union add_idea = nw_charter_pol_free_union } if = { limit = { OR = { has_global_flag = nwpl_west_exists GAL = { nwpl_free = yes } } } add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = ROOT } add_stability = 0.015 } else = { add_political_power = 35 } }
         ai_will_do = { factor = 5 }
     }
 
@@ -701,13 +653,12 @@ focus_tree = {
         id = NW_POL_FREE_council_mandate_diet
         icon = GFX_goal_nw_scene_ballot_blue
         relative_position_id = NW_POL_FREE_council_sitting_sejm
-        x = 0 y = 1
+        x = 10 y = 1
         prerequisite = { focus = NW_POL_FREE_council_sitting_sejm }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
-        available = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { clr_country_flag = nw_council_pol_free_sejm_floor add_political_power = 30 }
+        mutually_exclusive = { focus = NW_POL_FREE_council_mandate_union }
+        completion_reward = { add_political_power = 30 set_country_flag = nw_council_pol_free_backs_diet }
         ai_will_do = { factor = 10 }
     }
 
@@ -717,7 +668,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_mandate_diet
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_mandate_diet }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_ideas = nw_settlement_pol_free_diet }
@@ -728,9 +678,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_voting_0
         icon = GFX_goal_nw_scene_ballot_blue
         relative_position_id = NW_POL_FREE_council_diet_settlement
-        x = -8 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -741,9 +690,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_voting_1
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_diet_voting_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -754,9 +702,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_voting_2
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_diet_voting_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -769,7 +716,7 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_voting_1
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        prerequisite = { focus = NW_POL_FREE_council_diet_voting_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -781,8 +728,8 @@ focus_tree = {
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_diet_voting_2
         x = 0 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_diet_voting_1 }
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -793,10 +740,9 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_voting_act
         icon = GFX_goal_nw_scene_ballot_gold
         relative_position_id = NW_POL_FREE_council_diet_voting_3
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_3 }
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -807,9 +753,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_justice_0
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_diet_settlement
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 0 y = 7
+        prerequisite = { focus = NW_POL_FREE_council_diet_agreement focus = NW_POL_FREE_council_diet_order }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -820,9 +765,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_justice_1
         icon = GFX_goal_nw_scene_ballot_gold
         relative_position_id = NW_POL_FREE_council_diet_justice_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_justice_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -833,9 +777,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_justice_2
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_diet_justice_0
-        x = 0 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_justice_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -846,9 +789,9 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_justice_3
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_diet_justice_0
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_justice_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_diet_justice_1 }
+        prerequisite = { focus = NW_POL_FREE_council_diet_justice_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -859,11 +802,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_justice_4
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_diet_justice_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_justice_1 }
-        prerequisite = { focus = NW_POL_FREE_council_diet_justice_2 }
+        x = 1 y = 2
         prerequisite = { focus = NW_POL_FREE_council_diet_justice_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -876,7 +816,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_justice_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_justice_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -887,9 +826,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_local_0
         icon = GFX_focus_generic_farmland
         relative_position_id = NW_POL_FREE_council_diet_settlement
-        x = 8 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = -2 y = 12
+        prerequisite = { focus = NW_POL_FREE_council_diet_justice_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -902,7 +840,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_local_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_local_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_other_roads = yes }
@@ -913,9 +850,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_local_2
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_diet_local_1
-        x = -2 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_local_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -926,9 +862,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_local_3
         icon = GFX_goal_generic_army_motorized
         relative_position_id = NW_POL_FREE_council_diet_local_1
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_local_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = -1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_diet_local_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
@@ -939,9 +874,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_local_4
         icon = GFX_goal_generic_production
         relative_position_id = NW_POL_FREE_council_diet_local_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_local_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_diet_local_2 }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -952,11 +886,9 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_local_act
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_diet_local_2
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_local_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_diet_local_3 }
         prerequisite = { focus = NW_POL_FREE_council_diet_local_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -967,14 +899,11 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_dispute
         icon = GFX_focus_generic_court
         relative_position_id = NW_POL_FREE_council_diet_voting_act
-        x = 8 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_voting_act }
-        prerequisite = { focus = NW_POL_FREE_council_diet_justice_act }
-        prerequisite = { focus = NW_POL_FREE_council_diet_local_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_ministry.85 } }
+        completion_reward = { add_political_power = 25 }
         ai_will_do = { factor = 5 }
     }
 
@@ -984,12 +913,10 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_dispute
         x = -2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
-        available = { has_country_flag = nw_cabinet_pol_free_diet_agreement }
         mutually_exclusive = { focus = NW_POL_FREE_council_diet_order }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_stability = 0.02 }
+        completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_pol_free_diet_agreement }
         ai_will_do = { factor = 5 }
     }
 
@@ -999,21 +926,18 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_dispute
         x = 2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
-        available = { has_country_flag = nw_cabinet_pol_free_diet_order }
         mutually_exclusive = { focus = NW_POL_FREE_council_diet_agreement }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_command_power = 12 }
+        completion_reward = { add_command_power = 12 set_country_flag = nw_cabinet_pol_free_diet_order }
         ai_will_do = { factor = 5 }
     }
 
     focus = {
         id = NW_POL_FREE_council_diet_labour_0
         icon = GFX_focus_generic_workers
-        x = 4 y = 12
-        prerequisite = { focus = NW_POL_FREE_council_diet_agreement focus = NW_POL_FREE_council_diet_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 88 y = 22
+        prerequisite = { focus = NW_POL_FREE_council_diet_local_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1026,7 +950,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_labour_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_labour_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -1037,9 +960,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_labour_2
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_diet_labour_1
-        x = -3 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_labour_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -1050,9 +972,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_labour_3
         icon = GFX_goal_generic_construct_civ_factory
         relative_position_id = NW_POL_FREE_council_diet_labour_1
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_labour_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_diet_labour_2 }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_industrial_complex_1 = yes }
@@ -1063,10 +984,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_labour_4
         icon = GFX_focus_generic_limited_social_mobilization
         relative_position_id = NW_POL_FREE_council_diet_labour_2
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_diet_labour_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_diet_labour_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -1079,7 +998,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_labour_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_labour_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -1089,9 +1007,8 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_diet_civil_0
         icon = GFX_focus_generic_diverse_army
-        x = 12 y = 12
-        prerequisite = { focus = NW_POL_FREE_council_diet_agreement focus = NW_POL_FREE_council_diet_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 92 y = 22
+        prerequisite = { focus = NW_POL_FREE_council_diet_local_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -1102,9 +1019,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_civil_1
         icon = GFX_goal_generic_small_arms
         relative_position_id = NW_POL_FREE_council_diet_civil_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -1115,9 +1031,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_civil_2
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_diet_civil_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1128,10 +1043,9 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_civil_3
         icon = GFX_goal_nw_scene_battle_black
         relative_position_id = NW_POL_FREE_council_diet_civil_1
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_1 }
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -1144,7 +1058,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_civil_3
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -1155,9 +1068,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_civil_act
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_diet_civil_4
-        x = 0 y = 1
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -1167,9 +1079,8 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_diet_arbitration_0
         icon = GFX_goal_nw_scene_dove_gold
-        x = 20 y = 12
-        prerequisite = { focus = NW_POL_FREE_council_diet_agreement focus = NW_POL_FREE_council_diet_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        x = 96 y = 17
+        prerequisite = { focus = NW_POL_FREE_council_diet_justice_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1180,9 +1091,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_arbitration_1
         icon = GFX_goal_nw_scene_danube
         relative_position_id = NW_POL_FREE_council_diet_arbitration_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
@@ -1193,9 +1103,8 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_arbitration_2
         icon = GFX_goal_nw_scene_mandate_gold
         relative_position_id = NW_POL_FREE_council_diet_arbitration_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 }
@@ -1208,7 +1117,7 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_diet_arbitration_1
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
+        prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_2 }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { nwpl_three = yes } POL = { nwpl_invite = yes } } if = { limit = { has_global_flag = nwpl_union_done } add_political_power = 40 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { add_political_power = 40 } }
@@ -1220,8 +1129,8 @@ focus_tree = {
         icon = GFX_goal_nw_scene_anchor_blue
         relative_position_id = NW_POL_FREE_council_diet_arbitration_2
         x = 0 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_1 }
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { LAT = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } LAT = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } if = { limit = { EST = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } EST = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -1232,10 +1141,9 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_arbitration_act
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_diet_arbitration_3
-        x = 2 y = 1
+        x = 1 y = 8
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_3 }
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { CZE = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } CZE = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } if = { limit = { ROM = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ROM = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -1246,14 +1154,13 @@ focus_tree = {
         id = NW_POL_FREE_council_diet_charter
         icon = GFX_goal_nw_scene_union_gold
         relative_position_id = NW_POL_FREE_council_diet_labour_act
-        x = 8 y = 1
+        x = 4 y = 1
         prerequisite = { focus = NW_POL_FREE_council_diet_labour_act }
         prerequisite = { focus = NW_POL_FREE_council_diet_civil_act }
         prerequisite = { focus = NW_POL_FREE_council_diet_arbitration_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_diet }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_diet add_idea = nw_charter_pol_free_diet } add_political_power = 40 }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_diet add_idea = nw_charter_pol_free_diet } if = { limit = { has_completed_focus = NW_POL_FREE_council_diet_agreement } add_manpower = 3200 add_stability = 0.015 } else = { add_political_power = 50 } }
         ai_will_do = { factor = 5 }
     }
 
@@ -1261,13 +1168,12 @@ focus_tree = {
         id = NW_POL_FREE_council_mandate_regent
         icon = GFX_goal_nw_scene_crown_gold
         relative_position_id = NW_POL_FREE_council_sitting_army
-        x = 0 y = 1
+        x = -10 y = 1
         prerequisite = { focus = NW_POL_FREE_council_sitting_army }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
-        available = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { clr_country_flag = nw_council_pol_free_army_floor add_political_power = 30 }
+        mutually_exclusive = { focus = NW_POL_FREE_council_mandate_marshal }
+        completion_reward = { add_political_power = 30 set_country_flag = nw_council_pol_free_backs_regent }
         ai_will_do = { factor = 10 }
     }
 
@@ -1277,7 +1183,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_mandate_regent
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_mandate_regent }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_ideas = nw_settlement_pol_free_regent }
@@ -1288,9 +1193,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vacancy_0
         icon = GFX_goal_nw_scene_crown_gold
         relative_position_id = NW_POL_FREE_council_regent_settlement
-        x = -5 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1301,9 +1205,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vacancy_1
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_regent_vacancy_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -1314,9 +1217,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vacancy_2
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_regent_vacancy_0
-        x = 0 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -1327,9 +1229,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vacancy_3
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_regent_vacancy_0
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 3 y = 8
+        prerequisite = { focus = NW_POL_FREE_council_regent_guard_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -1340,11 +1241,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vacancy_4
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_regent_vacancy_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_1 }
-        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_2 }
+        x = 4 y = 8
         prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1357,7 +1255,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_vacancy_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -1368,9 +1265,9 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_estates_0
         icon = GFX_focus_generic_court
         relative_position_id = NW_POL_FREE_council_regent_settlement
-        x = 5 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = -2 y = 3
+        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_1 }
+        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1383,7 +1280,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_estates_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_estates_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -1394,9 +1290,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_estates_2
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_regent_estates_1
-        x = -2 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_estates_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -1407,9 +1302,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_estates_3
         icon = GFX_goal_generic_construct_civ_factory
         relative_position_id = NW_POL_FREE_council_regent_estates_1
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_estates_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = -1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_regent_estates_2 }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_industrial_complex_1 = yes }
@@ -1420,9 +1314,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_estates_4
         icon = GFX_goal_generic_construct_infrastructure
         relative_position_id = NW_POL_FREE_council_regent_estates_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_estates_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_regent_estates_2 }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_other_roads = yes }
@@ -1433,11 +1326,9 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_estates_act
         icon = GFX_goal_nw_scene_accord_gold
         relative_position_id = NW_POL_FREE_council_regent_estates_2
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_estates_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_regent_estates_3 }
         prerequisite = { focus = NW_POL_FREE_council_regent_estates_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -1448,13 +1339,11 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_dispute
         icon = GFX_focus_generic_court
         relative_position_id = NW_POL_FREE_council_regent_vacancy_act
-        x = 5 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_act }
+        x = -5 y = -3
         prerequisite = { focus = NW_POL_FREE_council_regent_estates_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_ministry.86 } }
+        completion_reward = { add_command_power = 20 }
         ai_will_do = { factor = 5 }
     }
 
@@ -1462,14 +1351,12 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_agreement
         icon = GFX_goal_nw_scene_accord_green
         relative_position_id = NW_POL_FREE_council_regent_dispute
-        x = -2 y = 1
+        x = -2 y = 3
         prerequisite = { focus = NW_POL_FREE_council_regent_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
-        available = { has_country_flag = nw_cabinet_pol_free_regent_agreement }
         mutually_exclusive = { focus = NW_POL_FREE_council_regent_order }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_stability = 0.02 }
+        completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_pol_free_regent_agreement }
         ai_will_do = { factor = 5 }
     }
 
@@ -1477,23 +1364,21 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_order
         icon = GFX_goal_nw_scene_code_black
         relative_position_id = NW_POL_FREE_council_regent_dispute
-        x = 2 y = 1
+        x = 2 y = 3
         prerequisite = { focus = NW_POL_FREE_council_regent_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
-        available = { has_country_flag = nw_cabinet_pol_free_regent_order }
         mutually_exclusive = { focus = NW_POL_FREE_council_regent_agreement }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_command_power = 12 }
+        completion_reward = { add_command_power = 12 set_country_flag = nw_cabinet_pol_free_regent_order }
         ai_will_do = { factor = 5 }
     }
 
     focus = {
         id = NW_POL_FREE_council_regent_guard_0
         icon = GFX_goal_nw_scene_helmet_gold
-        x = 4 y = 12
-        prerequisite = { focus = NW_POL_FREE_council_regent_agreement focus = NW_POL_FREE_council_regent_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 111 y = 8
+        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_1 }
+        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -1506,7 +1391,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_guard_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_guard_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -1517,9 +1401,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_guard_2
         icon = GFX_focus_generic_limited_social_mobilization
         relative_position_id = NW_POL_FREE_council_regent_guard_1
-        x = -3 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_guard_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -1530,9 +1413,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_guard_3
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_regent_guard_1
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_guard_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_regent_guard_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1543,10 +1425,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_guard_4
         icon = GFX_goal_generic_production
         relative_position_id = NW_POL_FREE_council_regent_guard_2
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_guard_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_regent_guard_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -1559,7 +1439,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_guard_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_guard_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -1569,9 +1448,9 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_regent_vienna_0
         icon = GFX_goal_nw_scene_danube
-        x = 12 y = 12
+        x = 108 y = 17
         prerequisite = { focus = NW_POL_FREE_council_regent_agreement focus = NW_POL_FREE_council_regent_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        prerequisite = { focus = NW_POL_FREE_council_regent_vacancy_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1582,9 +1461,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vienna_1
         icon = GFX_goal_nw_scene_danube
         relative_position_id = NW_POL_FREE_council_regent_vienna_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
@@ -1595,9 +1473,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vienna_2
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_regent_vienna_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -1608,10 +1485,9 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_vienna_3
         icon = GFX_focus_generic_railroad
         relative_position_id = NW_POL_FREE_council_regent_vienna_1
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_1 }
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
@@ -1624,7 +1500,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_vienna_3
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { AUS = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } AUS = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -1637,7 +1512,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_vienna_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_vienna_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { nwpl_three = yes } POL = { nwpl_invite = yes } } if = { limit = { has_global_flag = nwpl_union_done } if = { limit = { has_country_flag = nwx_posen } add_stability = 0.035 } else = { add_political_power = 20 } add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { if = { limit = { has_country_flag = nwx_posen } add_stability = 0.035 } else = { add_political_power = 20 } } }
@@ -1647,9 +1521,8 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_regent_frontier_0
         icon = GFX_goal_nw_scene_battle_black
-        x = 20 y = 12
-        prerequisite = { focus = NW_POL_FREE_council_regent_agreement focus = NW_POL_FREE_council_regent_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 108 y = 22
+        prerequisite = { focus = NW_POL_FREE_council_regent_vienna_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 }
@@ -1660,9 +1533,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_frontier_1
         icon = GFX_goal_nw_scene_battle_black
         relative_position_id = NW_POL_FREE_council_regent_frontier_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -1673,9 +1545,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_frontier_2
         icon = GFX_goal_generic_construct_mil_factory
         relative_position_id = NW_POL_FREE_council_regent_frontier_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_arms_factory_1 = yes }
@@ -1688,7 +1559,7 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_frontier_1
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        prerequisite = { focus = NW_POL_FREE_council_regent_frontier_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
@@ -1700,8 +1571,8 @@ focus_tree = {
         icon = GFX_goal_nw_scene_express
         relative_position_id = NW_POL_FREE_council_regent_frontier_2
         x = 0 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_regent_frontier_1 }
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nwpl_medical = yes }
@@ -1712,10 +1583,9 @@ focus_tree = {
         id = NW_POL_FREE_embassy_regent_war
         icon = GFX_goal_nw_scene_battle_red
         relative_position_id = NW_POL_FREE_council_regent_frontier_3
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_3 }
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { owns_state = 86 controls_state = 86 } army_experience = 20 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { if = { limit = { has_global_flag = nwpl_west_exists has_event_target = nwpl_west event_target:nwpl_west = { exists = yes has_country_flag = nwpl_posen NOT = { has_war_with = ROOT } NOT = { tag = ROOT } } } event_target:nwpl_west = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 600 producer = ROOT } } army_experience = 15 } else = { if = { limit = { 86 = { owner = { exists = yes NOT = { tag = ROOT } controls_state = 86 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } } 86 = { owner = { country_event = { id = nwcourse.65 } } } } else = { add_command_power = 15 } } } }
@@ -1728,7 +1598,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_embassy_regent_war
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_embassy_regent_war }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1739,11 +1608,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_seal_0
         icon = GFX_goal_nw_scene_keys_gold
         relative_position_id = NW_POL_FREE_council_regent_guard_act
-        x = 8 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_guard_act }
-        prerequisite = { focus = NW_POL_FREE_council_regent_vienna_act }
+        x = -3 y = 14
         prerequisite = { focus = NW_POL_FREE_council_regent_frontier_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1754,9 +1620,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_seal_1
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_regent_seal_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_seal_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -1767,9 +1632,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_seal_2
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_regent_seal_0
-        x = 0 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_seal_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -1780,9 +1644,9 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_seal_3
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_regent_seal_0
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_seal_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_regent_seal_1 }
+        prerequisite = { focus = NW_POL_FREE_council_regent_seal_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -1793,11 +1657,8 @@ focus_tree = {
         id = NW_POL_FREE_council_regent_seal_4
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_regent_seal_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_regent_seal_1 }
-        prerequisite = { focus = NW_POL_FREE_council_regent_seal_2 }
+        x = 1 y = 2
         prerequisite = { focus = NW_POL_FREE_council_regent_seal_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1810,7 +1671,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_seal_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_seal_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -1823,10 +1683,9 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_regent_seal_act
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_regent_seal_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_regent }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_regent add_idea = nw_charter_pol_free_regent } add_political_power = 40 }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_regent add_idea = nw_charter_pol_free_regent } if = { limit = { owns_state = 86 controls_state = 86 } add_stability = 0.04 } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 650 producer = ROOT } army_experience = 15 } }
         ai_will_do = { factor = 5 }
     }
 
@@ -1834,13 +1693,12 @@ focus_tree = {
         id = NW_POL_FREE_council_mandate_marshal
         icon = GFX_goal_nw_scene_helmet_black
         relative_position_id = NW_POL_FREE_council_sitting_army
-        x = 0 y = 1
+        x = 10 y = 1
         prerequisite = { focus = NW_POL_FREE_council_sitting_army }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
-        available = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { clr_country_flag = nw_council_pol_free_army_floor add_political_power = 30 }
+        mutually_exclusive = { focus = NW_POL_FREE_council_mandate_regent }
+        completion_reward = { add_political_power = 30 set_country_flag = nw_council_pol_free_backs_marshal }
         ai_will_do = { factor = 10 }
     }
 
@@ -1850,7 +1708,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_mandate_marshal
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_mandate_marshal }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_ideas = nw_settlement_pol_free_marshal }
@@ -1861,9 +1718,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_staff_0
         icon = GFX_goal_nw_scene_helmet_black
         relative_position_id = NW_POL_FREE_council_marshal_settlement
-        x = -8 y = 1
+        x = -3 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -1876,7 +1732,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_staff_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_staff_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -1887,9 +1742,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_staff_2
         icon = GFX_goal_generic_army_doctrines
         relative_position_id = NW_POL_FREE_council_marshal_staff_1
-        x = -2 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_staff_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -1900,9 +1754,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_staff_3
         icon = GFX_focus_generic_limited_social_mobilization
         relative_position_id = NW_POL_FREE_council_marshal_staff_1
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = -1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -1913,9 +1766,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_staff_4
         icon = GFX_goal_generic_small_arms
         relative_position_id = NW_POL_FREE_council_marshal_staff_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = 1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_2 }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -1926,11 +1778,9 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_staff_act
         icon = GFX_goal_nw_scene_battle_black
         relative_position_id = NW_POL_FREE_council_marshal_staff_2
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_marshal_staff_3 }
         prerequisite = { focus = NW_POL_FREE_council_marshal_staff_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -1941,9 +1791,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_transport_0
         icon = GFX_focus_generic_railroad
         relative_position_id = NW_POL_FREE_council_marshal_settlement
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = -3 y = 6
+        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -1956,7 +1805,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_transport_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_transport_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
@@ -1967,9 +1815,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_transport_2
         icon = GFX_goal_generic_army_motorized
         relative_position_id = NW_POL_FREE_council_marshal_transport_1
-        x = -3 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_transport_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } }
@@ -1980,9 +1827,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_transport_3
         icon = GFX_goal_generic_construct_infrastructure
         relative_position_id = NW_POL_FREE_council_marshal_transport_1
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_transport_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_transport_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_other_roads = yes }
@@ -1993,10 +1839,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_transport_4
         icon = GFX_goal_generic_construct_mil_factory
         relative_position_id = NW_POL_FREE_council_marshal_transport_2
-        x = 3 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_transport_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_marshal_transport_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_arms_factory_1 = yes }
@@ -2009,7 +1853,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_transport_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_transport_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -2020,9 +1863,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_cabinet_0
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_marshal_settlement
-        x = 8 y = 1
+        x = 2 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_settlement }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -2033,9 +1875,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_cabinet_1
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_marshal_cabinet_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -2046,9 +1887,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_cabinet_2
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_marshal_cabinet_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -2059,10 +1899,9 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_cabinet_3
         icon = GFX_goal_nw_scene_code_blue
         relative_position_id = NW_POL_FREE_council_marshal_cabinet_1
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_1 }
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 10 add_stability = 0.005 }
@@ -2075,7 +1914,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_cabinet_3
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.02 }
@@ -2088,7 +1926,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_cabinet_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -2099,14 +1936,11 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_dispute
         icon = GFX_focus_generic_court
         relative_position_id = NW_POL_FREE_council_marshal_staff_act
-        x = 8 y = 2
-        prerequisite = { focus = NW_POL_FREE_council_marshal_staff_act }
-        prerequisite = { focus = NW_POL_FREE_council_marshal_transport_act }
+        x = 5 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_cabinet_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { country_event = { id = nw_ministry.87 } }
+        completion_reward = { army_experience = 25 }
         ai_will_do = { factor = 5 }
     }
 
@@ -2114,14 +1948,12 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_agreement
         icon = GFX_goal_nw_scene_accord_green
         relative_position_id = NW_POL_FREE_council_marshal_dispute
-        x = -2 y = 1
+        x = -2 y = 5
         prerequisite = { focus = NW_POL_FREE_council_marshal_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
-        available = { has_country_flag = nw_cabinet_pol_free_marshal_agreement }
         mutually_exclusive = { focus = NW_POL_FREE_council_marshal_order }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_stability = 0.02 }
+        completion_reward = { add_stability = 0.02 set_country_flag = nw_cabinet_pol_free_marshal_agreement }
         ai_will_do = { factor = 5 }
     }
 
@@ -2129,23 +1961,21 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_order
         icon = GFX_goal_nw_scene_code_black
         relative_position_id = NW_POL_FREE_council_marshal_dispute
-        x = 2 y = 1
+        x = 2 y = 5
         prerequisite = { focus = NW_POL_FREE_council_marshal_dispute }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
-        available = { has_country_flag = nw_cabinet_pol_free_marshal_order }
         mutually_exclusive = { focus = NW_POL_FREE_council_marshal_agreement }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { add_command_power = 12 }
+        completion_reward = { add_command_power = 12 set_country_flag = nw_cabinet_pol_free_marshal_order }
         ai_will_do = { factor = 5 }
     }
 
     focus = {
         id = NW_POL_FREE_council_marshal_west_0
         icon = GFX_goal_nw_scene_battle_gold
-        x = 7 y = 13
+        x = 128 y = 17
+        prerequisite = { focus = NW_POL_FREE_council_marshal_transport_act }
         prerequisite = { focus = NW_POL_FREE_council_marshal_agreement focus = NW_POL_FREE_council_marshal_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { has_global_flag = nwpl_west_exists } event_target:nwpl_west = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 20 }
@@ -2156,9 +1986,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_west_1
         icon = GFX_goal_generic_production
         relative_position_id = NW_POL_FREE_council_marshal_west_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -2169,9 +1998,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_west_2
         icon = GFX_goal_generic_small_arms
         relative_position_id = NW_POL_FREE_council_marshal_west_0
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -2184,7 +2012,7 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_west_1
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        prerequisite = { focus = NW_POL_FREE_council_marshal_west_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nwpl_medical = yes }
@@ -2196,8 +2024,8 @@ focus_tree = {
         icon = GFX_goal_nw_scene_battle_black
         relative_position_id = NW_POL_FREE_council_marshal_west_2
         x = 0 y = 1
+        prerequisite = { focus = NW_POL_FREE_council_marshal_west_1 }
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_2 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_war_support = 0.025 }
@@ -2208,10 +2036,9 @@ focus_tree = {
         id = NW_POL_FREE_march_warta
         icon = GFX_goal_nw_scene_battle_red
         relative_position_id = NW_POL_FREE_council_marshal_west_3
-        x = 2 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_3 }
         prerequisite = { focus = NW_POL_FREE_council_marshal_west_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { owns_state = 86 controls_state = 86 } army_experience = 20 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { if = { limit = { has_global_flag = nwpl_west_exists has_event_target = nwpl_west event_target:nwpl_west = { exists = yes has_country_flag = nwpl_posen NOT = { has_war_with = ROOT } NOT = { tag = ROOT } } } event_target:nwpl_west = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 600 producer = ROOT } } army_experience = 15 } else = { if = { limit = { 86 = { owner = { exists = yes NOT = { tag = ROOT } controls_state = 86 NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } } 86 = { owner = { ROOT = { if = { limit = { is_subject = no NOT = { has_wargoal_against = PREV } } create_wargoal = { type = take_state_focus target = PREV generator = { 86 } } } else = { add_command_power = 10 } } } } } else = { add_command_power = 15 } } } }
@@ -2224,7 +2051,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_march_warta
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_march_warta }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -2234,9 +2060,8 @@ focus_tree = {
     focus = {
         id = NW_POL_FREE_council_marshal_south_0
         icon = GFX_goal_nw_scene_accord_green
-        x = 17 y = 13
-        prerequisite = { focus = NW_POL_FREE_council_marshal_agreement focus = NW_POL_FREE_council_marshal_order }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = 128 y = 22
+        prerequisite = { focus = NW_POL_FREE_council_marshal_west_act }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { GAL = { exists = yes NOT = { has_war_with = ROOT } } } GAL = { add_opinion_modifier = { target = ROOT modifier = nw_joint_minute } } } add_political_power = 15 }
@@ -2247,9 +2072,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_south_1
         icon = GFX_goal_nw_scene_guild_green
         relative_position_id = NW_POL_FREE_council_marshal_south_0
-        x = -2 y = 1
+        x = -1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_south_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 15 }
@@ -2260,9 +2084,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_south_2
         icon = GFX_goal_nw_scene_justice
         relative_position_id = NW_POL_FREE_council_marshal_south_0
-        x = 0 y = 1
+        x = 1 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_south_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.01 }
@@ -2273,9 +2096,9 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_south_3
         icon = GFX_focus_generic_limited_social_mobilization
         relative_position_id = NW_POL_FREE_council_marshal_south_0
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_south_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = 0 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_south_1 }
+        prerequisite = { focus = NW_POL_FREE_council_marshal_south_2 }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -2286,11 +2109,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_south_4
         icon = GFX_goal_generic_army_doctrines
         relative_position_id = NW_POL_FREE_council_marshal_south_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_south_1 }
-        prerequisite = { focus = NW_POL_FREE_council_marshal_south_2 }
+        x = 1 y = 2
         prerequisite = { focus = NW_POL_FREE_council_marshal_south_3 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -2303,7 +2123,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_south_4
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_south_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { nwpl_three = yes } POL = { nwpl_invite = yes } } if = { limit = { has_global_flag = nwpl_union_done } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 750 producer = ROOT } army_experience = 10 add_equipment_to_stockpile = { type = train_equipment amount = 4 producer = ROOT } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 750 producer = ROOT } army_experience = 10 } }
@@ -2314,10 +2133,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_league_0
         icon = GFX_goal_nw_scene_union_gold
         relative_position_id = NW_POL_FREE_council_marshal_west_act
-        x = 5 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_west_act }
+        x = 0 y = 6
         prerequisite = { focus = NW_POL_FREE_council_marshal_south_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_political_power = 30 }
@@ -2330,7 +2147,6 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_league_0
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_league_0 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { LAT = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } LAT = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } if = { limit = { EST = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } EST = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -2341,9 +2157,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_league_2
         icon = GFX_goal_nw_scene_accord_blue
         relative_position_id = NW_POL_FREE_council_marshal_league_1
-        x = -2 y = 1
+        x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_league_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { ROM = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } ROM = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -2354,9 +2169,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_league_3
         icon = GFX_goal_nw_scene_accord_green
         relative_position_id = NW_POL_FREE_council_marshal_league_1
-        x = 0 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_league_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = -1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_league_2 }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { UKR = { exists = yes is_subject = no NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } } } UKR = { country_event = { id = nw_fleet.80 } } } else = { add_command_power = 10 } }
@@ -2367,9 +2181,8 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_league_4
         icon = GFX_goal_generic_construct_civ_factory
         relative_position_id = NW_POL_FREE_council_marshal_league_1
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_league_1 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
+        x = 1 y = 2
+        prerequisite = { focus = NW_POL_FREE_council_marshal_league_2 }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { nw_econ_build_industrial_complex_1 = yes }
@@ -2380,11 +2193,9 @@ focus_tree = {
         id = NW_POL_FREE_council_marshal_league_act
         icon = GFX_goal_nw_scene_helmet_gold
         relative_position_id = NW_POL_FREE_council_marshal_league_2
-        x = 2 y = 1
-        prerequisite = { focus = NW_POL_FREE_council_marshal_league_2 }
+        x = 0 y = 2
         prerequisite = { focus = NW_POL_FREE_council_marshal_league_3 }
         prerequisite = { focus = NW_POL_FREE_council_marshal_league_4 }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_command_power = 12 }
@@ -2397,20 +2208,17 @@ focus_tree = {
         relative_position_id = NW_POL_FREE_council_marshal_league_act
         x = 0 y = 1
         prerequisite = { focus = NW_POL_FREE_council_marshal_league_act }
-        allow_branch = { has_country_flag = nw_council_pol_free_backs_marshal }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
-        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_marshal add_idea = nw_charter_pol_free_marshal } add_political_power = 40 }
+        completion_reward = { swap_ideas = { remove_idea = nw_settlement_pol_free_marshal add_idea = nw_charter_pol_free_marshal } if = { limit = { has_completed_focus = NW_POL_free_reserves } add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = ROOT } add_command_power = 10 } else = { army_experience = 25 } }
         ai_will_do = { factor = 5 }
     }
 
     focus = {
         id = NW_POL_FREE_council_after_vote
         icon = GFX_goal_nw_scene_accord_blue
-        x = 12 y = 23
+        x = 100 y = 33
         prerequisite = { focus = NW_POL_FREE_council_union_charter focus = NW_POL_FREE_council_diet_charter focus = NW_POL_FREE_council_regent_charter focus = NW_POL_FREE_council_marshal_charter }
-        offset = { x = 0 y = -5 trigger = { has_country_flag = nw_council_pol_free_backs_diet } }
-        offset = { x = 0 y = -1 trigger = { has_country_flag = nw_council_pol_free_backs_regent } }
         cost = 10
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { if = { limit = { LIT = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } hidden_effect = { save_event_target_as = nw_contact_pol_free_vote } LIT = { country_event = { id = nw_conference.340 } } custom_effect_tooltip = nw_agreement_pol_free_vote effect_tooltip = { add_political_power = 30 add_stability = 0.02 } } else = { add_political_power = 20 } }

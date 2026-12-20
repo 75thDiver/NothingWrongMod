@@ -19,7 +19,7 @@ class Danube(unittest.TestCase):
         for tag, source in [("HUN", "hun"), ("CRO", "crown_diets"), ("GAL", "crown_diets")]:
             land = script(f"common/national_focus/nw_{source}.txt")
             local = [f for f in vals(land, "shared_focus") if val(f, "id").startswith(f"NW_{tag}_")]
-            self.assertEqual(len(local), 4)
+            self.assertEqual(len(local), {"HUN": 9, "CRO": 14, "GAL": 8}[tag])
             self.assertIn(val(local[0], "id"), grants)
             for f in local:
                 self.assertEqual(val(val(f, "allow_branch"), "tag"), tag)

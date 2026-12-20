@@ -52,3 +52,75 @@ shared_focus = {
     completion_reward = { army_experience = 20 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROOT } }
     ai_will_do = { factor = 4 }
 }
+
+shared_focus = {
+        id = NW_HUN_granary
+        icon = GFX_goal_nw_scene_guild_green
+        x = -4 y = 2
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_HUN_river }
+        relative_position_id = NW_HUN_land_bank
+        allow_branch = { tag = HUN nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_HUN_spares
+        icon = GFX_goal_generic_army_motorized
+        x = 4 y = 2
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_HUN_axles }
+        relative_position_id = NW_HUN_land_bank
+        allow_branch = { tag = HUN nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 85 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_HUN_bakers
+        icon = GFX_goal_nw_scene_plough_green
+        x = -2 y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_HUN_granary }
+        prerequisite = { focus = NW_HUN_honved_reform }
+        relative_position_id = NW_HUN_land_bank
+        allow_branch = { tag = HUN nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_manpower = 2000 army_experience = 10 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_HUN_cars
+        icon = GFX_goal_generic_army_motorized
+        x = 2 y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_HUN_honved_reform }
+        prerequisite = { focus = NW_HUN_spares }
+        relative_position_id = NW_HUN_land_bank
+        allow_branch = { tag = HUN nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 140 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_HUN_contract
+        icon = GFX_goal_nw_scene_express
+        x = 0 y = 4
+        cost = 10
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_HUN_bakers focus = NW_HUN_cars }
+        relative_position_id = NW_HUN_land_bank
+        allow_branch = { tag = HUN nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { if = { limit = { has_completed_focus = NW_HUN_bakers has_completed_focus = NW_HUN_cars } nw_econ_build_industrial_complex_1 = yes } else = { add_political_power = 45 } }
+        ai_will_do = { factor = 5 }
+    }

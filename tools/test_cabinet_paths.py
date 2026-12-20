@@ -166,35 +166,32 @@ class PoliticalProgrammes(unittest.TestCase):
                     dispute = stem + "_dispute"
                     reply = {stem + "_agreement", stem + "_order"}
                     self.assertEqual(set.union(*(set(v) & reply for v in variants)), reply)
-                    event = val(val(val(f[dispute], "completion_reward"), "country_event"), "id")
-                    self.assertEqual(len(crises[event]), 2)
-                    supported = [flags(o, "set_country_flag") for o in crises[event]]
-                    self.assertEqual(len(set.union(*supported)), 2)
-                    for option in reply:
-                        required = flags(val(f[option], "available"), "has_country_flag")
-                        self.assertEqual(len(required), 1)
-                        self.assertIn(required, supported)
-                    sitting = val(val(f[mandate], "prerequisite"), "focus")
-                    call = val(f[sitting], "completion_reward")
-                    if sitting == "NW_ITA_council_sitting_councils":
-                        self.assertEqual(flags(val(val(call, "if"), "limit"), "has_completed_focus"),
-                                         {"NW_SRI_nenni"})
-                        nenni = val(val(val(call, "if"), "country_event"), "id")
-                        gramsci = val(val(val(call, "else"), "country_event"), "id")
-                        self.assertEqual((nenni, gramsci), ("nwcourse.45", "nw_coalition.42"))
-                        ballots = [options("nw_course")[nenni], coalitions[gramsci]]
+                    if settlement.startswith("NW_AUS_"):
+                        event = val(val(val(f[dispute], "completion_reward"), "country_event"), "id")
+                        self.assertEqual(len(crises[event]), 2)
+                        supported = [flags(o, "set_country_flag") for o in crises[event]]
+                        self.assertEqual(len(set.union(*supported)), 2)
+                        for option in reply:
+                            required = flags(val(f[option], "available"), "has_country_flag")
+                            self.assertEqual(len(required), 1)
+                            self.assertIn(required, supported)
+                        sitting = val(val(f[mandate], "prerequisite"), "focus")
+                        call = val(f[sitting], "completion_reward")
+                        ballot = coalitions[val(val(call, "country_event"), "id")]
+                        required = flags(val(f[mandate], "available"), "has_country_flag")
+                        self.assertTrue(required)
+                        self.assertTrue(any(required <= flags(o, "set_country_flag") for o in ballot))
                     else:
-                        initial = val(val(call, "country_event"), "id")
-                        ballots = [coalitions[initial]]
-                    condition = val(f[mandate], "available")
-                    flags_needed = flags(condition, "has_country_flag")
-                    if flags_needed:
-                        for ballot in ballots:
-                            self.assertTrue(any(flags_needed <= flags(o, "set_country_flag")
-                                                for o in ballot))
-                    else:
-                        self.assertEqual(tree, "NW_MAN_commission_tree")
-                        self.assertIn(val(condition, "has_completed_focus"), {"NW_MAN_pu", "NW_MAN_red"})
+                        for k in (mandate, dispute, settlement, *reply):
+                            gate = flags(val(f[k], "allow_branch", []), "has_country_flag")
+                            self.assertTrue(all(v.startswith("nwp_") for v in gate), k)
+                            required = flags(val(f[k], "available", []), "has_country_flag")
+                            self.assertFalse(any("_backs_" in v or v.startswith("nw_cabinet_")
+                                                 for v in required), k)
+                        for k in reply:
+                            self.assertEqual(flags(val(f[k], "mutually_exclusive"), "focus"), reply - {k})
+                            self.assertTrue(flags(val(f[k], "completion_reward"), "set_country_flag"))
+                        self.assertFalse(vals(val(f[dispute], "completion_reward"), "country_event"))
                     for v in variants:
                         examined += 1
                         self.assertTrue({mandate, settlement, dispute, end} <= v)
@@ -207,7 +204,8 @@ class PoliticalProgrammes(unittest.TestCase):
                             self.assertIn("FOCUS_FILTER_POLITICAL",
                                           [item.value for item in val(f[n], "search_filters")])
                             self.assertTrue(val(f[n], "completion_reward"))
-                        self.assertEqual(len([n for n in own if n.endswith("_act")]), 6)
+                    reachable = set.union(*(set(v) for v in variants))
+                    self.assertFalse({k for k in f if k.startswith(stem + "_")} - reachable, stem)
         self.assertEqual((total, count), (20, 91))
         self.assertGreaterEqual(examined, 2 * count)
         print(f"{total} trees, {count} programmes, {examined} legal combinations")
@@ -217,8 +215,6 @@ class PoliticalProgrammes(unittest.TestCase):
         coalition = options("nw_coalitions")
         turns = {
             "AUS": ("four_crowns", "federal_choice", 3, "renewed_compact", "vienna_directive"),
-            "SER": ("budget", "trust", 6, "house", "province"),
-            "LBV": ("session", "minutes", 7, "deputies", "office"),
         }
         for tree, f in paths():
             tag = tree.split("_")[1]
@@ -253,6 +249,78 @@ class PoliticalProgrammes(unittest.TestCase):
                         self.assertTrue(guards[stem + "_charter"] & result)
                         self.assertEqual({k for k in council if k.endswith("_settlement")
                                           and guards[k] & result}, {stem + "_settlement"})
+
+    def test_direct_cabinets(self):
+        for tree, f in paths():
+            if tree == "NW_AUS_tree":
+                continue
+            self.assertFalse({v for v in flags([n for block in f.values() for n in block], "id")
+                              if v.startswith(("nw_coalition.", "nw_ministry."))}, tree)
+            for key, focus in f.items():
+                if "_council_mandate_" not in key:
+                    continue
+                peers = flags(val(focus, "mutually_exclusive", []), "focus")
+                self.assertTrue(peers, key)
+                for peer in peers:
+                    self.assertIn(key, flags(val(f[peer], "mutually_exclusive"), "focus"))
+        for tag, fork, choices in [("SER", "trust", ("house", "province")),
+                                    ("LBV", "minutes", ("deputies", "office")),
+                                    ("JAP", "guard", ("court", "young")),
+                                    ("USA", "ballot", ("fdr", "landon", "long"))]:
+            prefix = "NW_" + tag + "_"
+            tree = val(read("common/national_focus/nw_" + tag.lower() + ".txt"), "focus_tree")
+            f = {val(q, "id"): q for q in vals(tree, "focus")}
+            keys = {prefix + k for k in choices}
+            for k in keys:
+                self.assertEqual(flags(val(f[k], "mutually_exclusive"), "focus"), keys - {k})
+                self.assertIn(prefix + fork, flags(val(f[k], "prerequisite"), "focus"))
+                self.assertTrue(flags(val(f[k], "completion_reward"), "set_country_flag"))
+
+
+    def test_domestic_gates_and_diplomacy(self):
+        """Combine prerequisites with positive local available requirements.
+
+        Other countries, dates and events are external inputs. A programme must
+        still be reachable without completing two competing domestic choices.
+        """
+        for tree, f in paths():
+            excludes = {k: flags(val(q, "mutually_exclusive", []), "focus")
+                        for k, q in f.items()}
+
+            @lru_cache(None)
+            def choices(k):
+                if k not in f:
+                    return (frozenset(),)  # shared focus in another source
+                groups = [vals(g, "focus") for g in vals(f[k], "prerequisite")]
+                for term in val(f[k], "available", []):
+                    if term.key == "has_completed_focus" and term.value in f:
+                        groups.append([term.value])
+                    if term.key == "OR" and term.value and all(
+                            x.key == "has_completed_focus" and x.value in f for x in term.value):
+                        groups.append(vals(term.value, "has_completed_focus"))
+                candidates = {frozenset((k,))}
+                for group in groups:
+                    possible = {route for parent in group for route in choices(parent)}
+                    candidates = {a | b for a in candidates for b in possible
+                                  if not any(excludes[n] & a for n in b)
+                                  and not any(excludes[n] & b for n in a)}
+                return candidates
+
+            for k in f:
+                if ("_council_mandate_" in k or k.endswith("_charter")
+                        or any(section in k for section in
+                               ("_embassy_", "_expedition_", "_external_", "_mission_"))):
+                    self.assertTrue(choices(k), k)
+            if tree == "NW_MAN_commission_tree":
+                for mission, governments in (("rail_ally", {"rail", "marshal"}),
+                                              ("marshal_ally", {"town", "board"}),
+                                              ("marshal_war", {"town", "board"}),
+                                              ("banner_war", {"banner", "soviets"})):
+                    variants = choices("NW_MAN_embassy_" + mission)
+                    self.assertEqual({k for v in variants for k in v if k.endswith("_settlement")},
+                                     {"NW_MAN_council_" + name + "_settlement" for name in governments})
+
+
 
 if __name__ == "__main__":
     unittest.main()

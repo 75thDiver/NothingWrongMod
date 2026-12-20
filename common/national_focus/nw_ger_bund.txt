@@ -25,7 +25,7 @@ focus_tree = {
     focus = {
         id = NW_DE_prussia_a1
         icon = GFX_goal_generic_scientific_exchange
-        x = 38 y = 2
+        x = 36 y = 2
         cost = 7
         prerequisite = { focus = NW_DE_prussia_a0 }
         completion_reward = { add_tech_bonus = { name = NW_DE_prussia_a1 bonus = 0.75 uses = 1 category = industry } }
@@ -34,17 +34,18 @@ focus_tree = {
     focus = {
         id = NW_DE_prussia_a2
         icon = GFX_goal_generic_army_motorized
-        x = 38 y = 3
+        x = 40 y = 2
         cost = 5
-        prerequisite = { focus = NW_DE_prussia_a1 }
+        prerequisite = { focus = NW_DE_prussia_a0 }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
         ai_will_do = { factor = 8 }
     }
     focus = {
         id = NW_DE_prussia_a3
         icon = GFX_goal_generic_national_unity
-        x = 38 y = 4
+        x = 38 y = 3
         cost = 7
+        prerequisite = { focus = NW_DE_prussia_a1 }
         prerequisite = { focus = NW_DE_prussia_a2 }
         completion_reward = { add_stability = 0.015 }
         ai_will_do = { factor = 8 }
@@ -52,7 +53,7 @@ focus_tree = {
     focus = {
         id = NW_DE_prussia_a4
         icon = GFX_focus_generic_advisors
-        x = 38 y = 5
+        x = 38 y = 4
         cost = 5
         prerequisite = { focus = NW_DE_prussia_a3 }
         completion_reward = { add_political_power = 35 }
@@ -88,7 +89,7 @@ focus_tree = {
     focus = {
         id = NW_DE_prussia_b3
         icon = GFX_focus_NORDIC_dem_research
-        x = 46 y = 4
+        x = 44 y = 4
         cost = 7
         prerequisite = { focus = NW_DE_prussia_b2 }
         completion_reward = { add_tech_bonus = { name = NW_DE_prussia_b3 bonus = 0.75 uses = 1 category = electronics } }
@@ -97,18 +98,19 @@ focus_tree = {
     focus = {
         id = NW_DE_prussia_b4
         icon = GFX_focus_generic_atlantic_coast
-        x = 46 y = 5
+        x = 48 y = 4
         cost = 7
-        prerequisite = { focus = NW_DE_prussia_b3 }
+        prerequisite = { focus = NW_DE_prussia_b2 }
         completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = ROOT } }
         ai_will_do = { factor = 8 }
     }
     focus = {
         id = NW_DE_prussia_end
         icon = GFX_goal_generic_construction
-        x = 42 y = 6
+        x = 42 y = 5
         cost = 10
         prerequisite = { focus = NW_DE_prussia_a4 }
+        prerequisite = { focus = NW_DE_prussia_b3 }
         prerequisite = { focus = NW_DE_prussia_b4 }
         completion_reward = { random_owned_controlled_state = { limit = { nwa_home = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
         ai_will_do = { factor = 8 }

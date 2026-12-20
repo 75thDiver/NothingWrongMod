@@ -16,7 +16,7 @@ focus_tree = {
     focus = {
         id = NW_DE_member_a0
         icon = GFX_goal_generic_construct_civ_factory
-        x = 37 y = 1
+        x = 41 y = 1
         cost = 10
         prerequisite = { focus = NW_DE_member_open }
         completion_reward = { random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
@@ -25,7 +25,7 @@ focus_tree = {
     focus = {
         id = NW_DE_member_a1
         icon = GFX_focus_ROM_a_game_of_politics
-        x = 37 y = 2
+        x = 39 y = 2
         cost = 7
         prerequisite = { focus = NW_DE_member_a0 }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } }
@@ -34,7 +34,7 @@ focus_tree = {
     focus = {
         id = NW_DE_member_a2
         icon = GFX_goal_generic_army_motorized
-        x = 37 y = 3
+        x = 39 y = 3
         cost = 5
         prerequisite = { focus = NW_DE_member_a1 }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ROOT } }
@@ -46,6 +46,7 @@ focus_tree = {
         x = 37 y = 4
         cost = 7
         prerequisite = { focus = NW_DE_member_a2 }
+        prerequisite = { focus = NW_DE_member_b1 }
         completion_reward = { add_stability = 0.015 }
         ai_will_do = { factor = 8 }
     }
@@ -61,16 +62,16 @@ focus_tree = {
     focus = {
         id = NW_DE_member_b0
         icon = GFX_focus_generic_manpower
-        x = 45 y = 1
+        x = 43 y = 2
         cost = 7
-        prerequisite = { focus = NW_DE_member_open }
+        prerequisite = { focus = NW_DE_member_a0 }
         completion_reward = { add_manpower = 8500 }
         ai_will_do = { factor = 8 }
     }
     focus = {
         id = NW_DE_member_b1
         icon = GFX_focus_generic_reinforcing_the_supply_network
-        x = 45 y = 2
+        x = 43 y = 3
         cost = 5
         prerequisite = { focus = NW_DE_member_b0 }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ROOT } }
@@ -79,8 +80,9 @@ focus_tree = {
     focus = {
         id = NW_DE_member_b2
         icon = GFX_goal_generic_army_doctrines
-        x = 45 y = 3
+        x = 43 y = 4
         cost = 5
+        prerequisite = { focus = NW_DE_member_a2 }
         prerequisite = { focus = NW_DE_member_b1 }
         completion_reward = { army_experience = 18 }
         ai_will_do = { factor = 8 }
@@ -88,7 +90,7 @@ focus_tree = {
     focus = {
         id = NW_DE_member_b3
         icon = GFX_goal_generic_construct_mil_factory
-        x = 45 y = 4
+        x = 41 y = 5
         cost = 10
         prerequisite = { focus = NW_DE_member_b2 }
         completion_reward = { random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
@@ -99,7 +101,7 @@ focus_tree = {
         icon = GFX_SOV_great_commander_ccp_2d_sov_compatibility
         x = 45 y = 5
         cost = 5
-        prerequisite = { focus = NW_DE_member_b3 }
+        prerequisite = { focus = NW_DE_member_b2 }
         completion_reward = { add_command_power = 15 }
         ai_will_do = { factor = 8 }
     }
@@ -109,6 +111,7 @@ focus_tree = {
         x = 41 y = 6
         cost = 10
         prerequisite = { focus = NW_DE_member_a4 }
+        prerequisite = { focus = NW_DE_member_b3 }
         prerequisite = { focus = NW_DE_member_b4 }
         completion_reward = { add_to_variable = { nwd_trust = 12 } event_target:nwd_capital = { nwd_recount = yes } }
         ai_will_do = { factor = 8 }

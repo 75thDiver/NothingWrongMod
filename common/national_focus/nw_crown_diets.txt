@@ -107,3 +107,205 @@ shared_focus = {
     completion_reward = { nw_econ_build_arms_factory_1 = yes }
     ai_will_do = { factor = 4 }
 }
+
+shared_focus = {
+        id = NW_CRO_sabor
+        icon = GFX_goal_nw_scene_mandate_gold
+        x = 0 y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_pilots }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_political_power = 30 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_sava
+        icon = GFX_focus_generic_railroad
+        x = -4 y = 4
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_sabor }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        mutually_exclusive = { focus = NW_CRO_split }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_split
+        icon = GFX_goal_nw_scene_anchor_green
+        x = 4 y = 4
+        cost = 7
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_sabor }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        mutually_exclusive = { focus = NW_CRO_sava }
+        completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = ROOT } navy_experience = 10 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_toll
+        icon = GFX_goal_nw_scene_guild_green
+        x = -6 y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_sava }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_stability = 0.02 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_through
+        icon = GFX_goal_nw_scene_mill_gold
+        x = -2 y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_sava }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { if = { limit = { SER = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } SER = { country_event = { id = nw_sava.1 } } } else = { add_political_power = 25 } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_light
+        icon = GFX_goal_nw_shore_lighthouse
+        x = 2 y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_split }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { navy_experience = 20 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_arsenal
+        icon = GFX_goal_nw_scene_forge
+        x = 6 y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_split }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_fair
+        icon = GFX_goal_nw_scene_guild_green
+        x = -4 y = 6
+        cost = 10
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_toll }
+        prerequisite = { focus = NW_CRO_through }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { if = { limit = { has_country_flag = nwsava_pass SER = { exists = yes has_capitulated = no NOT = { has_war_with = ROOT } } } nw_econ_build_industrial_complex_1 = yes } else = { add_stability = 0.025 add_political_power = 20 } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_patrol
+        icon = GFX_goal_generic_air_doctrine
+        x = 4 y = 6
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_light }
+        prerequisite = { focus = NW_CRO_arsenal }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_equipment_to_stockpile = { type = convoy_1 amount = 6 producer = ROOT } navy_experience = 15 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_CRO_dues
+        icon = GFX_goal_nw_scene_code_blue
+        x = 0 y = 7
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_CRO_fair focus = NW_CRO_patrol }
+        relative_position_id = NW_CRO_shipwrights
+        allow_branch = { tag = CRO nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { if = { limit = { has_completed_focus = NW_CRO_sava } add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = ROOT } } else = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 75 producer = ROOT } } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_GAL_passes
+        icon = GFX_goal_nw_scene_rhine_blue
+        x = 0 y = 3
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_GAL_border }
+        relative_position_id = NW_GAL_carpathian_line
+        allow_branch = { tag = GAL nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { add_political_power = 25 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_GAL_bread
+        icon = GFX_goal_nw_scene_guild_green
+        x = -3 y = 4
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_GAL_passes }
+        relative_position_id = NW_GAL_carpathian_line
+        allow_branch = { tag = GAL nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        mutually_exclusive = { focus = NW_GAL_tanks }
+        completion_reward = { add_stability = 0.035 }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_GAL_tanks
+        icon = GFX_goal_nw_scene_mill_gold
+        x = 3 y = 4
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_GAL_passes }
+        relative_position_id = NW_GAL_carpathian_line
+        allow_branch = { tag = GAL nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        mutually_exclusive = { focus = NW_GAL_bread }
+        completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }
+
+shared_focus = {
+        id = NW_GAL_rescue
+        icon = GFX_focus_generic_improve_roads
+        x = 0 y = 5
+        cost = 5
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+        prerequisite = { focus = NW_GAL_bread focus = NW_GAL_tanks }
+        relative_position_id = NW_GAL_carpathian_line
+        allow_branch = { tag = GAL nw_danube_land = yes }
+        available = { nw_danube_land = yes }
+        completion_reward = { army_experience = 15 add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = ROOT } }
+        ai_will_do = { factor = 5 }
+    }

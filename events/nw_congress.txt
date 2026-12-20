@@ -118,13 +118,13 @@ country_event = {
   name = nw_congress.20.a
   ai_chance = { factor = 60 }
   add_stability = 0.03 add_political_power = -15
-  add_to_variable = { var = nwf_centre value = -2 } add_to_variable = { var = nwf_left value = 4 } add_to_variable = { var = nwf_right value = -2 } country_event = { id = nw_fleet.34 }
+  add_to_variable = { var = nwf_centre value = -2 } add_to_variable = { var = nwf_left value = 4 } add_to_variable = { var = nwf_right value = -2 }
  }
  option = {
   name = nw_congress.20.b
   ai_chance = { factor = 40 }
   add_political_power = 35 add_stability = -0.01
-  add_to_variable = { var = nwf_centre value = 4 } add_to_variable = { var = nwf_left value = -2 } add_to_variable = { var = nwf_right value = -2 } country_event = { id = nw_fleet.34 }
+  add_to_variable = { var = nwf_centre value = 4 } add_to_variable = { var = nwf_left value = -2 } add_to_variable = { var = nwf_right value = -2 }
  }
 }
 
@@ -201,26 +201,6 @@ country_event = {
 }
 
 country_event = {
- id = nw_congress.33
- title = nw_congress.33.t
- desc = nw_congress.33.d
- picture = GFX_report_event_generic_parliament
- is_triggered_only = yes
- option = {
-  name = nw_congress.33.a
-  ai_chance = { factor = 65 }
-  add_popularity = { ideology = neutrality popularity = 0.03 } add_war_support = 0.025
-  country_event = { id = nw_fleet.33 }
- }
- option = {
-  name = nw_congress.33.b
-  ai_chance = { factor = 35 }
-  add_popularity = { ideology = democratic popularity = 0.03 } add_stability = 0.015
-  set_country_flag = nwf_republic mark_focus_tree_layout_dirty = yes
- }
-}
-
-country_event = {
  id = nw_congress.34
  title = nw_congress.34.t
  desc = nw_congress.34.d
@@ -266,18 +246,7 @@ country_event = {
  trigger = { tag = USA has_government = democratic date > 1936.10.31 date < 1937.1.1 NOT = { has_country_flag = nw_story_counted } }
  option = {
   name = nw_congress.40.a
-  ai_chance = { factor = 45 }
-  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_fdr add_political_power = 55
- }
- option = {
-  name = nw_congress.40.b
-  ai_chance = { factor = 24 }
-  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_landon set_party_name = { ideology = democratic name = USA_republican_party long_name = USA_republican_party } create_country_leader = { name = "Alf Landon" picture = "gfx/leaders/NW/nw_landon.dds" expire = "1965.1.1" ideology = conservatism traits = { staunch_constitutionalist } } nw_sync_subideology_effects = yes
- }
- option = {
-  name = nw_congress.40.c
-  ai_chance = { factor = 31 }
-  set_country_flag = nw_story_counted hidden_effect = { nw_bulletin_usa = yes } set_country_flag = nw_story_long set_party_name = { ideology = democratic name = nw_long_short long_name = nw_long_full } add_country_leader_role = { character = nw_people_long promote_leader = yes country_leader = { ideology = populism expire = "2000.1.1" } } nw_sync_subideology_effects = yes
+  set_country_flag = nw_story_counted add_political_power = 10
  }
 }
 

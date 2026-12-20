@@ -1,0 +1,42 @@
+add_namespace = nw_sava
+
+country_event = {
+    id = nw_sava.1
+    title = nw_sava.1.t
+    desc = nw_sava.1.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { tag = SER }
+    option = {
+        name = nw_sava.1.a
+        trigger = { CRO = { exists = yes nw_danube_land = yes NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 65 }
+        add_political_power = -20
+        set_country_flag = nwsava_pass
+        add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = ROOT }
+        CRO = { set_country_flag = nwsava_pass country_event = { id = nw_sava.2 } }
+    }
+    option = {
+        name = nw_sava.1.b
+        ai_chance = { factor = 35 }
+        add_stability = 0.01
+        if = { limit = { CRO = { exists = yes nw_danube_land = yes } } CRO = { country_event = { id = nw_sava.3 } } }
+    }
+}
+
+country_event = {
+    id = nw_sava.2
+    title = nw_sava.2.t
+    desc = nw_sava.2.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nw_sava.2.a add_political_power = 20 }
+}
+country_event = {
+    id = nw_sava.3
+    title = nw_sava.3.t
+    desc = nw_sava.3.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    option = { name = nw_sava.3.a add_stability = 0.01 }
+}
