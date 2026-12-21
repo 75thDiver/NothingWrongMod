@@ -2,6 +2,25 @@ on_actions = {
     on_daily_GER = {
         effect = {
             if = {
+                limit = {
+                    tag = GER has_country_flag = nw_parliament_active
+                    NOT = { has_country_flag = nwb_belligerent }
+                }
+                if = {
+                    limit = { NOT = { has_country_flag = nwb_ledger_open } }
+                    nwb_open_ledger = yes
+                    nwb_update_laws = yes
+                }
+                else_if = {
+                    limit = { NOT = { has_dynamic_modifier = { modifier = nwb_laws } } }
+                    nwb_update_laws = yes
+                }
+            }
+            else_if = {
+                limit = { has_dynamic_modifier = { modifier = nwb_laws } }
+                remove_dynamic_modifier = { modifier = nwb_laws }
+            }
+            if = {
                 limit = { tag = GER NOT = { has_country_flag = nwd_union } NOT = { has_country_flag = nwd_staff } NOT = { has_country_flag = nw_fragment } }
                 if = {
                     limit = {
@@ -42,7 +61,6 @@ on_actions = {
                 if = {
                     limit = { NOT = { has_country_flag = nwb_register_open } }
                     set_country_flag = nwb_register_open
-                    nwb_update_laws = yes
                     if = {
                         limit = {
                             has_country_flag = nwb_settled

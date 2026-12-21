@@ -1,0 +1,204 @@
+nwrp_convene = {
+    set_country_flag = nwrp_council
+    set_country_flag = nwrp_convened_once
+    nwrp_register = yes
+    every_allied_country = {
+        limit = { NOT = { tag = GER } nwrp_participant = yes }
+        nwrp_register = yes
+    }
+}
+
+# Germany keeps the common record. Unlocking an old project pays no one-off reward.
+nwrp_register = {
+    if = {
+        limit = { nwrp_participant = yes }
+        set_variable = { nwrp_org = 0.03 }
+        set_variable = { nwrp_supply = -0.05 }
+        set_variable = { nwrp_trains = 0 }
+        set_variable = { nwrp_plan = 0 }
+        set_variable = { nwrp_order = 0 }
+        set_variable = { nwrp_roads = 0 }
+        set_variable = { nwrp_doctrine = 0 }
+        set_variable = { nwrp_repairs = 0 }
+        set_variable = { nwrp_truck = 0 }
+        set_variable = { nwrp_steel = 0 }
+        set_variable = { nwrp_signal = 0 }
+        set_variable = { nwrp_cooperation = 0 }
+        set_variable = { nwrp_construction = 0 }
+        set_variable = { nwrp_support = 0 }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_office } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_office } }
+                unlock_national_focus = NW_RPK_office
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_rail } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_rail } }
+                unlock_national_focus = NW_RPK_rail
+            }
+            set_variable = { nwrp_trains = 0.1 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_school } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_school } }
+                unlock_national_focus = NW_RPK_school
+            }
+            set_variable = { nwrp_plan = 0.05 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_orders } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_orders } }
+                unlock_national_focus = NW_RPK_orders
+            }
+            set_variable = { nwrp_order = 0.05 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_bridges } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_bridges } }
+                unlock_national_focus = NW_RPK_bridges
+            }
+            set_variable = { nwrp_roads = 0.1 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_stock } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_stock } }
+                unlock_national_focus = NW_RPK_stock
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_field } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_field } }
+                unlock_national_focus = NW_RPK_field
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_gauge } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_gauge } }
+                unlock_national_focus = NW_RPK_gauge
+            }
+            set_variable = { nwrp_repairs = 0.1 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_credit } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_credit } }
+                unlock_national_focus = NW_RPK_credit
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_lorries } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_lorries } }
+                unlock_national_focus = NW_RPK_lorries
+            }
+            set_variable = { nwrp_truck = -0.03 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_exercise } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_exercise } }
+                unlock_national_focus = NW_RPK_exercise
+            }
+            set_variable = { nwrp_doctrine = 0.04 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_radio } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_radio } }
+                unlock_national_focus = NW_RPK_radio
+            }
+            set_variable = { nwrp_signal = 0.01 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_works } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_works } }
+                unlock_national_focus = NW_RPK_works
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_depots } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_depots } }
+                unlock_national_focus = NW_RPK_depots
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_liaison } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_liaison } }
+                unlock_national_focus = NW_RPK_liaison
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_mills } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_mills } }
+                unlock_national_focus = NW_RPK_mills
+            }
+            set_variable = { nwrp_steel = 0.05 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_reserve } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_reserve } }
+                unlock_national_focus = NW_RPK_reserve
+            }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_labs } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_labs } }
+                unlock_national_focus = NW_RPK_labs
+            }
+            set_variable = { nwrp_cooperation = 0.03 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_staff } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_staff } }
+                unlock_national_focus = NW_RPK_staff
+            }
+            set_variable = { nwrp_plan = 0.1 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_call } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_call } }
+                unlock_national_focus = NW_RPK_call
+            }
+            set_variable = { nwrp_support = 0.04 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_engineers } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_engineers } }
+                unlock_national_focus = NW_RPK_engineers
+            }
+            set_variable = { nwrp_construction = 0.04 }
+        }
+        if = {
+            limit = { GER = { has_completed_focus = NW_RPK_review } }
+            if = {
+                limit = { NOT = { has_completed_focus = NW_RPK_review } }
+                unlock_national_focus = NW_RPK_review
+            }
+            set_variable = { nwrp_org = 0.06 }
+        }
+        if = {
+            limit = { NOT = { has_dynamic_modifier = { modifier = nwrp_member } } }
+            add_dynamic_modifier = { modifier = nwrp_member }
+        }
+        force_update_dynamic_modifier = yes
+        mark_focus_tree_layout_dirty = yes
+    }
+}

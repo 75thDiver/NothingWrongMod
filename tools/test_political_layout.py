@@ -58,6 +58,7 @@ def layouts():
         roots = set(vals(tree, "shared_focus"))
         modules = {}
         for key, file in (("NW_DE_joint_open", "ger_bund_joint"), ("NW_DA_pact", "danube"),
+                          ("NW_RPK_office", "reichspakt_joint"),
                           ("NW_TUR_credit", "anatolian_programmes"), ("NW_POL_mills", "pol_programmes")):
             if key in roots:
                 modules.update(shared(file))
@@ -76,7 +77,8 @@ def layouts():
                 yield tag + "/" + case, all_foci, visible | {k: points[k] for k in modules}
         elif name == "ger":
             for case, visible in german_views(tree, postwar=True).items():
-                yield tag + "/" + case, all_foci, {k: points[k] for k in visible}
+                yield tag + "/" + case, all_foci, {k: points[k] for k in visible} | {
+                    k: points[k] for k in modules if k.startswith("NW_RPK_")}
         else:
             yield tag, all_foci, points
 

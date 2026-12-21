@@ -1,0 +1,35 @@
+scripted_gui = {
+    nwi_ledger = {
+        context_type = decision_category
+        window_name = "nwi_ledger_window"
+        visible = { nwi_active = yes }
+        ai_enabled = { always = no }
+        dynamic_lists = {
+            nwi_grid = {
+                array = nwi_shown
+                value = nwi_row
+                entry_container = nwi_entry
+            }
+        }
+        triggers = {
+            nwi_prev_visible = { check_variable = { nwi_page > 1 } }
+            nwi_next_visible = { check_variable = { nwi_page < nwi_pages } }
+            nwi_empty_visible = { check_variable = { nwi_crews = 0 } }
+            nwi_lookup_visible = { check_variable = { nwi_job^nwi_row < 1 } }
+            nwi_explain_visible = { check_variable = { nwi_job^nwi_row < 1 } }
+            nwi_area_visible = { check_variable = { nwi_job^nwi_row > 0 } }
+            nwi_icon1_visible = { check_variable = { nwi_job^nwi_row = 1 } }
+            nwi_icon2_visible = { check_variable = { nwi_job^nwi_row = 2 } }
+            nwi_icon3_visible = { check_variable = { nwi_job^nwi_row = 3 } }
+            nwi_icon4_visible = { check_variable = { nwi_job^nwi_row = 4 } }
+        }
+        effects = {
+            nwi_prev_click = {
+                if = { limit = { check_variable = { nwi_page > 1 } } subtract_from_variable = { nwi_page = 1 } nwi_page_rows = yes }
+            }
+            nwi_next_click = {
+                if = { limit = { check_variable = { nwi_page < nwi_pages } } add_to_variable = { nwi_page = 1 } nwi_page_rows = yes }
+            }
+        }
+    }
+}

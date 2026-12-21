@@ -1,0 +1,593 @@
+add_namespace = nwhof
+
+country_event = {
+    id = nwhof.1
+    title = nwhof.1.t
+    desc = nwhof.1.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.1.a
+        ai_chance = { factor = 60 }
+        add_political_power = -25 add_stability = 0.025 set_country_flag = nwh_signed_centre
+    }
+    option = {
+        name = nwhof.1.b
+        ai_chance = { factor = 40 }
+        add_political_power = -10 add_timed_idea = { idea = nwh_concession days = 90 } set_country_flag = nwh_signed_centre
+    }
+}
+
+country_event = {
+    id = nwhof.2
+    title = nwhof.2.t
+    desc = nwhof.2.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.2.a
+        ai_chance = { factor = 60 }
+        add_political_power = -15 add_war_support = 0.025 set_country_flag = nwh_signed_dnvp
+    }
+    option = {
+        name = nwhof.2.b
+        ai_chance = { factor = 40 }
+        add_political_power = -30 army_experience = 10 set_country_flag = nwh_signed_dnvp
+    }
+}
+
+country_event = {
+    id = nwhof.3
+    title = nwhof.3.t
+    desc = nwhof.3.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.3.a
+        ai_chance = { factor = 60 }
+        add_political_power = -25 add_timed_idea = { idea = nwh_credit days = 120 } set_country_flag = nwh_signed_nlp
+    }
+    option = {
+        name = nwhof.3.b
+        ai_chance = { factor = 40 }
+        add_political_power = -10 add_equipment_to_stockpile = { type = train_equipment amount = 8 producer = GER } set_country_flag = nwh_signed_nlp
+    }
+}
+
+country_event = {
+    id = nwhof.4
+    title = nwhof.4.t
+    desc = nwhof.4.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.4.a
+        trigger = { nwh_balance = yes }
+        ai_chance = { factor = 1 }
+
+    }
+    option = {
+        name = nwhof.4.b
+        trigger = { check_variable = { nwh_total < 199 } }
+        ai_chance = { factor = 1 }
+
+    }
+    option = {
+        name = nwhof.4.c
+        trigger = { check_variable = { nwh_total > 198 } NOT = { nwh_balance = yes } }
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.10
+    title = nwhof.10.t
+    desc = nwhof.10.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.10.a
+        trigger = { nwh_eligible = yes GER = { nwh_kaiser = yes } }
+        ai_chance = { factor = 70 modifier = { factor = 2 is_in_faction_with = GER } }
+        add_ideas = nwh_customs GER = { add_political_power = 15 country_event = { id = nwhof.14 } }
+    }
+    option = {
+        name = nwhof.10.b
+        ai_chance = { factor = 30 }
+        GER = { country_event = { id = nwhof.15 } }
+    }
+}
+
+country_event = {
+    id = nwhof.11
+    title = nwhof.11.t
+    desc = nwhof.11.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.11.a
+        trigger = { nwh_invitable = yes }
+        ai_chance = {
+            factor = 52
+            modifier = { factor = 2 has_idea = nwh_customs NOT = { tag = SWI } }
+            modifier = { factor = 2 has_country_flag = nwh_royalists NOT = { tag = SWI } }
+            modifier = { factor = 0.1 tag = SWI }
+        }
+        nwh_accept = yes
+    }
+    option = {
+        name = nwhof.11.b
+        ai_chance = { factor = 48 modifier = { factor = 0.975 tag = SWI } }
+        nwh_decline = yes
+    }
+}
+
+country_event = {
+    id = nwhof.12
+    title = nwhof.12.t
+    desc = nwhof.12.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.12.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.13
+    title = nwhof.13.t
+    desc = nwhof.13.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.13.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.14
+    title = nwhof.14.t
+    desc = nwhof.14.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.14.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.15
+    title = nwhof.15.t
+    desc = nwhof.15.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.15.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.16
+    title = nwhof.16.t
+    desc = nwhof.16.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.16.a
+        trigger = { nwh_invitable = yes }
+        ai_chance = { factor = 85 }
+        nwh_accept = yes add_timed_idea = { idea = nwh_credit days = 730 }
+    }
+    option = {
+        name = nwhof.16.b
+        ai_chance = { factor = 15 }
+        nwh_decline = yes
+    }
+}
+
+country_event = {
+    id = nwhof.17
+    title = nwhof.17.t
+    desc = nwhof.17.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.17.a
+        trigger = { has_government = democratic nwh_invitable = yes }
+        ai_chance = { factor = 42 }
+        set_politics = { ruling_party = neutrality elections_allowed = no } add_popularity = { ideology = neutrality popularity = 0.15 } set_country_flag = nwh_royalists add_stability = -0.08 nwh_invite = yes
+    }
+    option = {
+        name = nwhof.17.b
+        ai_chance = { factor = 58 }
+        if = {
+            limit = { nwh_invitable = yes has_government = democratic }
+            add_stability = -0.03
+            set_country_flag = nwh_closed
+            set_country_flag = nwh_declined
+            GER = { add_stability = -0.025 country_event = { id = nwhof.18 } }
+        }
+    }
+}
+
+country_event = {
+    id = nwhof.18
+    title = nwhof.18.t
+    desc = nwhof.18.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.18.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.40
+    title = nwhof.40.t
+    desc = nwhof.40.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.40.a
+        ai_chance = { factor = 1 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwhof.41
+    title = nwhof.41.t
+    desc = nwhof.41.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.41.a
+        ai_chance = { factor = 1 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwhof.42
+    title = nwhof.42.t
+    desc = nwhof.42.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.42.a
+        ai_chance = { factor = 1 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwhof.43
+    title = nwhof.43.t
+    desc = nwhof.43.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.43.a
+        ai_chance = { factor = 1 }
+        add_political_power = 15
+    }
+}
+
+country_event = {
+    id = nwhof.20
+    title = nwhof.20.t
+    desc = nwhof.20.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.20.a
+        trigger = { nwh_warsaw_offer = yes }
+        ai_chance = { factor = 78 }
+        SOV = { end_puppet = POL }
+        if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = GER } } leave_faction = yes }
+        drop_cosmetic_tag = yes
+        nw_crown_switch_tree = yes
+        nwh_accept = yes add_timed_idea = { idea = nwh_credit days = 900 } random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } GER = { add_timed_idea = { idea = nwh_concession days = 365 } }
+    }
+    option = {
+        name = nwhof.20.b
+        ai_chance = { factor = 22 }
+        nwh_decline = yes
+    }
+}
+
+country_event = {
+    id = nwhof.21
+    title = nwhof.21.t
+    desc = nwhof.21.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.21.a
+        trigger = { nwh_eligible = yes }
+        ai_chance = { factor = 80 }
+        set_country_flag = nwh_italian add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = GER } army_experience = 25 add_timed_idea = { idea = nwh_rail days = 540 } nwh_italian_claims = yes
+    }
+    option = {
+        name = nwhof.21.b
+        ai_chance = { factor = 20 }
+        add_political_power = 20
+    }
+}
+
+country_event = {
+    id = nwhof.22
+    title = nwhof.22.t
+    desc = nwhof.22.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.22.a
+        trigger = { nwh_invitable = yes }
+        ai_chance = { factor = 85 }
+        nwh_accept = yes add_timed_idea = { idea = nwh_credit days = 540 } add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = GER }
+    }
+    option = {
+        name = nwhof.22.b
+        ai_chance = { factor = 15 }
+        nwh_decline = yes
+    }
+}
+
+country_event = {
+    id = nwhof.23
+    title = nwhof.23.t
+    desc = nwhof.23.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.23.a
+        trigger = { nwh_invitable = yes CHI = { is_in_faction_with = GER NOT = { has_war_with = ROOT } } }
+        ai_chance = { factor = 65 }
+        CHI = { annex_country = { target = ROOT transfer_troops = yes } }
+    }
+    option = {
+        name = nwhof.23.b
+        trigger = { nwh_invitable = yes GER = { has_completed_focus = NW_DE_p_kaiser_conquest } }
+        ai_chance = { factor = 58 }
+        GER = { puppet = { target = ROOT end_wars = no end_civil_wars = no } add_to_faction = ROOT }
+    }
+    option = {
+        name = nwhof.23.c
+        ai_chance = { factor = 35 }
+        set_country_flag = nwh_resist GER = { country_event = { id = nwhof.24 } }
+    }
+}
+
+country_event = {
+    id = nwhof.24
+    title = nwhof.24.t
+    desc = nwhof.24.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.24.a
+        ai_chance = { factor = 1 }
+        add_war_support = 0.01
+    }
+}
+
+country_event = {
+    id = nwhof.25
+    title = nwhof.25.t
+    desc = nwhof.25.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.25.a
+        trigger = { nwh_european_member = yes }
+        ai_chance = { factor = 35 modifier = { factor = 2 is_subject_of = GER } }
+        GER = { annex_country = { target = ROOT transfer_troops = yes } }
+    }
+    option = {
+        name = nwhof.25.b
+        ai_chance = { factor = 65 modifier = { factor = 0.1 has_country_flag = nwh_imperial_province is_subject_of = GER } }
+        set_country_flag = nwh_refuse nwh_refusal = yes
+    }
+}
+
+country_event = {
+    id = nwhof.26
+    title = nwhof.26.t
+    desc = nwhof.26.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.26.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.28
+    title = nwhof.28.t
+    desc = nwhof.28.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.28.a
+        ai_chance = { factor = 1 }
+
+    }
+}
+
+country_event = {
+    id = nwhof.27
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        clr_country_flag = nwh_deferred
+        if = {
+            limit = {
+                has_country_flag = nwh_refuse
+                NOT = { has_country_flag = nwh_expelled }
+                NOT = { has_country_flag = nwh_east }
+                GER = { has_cosmetic_tag = GER_HRE is_faction_leader = yes }
+            }
+            if = { limit = { is_subject_of = GER } GER = { end_puppet = ROOT } }
+            if = { limit = { is_in_faction_with = GER } GER = { remove_from_faction = ROOT } }
+            set_country_flag = nwh_expelled
+            GER = {
+                if = {
+                    limit = { NOT = { has_wargoal_against = ROOT } NOT = { has_war_with = ROOT } }
+                    create_wargoal = { type = annex_everything target = ROOT expire = 730 }
+                }
+                country_event = { id = nwhof.26 }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = nwhof.30
+    title = nwhof.30.t
+    desc = nwhof.30.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.30.a
+        ai_chance = { factor = 80 }
+        event_target:nwh_partner = {
+            clr_country_flag = nwh_planning
+            set_country_flag = { flag = nwh_cooldown days = 120 }
+            nwh_invite = yes
+        }
+    }
+    option = {
+        name = nwhof.30.b
+        trigger = {
+            has_political_power > 79
+            event_target:nwh_partner = { has_government = democratic nwh_invitable = yes }
+        }
+        ai_chance = { factor = 20 }
+        add_political_power = -80
+        event_target:nwh_partner = {
+            clr_country_flag = nwh_planning
+            set_country_flag = { flag = nwh_cooldown days = 180 }
+            country_event = { id = nwhof.17 }
+        }
+    }
+}
+
+country_event = {
+    id = nwhof.31
+    title = nwhof.31.t
+    desc = nwhof.31.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = {
+        name = nwhof.31.a
+        ai_chance = { factor = 80 }
+    }
+    option = {
+        name = nwhof.31.b
+        trigger = { FROM = { nwh_can_press_claim = yes } }
+        ai_chance = { factor = 20 }
+        create_wargoal = { type = annex_everything target = FROM expire = 730 }
+    }
+}
+
+# Each court receives its own event chain and its own nwh_partner.
+country_event = {
+    id = nwhof.32
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { clr_country_flag = nwh_pending nwh_court_mission = yes }
+}
+
+country_event = {
+    id = nwhof.33
+    title = nwhof.33.t
+    desc = nwhof.33.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER nwh_paris = yes }
+    option = {
+        name = nwhof.33.a
+        trigger = {
+            nwh_paris = yes
+            OR = {
+                AND = { BRI = { exists = no } any_state = { is_core_of = BRI is_core_of = FRA OR = { is_owned_by = GER is_owned_by = FRA } } }
+                AND = { OCC = { exists = no } any_state = { is_core_of = OCC is_core_of = FRA OR = { is_owned_by = GER is_owned_by = FRA } } }
+            }
+        }
+        ai_chance = { factor = 30 }
+        custom_effect_tooltip = nwh_crowns_tt
+        hidden_effect = {
+            nwh_restore_france = yes
+            FRA = { nwh_orleans = yes }
+            nwh_crown_bri = yes
+            nwh_crown_occ = yes
+        }
+    }
+    option = {
+        name = nwhof.33.b
+        trigger = { nwh_paris = yes }
+        ai_chance = { factor = 45 }
+        custom_effect_tooltip = nwh_reparations_tt
+        hidden_effect = { nwh_restore_france = yes FRA = { nwh_orleans = yes add_timed_idea = { idea = nwh_indemnity days = 1095 } } }
+        add_timed_idea = { idea = nwh_deliveries days = 1095 }
+    }
+    option = {
+        name = nwhof.33.c
+        trigger = { nwh_paris = yes }
+        ai_chance = { factor = 25 }
+        custom_effect_tooltip = nwh_province_tt
+        hidden_effect = {
+            nwh_restore_france = yes
+            FRA = {
+                set_politics = { ruling_party = neutrality elections_allowed = no }
+                set_party_name = { ideology = neutrality long_name = nwh_statthalter name = nwh_statthalter }
+                set_cosmetic_tag = NW_HOF_FRA
+                set_country_flag = nwh_imperial_province
+            }
+        }
+    }
+    option = {
+        name = nwhof.33.e
+        trigger = { NOT = { nwh_paris = yes } }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = nwhof.44
+    title = nwhof.44.t
+    desc = {
+        trigger = { SYR = { has_country_flag = nwh_levant_signed } LEB = { has_country_flag = nwh_levant_signed } }
+        text = nwhof.44.both
+    }
+    desc = {
+        trigger = { SYR = { has_country_flag = nwh_levant_signed } LEB = { NOT = { has_country_flag = nwh_levant_signed } } }
+        text = nwhof.44.syr
+    }
+    desc = {
+        trigger = { LEB = { has_country_flag = nwh_levant_signed } SYR = { NOT = { has_country_flag = nwh_levant_signed } } }
+        text = nwhof.44.leb
+    }
+    desc = {
+        trigger = { SYR = { NOT = { has_country_flag = nwh_levant_signed } } LEB = { NOT = { has_country_flag = nwh_levant_signed } } }
+        text = nwhof.44.none
+    }
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { tag = GER NOT = { has_country_flag = nwh_paris_treaty } }
+    option = { name = nwhof.44.a }
+}

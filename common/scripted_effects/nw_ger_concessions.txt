@@ -1,0 +1,483 @@
+# Only ordinary construction can roll the slot expansion. Special projects
+# consume existing places. No place means an alternative year of machine work.
+nwi_open_board = {
+    clr_country_flag = nwi_suspended
+    set_country_flag = nwi_market
+    set_variable = { nwi_project = 0 }
+    set_variable = { nwi_goods = 0.80 }
+    set_variable = { nwi_speed = 0 }
+    nwi_restore_odds = yes
+    if = { limit = { has_completed_focus = NW_DE_free_industry_forms } add_to_variable = { nwi_speed = 0.10 } }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_cement } add_to_variable = { nwi_speed = 0.10 } }
+    set_variable = { nwi_quarter = 90 }
+    if = {
+        limit = { NOT = { has_variable = nwi_built } }
+        set_variable = { nwi_built = 0 }
+        set_variable = { nwi_failed = 0 }
+        set_variable = { nwi_slots = 0 }
+        set_variable = { nwi_windfalls = 0 }
+    }
+    set_variable = { nwi_last = 0 }
+    clear_variable = nwi_adjustment
+    add_dynamic_modifier = { modifier = nwi_concessions }
+    nwi_reprice = yes
+    nwi_start_crews = yes
+}
+nwi_close_board = {
+    clr_country_flag = nwi_market
+    set_country_flag = nwi_suspended
+    if = { limit = { has_active_mission = nwi_contract } remove_mission = nwi_contract }
+    if = { limit = { has_active_mission = nwi_cooling_off } remove_mission = nwi_cooling_off }
+    if = { limit = { has_active_mission = nwi_debenture } remove_mission = nwi_debenture }
+    remove_dynamic_modifier = { modifier = nwi_concessions }
+    nwi_refresh_allocation = yes
+    clear_array = nwi_job
+    clear_array = nwi_site
+    clear_array = nwi_work
+    clear_array = nwi_load
+    clear_array = nwi_eta
+    clear_array = nwi_rest
+    clear_array = nwi_shown
+    clear_variable = nwi_workers
+    clear_variable = nwi_crews
+    clear_variable = nwi_page
+    clear_variable = nwi_pages
+    clear_variable = nwi_adjustment
+    clear_variable = nwi_reserved
+    clear_variable = nwi_civ
+    clear_variable = nwi_goods
+    clear_variable = nwi_project
+    clear_variable = nwi_days
+    clear_variable = nwi_order
+    clear_variable = nwi_quarter
+    clear_variable = nwi_speed
+    clear_variable = nwi_success
+    clear_variable = nwi_chance
+    clear_variable = nwi_last
+    clear_variable = nwi_last_site
+}
+
+# Ordinary works use only the 80% tranche. A subscription never creates a crew.
+# For integer n, round((n+7)/15) = ceil(n/15). Keep interrupted orders at the tail.
+nwi_capacity = {
+    set_variable = { nwi_workers = nwi_civ }
+    multiply_variable = { nwi_workers = 0.80 }
+    round_variable = nwi_workers
+    set_variable = { nwi_crews = nwi_workers }
+    add_to_variable = { nwi_crews = 7 }
+    divide_variable = { nwi_crews = 15 }
+    round_variable = nwi_crews
+    if = {
+        limit = { check_variable = { nwi_crews > nwi_job^num } }
+        resize_array = { array = nwi_job size = nwi_crews value = 0 }
+        resize_array = { array = nwi_site size = nwi_crews value = 0 }
+        resize_array = { array = nwi_work size = nwi_crews value = 0 }
+        resize_array = { array = nwi_load size = nwi_crews value = 0 }
+        resize_array = { array = nwi_eta size = nwi_crews value = 0 }
+        resize_array = { array = nwi_rest size = nwi_crews value = 0 }
+    }
+    set_variable = { nwi_pages = nwi_crews }
+    add_to_variable = { nwi_pages = 1 }
+    divide_variable = { nwi_pages = 3 }
+    round_variable = nwi_pages
+    if = { limit = { check_variable = { nwi_pages < 1 } } set_variable = { nwi_pages = 1 } }
+    clamp_variable = { var = nwi_page min = 1 max = nwi_pages }
+}
+nwi_page_rows = {
+    clear_array = nwi_shown
+    set_temp_variable = { nwi_first = nwi_page }
+    subtract_from_temp_variable = { nwi_first = 1 }
+    multiply_temp_variable = { nwi_first = 3 }
+    set_temp_variable = { nwi_end = nwi_first }
+    add_to_temp_variable = { nwi_end = 3 }
+    if = { limit = { check_variable = { nwi_end > nwi_crews } } set_temp_variable = { nwi_end = nwi_crews } }
+    for_loop_effect = {
+        start = nwi_first end = nwi_end value = nwi_row_index
+        add_to_array = { array = nwi_shown value = nwi_row_index }
+    }
+}
+nwi_start_crews = {
+    set_variable = { nwi_page = 1 }
+    nwi_capacity = yes
+    # Carry over the remaining days of the old single mission on first load.
+    if = {
+        limit = { has_active_mission = nwi_cooling_off }
+        if = {
+            limit = { check_variable = { nwi_crews > 0 } }
+            set_variable = { nwi_rest^0 = days_mission_timeout@nwi_cooling_off }
+            set_variable = { nwi_job^0 = -1 }
+        }
+        remove_mission = nwi_cooling_off
+    }
+    if = {
+        limit = { has_active_mission = nwi_contract }
+        if = {
+            limit = { check_variable = { nwi_crews > 0 } check_variable = { nwi_order > 0 } }
+            set_variable = { nwi_days = days_mission_timeout@nwi_contract }
+            set_temp_variable = { nwi_idx = 0 }
+            nwi_locate = yes
+        }
+        remove_mission = nwi_contract
+    }
+    nwi_assign_crews = yes
+}
+nwi_assign_crews = {
+    set_temp_variable = { nwi_balance = nwi_workers }
+    for_loop_effect = {
+        start = 0 end = nwi_crews value = nwi_idx
+        set_temp_variable = { nwi_used = nwi_balance }
+        clamp_temp_variable = { var = nwi_used min = 1 max = 15 }
+        set_variable = { nwi_load^nwi_idx = nwi_used }
+        subtract_from_temp_variable = { nwi_balance = nwi_used }
+        if = {
+            limit = { check_variable = { nwi_rest^nwi_idx > 0 } }
+            set_variable = { nwi_eta^nwi_idx = nwi_rest^nwi_idx }
+        }
+        else = {
+            if = { limit = { check_variable = { nwi_job^nwi_idx < 1 } } nwi_sign_order = yes }
+            if = {
+                limit = { check_variable = { nwi_job^nwi_idx > 0 } }
+                # Remaining factory-days, rounded up for incomplete teams.
+                set_temp_variable = { nwi_estimate = nwi_work^nwi_idx }
+                subtract_from_temp_variable = { nwi_estimate = 0.5 }
+                divide_temp_variable = { nwi_estimate = nwi_used }
+                add_to_temp_variable = { nwi_estimate = 0.5 }
+                round_temp_variable = nwi_estimate
+                set_variable = { nwi_eta^nwi_idx = nwi_estimate }
+            }
+            else = { set_variable = { nwi_eta^nwi_idx = nwi_rest^nwi_idx } }
+        }
+    }
+    nwi_page_rows = yes
+}
+nwi_step_crews = {
+    nwi_capacity = yes
+    # A pause counts calendar days even if the last crew has lost its factories.
+    for_loop_effect = {
+        start = 0 end = nwi_job^num value = nwi_idx
+        if = {
+            limit = { check_variable = { nwi_rest^nwi_idx > 0 } }
+            subtract_from_variable = { nwi_rest^nwi_idx = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { nwi_idx < nwi_crews } check_variable = { nwi_job^nwi_idx > 0 } }
+            set_temp_variable = { nwi_today = nwi_idx }
+            multiply_temp_variable = { nwi_today = -15 }
+            add_to_temp_variable = { nwi_today = nwi_workers }
+            clamp_temp_variable = { var = nwi_today min = 1 max = 15 }
+            subtract_from_variable = { nwi_work^nwi_idx = nwi_today }
+            set_temp_variable = { nwi_target = nwi_site^nwi_idx }
+            set_variable = { nwi_order = nwi_job^nwi_idx }
+            if = {
+                limit = {
+                    var:nwi_target = {
+                        OR = {
+                            AND = { check_variable = { ROOT.nwi_order = 1 } nwi_site_industrial_complex = yes }
+                            AND = { check_variable = { ROOT.nwi_order = 2 } nwi_site_arms_factory = yes }
+                            AND = { check_variable = { ROOT.nwi_order = 3 } nwi_site_dockyard = yes }
+                            AND = { check_variable = { ROOT.nwi_order = 4 } nwi_site_infrastructure = yes }
+                        }
+                    }
+                }
+                if = {
+                    limit = { check_variable = { nwi_work^nwi_idx < 1 } }
+                    nwi_complete_order = yes
+                }
+            }
+            else = {
+                # Lost control or the last building space. Rebid, no penalty.
+                set_variable = { nwi_job^nwi_idx = 0 }
+                set_variable = { nwi_site^nwi_idx = 0 }
+            }
+        }
+    }
+    nwi_assign_crews = yes
+}
+nwi_complete_order = {
+    random = {
+        chance = 5
+        random_owned_controlled_state = {
+            limit = { nwi_local = yes }
+            add_extra_state_shared_building_slots = 1
+            ROOT = { add_to_variable = { nwi_slots = 1 } }
+        }
+    }
+    set_variable_to_random = { var = nwi_roll min = 0 max = 100 integer = yes }
+    if = {
+        limit = { check_variable = { nwi_roll < nwi_success } }
+        var:nwi_target = {
+            if = { limit = { check_variable = { ROOT.nwi_order = 1 } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            else_if = { limit = { check_variable = { ROOT.nwi_order = 2 } } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+            else_if = { limit = { check_variable = { ROOT.nwi_order = 3 } } add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+            else_if = { limit = { check_variable = { ROOT.nwi_order = 4 } } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+        }
+        set_variable = { nwi_last = nwi_order }
+        set_variable = { nwi_last_site = nwi_target }
+        add_to_variable = { nwi_built = 1 }
+        set_variable = { nwi_job^nwi_idx = 0 }
+    }
+    else = {
+        set_variable = { nwi_last = 5 }
+        add_to_variable = { nwi_failed = 1 }
+        set_variable = { nwi_job^nwi_idx = -1 }
+        set_variable = { nwi_rest^nwi_idx = 30 }
+    }
+    set_variable = { nwi_site^nwi_idx = 0 }
+    set_variable = { nwi_work^nwi_idx = 0 }
+}
+nwi_sign_order = {
+    set_variable = { nwi_order = 0 }
+    set_variable = { nwi_site^nwi_idx = 0 }
+    set_variable = { nwi_days = 30 }
+    if = {
+        limit = { any_owned_state = { NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } } OR = { nwi_site_industrial_complex = yes nwi_site_arms_factory = yes nwi_site_dockyard = yes nwi_site_infrastructure = yes } } }
+        random_list = {
+            38 = {
+                modifier = { factor = 0 NOT = { any_owned_state = { NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } } nwi_site_industrial_complex = yes } } }
+                set_variable = { nwi_order = 1 }
+                set_variable = { nwi_days = 78 }
+            }
+            24 = {
+                modifier = { factor = 0 NOT = { any_owned_state = { NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } } nwi_site_arms_factory = yes } } }
+                modifier = { factor = 2 has_war = yes }
+                set_variable = { nwi_order = 2 }
+                set_variable = { nwi_days = 51 }
+            }
+            14 = {
+                modifier = { factor = 0 NOT = { any_owned_state = { NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } } nwi_site_dockyard = yes } } }
+                set_variable = { nwi_order = 3 }
+                set_variable = { nwi_days = 45 }
+            }
+            24 = {
+                modifier = { factor = 0 NOT = { any_owned_state = { NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } } nwi_site_infrastructure = yes } } }
+                set_variable = { nwi_order = 4 }
+                set_variable = { nwi_days = 39 }
+            }
+        }
+        set_temp_variable = { nwi_rate = 1 }
+        add_to_temp_variable = { nwi_rate = nwi_speed }
+        divide_variable = { nwi_days = nwi_rate }
+        round_variable = nwi_days
+    }
+    if = {
+        limit = { check_variable = { nwi_order > 0 } }
+        nwi_locate = yes
+    }
+    else = {
+        # No free site. Retry without recording a failed bid or rolling the land bonus.
+        set_variable = { nwi_job^nwi_idx = 0 }
+        set_variable = { nwi_rest^nwi_idx = 7 }
+    }
+}
+
+# Lock the actual state when the order is placed. Never displace the player's queue.
+nwi_locate = {
+    set_variable = { nwi_job^nwi_idx = nwi_order }
+    set_variable = { nwi_work^nwi_idx = nwi_days }
+    multiply_variable = { nwi_work^nwi_idx = 15 }
+    random_owned_controlled_state = {
+        limit = {
+            NOT = { is_in_array = { array = ROOT.nwi_site value = THIS } }
+            OR = {
+                AND = { check_variable = { ROOT.nwi_order = 1 } nwi_site_industrial_complex = yes }
+                AND = { check_variable = { ROOT.nwi_order = 2 } nwi_site_arms_factory = yes }
+                AND = { check_variable = { ROOT.nwi_order = 3 } nwi_site_dockyard = yes }
+                AND = { check_variable = { ROOT.nwi_order = 4 } nwi_site_infrastructure = yes }
+            }
+        }
+        ROOT = { set_variable = { nwi_site^nwi_idx = PREV } }
+    }
+    if = {
+        limit = { check_variable = { nwi_site^nwi_idx = 0 } }
+        set_variable = { nwi_job^nwi_idx = 0 }
+        set_variable = { nwi_rest^nwi_idx = 7 }
+    }
+}
+nwi_build_industrial_complex = {
+    set_variable_to_random = { var = nwi_location min = 0 max = 3 integer = yes }
+    if = {
+        limit = {
+            check_variable = { nwi_location < 2 }
+            any_owned_state = { nwi_site_industrial_complex = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+        }
+        random_owned_controlled_state = {
+            limit = { nwi_site_industrial_complex = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 1 } }
+        }
+    }
+    else = {
+        random_owned_controlled_state = {
+            limit = { nwi_site_industrial_complex = yes }
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 1 } }
+        }
+    }
+}
+nwi_build_arms_factory = {
+    set_variable_to_random = { var = nwi_location min = 0 max = 3 integer = yes }
+    if = {
+        limit = {
+            check_variable = { nwi_location < 2 }
+            any_owned_state = { nwi_site_arms_factory = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+        }
+        random_owned_controlled_state = {
+            limit = { nwi_site_arms_factory = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+            add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 2 } }
+        }
+    }
+    else = {
+        random_owned_controlled_state = {
+            limit = { nwi_site_arms_factory = yes }
+            add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 2 } }
+        }
+    }
+}
+nwi_build_dockyard = {
+    set_variable_to_random = { var = nwi_location min = 0 max = 3 integer = yes }
+    if = {
+        limit = {
+            check_variable = { nwi_location < 2 }
+            any_owned_state = { nwi_site_dockyard = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+        }
+        random_owned_controlled_state = {
+            limit = { nwi_site_dockyard = yes OR = { industrial_complex > 0 arms_factory > 0 dockyard > 0 } }
+            add_building_construction = { type = dockyard level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 3 } }
+        }
+    }
+    else = {
+        random_owned_controlled_state = {
+            limit = { nwi_site_dockyard = yes }
+            add_building_construction = { type = dockyard level = 1 instant_build = yes }
+            ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 3 } }
+        }
+    }
+}
+nwi_build_infrastructure = {
+    random_owned_controlled_state = {
+        limit = { nwi_site_infrastructure = yes }
+        add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+        ROOT = { set_variable = { nwi_last_site = PREV } add_to_variable = { nwi_built = 1 } set_variable = { nwi_last = 4 } }
+    }
+}
+
+nwi_pay_dividend = {
+    set_variable = { nwi_goods = 0.80 }
+    add_to_variable = { nwi_windfalls = 1 }
+    set_temp_variable = { nwi_before = nwi_built }
+    if = {
+        limit = { check_variable = { nwi_project = 1 } }
+        nwi_build_industrial_complex = yes
+        nwi_build_industrial_complex = yes
+        nwi_build_industrial_complex = yes
+    }
+    else_if = {
+        limit = { check_variable = { nwi_project = 2 } }
+        nwi_build_arms_factory = yes
+        nwi_build_arms_factory = yes
+        nwi_build_industrial_complex = yes
+    }
+    else_if = {
+        limit = { check_variable = { nwi_project = 3 } }
+        nwi_build_dockyard = yes
+        nwi_build_dockyard = yes
+        add_equipment_to_stockpile = { type = convoy_1 amount = 80 }
+    }
+    subtract_from_temp_variable = { nwi_before = nwi_built }
+    if = {
+        limit = {
+            OR = {
+                check_variable = { nwi_project = 4 }
+                AND = { check_variable = { nwi_project = 3 } check_variable = { nwi_before > -2 } }
+                AND = { check_variable = { nwi_project < 3 } check_variable = { nwi_before > -3 } }
+            }
+        }
+        if = { limit = { has_idea = nwi_machine_pool } remove_ideas = nwi_machine_pool }
+        add_timed_idea = { idea = nwi_machine_pool days = 365 }
+    }
+    set_variable = { nwi_project = 0 }
+    nwi_reprice = yes
+}
+nwi_underwrite = {
+    add_to_variable = { nwi_success = 5 }
+}
+nwi_clean_contracts = {
+    add_to_variable = { nwi_success = 20 }
+}
+# Used on entry, on return to a qualifying cabinet and once for pre-reform saves.
+nwi_restore_odds = {
+    clear_variable = nwi_chance
+    set_variable = { nwi_success = 40 }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_register } nwi_underwrite = yes }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_bills } nwi_underwrite = yes }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_insurance } nwi_underwrite = yes }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_audit } nwi_clean_contracts = yes }
+    if = { limit = { has_completed_focus = NW_DE_free_industry_savers } nwi_underwrite = yes }
+}
+# The latest subscription can only run for 21 + 60 days out of 90.
+nwi_issue_bonds = {
+    if = {
+        limit = { check_variable = { nwi_goods < 0.90 } }
+        random_list = {
+            25 = { set_variable = { nwi_project = 1 } }
+            25 = { set_variable = { nwi_project = 2 } }
+            25 = { set_variable = { nwi_project = 3 } }
+            25 = { set_variable = { nwi_project = 4 } }
+        }
+    }
+}
+
+# Only the difference between the target and the existing law enters the spirit.
+# The displayed target is a share of civilian factories, not of all factories.
+nwi_reprice = {
+    set_variable = { nwi_civ = num_of_civilian_factories }
+    set_variable = { nwi_reserved = nwi_civ }
+    multiply_variable = { nwi_reserved = nwi_goods }
+    round_variable = nwi_reserved
+    set_temp_variable = { nwi_pool = nwi_civ }
+    add_to_temp_variable = { nwi_pool = num_of_military_factories }
+    set_temp_variable = { nwi_base = modifier@consumer_goods_expected_value }
+    if = { limit = { has_variable = nwi_adjustment } subtract_from_temp_variable = { nwi_base = nwi_adjustment } }
+    set_temp_variable = { nwi_multiplier = 1 }
+    add_to_temp_variable = { nwi_multiplier = modifier@consumer_goods_factor }
+    set_temp_variable = { nwi_new = 0 }
+    if = {
+        limit = { check_variable = { nwi_pool > 0 } check_variable = { nwi_multiplier > 0 } }
+        set_temp_variable = { nwi_new = nwi_reserved }
+        add_to_temp_variable = { nwi_new = 0.25 }
+        divide_temp_variable = { nwi_new = nwi_pool }
+        divide_temp_variable = { nwi_new = nwi_multiplier }
+        subtract_from_temp_variable = { nwi_new = nwi_base }
+    }
+    if = {
+        limit = { NOT = { check_variable = { nwi_new = nwi_adjustment } } }
+        set_variable = { nwi_adjustment = nwi_new }
+        force_update_dynamic_modifier = yes
+        nwi_refresh_allocation = yes
+    }
+}
+
+# Enter an actual cabinet. Gallery flags alone never authorise production.
+nwi_debug_start = {
+    if = {
+        limit = { nwb_debug_cabinet = yes nwp_play_ger = yes NOT = { has_completed_focus = NW_DE_ord_course } }
+        if = { limit = { nwi_free_cabinet = no } nwb_kaiser = yes }
+        set_country_flag = nwb_sept_check
+        set_country_flag = nwb_sept_resolved
+        if = { limit = { NOT = { has_completed_focus = NW_DE_imperial_budget } } complete_national_focus = NW_DE_imperial_budget }
+        if = { limit = { NOT = { has_completed_focus = NW_DE_free_course } } complete_national_focus = NW_DE_free_course }
+        if = { limit = { NOT = { has_country_flag = nwi_market } } nwi_open_board = yes }
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+# In Postern a dynamic change refreshes the tooltip but the construction queue
+# keeps the previous allocation until the industrial inventory is invalidated.
+# The two adjustments are atomic and leave all factories and state slots intact.
+nwi_refresh_allocation = {
+    add_offsite_building = { type = industrial_complex level = 1 }
+    add_offsite_building = { type = industrial_complex level = -1 }
+}

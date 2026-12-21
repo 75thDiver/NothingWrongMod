@@ -2,6 +2,7 @@
 nwp_ger_snapshot = {
     set_variable = { nwp_saved_group = current_party_ideology_group }
     set_variable = { nwp_saved_leader = country_leader }
+    if = { limit = { has_idea = nwb_chancellor } set_country_flag = nwi_saved_crown remove_ideas = nwb_chancellor }
     set_variable = { nwp_saved_tag = 0 }
     if = { limit = { has_cosmetic_tag = NWB_kaiser } set_variable = { nwp_saved_tag = 1 } }
     else_if = { limit = { has_cosmetic_tag = NW_GER_SOCIALIST } set_variable = { nwp_saved_tag = 2 } }
@@ -32,6 +33,16 @@ nwp_ger_snapshot = {
     else_if = { limit = { has_cosmetic_tag = NWC_land_5 } set_variable = { nwp_saved_tag = 27 } }
     else_if = { limit = { has_cosmetic_tag = NWD_BUND } set_variable = { nwp_saved_tag = 28 } }
     else_if = { limit = { has_cosmetic_tag = NW_GER_REPUBLIC } set_variable = { nwp_saved_tag = 29 } }
+    else_if = { limit = { has_cosmetic_tag = GER_HRE } set_variable = { nwp_saved_tag = 30 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_SILESIA } set_variable = { nwp_saved_tag = 39 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_STAFF } set_variable = { nwp_saved_tag = 38 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_UNION } set_variable = { nwp_saved_tag = 37 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_NLP } set_variable = { nwp_saved_tag = 36 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_WESTARP } set_variable = { nwp_saved_tag = 35 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_FARM } set_variable = { nwp_saved_tag = 34 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_DNVP } set_variable = { nwp_saved_tag = 33 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_CENTRE } set_variable = { nwp_saved_tag = 32 } }
+    else_if = { limit = { has_cosmetic_tag = NW_GER_FVP } set_variable = { nwp_saved_tag = 31 } }
 }
 
 # Only one party label was overwritten. At game start nwb_head is already 2
@@ -42,7 +53,8 @@ nwp_ger_restore_party = {
         limit = { has_government = neutrality }
         if = { limit = { has_variable = nwp_last_neutrality } set_temp_variable = { nwp_label = nwp_last_neutrality } }
         else_if = { limit = { has_country_flag = nwb_settled } set_temp_variable = { nwp_label = nwb_head } }
-        if = { limit = { check_variable = { nwp_label = 8 } } set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm } }
+        if = { limit = { has_country_flag = nwd_staff } set_party_name = { ideology = neutrality name = nwd_generals long_name = nwd_generals } }
+        else_if = { limit = { check_variable = { nwp_label = 8 } } set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm } }
         else_if = { limit = { check_variable = { nwp_label = 9 } } set_party_name = { ideology = neutrality name = nwb_pwestarp long_name = nwb_fullwestarp } }
         else_if = { limit = { check_variable = { nwp_label = 10 } } set_party_name = { ideology = neutrality name = nwb_pnlp long_name = nwb_fullnlp } }
         else = { set_party_name = { ideology = neutrality name = NW_GER_neutrality_party long_name = NW_GER_neutrality_party_long } }
@@ -82,6 +94,8 @@ nwp_ger_restore_party = {
 nwp_ger_restore = {
     hidden_effect = {
         nwp_ger_restore_party = yes
+        if = { limit = { has_idea = nwb_chancellor } remove_ideas = nwb_chancellor }
+        if = { limit = { has_country_flag = nwi_saved_crown } add_ideas = nwb_chancellor clr_country_flag = nwi_saved_crown }
         # Only the gallery actor loses a role. Never retire, rename or remove
         # a real cabinet member, even if the displayed names are identical.
         if = {
@@ -137,6 +151,16 @@ nwp_ger_restore = {
         else_if = { limit = { check_variable = { nwp_saved_tag = 27 } } set_cosmetic_tag = NWC_land_5 }
         else_if = { limit = { check_variable = { nwp_saved_tag = 28 } } set_cosmetic_tag = NWD_BUND }
         else_if = { limit = { check_variable = { nwp_saved_tag = 29 } } set_cosmetic_tag = NW_GER_REPUBLIC }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 30 } } set_cosmetic_tag = GER_HRE }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 39 } } set_cosmetic_tag = NW_GER_SILESIA }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 38 } } set_cosmetic_tag = NW_GER_STAFF }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 37 } } set_cosmetic_tag = NW_GER_UNION }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 36 } } set_cosmetic_tag = NW_GER_NLP }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 35 } } set_cosmetic_tag = NW_GER_WESTARP }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 34 } } set_cosmetic_tag = NW_GER_FARM }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 33 } } set_cosmetic_tag = NW_GER_DNVP }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 32 } } set_cosmetic_tag = NW_GER_CENTRE }
+        else_if = { limit = { check_variable = { nwp_saved_tag = 31 } } set_cosmetic_tag = NW_GER_FVP }
         clear_variable = nwp_saved_tag
         clear_variable = nwp_saved_leader
         clear_variable = nwp_saved_group
@@ -543,20 +567,20 @@ nwp_ger_card_wur = {
 }
 
 nwp_ger_show_kaiser = { hidden_effect = { nwp_ger_card_kaiser = yes } }
-nwp_ger_show_staff = { hidden_effect = { nwp_ger_card_kaiser = yes set_party_name = { ideology = neutrality name = nwd_generals long_name = nwd_generals } set_cosmetic_tag = NWB_kaiser } }
+nwp_ger_show_staff = { hidden_effect = { nwp_ger_card_north = yes set_party_name = { ideology = neutrality name = nwd_generals long_name = nwd_generals } set_cosmetic_tag = NW_GER_STAFF add_ideas = nwb_chancellor } }
 nwp_ger_show_uspd = { hidden_effect = { nwp_ger_card_uspd = yes } }
 nwp_ger_show_kpd = { hidden_effect = { nwp_ger_card_kpd = yes set_cosmetic_tag = NW_GER_SOCIALIST } }
 nwp_ger_show_spd = { hidden_effect = { nwp_ger_card_spd = yes } }
-nwp_ger_show_fvp = { hidden_effect = { nwp_ger_card_fvp = yes set_cosmetic_tag = NW_GER_CONSTITUTION } }
-nwp_ger_show_centre = { hidden_effect = { nwp_ger_card_centre = yes set_cosmetic_tag = NW_GER_CONSTITUTION } }
-nwp_ger_show_dnvp = { hidden_effect = { nwp_ger_card_dnvp = yes set_cosmetic_tag = NWB_kaiser } }
-nwp_ger_show_farm = { hidden_effect = { nwp_ger_card_farm = yes } }
-nwp_ger_show_westarp = { hidden_effect = { nwp_ger_card_westarp = yes } }
-nwp_ger_show_nlp = { hidden_effect = { nwp_ger_card_nlp = yes } }
+nwp_ger_show_fvp = { hidden_effect = { nwp_ger_card_fvp = yes set_cosmetic_tag = NW_GER_FVP add_ideas = nwb_chancellor } }
+nwp_ger_show_centre = { hidden_effect = { nwp_ger_card_centre = yes set_cosmetic_tag = NW_GER_CENTRE add_ideas = nwb_chancellor } }
+nwp_ger_show_dnvp = { hidden_effect = { nwp_ger_card_dnvp = yes set_cosmetic_tag = NW_GER_DNVP add_ideas = nwb_chancellor } }
+nwp_ger_show_farm = { hidden_effect = { nwp_ger_card_farm = yes set_cosmetic_tag = NW_GER_FARM add_ideas = nwb_chancellor } }
+nwp_ger_show_westarp = { hidden_effect = { nwp_ger_card_westarp = yes set_cosmetic_tag = NW_GER_WESTARP add_ideas = nwb_chancellor } }
+nwp_ger_show_nlp = { hidden_effect = { nwp_ger_card_nlp = yes set_cosmetic_tag = NW_GER_NLP add_ideas = nwb_chancellor } }
 nwp_ger_show_christ = { hidden_effect = { nwp_ger_card_christ = yes } }
 nwp_ger_show_council = { hidden_effect = { nwp_ger_card_council = yes set_cosmetic_tag = NW_GER_COUNCILS } }
 nwp_ger_show_peace = { hidden_effect = { nwp_ger_card_peace = yes } }
-nwp_ger_show_union = { hidden_effect = { nwp_ger_card_union = yes set_cosmetic_tag = NWB_kaiser } }
+nwp_ger_show_union = { hidden_effect = { nwp_ger_card_union = yes set_cosmetic_tag = NW_GER_UNION add_ideas = nwb_chancellor } }
 nwp_ger_show_nation = { hidden_effect = { nwp_ger_card_nation = yes } }
 nwp_ger_show_front_kpd = { hidden_effect = { nwp_ger_card_kpd = yes set_cosmetic_tag = NWC_0 } }
 nwp_ger_show_front_spd = { hidden_effect = { nwp_ger_card_spd = yes set_cosmetic_tag = NWC_1 } }

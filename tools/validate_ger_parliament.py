@@ -224,8 +224,12 @@ def check_routes(fs, keys, goal, minimum, *, political=False):
         blocked = keys - set(skipped) - done
         # All other programmes have immediate junctions and must remain fully playable.
         if goal == "NW_DE_p_kaiser_settlement":
-            lane = ("manifest", "watch", "soundings") if "NW_DE_p_kaiser_c3" in skipped else ("cartel", "scheldt", "ultimatum")
-            assert blocked == {"NW_DE_p_kaiser_" + suffix for suffix in lane}, (skipped, blocked)
+            # Recognition and conquest reunite at the coast. The governors' choice
+            # belongs only to conquest, so its unskipped arm can also be inaccessible.
+            prefix = "NW_DE_p_kaiser_"
+            lane = ({"claimants", "subdue", "bargain", "customhouses", "protectorate"}
+                    if prefix + "conquest" in skipped else {"rally"})
+            assert blocked == {prefix + suffix for suffix in lane} - set(skipped), (skipped, blocked)
         else:
             assert not blocked, (skipped, blocked)
         reachable.update(done)
@@ -236,7 +240,7 @@ def check_programmes():
     tree = val(parse(read("common/national_focus/nw_ger.txt")), "focus_tree")
     fs = {val(f, "id"): f for f in vals(tree, "focus")}
     loc = set()
-    for file in ("focus_ger", "ger_mandates", "ger_programmes", "ger_recovery"):
+    for file in ("focus_ger", "ger_mandates", "ger_programmes", "ger_recovery", "ger_crown"):
         loc.update(re.findall(r"^ (NW_DE_\w+):0 ", read(f"localisation/russian/nw_{file}_l_russian.yml"), re.M))
     for k, f in fs.items():
         assert k.startswith("NW_DE_") and {k, k + "_desc"} <= loc, k
@@ -268,6 +272,33 @@ def check_programmes():
         layouts.add(layout)
         plans = set(views[case]) - policy
         assert all(not k.startswith("NW_DE_war_") for k in plans)
+        if case in {"kaiser", "westarp", "staff", "dnvp", "union", "farm", "nlp", "fvp", "centre"}:
+            budget = "NW_DE_imperial_budget"
+            arms = ({"ord", "free"} if case in {"kaiser", "westarp"} else
+                    {"ord"} if case in {"staff", "dnvp", "union"} else {"free"})
+            accounted = {budget}
+            for arm in arms:
+                prefix = "NW_DE_" + arm + "_"
+                branch = {k for k in plans if k.startswith(prefix)}
+                accounted.update(branch)
+                entry = prefix + "course"
+                other = "NW_DE_free_course" if arm == "ord" else "NW_DE_ord_course"
+                assert vals(val(fs[entry], "mutually_exclusive"), "focus") == [other]
+                assert vals(val(fs[entry], "prerequisite"), "focus") == [budget]
+                for sector, minimum in (("army", 20), ("industry", 22), ("sea", 16), ("sky", 16)):
+                    assert sum(k.startswith(prefix + sector + "_") for k in branch) >= minimum
+                # Check both possible commitments independently, including fixed cabinets.
+                selected = dict(fs)
+                selected[entry] = [n for n in fs[entry] if n.key != "mutually_exclusive"]
+                check_routes(selected, branch | {budget}, prefix + "end", 81)
+                ancestors = {prefix + "end"}
+                for k in sorted(branch, key=lambda x: int(val(fs[x], "y")), reverse=True):
+                    if k in ancestors:
+                        for group in vals(fs[k], "prerequisite"):
+                            ancestors.update(vals(group, "focus"))
+                assert ancestors == branch | {budget}, (case, branch - ancestors)
+            assert plans == accounted, (case, plans ^ accounted)
+            continue
         for sector, minimum in (("army", 20), ("industry", 22), ("sea", 16), ("sky", 16)):
             programme = {k for k in plans if k.startswith("NW_DE_" + sector + "_")}
             end, = (k for k in programme if k.endswith("_end"))

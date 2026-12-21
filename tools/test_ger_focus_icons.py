@@ -21,7 +21,7 @@ class GermanFocusArt(TestCase):
 
     def test_artwork_is_not_reused_within_germany(self):
         sprites = {}
-        for filename in ("nw_congress", "nw_ger_paths"):
+        for filename in ("nw_congress", "nw_ger_paths", "nw_reichspakt"):
             definitions = val(parse(read(f"interface/{filename}.gfx")), "spriteTypes")
             for sprite in vals(definitions, "spriteType"):
                 name = val(sprite, "name").strip('"')

@@ -396,7 +396,7 @@ nwb_form_fvp = {
         traits = { }
     }
     nw_recount = yes
-    set_cosmetic_tag = NW_GER_CONSTITUTION
+    set_cosmetic_tag = NW_GER_FVP
     if = { limit = { has_completed_focus = NW_DE_p_fvp_d0 } set_country_flag = nw_pan_europe }
 }
 nwb_form_centre = {
@@ -417,7 +417,7 @@ nwb_form_centre = {
         traits = { }
     }
     nw_recount = yes
-    set_cosmetic_tag = NW_GER_CONSTITUTION
+    set_cosmetic_tag = NW_GER_CENTRE
     if = { limit = { has_completed_focus = NW_DE_p_centre_c0 } set_country_flag = nw_pan_europe }
 }
 nwb_form_dnvp = {
@@ -438,7 +438,7 @@ nwb_form_dnvp = {
         traits = { }
     }
     nw_recount = yes
-    set_cosmetic_tag = NWB_kaiser
+    set_cosmetic_tag = NW_GER_DNVP
 }
 nwb_split_bvp = {
     if = {
@@ -527,7 +527,14 @@ nwb_form_farm = {
     set_party_name = { ideology = neutrality name = nwb_pfarm long_name = nwb_fullfarm }
     if = { limit = { is_debug = yes tag = GER } set_variable = { nwp_last_neutrality = 8 } }
     nw_recount = yes
-    nwb_dynasty = yes
+    create_country_leader = {
+        name = "Ганс Шланге-Шёнинген"
+        picture = "gfx/leaders/NW/nw_ger_farm.dds"
+        ideology = moderatism
+        expire = "2000.1.1"
+        traits = { }
+    }
+    set_cosmetic_tag = NW_GER_FARM
 }
 nwb_split_westarp = {
     if = {
@@ -572,7 +579,14 @@ nwb_form_westarp = {
     set_party_name = { ideology = neutrality name = nwb_pwestarp long_name = nwb_fullwestarp }
     if = { limit = { is_debug = yes tag = GER } set_variable = { nwp_last_neutrality = 9 } }
     nw_recount = yes
-    nwb_dynasty = yes
+    create_country_leader = {
+        name = "Куно фон Вестарп"
+        picture = "gfx/leaders/NW/nw_ger_westarp.dds"
+        ideology = nw_federal_monarchism
+        expire = "2000.1.1"
+        traits = { }
+    }
+    set_cosmetic_tag = NW_GER_WESTARP
 }
 nwb_split_nlp = {
     if = {
@@ -609,7 +623,14 @@ nwb_form_nlp = {
     set_party_name = { ideology = neutrality name = nwb_pnlp long_name = nwb_fullnlp }
     if = { limit = { is_debug = yes tag = GER } set_variable = { nwp_last_neutrality = 10 } }
     nw_recount = yes
-    nwb_dynasty = yes
+    create_country_leader = {
+        name = "Густав Штреземан"
+        picture = "gfx/leaders/NW/nw_ger_nlp.dds"
+        ideology = nw_imperial_constitutionalism
+        expire = "2000.1.1"
+        traits = { }
+    }
+    set_cosmetic_tag = NW_GER_NLP
 }
 nwb_split_city = {
     if = {
@@ -806,7 +827,7 @@ nwb_form_union = {
         traits = { }
     }
     nw_recount = yes
-    set_cosmetic_tag = NWB_kaiser
+    set_cosmetic_tag = NW_GER_UNION
 }
 nwb_split_nation = {
     if = {
@@ -868,6 +889,7 @@ nwb_form_nation = {
     nw_recount = yes
 }
 nw_recount = {
+    nwh_forecast = yes
     set_variable = { nw_votes = 0 }
     set_variable = { nw_total = 0 }
     add_to_variable = { var = nw_total value = nw_kpd }
@@ -1257,8 +1279,8 @@ nwb_regions = {
     }
     if = {
         limit = { nwb_kingdom_free = yes nwb_home_1 = yes check_variable = { nwb_land1 > 79 } NOT = { has_country_flag = nwb_riot1 } }
-        set_country_flag = { flag = nwb_riot1 days = 45 }
-        set_country_flag = { flag = nwb_crisis_busy days = 7 }
+        set_country_flag = { flag = nwb_riot1 days = 45 value = 1 }
+        set_country_flag = { flag = nwb_crisis_busy days = 7 value = 1 }
         country_event = { id = nwber.61 }
     }
     else = { if = { limit = { check_variable = { nwb_land1 < 60 } } clr_country_flag = nwb_riot1 } }
@@ -1323,8 +1345,8 @@ nwb_regions = {
     }
     if = {
         limit = { nwb_kingdom_free = yes nwb_home_2 = yes check_variable = { nwb_land2 > 79 } NOT = { has_country_flag = nwb_riot2 } }
-        set_country_flag = { flag = nwb_riot2 days = 45 }
-        set_country_flag = { flag = nwb_crisis_busy days = 7 }
+        set_country_flag = { flag = nwb_riot2 days = 45 value = 1 }
+        set_country_flag = { flag = nwb_crisis_busy days = 7 value = 1 }
         country_event = { id = nwber.62 }
     }
     else = { if = { limit = { check_variable = { nwb_land2 < 60 } } clr_country_flag = nwb_riot2 } }
@@ -1389,8 +1411,8 @@ nwb_regions = {
     }
     if = {
         limit = { nwb_kingdom_free = yes nwb_home_3 = yes check_variable = { nwb_land3 > 79 } NOT = { has_country_flag = nwb_riot3 } }
-        set_country_flag = { flag = nwb_riot3 days = 45 }
-        set_country_flag = { flag = nwb_crisis_busy days = 7 }
+        set_country_flag = { flag = nwb_riot3 days = 45 value = 1 }
+        set_country_flag = { flag = nwb_crisis_busy days = 7 value = 1 }
         country_event = { id = nwber.63 }
     }
     else = { if = { limit = { check_variable = { nwb_land3 < 60 } } clr_country_flag = nwb_riot3 } }
@@ -2578,6 +2600,7 @@ nwb_paid = {
                 58 = {
                     add_extra_state_shared_building_slots = 2
                     add_building_construction = { type = dockyard level = 2 instant_build = no }
+                    ROOT = { add_to_variable = { var = nwb_once_dock value = 2 } }
                 }
             }
             else = {
@@ -2585,9 +2608,10 @@ nwb_paid = {
                     limit = { is_core_of = ROOT is_coastal = yes }
                     add_extra_state_shared_building_slots = 2
                     add_building_construction = { type = dockyard level = 2 instant_build = no }
+                    ROOT = { add_to_variable = { var = nwb_once_dock value = 2 } }
                 }
             }
-            set_country_flag = { flag = nwb_act_yards days = 365 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 365 }
+            set_country_flag = { flag = nwb_act_yards days = 365 value = 1 } country_event = { id = nwbills.4 days = 365 }
         }
         else = {
             if = {
@@ -2597,6 +2621,7 @@ nwb_paid = {
                     58 = {
                         add_extra_state_shared_building_slots = 1
                         add_building_construction = { type = dockyard level = 1 instant_build = no }
+                        ROOT = { add_to_variable = { var = nwb_once_dock value = 1 } }
                     }
                 }
                 else = {
@@ -2604,22 +2629,25 @@ nwb_paid = {
                         limit = { is_core_of = ROOT is_coastal = yes }
                         add_extra_state_shared_building_slots = 1
                         add_building_construction = { type = dockyard level = 1 instant_build = no }
+                        ROOT = { add_to_variable = { var = nwb_once_dock value = 1 } }
                     }
                 }
                 random_owned_controlled_state = {
                     limit = { is_core_of = ROOT }
                     add_extra_state_shared_building_slots = 1
                     add_building_construction = { type = industrial_complex level = 1 instant_build = no }
+                    ROOT = { add_to_variable = { var = nwb_once_civ value = 1 } }
                 }
                 set_country_flag = nwb_jobs
             }
-            else = { set_country_flag = { flag = nwb_act_insurance days = 365 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 365 } }
+            else = { set_country_flag = { flag = nwb_act_insurance days = 365 value = 1 } country_event = { id = nwbills.4 days = 365 } }
         }
         country_event = { id = nwber.18 }
     }
 }
 nwb_kaiser = {
     nwb_course_crown = yes
+    nwh_open_talks = yes
     set_politics = { ruling_party = neutrality elections_allowed = no }
     drop_cosmetic_tag = yes
     nwb_dynasty = yes

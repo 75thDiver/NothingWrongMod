@@ -9,6 +9,13 @@ nw_dispatch_next = {
    scoped_play_song = "nw_dispatch_fra"
   }
   else_if = {
+   limit = { has_country_flag = nw_wait_hre }
+   clr_country_flag = nw_wait_hre
+   set_country_flag = nw_plate_hre
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_hre"
+  }
+  else_if = {
    limit = { has_country_flag = nw_wait_eng }
    clr_country_flag = nw_wait_eng
    set_country_flag = nw_plate_eng
@@ -85,6 +92,14 @@ nw_bulletin_usa = {
  every_country = {
   limit = { is_ai = no }
   set_country_flag = nw_wait_usa
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_hre = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_hre
   nw_dispatch_next = yes
  }
 }

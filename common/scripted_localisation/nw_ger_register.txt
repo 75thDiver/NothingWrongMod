@@ -153,3 +153,24 @@ defined_text = {
     text = { trigger = { GPC = { is_subject_of = GER has_country_flag = nw_berlin_accounts } } localization_key = nw_central_GPC }
     text = { localization_key = nwb_blank_register }
 }
+
+defined_text = {
+    name = GetNwbRegStatus
+    text = {
+        trigger = {
+            OR = {
+                has_country_flag = nwb_act_yards has_country_flag = nwb_act_insurance
+                has_country_flag = nwb_act_strike has_country_flag = nwb_act_rail
+                has_country_flag = nwb_act_shift has_country_flag = nwb_act_mine
+                has_country_flag = nwb_act_ports has_country_flag = nwb_act_post
+            }
+        }
+        localization_key = nwb_reg_active
+    }
+    text = { localization_key = nwb_reg_none }
+}
+defined_text = {
+    name = GetNwbGrants
+    text = { trigger = { check_variable = { nwb_once_bills > 0 } } localization_key = nwb_reg_grants }
+    text = { localization_key = nwb_blank_register }
+}

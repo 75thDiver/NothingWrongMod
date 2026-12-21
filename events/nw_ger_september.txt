@@ -7,6 +7,7 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwsept.200.a
+        custom_effect_tooltip = nwb_session_200_tt
         ai_chance = { factor = 65 }
         add_political_power = -45
         add_to_variable = { var = nwb_land1 value = -12 }
@@ -17,7 +18,7 @@ country_event = {
         clamp_variable = { var = nw_tension min = 0 max = 100 }
         nw_recount = yes
     }
-    option = { name = nwsept.200.b ai_chance = { factor = 25 } add_political_power = 10 }
+    option = { name = nwsept.200.b custom_effect_tooltip = nwb_session_200_tt ai_chance = { factor = 25 } add_political_power = 10 }
 }
 country_event = {
     id = nwsept.202
@@ -35,6 +36,7 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwsept.201.a
+        custom_effect_tooltip = nwb_session_201_a_tt
         ai_chance = { factor = 65 }
         add_to_variable = { var = nwb_risk value = -1 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
@@ -43,6 +45,7 @@ country_event = {
     }
     option = {
         name = nwsept.201.b
+        custom_effect_tooltip = nwb_session_201_b_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_risk value = 2 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
@@ -51,6 +54,7 @@ country_event = {
     }
     option = {
         name = nwsept.201.c
+        custom_effect_tooltip = nwb_session_201_c_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_risk value = 3 }
         clamp_variable = { var = nwb_risk min = 0 max = 100 }
@@ -139,6 +143,7 @@ country_event = {
     }
     option = {
         name = nwsept.205.a
+        custom_effect_tooltip = nwg_side_court
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 65 }
         add_to_variable = { var = nwb_risk value = -1 }
@@ -147,6 +152,7 @@ country_event = {
     }
     option = {
         name = nwsept.205.b
+        custom_effect_tooltip = nwg_side_congress
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_insurrection
@@ -156,6 +162,7 @@ country_event = {
     }
     option = {
         name = nwsept.205.c
+        custom_effect_tooltip = nwg_side_army
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_martial
@@ -165,6 +172,7 @@ country_event = {
     }
     option = {
         name = nwsept.205.d
+        custom_effect_tooltip = nwg_side_union
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         set_country_flag = nwb_usurp
@@ -199,6 +207,7 @@ country_event = {
     }
     option = {
         name = nwsept.206.a
+        custom_effect_tooltip = nwb_session_206_a_tt
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 65 }
         if = { limit = { OR = { check_variable = { nwb_risk > 3 } has_country_flag = nwd_challenge } } custom_effect_tooltip = nwd_break_tt nwb_breakup = yes }
@@ -206,6 +215,7 @@ country_event = {
     }
     option = {
         name = nwsept.206.b
+        custom_effect_tooltip = nwb_session_206_b_tt
         trigger = { NOT = { has_country_flag = nwd_challenge } has_country_flag = nwb_pact has_political_power > 79 }
         ai_chance = { factor = 25 }
         add_political_power = -80
@@ -217,6 +227,7 @@ country_event = {
     }
     option = {
         name = nwsept.206.c
+        custom_effect_tooltip = nwb_session_206_c_tt
         trigger = { NOT = { has_country_flag = nwd_challenge } }
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_risk value = 4 }
@@ -323,9 +334,10 @@ country_event = {
     desc = nwsept.211.d
     picture = GFX_report_event_german_politician_speech
     is_triggered_only = yes
-    immediate = { add_political_power = 60 }
+    immediate = { hidden_effect = { add_political_power = 60 } }
     option = {
         name = nwsept.211.a
+        custom_effect_tooltip = nwb_session_211_tt
         custom_effect_tooltip = nwa_losses_tt
         ai_chance = { factor = 45 modifier = { factor = 2 has_government = democratic } }
         add_stability = 0.05
@@ -334,6 +346,7 @@ country_event = {
     }
     option = {
         name = nwsept.211.b
+        custom_effect_tooltip = nwb_session_211_tt
         custom_effect_tooltip = nwa_losses_tt
         ai_chance = { factor = 35 }
         add_stability = 0.02
@@ -343,6 +356,7 @@ country_event = {
     }
     option = {
         name = nwsept.211.c
+        custom_effect_tooltip = nwb_session_211_tt
         custom_effect_tooltip = nwa_losses_tt
         ai_chance = { factor = 20 modifier = { factor = 2 has_government = fascism } }
         add_stability = -0.035
@@ -360,25 +374,53 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwsept.212.a
+        custom_effect_tooltip = nwg_side_kpd
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 1 }
         country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.212.b
+        custom_effect_tooltip = nwg_side_spd
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 2 }
         country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.212.c
+        custom_effect_tooltip = nwg_side_council
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 13 }
         country_event = { id = nwsept.206 days = 3 }
     }
-    option = { name = nwsept.212.earth ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 14 } country_event = { id = nwsept.206 days = 3 } }
-    option = { name = nwsept.212.labour ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 12 } country_event = { id = nwsept.206 days = 3 } }
-    option = { name = nwsept.212.national ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 16 } country_event = { id = nwsept.206 days = 3 } }
+    option = {
+        name = nwsept.212.next
+        ai_chance = { factor = 3 }
+        country_event = { id = nwsept.214 }
+    }
+}
+
+country_event = {
+    id = nwsept.214
+    title = nwsept.214.t
+    desc = nwsept.214.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    option = { name = nwsept.212.earth
+        custom_effect_tooltip = nwg_side_peace
+        ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 14 } country_event = { id = nwsept.206 days = 3 } }
+    option = { name = nwsept.212.labour
+        custom_effect_tooltip = nwg_side_christ
+        ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 12 } country_event = { id = nwsept.206 days = 3 } }
+    option = { name = nwsept.212.national
+        custom_effect_tooltip = nwg_side_nation
+        ai_chance = { factor = 1 } set_variable = { nwb_allegiance = 16 } country_event = { id = nwsept.206 days = 3 } }
+    option = {
+        name = nwsept.214.back
+        trigger = { is_ai = no }
+        ai_chance = { factor = 0 }
+        country_event = { id = nwsept.212 }
+    }
 }
 
 country_event = {
@@ -389,14 +431,61 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwsept.213.a
+        custom_effect_tooltip = nwg_side_north
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 18 }
         country_event = { id = nwsept.206 days = 3 }
     }
     option = {
         name = nwsept.213.b
+        custom_effect_tooltip = nwg_side_silesia
         ai_chance = { factor = 1 }
         set_variable = { nwb_allegiance = 19 }
         country_event = { id = nwsept.206 days = 3 }
+    }
+}
+
+# Land revolts have their own mobilisation. This order belongs only to the
+# September split and can be executed once, after the new states exist.
+country_event = {
+    id = nwsept.215
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                tag = GER has_global_flag = nw_september_war has_country_flag = nwb_field_orders
+                has_country_flag = nwb_belligerent has_capitulated = no
+            }
+            # One share per remaining front, two for Berlin.
+            set_temp_variable = { nwb_parts = 2 }
+            every_other_country = {
+                limit = { exists = yes has_capitulated = no has_war_with = GER has_country_flag = nwb_dynamic_front has_country_flag = nwb_belligerent }
+                add_to_temp_variable = { nwb_parts = 1 }
+            }
+            every_other_country = {
+                limit = { exists = yes has_capitulated = no has_war_with = GER has_country_flag = nwb_dynamic_front has_country_flag = nwb_belligerent }
+                save_event_target_as = nwb_recipient
+                GER = {
+                    set_temp_variable = { nwb_ratio = 1 }
+                    divide_temp_variable = { nwb_ratio = nwb_parts }
+                    transfer_units_fraction = {
+                        target = event_target:nwb_recipient
+                        size = 0 army_ratio = var:nwb_ratio navy_ratio = 0 air_ratio = 0
+                        stockpile_ratio = var:nwb_ratio
+                        keep_unit_leaders_trigger = { always = yes }
+                    }
+                }
+                subtract_from_temp_variable = { nwb_parts = 1 }
+            }
+            # Send isolated detachments back to their own capital.
+            every_country = {
+                limit = { has_country_flag = nwb_belligerent }
+                every_owned_state = {
+                    teleport_armies = { limit = { has_country_flag = nwb_belligerent PREV = { NOT = { is_controlled_by = PREV } } } }
+                }
+            }
+        }
+        clr_country_flag = nwb_field_orders
     }
 }

@@ -1,0 +1,484 @@
+joint_focus = {
+    id = NW_RPK_office
+    dynamic = yes
+    icon = GFX_focus_generic_diplomatic_treaty
+    x = 16 y = 8
+    offset = { x = 80 y = 10 trigger = { has_focus_tree = NW_GER_tree } }
+    offset = { x = 16 y = 1 trigger = { has_focus_tree = NW_generic_development } }
+    offset = { x = 28 y = 1 trigger = { has_focus_tree = NW_AUS_tree } }
+    offset = { x = 144 y = 0 trigger = { has_focus_tree = NW_SOV_tree } }
+    offset = { x = 39 y = 4 trigger = { has_focus_tree = NW_MAN_commission_tree } }
+    offset = { x = 0 y = 6 trigger = { has_focus_tree = NW_ENG_tree } }
+    offset = { x = 0 y = 7 trigger = { has_focus_tree = NW_FRA_tree } }
+    offset = { x = 16 y = 2 trigger = { has_focus_tree = NW_SRI_tree } }
+    offset = { x = 10 y = 7 trigger = { has_focus_tree = NW_SPM_tree } }
+    offset = { x = 0 y = 7 trigger = { has_focus_tree = NW_USA_tree } }
+    offset = { x = 0 y = 4 trigger = { has_focus_tree = NW_TUR_tree } }
+    offset = { x = 0 y = 2 trigger = { has_focus_tree = NW_TRP_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_GRE_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_FIN_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_PAP_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_SPR_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_GER_land_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = NW_GER_bund_tree } }
+    offset = { x = 0 y = 1 trigger = { has_focus_tree = generic_focus } }
+    allow_branch = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    cost = 3
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_POLITICAL }
+    completion_reward = {
+        add_political_power = 25
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_rail
+    dynamic = yes
+    icon = GFX_focus_generic_railroad
+    relative_position_id = NW_RPK_office
+    x = -10 y = 1
+    prerequisite = { focus = NW_RPK_office }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_rail_tt
+        hidden_effect = {
+            set_variable = { nwrp_trains = 0.1 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_school
+    dynamic = yes
+    icon = GFX_focus_generic_military_academy
+    relative_position_id = NW_RPK_office
+    x = 0 y = 1
+    prerequisite = { focus = NW_RPK_office }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_school_tt
+        hidden_effect = {
+            set_variable = { nwrp_plan = 0.05 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_orders
+    dynamic = yes
+    icon = GFX_focus_generic_industrialists
+    relative_position_id = NW_RPK_office
+    x = 10 y = 1
+    prerequisite = { focus = NW_RPK_office }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_orders_tt
+        hidden_effect = {
+            set_variable = { nwrp_order = 0.05 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_bridges
+    dynamic = yes
+    icon = GFX_focus_generic_improve_roads
+    relative_position_id = NW_RPK_office
+    x = -13 y = 2
+    prerequisite = { focus = NW_RPK_rail }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_bridges_tt
+        hidden_effect = {
+            set_variable = { nwrp_roads = 0.1 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_stock
+    dynamic = yes
+    icon = GFX_goal_generic_position_armies
+    relative_position_id = NW_RPK_office
+    x = -7 y = 2
+    prerequisite = { focus = NW_RPK_rail }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        add_equipment_to_stockpile = { type = train_equipment amount = 8 producer = ROOT }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_field
+    dynamic = yes
+    icon = GFX_focus_generic_military_mission
+    relative_position_id = NW_RPK_office
+    x = 0 y = 2
+    prerequisite = { focus = NW_RPK_school }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        army_experience = 20
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_gauge
+    dynamic = yes
+    icon = GFX_focus_generic_license_production
+    relative_position_id = NW_RPK_office
+    x = 7 y = 2
+    prerequisite = { focus = NW_RPK_orders }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_gauge_tt
+        hidden_effect = {
+            set_variable = { nwrp_repairs = 0.1 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_credit
+    dynamic = yes
+    icon = GFX_goal_generic_construct_civ_factory
+    relative_position_id = NW_RPK_office
+    x = 13 y = 2
+    prerequisite = { focus = NW_RPK_orders }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        random_owned_controlled_state = {
+            limit = { is_core_of = ROOT }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_lorries
+    dynamic = yes
+    icon = GFX_focus_generic_truck
+    relative_position_id = NW_RPK_office
+    x = -10 y = 3
+    prerequisite = { focus = NW_RPK_bridges }
+    prerequisite = { focus = NW_RPK_stock }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_lorries_tt
+        hidden_effect = {
+            set_variable = { nwrp_truck = -0.03 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_exercise
+    dynamic = yes
+    icon = GFX_focus_generic_army_doctrines_2
+    relative_position_id = NW_RPK_office
+    x = -3 y = 3
+    prerequisite = { focus = NW_RPK_field }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_exercise_tt
+        hidden_effect = {
+            set_variable = { nwrp_doctrine = 0.04 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_radio
+    dynamic = yes
+    icon = GFX_focus_generic_radio_communication
+    relative_position_id = NW_RPK_office
+    x = 3 y = 3
+    prerequisite = { focus = NW_RPK_field }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_radio_tt
+        hidden_effect = {
+            set_variable = { nwrp_signal = 0.01 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_works
+    dynamic = yes
+    icon = GFX_focus_generic_military_industry
+    relative_position_id = NW_RPK_office
+    x = 10 y = 3
+    prerequisite = { focus = NW_RPK_gauge }
+    prerequisite = { focus = NW_RPK_credit }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        random_owned_controlled_state = {
+            limit = { is_core_of = ROOT }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_depots
+    dynamic = yes
+    icon = GFX_focus_generic_supply_line
+    relative_position_id = NW_RPK_office
+    x = -10 y = 4
+    prerequisite = { focus = NW_RPK_lorries }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        add_equipment_to_stockpile = { type = support_equipment amount = 250 producer = ROOT }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_liaison
+    dynamic = yes
+    icon = GFX_goal_generic_army_doctrines
+    relative_position_id = NW_RPK_office
+    x = 0 y = 4
+    prerequisite = { focus = NW_RPK_exercise }
+    prerequisite = { focus = NW_RPK_radio }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        army_experience = 15
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_mills
+    dynamic = yes
+    icon = GFX_focus_generic_mass_production
+    relative_position_id = NW_RPK_office
+    x = 10 y = 4
+    prerequisite = { focus = NW_RPK_works }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_mills_tt
+        hidden_effect = {
+            set_variable = { nwrp_steel = 0.05 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_reserve
+    dynamic = yes
+    icon = GFX_goal_generic_small_arms
+    relative_position_id = NW_RPK_office
+    x = -10 y = 5
+    prerequisite = { focus = NW_RPK_depots }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = ROOT }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_labs
+    dynamic = yes
+    icon = GFX_goal_generic_scientific_exchange
+    relative_position_id = NW_RPK_office
+    x = 10 y = 5
+    prerequisite = { focus = NW_RPK_mills }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_RESEARCH }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_labs_tt
+        hidden_effect = {
+            set_variable = { nwrp_cooperation = 0.03 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_staff
+    dynamic = yes
+    icon = GFX_focus_generic_education
+    relative_position_id = NW_RPK_office
+    x = 0 y = 5
+    prerequisite = { focus = NW_RPK_liaison }
+    cost = 5
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_staff_tt
+        hidden_effect = {
+            set_variable = { nwrp_plan = 0.1 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_call
+    dynamic = yes
+    icon = GFX_focus_generic_home_defense
+    relative_position_id = NW_RPK_office
+    x = -5 y = 6
+    prerequisite = { focus = NW_RPK_reserve }
+    prerequisite = { focus = NW_RPK_staff }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_call_tt
+        hidden_effect = {
+            set_variable = { nwrp_support = 0.04 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_engineers
+    dynamic = yes
+    icon = GFX_focus_generic_industrial_experts
+    relative_position_id = NW_RPK_office
+    x = 5 y = 6
+    prerequisite = { focus = NW_RPK_staff }
+    prerequisite = { focus = NW_RPK_labs }
+    cost = 7
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_INDUSTRY }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_engineers_tt
+        hidden_effect = {
+            set_variable = { nwrp_construction = 0.04 }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    ai_will_do = { factor = 5 }
+}
+
+joint_focus = {
+    id = NW_RPK_review
+    dynamic = yes
+    icon = GFX_goal_generic_major_alliance
+    relative_position_id = NW_RPK_office
+    x = 0 y = 7
+    prerequisite = { focus = NW_RPK_call }
+    prerequisite = { focus = NW_RPK_engineers }
+    cost = 10
+    cancel_if_invalid = yes
+    available = { custom_trigger_tooltip = { tooltip = nwrp_condition_tt if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } } }
+    joint_trigger = { if = { limit = { country_exists = THIS } nwrp_participant = yes } else = { always = no } }
+    search_filters = { FOCUS_FILTER_ARMY_XP }
+    completion_reward = {
+        custom_effect_tooltip = NW_RPK_review_tt
+        hidden_effect = {
+            set_variable = { nwrp_org = 0.06 }
+            force_update_dynamic_modifier = yes
+        }
+        army_experience = 25
+    }
+    ai_will_do = { factor = 5 }
+}

@@ -70,3 +70,17 @@ nwpl_ratification = {
     GAL = { OR = { has_country_flag = nwpl_chair has_country_flag = nwpl_yes } }
     event_target:nwpl_west = { OR = { has_country_flag = nwpl_chair has_country_flag = nwpl_yes } }
 }
+
+# Becoming an ally does not imply winning the independence war.
+nwpl_ally = {
+    nwpl_part = yes
+    exists = yes
+    is_subject = no
+    has_capitulated = no
+    NOT = { has_global_flag = nwpl_union_done }
+    OR = {
+        has_country_flag = nwpl_fighting
+        nwpl_free = yes
+        AND = { tag = GAL NOT = { is_subject_of = AUS } }
+    }
+}

@@ -56,7 +56,7 @@ class Crowns(unittest.TestCase):
                 self.assertEqual(val(loader, "tree"), val(successor, "id"))
                 common = set(vals(initial, "shared_focus")) & set(vals(successor, "shared_focus"))
                 if branch == "pol":
-                    self.assertEqual(common, {"NW_POL_mills", "NW_POL_roll", "NW_POL_hangar"})
+                    self.assertEqual(common, {"NW_POL_mills", "NW_POL_roll", "NW_POL_hangar", "NW_RPK_office"})
                     self.assertEqual(val(loader, "keep_completed"), "yes")
                 else:
                     self.assertEqual(val(loader, "keep_completed"), "no")

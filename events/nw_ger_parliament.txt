@@ -409,7 +409,7 @@ country_event = {
 }
 country_event = {
     id = nwber.1
-    immediate = { country_event = { id = nwbound.11 days = 2 } }
+    immediate = { hidden_effect = { country_event = { id = nwbound.11 days = 2 } } }
     title = nwber.1.t
     desc = nwber.1.d
     picture = GFX_report_event_generic_factory
@@ -470,10 +470,13 @@ country_event = {
     picture = GFX_report_event_german_politician_speech
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_bvp = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_bvp = yes }
+        }
     }
     option = {
         name = nwber.2.a
+        custom_effect_tooltip = nwb_split_2_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_heir
         add_to_variable = { var = nwb_land1 value = -12 }
@@ -482,12 +485,14 @@ country_event = {
     }
     option = {
         name = nwber.2.b
+        custom_effect_tooltip = nwb_split_2_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_land1 value = 25 }
         clamp_variable = { var = nwb_land1 min = 0 max = 100 }
     }
     option = {
         name = nwber.2.c
+        custom_effect_tooltip = nwb_split_2_tt
         ai_chance = { factor = 25 }
         set_country_flag = nwb_rights
         add_political_power = -20
@@ -583,10 +588,13 @@ country_event = {
     picture = GFX_report_event_worker_protests
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_council = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_council = yes }
+        }
     }
     option = {
         name = nwber.17.a
+        custom_effect_tooltip = nwb_split_17_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_delegates
         clr_country_flag = nwb_absent
@@ -594,6 +602,7 @@ country_event = {
     }
     option = {
         name = nwber.17.b
+        custom_effect_tooltip = nwb_split_17_tt
         ai_chance = { factor = 25 }
         add_timed_idea = { idea = nwb_strike days = 90 }
         add_to_variable = { var = nwb_riots value = 1 }
@@ -607,6 +616,7 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwber.4.a
+        custom_effect_tooltip = nwb_estimate_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_full
         add_to_variable = { var = nwb_land6 value = 15 }
@@ -616,6 +626,7 @@ country_event = {
     }
     option = {
         name = nwber.4.b
+        custom_effect_tooltip = nwb_estimate_tt
         ai_chance = { factor = 25 }
         set_country_flag = nwb_mixed
         set_country_flag = nwb_papers
@@ -625,6 +636,7 @@ country_event = {
     }
     option = {
         name = nwber.4.c
+        custom_effect_tooltip = nwb_estimate_tt
         ai_chance = { factor = 25 }
         set_country_flag = nwb_defer
         set_variable = { nwb_pending_budget = 3 }
@@ -651,6 +663,7 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwber.19.a
+        custom_effect_tooltip = nwb_revisit_tt
         ai_chance = { factor = 65 }
         country_event = { id = nwber.20 days = 30 }
         country_event = { id = nwber.21 days = 90 }
@@ -665,15 +678,18 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwber.20.a
+        custom_effect_tooltip = nwb_estimate_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_second_budget
         set_variable = { nwb_pending_budget = nwb_failed_budget }
     }
     option = {
         name = nwber.20.b
+        custom_effect_tooltip = nwgr_failure_tt
         ai_chance = { factor = 25 }
         set_country_flag = nwb_decree
         add_to_variable = { var = nwb_fails value = 1 }
+        log = "NW election: budget withdrawn; failures=[?nwb_fails]"
     }
 }
 country_event = {
@@ -731,10 +747,13 @@ country_event = {
     picture = GFX_report_event_worker_protests
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_christ = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_christ = yes }
+        }
     }
     option = {
         name = nwber.5.a
+        custom_effect_tooltip = nwb_split_5_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_courts
         set_country_flag = nwb_jobs
@@ -744,6 +763,7 @@ country_event = {
     }
     option = {
         name = nwber.5.b
+        custom_effect_tooltip = nwb_split_5_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_land2 value = 8 }
         clamp_variable = { var = nwb_land2 min = 0 max = 100 }
@@ -751,6 +771,7 @@ country_event = {
     }
     option = {
         name = nwber.5.c
+        custom_effect_tooltip = nwb_split_5_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_land2 value = 20 }
         clamp_variable = { var = nwb_land2 min = 0 max = 100 }
@@ -822,22 +843,27 @@ country_event = {
     picture = GFX_report_event_generic_factory
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_farm = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_farm = yes }
+        }
     }
     option = {
         name = nwber.8.a
+        custom_effect_tooltip = nwb_split_8_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_transit
         nw_recount = yes
     }
     option = {
         name = nwber.8.b
+        custom_effect_tooltip = nwb_split_8_tt
         ai_chance = { factor = 25 }
         clr_country_flag = nwb_tariff
         nw_recount = yes
     }
     option = {
         name = nwber.8.c
+        custom_effect_tooltip = nwb_split_8_tt
         ai_chance = { factor = 25 }
         set_country_flag = nwb_tariff
         set_country_flag = nw_coal_dnvp
@@ -856,7 +882,7 @@ country_event = {
         trigger = {
             has_country_flag = nwb_signed
             has_country_flag = nwb_budget
-            check_variable = { nwb_support > 198 }
+            NOT = { has_country_flag = nwd_officers }
         }
         ai_chance = { factor = 65 }
         set_country_flag = nwb_appointment
@@ -968,11 +994,13 @@ country_event = {
     is_triggered_only = yes
     option = {
         name = nwber.23.a
+        custom_effect_tooltip = nwb_amend_tt
         ai_chance = { factor = 65 }
         nw_recount = yes
         if = { limit = { nwb_reform = yes } set_country_flag = nwb_amended country_event = { id = nwber.24 } }
         else = {
             add_to_variable = { var = nwb_fails value = 1 }
+            log = "NW election: reform rejected; failures=[?nwb_fails]"
             add_to_variable = { var = nw_tension value = 7 }
             clamp_variable = { var = nw_tension min = 0 max = 100 }
             if = { limit = { check_variable = { nwb_veto > 13 } } nwb_split_union = yes }
@@ -1028,12 +1056,15 @@ country_event = {
     picture = GFX_report_event_german_reichstag_gathering
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_city = yes }
-        random = { chance = 50 nwb_split_nlp = yes }
-        random = { chance = 50 nwb_split_peace = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_city = yes }
+            random = { chance = 50 nwb_split_nlp = yes }
+            random = { chance = 50 nwb_split_peace = yes }
+        }
     }
     option = {
         name = nwber.27.a
+        custom_effect_tooltip = nwb_split_27_tt
         set_temp_variable = { nwd_nominee = 3 } nwd_prefer = yes
         ai_chance = { factor = 65 }
         if = { limit = { check_variable = { nwb_swing = 1 } } add_to_variable = { var = nw_spd value = -8 } }
@@ -1053,6 +1084,7 @@ country_event = {
     }
     option = {
         name = nwber.27.b
+        custom_effect_tooltip = nwb_split_27_tt
         set_temp_variable = { nwd_nominee = 2 } nwd_prefer = yes
         ai_chance = { factor = 25 }
         if = { limit = { check_variable = { nwb_swing = 1 } } add_to_variable = { var = nw_spd value = -8 } }
@@ -1074,6 +1106,7 @@ country_event = {
     }
     option = {
         name = nwber.27.c
+        custom_effect_tooltip = nwb_split_27_tt
         set_temp_variable = { nwd_nominee = 5 } nwd_prefer = yes
         ai_chance = { factor = 25 }
         if = { limit = { check_variable = { nwb_swing = 1 } } add_to_variable = { var = nw_spd value = -8 } }
@@ -1382,8 +1415,10 @@ country_event = {
     }
     option = {
         name = nwber.39.b
+        custom_effect_tooltip = nwgr_failure_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_fails value = 1 }
+        log = "NW election: annual spending returned; failures=[?nwb_fails]"
         set_country_flag = nwb_decree
         add_to_variable = { var = nw_tension value = 12 }
         clamp_variable = { var = nw_tension min = 0 max = 100 }
@@ -1850,10 +1885,13 @@ country_event = {
     picture = GFX_report_event_generic_factory
     is_triggered_only = yes
     immediate = {
-        random = { chance = 50 nwb_split_rhein = yes }
+        hidden_effect = {
+            random = { chance = 50 nwb_split_rhein = yes }
+        }
     }
     option = {
         name = nwber.43.a
+        custom_effect_tooltip = nwb_split_43_tt
         ai_chance = { factor = 65 }
         set_country_flag = nwb_transit
         add_to_variable = { var = nwb_land4 value = -15 }
@@ -1862,6 +1900,7 @@ country_event = {
     }
     option = {
         name = nwber.43.b
+        custom_effect_tooltip = nwb_split_43_tt
         ai_chance = { factor = 25 }
         add_to_variable = { var = nwb_land4 value = 15 }
         clamp_variable = { var = nwb_land4 min = 0 max = 100 }
@@ -2038,7 +2077,7 @@ country_event = {
             has_country_flag = nwb_signed
             has_country_flag = nwb_budget
             has_country_flag = nwb_appointment
-            check_variable = { nwb_support > 198 }
+            NOT = { has_country_flag = nwd_officers }
             NOT = { has_country_flag = nwb_belligerent }
         }
         ai_chance = { factor = 90 }

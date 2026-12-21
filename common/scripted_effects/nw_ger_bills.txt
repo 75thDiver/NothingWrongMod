@@ -514,7 +514,7 @@ nwb_finish_reading = {
         if = { limit = { check_variable = { nwb_bill = 15 } check_variable = { nwb_outcome = 2 } } random = { chance = 35 nwb_split_christ = yes } }
         if = { limit = { check_variable = { nwb_bill = 13 } check_variable = { nwb_outcome = 3 } } random = { chance = 40 nwb_split_rhein = yes } }
     }
-    set_country_flag = { flag = nwb_recess days = 46 }
+    set_country_flag = { flag = nwb_recess days = 46 value = 1 }
     if = {
         limit = { check_variable = { nwb_outcome = 1 } }
         nwb_enact = yes
@@ -522,6 +522,7 @@ nwb_finish_reading = {
     else_if = {
         limit = { check_variable = { nwb_bill < 4 } }
         add_to_variable = { var = nwb_fails value = 1 }
+        log = "NW election: naval budget vote; failures=[?nwb_fails]"
         add_to_variable = { var = nw_tension value = 12 }
         set_country_flag = nwb_temporary
         if = {
@@ -543,18 +544,19 @@ nwb_finish_reading = {
     clamp_variable = { var = nw_tension min = 0 max = 100 }
     if = { limit = { is_ai = no } country_event = { id = nwbills.1 } }
 }
+# Only an enacted bill writes to the one-off ledger. Refreshes never replay grants.
 nwb_enact = {
     if = { limit = { check_variable = { nwb_bill < 4 } } nwb_paid = yes }
-    else_if = { limit = { check_variable = { nwb_bill = 4 } } set_country_flag = nwb_law clr_country_flag = nwb_revise add_political_power = 30 }
+    else_if = { limit = { check_variable = { nwb_bill = 4 } } set_country_flag = nwb_law clr_country_flag = nwb_revise add_political_power = 30 add_to_variable = { var = nwb_once_pp value = 30 } }
     else_if = {
         limit = { check_variable = { nwb_bill = 5 } }
-        add_political_power = 35 add_stability = -0.02
+        add_political_power = 35 add_to_variable = { var = nwb_once_pp value = 35 } add_stability = -0.02 add_to_variable = { var = nwb_once_base value = -0.02 }
         add_to_variable = { var = nw_tension value = 8 }
         random = { chance = 35 country_event = { id = nwbills.2 days = 3 } }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 6 } }
-        add_political_power = 25 add_to_variable = { var = nwb_land2 value = 10 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
+        add_political_power = 25 add_to_variable = { var = nwb_once_pp value = 25 } add_to_variable = { var = nwb_land2 value = 10 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
         nw_recount = yes
         add_to_variable = { var = nw_tension value = 12 }
         random = { chance = 50 country_event = { id = nwbills.2 days = 3 } }
@@ -562,30 +564,31 @@ nwb_enact = {
     else_if = {
         limit = { check_variable = { nwb_bill = 7 } }
         set_country_flag = nwb_record_7
-        add_political_power = -20
+        add_political_power = -20 add_to_variable = { var = nwb_once_pp value = -20 }
         random_owned_controlled_state = {
             limit = { is_core_of = ROOT }
             add_extra_state_shared_building_slots = 1
             add_building_construction = { type = industrial_complex level = 1 instant_build = no }
+            ROOT = { add_to_variable = { var = nwb_once_civ value = 1 } }
         }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 8 } }
         set_country_flag = nwb_record_8
-        add_political_power = -30 add_stability = 0.02
+        add_political_power = -30 add_to_variable = { var = nwb_once_pp value = -30 } add_stability = 0.02 add_to_variable = { var = nwb_once_base value = 0.02 }
         add_to_variable = { var = nw_tension value = -8 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 9 } }
         set_country_flag = nwb_record_9
-        add_political_power = 20
+        add_political_power = 20 add_to_variable = { var = nwb_once_pp value = 20 }
         add_to_variable = { var = nw_tension value = 10 }
         random = { chance = 25 country_event = { id = nwbills.2 days = 3 } }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 10 } }
         set_country_flag = nwb_land_mandate
-        add_political_power = -15
+        add_political_power = -15 add_to_variable = { var = nwb_once_pp value = -15 }
         subtract_from_variable = { var = nwb_land1 value = 8 } clamp_variable = { var = nwb_land1 min = 0 max = 100 }
         subtract_from_variable = { var = nwb_land2 value = 8 } clamp_variable = { var = nwb_land2 min = 0 max = 100 }
         subtract_from_variable = { var = nwb_land3 value = 8 } clamp_variable = { var = nwb_land3 min = 0 max = 100 }
@@ -593,47 +596,49 @@ nwb_enact = {
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 11 } }
-        add_political_power = -15 add_stability = 0.01
+        add_political_power = -15 add_to_variable = { var = nwb_once_pp value = -15 } add_stability = 0.01 add_to_variable = { var = nwb_once_base value = 0.01 }
         add_to_variable = { var = nw_tension value = -5 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 12 } }
-        add_political_power = 15
+        add_political_power = 15 add_to_variable = { var = nwb_once_pp value = 15 }
         add_to_variable = { var = nw_tension value = 4 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 13 } }
-        set_country_flag = { flag = nwb_act_rail days = 180 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 180 }
+        set_country_flag = { flag = nwb_act_rail days = 180 value = 1 } country_event = { id = nwbills.4 days = 180 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 14 } }
-        set_country_flag = { flag = nwb_act_shift days = 90 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 90 } if = { limit = { check_variable = { nw_tension > 49 } } country_event = { id = nwbills.2 days = 3 } }
+        set_country_flag = { flag = nwb_act_shift days = 90 value = 1 } country_event = { id = nwbills.4 days = 90 } if = { limit = { check_variable = { nw_tension > 49 } } country_event = { id = nwbills.2 days = 3 } }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 15 } }
-        set_country_flag = { flag = nwb_act_mine days = 120 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 120 }
+        set_country_flag = { flag = nwb_act_mine days = 120 value = 1 } country_event = { id = nwbills.4 days = 120 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 16 } }
-        army_experience = 15
+        army_experience = 15 add_to_variable = { var = nwb_once_xp value = 15 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 17 } }
-        set_country_flag = { flag = nwb_act_ports days = 120 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 120 } add_political_power = -20
+        set_country_flag = { flag = nwb_act_ports days = 120 value = 1 } country_event = { id = nwbills.4 days = 120 } add_political_power = -20 add_to_variable = { var = nwb_once_pp value = -20 }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 18 } }
-        add_political_power = 25 add_to_variable = { var = nw_tension value = 7 } random = { chance = 40 country_event = { id = nwbills.2 days = 3 } }
+        add_political_power = 25 add_to_variable = { var = nwb_once_pp value = 25 } add_to_variable = { var = nw_tension value = 7 } random = { chance = 40 country_event = { id = nwbills.2 days = 3 } }
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 19 } }
         set_country_flag = nwb_record_19
-        add_political_power = -15 subtract_from_variable = { var = nwb_land0 value = 10 } clamp_variable = { var = nwb_land0 min = 0 max = 100 } subtract_from_variable = { var = nw_tension value = 4 } nw_recount = yes
+        add_political_power = -15 add_to_variable = { var = nwb_once_pp value = -15 } subtract_from_variable = { var = nwb_land0 value = 10 } clamp_variable = { var = nwb_land0 min = 0 max = 100 } subtract_from_variable = { var = nw_tension value = 4 } nw_recount = yes
     }
     else_if = {
         limit = { check_variable = { nwb_bill = 20 } }
-        set_country_flag = { flag = nwb_act_post days = 90 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 90 } add_political_power = -10
+        set_country_flag = { flag = nwb_act_post days = 90 value = 1 } country_event = { id = nwbills.4 days = 90 } add_political_power = -10 add_to_variable = { var = nwb_once_pp value = -10 }
     }
+    add_to_variable = { var = nwb_once_bills value = 1 }
+    nwb_update_laws = yes
 }
 
 nwb_update_laws = {
@@ -652,8 +657,66 @@ nwb_update_laws = {
     if = { limit = { has_country_flag = nwb_act_ports } add_to_variable = { var = nwb_law_ships value = 0.07 } }
     if = { limit = { has_country_flag = nwb_act_post } add_to_variable = { var = nwb_law_power value = 0.2 } }
     if = {
-        limit = { OR = { has_country_flag = nwb_act_yards has_country_flag = nwb_act_insurance has_country_flag = nwb_act_strike has_country_flag = nwb_act_rail has_country_flag = nwb_act_shift has_country_flag = nwb_act_mine has_country_flag = nwb_act_ports has_country_flag = nwb_act_post } }
-        if = { limit = { NOT = { has_dynamic_modifier = { modifier = nwb_laws } } } add_dynamic_modifier = { modifier = nwb_laws } }
+        limit = {
+            tag = GER has_country_flag = nw_parliament_active
+            NOT = { has_country_flag = nwb_belligerent }
+            NOT = { has_dynamic_modifier = { modifier = nwb_laws } }
+        }
+        add_dynamic_modifier = { modifier = nwb_laws }
     }
-    else_if = { limit = { has_dynamic_modifier = { modifier = nwb_laws } } remove_dynamic_modifier = { modifier = nwb_laws } }
+    force_update_dynamic_modifier = yes
+}
+
+# Pre-ledger saves contain timed flags with value 0. Keep their original expiry.
+nwb_open_ledger = {
+    set_country_flag = nwb_ledger_open
+    set_variable = { nwb_once_pp = 0 }
+    set_variable = { nwb_once_base = 0 }
+    set_variable = { nwb_once_xp = 0 }
+    set_variable = { nwb_once_civ = 0 }
+    set_variable = { nwb_once_dock = 0 }
+    set_variable = { nwb_once_bills = 0 }
+    if = {
+        limit = { has_country_flag = nwb_register_open }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_yards value = 0 days < 365 } }
+            modify_country_flag = { flag = nwb_act_yards value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_insurance value = 0 days < 365 } }
+            modify_country_flag = { flag = nwb_act_insurance value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_strike value = 0 days < 60 } }
+            modify_country_flag = { flag = nwb_act_strike value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_rail value = 0 days < 180 } }
+            modify_country_flag = { flag = nwb_act_rail value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_shift value = 0 days < 90 } }
+            modify_country_flag = { flag = nwb_act_shift value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_mine value = 0 days < 120 } }
+            modify_country_flag = { flag = nwb_act_mine value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_ports value = 0 days < 120 } }
+            modify_country_flag = { flag = nwb_act_ports value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_act_post value = 0 days < 90 } }
+            modify_country_flag = { flag = nwb_act_post value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_petition_wait value = 0 days < 60 } }
+            modify_country_flag = { flag = nwb_petition_wait value = 1 }
+        }
+        if = {
+            limit = { has_country_flag = { flag = nwb_recess value = 0 days < 46 } }
+            modify_country_flag = { flag = nwb_recess value = 1 }
+        }
+    }
 }

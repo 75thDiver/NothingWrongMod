@@ -1,11 +1,4 @@
 nw_ger_reichstag = {
-    nwb_register = {
-        icon = generic_political_actions
-        cost = 0
-        visible = { is_ai = no }
-        complete_effect = { country_event = { id = nwregister.1 } }
-        ai_will_do = { factor = 0 }
-    }
     nwb_agenda = {
         icon = generic_political_actions
         cost = 0
@@ -17,12 +10,12 @@ nw_ger_reichstag = {
         icon = generic_political_actions
         cost = 15
         visible = {
-            nwb_cabinet_control = yes
+            OR = { nwb_cabinet_control = yes nwh_can_direct = yes }
             has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent }
             has_country_flag = nwb_talk
             NOT = { has_country_flag = nwb_whip_for }
             NOT = { has_country_flag = nwb_whip_against }
-            NOT = { has_country_flag = nwb_reserved }
+            OR = { NOT = { has_country_flag = nwb_reserved } nwh_can_direct = yes }
             check_variable = { nw_votes > 0 }
         }
         complete_effect = {
@@ -35,12 +28,12 @@ nw_ger_reichstag = {
         icon = generic_political_actions
         cost = 15
         visible = {
-            nwb_cabinet_control = yes
+            OR = { nwb_cabinet_control = yes nwh_can_direct = yes }
             has_country_flag = nwb_reading_open NOT = { has_country_flag = nwb_emergency_vote } NOT = { has_country_flag = nwb_belligerent }
             has_country_flag = nwb_talk
             NOT = { has_country_flag = nwb_whip_for }
             NOT = { has_country_flag = nwb_whip_against }
-            NOT = { has_country_flag = nwb_reserved }
+            OR = { NOT = { has_country_flag = nwb_reserved } nwh_can_direct = yes }
             check_variable = { nw_votes > 0 }
         }
         complete_effect = {
@@ -901,6 +894,7 @@ nw_ger_reichstag = {
         visible = {
             NOT = { has_country_flag = nwb_emergency_vote }
             NOT = { has_country_flag = nwb_talk }
+            NOT = { nwh_kaiser = yes }
             has_country_flag = nwb_budget
         }
         available = { always = yes }
@@ -1039,7 +1033,7 @@ nw_ger_reichstag = {
             NOT = { has_country_flag = nwb_abdication }
         }
         available = { always = yes }
-        complete_effect = { set_country_flag = nwb_abdication nwb_dynasty = yes }
+        complete_effect = { set_country_flag = nwb_abdication if = { limit = { check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } nwb_dynasty = yes } }
         ai_will_do = { factor = 0 }
     }
     nwb_article = {

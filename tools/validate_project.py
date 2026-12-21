@@ -289,11 +289,20 @@ def validate(scan):
                         f"{path.name}:{line_number}: expected localisation key"
                     )
                 continue
-            if not re.fullmatch(r'".*"\s*(?:#.*)?', line[match.end() :].strip()):
+            value = re.fullmatch(r'"(.*?)"\s*(?:#.*)?', line[match.end() :].strip())
+            if not value:
                 scan.errors.append(f"{path.name}:{line_number}: missing string quotes")
             if language != "russian":
                 continue
             key = match.group(1)
+            # Russian cg_16b uses hoi_16tooltip3.fnt without the Latin fallback.
+            if value:
+                for glyph, replacement in (("−", "-"), ("•", "·")):
+                    if glyph in value[1]:
+                        scan.errors.append(
+                            f"{path.name}:{line_number}: {key}: Russian tooltip font lacks "
+                            f"U+{ord(glyph):04X} ({glyph}), use {replacement!r}"
+                        )
             if key in localisation_keys:
                 scan.errors.append(
                     f"{path.name}:{line_number}: duplicate {key} also in {localisation_keys[key]}"

@@ -1,0 +1,24 @@
+nwi_free_cabinet = {
+    has_country_flag = nwb_intro_done has_country_flag = nwb_settled
+    NOT = { has_country_flag = nwb_belligerent }
+    OR = {
+        AND = { has_country_flag = nwb_crown NOT = { has_country_flag = nwd_staff }
+            OR = { check_variable = { nwb_head = 0 } check_variable = { nwb_head = 8 } check_variable = { nwb_head = 9 } check_variable = { nwb_head = 10 } } }
+        AND = { has_country_flag = nwb_house OR = { check_variable = { nwb_head = 3 } check_variable = { nwb_head = 4 } } }
+    }
+}
+nwi_army_cabinet = {
+    has_country_flag = nwb_intro_done has_country_flag = nwb_settled
+    NOT = { has_country_flag = nwb_belligerent }
+    OR = {
+        AND = { has_country_flag = nwb_crown OR = { check_variable = { nwb_head = 0 } check_variable = { nwb_head = 9 } } }
+        AND = { has_country_flag = nwb_emergency check_variable = { nwb_head = 5 } }
+        AND = { has_country_flag = nwb_union check_variable = { nwb_head = 15 } }
+    }
+}
+nwi_active = { has_country_flag = nwi_market nwi_free_cabinet = yes has_capitulated = no }
+nwi_local = { nwa_home = yes is_owned_by = ROOT is_controlled_by = ROOT }
+nwi_site_industrial_complex = { nwi_local = yes free_building_slots = { building = industrial_complex size > 0 include_constructions = yes } }
+nwi_site_arms_factory = { nwi_local = yes free_building_slots = { building = arms_factory size > 0 include_constructions = yes } }
+nwi_site_dockyard = { nwi_local = yes is_coastal = yes free_building_slots = { building = dockyard size > 0 include_constructions = yes } }
+nwi_site_infrastructure = { nwi_local = yes free_building_slots = { building = infrastructure size > 0 include_constructions = yes } }

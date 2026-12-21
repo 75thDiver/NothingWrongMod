@@ -1,0 +1,33 @@
+on_actions = {
+    # A victorious German faction can have a dynamic country tag.
+    on_daily = {
+        effect = {
+            if = {
+                limit = { has_country_flag = nwi_market }
+                if = {
+                    limit = { nwi_active = yes }
+                    nwi_reprice = yes
+                    # Older saves kept a separate chance that increased after a loss.
+                    if = { limit = { has_variable = nwi_chance } nwi_restore_odds = yes }
+                    if = { limit = { NOT = { has_variable = nwi_page } } nwi_start_crews = yes }
+                    else = { nwi_step_crews = yes }
+                    subtract_from_variable = { nwi_quarter = 1 }
+                    if = {
+                        limit = { check_variable = { nwi_quarter < 1 } }
+                        set_variable = { nwi_quarter = 90 }
+                        nwi_issue_bonds = yes
+                    }
+                    else_if = {
+                        limit = { check_variable = { nwi_quarter = 69 } check_variable = { nwi_goods < 0.90 } }
+                        set_variable = { nwi_project = 0 }
+                    }
+                }
+                else = { nwi_close_board = yes }
+            }
+            else_if = {
+                limit = { has_country_flag = nwi_suspended nwi_free_cabinet = yes has_capitulated = no has_completed_focus = NW_DE_free_course }
+                nwi_open_board = yes
+            }
+        }
+    }
+}

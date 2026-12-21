@@ -1,0 +1,66 @@
+nwi_board = {
+    nwi_contract = {
+        icon = generic_construction
+        activation = { always = no }
+        available = { hidden_trigger = { always = no } }
+        selectable_mission = no
+        days_mission_timeout = var:nwi_days
+        is_good = yes
+        cancel_trigger = { custom_trigger_tooltip = { tooltip = nwi_stop_tt nwi_active = no } }
+        # Legacy single-queue missions are read and retired on the next daily tick.
+        timeout_effect = { }
+    }
+    nwi_cooling_off = {
+        icon = generic_construction
+        activation = { always = no }
+        available = { hidden_trigger = { always = no } }
+        selectable_mission = no
+        days_mission_timeout = 30
+        is_good = yes
+        cancel_trigger = { custom_trigger_tooltip = { tooltip = nwi_stop_tt nwi_active = no } }
+        timeout_effect = { }
+    }
+    nwi_subscribe = {
+        icon = generic_industry
+        cost = 0
+        visible = {
+            check_variable = { nwi_project > 0 }
+            check_variable = { nwi_quarter > 69 }
+            check_variable = { nwi_goods < 0.90 }
+        }
+        available = {
+            hidden_trigger = {
+                nwi_active = yes
+                check_variable = { nwi_project > 0 }
+                check_variable = { nwi_quarter > 69 }
+                NOT = { has_active_mission = nwi_debenture }
+            }
+        }
+        complete_effect = {
+            custom_effect_tooltip = nwi_cost_tt
+            hidden_effect = {
+                set_variable = { nwi_goods = 0.90 }
+                activate_mission = nwi_debenture
+                nwi_reprice = yes
+            }
+        }
+        ai_will_do = {
+            factor = 4
+            modifier = { factor = 0 has_capitulated = yes }
+            modifier = { factor = 0.1 has_war = yes num_of_civilian_factories < 30 }
+        }
+    }
+    nwi_debenture = {
+        icon = generic_construction
+        activation = { always = no }
+        available = { hidden_trigger = { always = no } }
+        selectable_mission = no
+        days_mission_timeout = 60
+        is_good = yes
+        cancel_trigger = { custom_trigger_tooltip = { tooltip = nwi_stop_tt nwi_active = no } }
+        timeout_effect = {
+            custom_effect_tooltip = nwi_yield_tt
+            hidden_effect = { if = { limit = { nwi_active = yes } nwi_pay_dividend = yes } }
+        }
+    }
+}

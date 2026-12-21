@@ -111,7 +111,7 @@ class GermanOpening(TestCase):
                 continue
             with self.subTest(case=key):
                 show = val(val(preview, "nwp_ger_show_" + key), "hidden_effect")
-                person = "kaiser" if key in ("staff", "front_court") else key.removeprefix("front_")
+                person = {"staff": "north", "front_court": "kaiser"}.get(key, key.removeprefix("front_"))
                 card = val(preview, "nwp_ger_card_" + person)
                 self.assertEqual("yes", val(show, "nwp_ger_card_" + person))
                 self.assertEqual("nwp_ger_snapshot", card[0].key)
@@ -159,7 +159,7 @@ class GermanOpening(TestCase):
         self.assertEqual("nwp_ger_active", reset[1].value)
         restore = val(val(effects, "nwp_ger_restore"), "hidden_effect")
         saved = {val(val(n.value, "set_variable"), "nwp_saved_tag"): val(val(n.value, "limit"), "has_cosmetic_tag")
-                 for n in val(effects, "nwp_ger_snapshot") if n.key in ("if", "else_if")}
+                 for n in val(effects, "nwp_ger_snapshot") if n.key in ("if", "else_if") and val(n.value, "set_variable")}
         restored = {val(val(val(n.value, "limit"), "check_variable"), "nwp_saved_tag"): val(n.value, "set_cosmetic_tag")
                     for n in restore if val(n.value, "set_cosmetic_tag")}
         self.assertEqual(saved, restored)
@@ -167,6 +167,12 @@ class GermanOpening(TestCase):
         self.assertEqual("var:nwp_saved_group", val(val(restore, "set_politics"), "ruling_party"))
         self.assertEqual({"nwp_saved_tag", "nwp_saved_group", "nwp_saved_leader"}, set(vals(restore, "clear_variable")))
         for n in walk(effects):
+            if n.key in {"set_country_flag", "clr_country_flag"}:
+                self.assertEqual(n.value, "nwi_saved_crown")
+                continue
+            if n.key in {"add_ideas", "remove_ideas"}:
+                self.assertEqual(n.value, "nwb_chancellor")
+                continue
             self.assertFalse(n.key.startswith(("nwb_form_", "nwb_course_", "nwb_split_")))
             self.assertNotIn(n.key, {"country_event", "declare_war_on", "set_country_flag", "set_popularities",
                                      "elections_allowed", "add_ideas", "load_focus_tree", "transfer_state"})
@@ -178,11 +184,21 @@ class GermanOpening(TestCase):
 
     def test_cabinet_procurement(self):
         views = german_views(self.tree)
+        for case, courses in {
+            "kaiser": {"ord", "free"}, "westarp": {"ord", "free"},
+            "farm": {"free"}, "nlp": {"free"}, "centre": {"free"}, "fvp": {"free"},
+            "dnvp": {"ord"}, "union": {"ord"}, "staff": {"ord"},
+        }.items():
+            with self.subTest(case=case):
+                plans = {k for k in views[case] if not k.startswith("NW_DE_p_")}
+                self.assertIn("NW_DE_imperial_budget", plans)
+                self.assertEqual({k.split("_")[2] for k in plans if k != "NW_DE_imperial_budget"}, courses)
+                self.assertFalse(any(n.key == "create_wargoal" for k in plans for n in walk(self.fs[k])))
+                for course in courses:
+                    self.assertIn(f"NW_DE_{course}_end", plans)
         for group, cabinets in {
-            "capital": ("kaiser", "westarp", "farm", "nlp", "dnvp", "union"),
-            "civic": ("centre", "peace", "fvp", "nation"),
+            "civic": ("peace", "nation"),
             "labour": ("spd", "kpd", "christ", "council", "uspd"),
-            "staff": ("staff",),
         }.items():
             for case in cabinets:
                 for sector in ("industry", "army", "sea", "sky", "credit"):

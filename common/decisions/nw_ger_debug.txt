@@ -1,4 +1,11 @@
 nwb_debug_war = {
+    nwi_debug_contracts = {
+        icon = generic_construction
+        visible = { nwb_debug_cabinet = yes NOT = { has_country_flag = nwi_market } NOT = { has_completed_focus = NW_DE_ord_course } }
+        cost = 0
+        complete_effect = { custom_effect_tooltip = nwi_debug_tt hidden_effect = { nwi_debug_start = yes } }
+        ai_will_do = { factor = 0 }
+    }
     nwb_test_land3 = {
         icon = generic_political_actions
         visible = { nwb_debug_cabinet = yes nwb_kingdom_free = yes nwb_home_3 = yes }
@@ -314,8 +321,16 @@ nwb_debug_party = {
         visible = { nwb_debug_cabinet = yes }
         cost = 0
         complete_effect = {
-            
+            # A real debug transition must leave three negotiable caucuses.
+            if = {
+                limit = { NOT = { nwh_balance = yes } }
+                nwb_all_lists = yes
+                clr_country_flag = nwb_emergency_vote
+                clr_country_flag = nwh_counted
+                nwh_restore_ballot = yes
+            }
             nwb_kaiser = yes
+            if = { limit = { has_completed_focus = NW_DE_p_kaiser_agreement } nwh_form = yes }
             mark_focus_tree_layout_dirty = yes
         }
         ai_will_do = { factor = 0 }

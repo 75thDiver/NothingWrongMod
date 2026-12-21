@@ -1,0 +1,78 @@
+on_actions = {
+    on_daily_GER = {
+        effect = {
+            if = {
+                limit = { has_country_flag = nwh_arab_review }
+                clr_country_flag = nwh_arab_review
+                if = {
+                    limit = { nwh_kaiser = yes GVA = { nwh_arab_governor = yes } }
+                    nwh_collect_arabia = yes
+                }
+            }
+            if = {
+                limit = { has_country_flag = nwh_waiting }
+                clr_country_flag = nwh_waiting
+                every_country = {
+                    limit = { has_country_flag = nwh_deferred }
+                    if = {
+                        limit = { has_war_together_with = GER }
+                        GER = { set_country_flag = nwh_waiting }
+                    }
+                    else = { country_event = { id = nwhof.27 } }
+                }
+            }
+        }
+    }
+    on_state_control_changed = {
+        effect = {
+            if = {
+                limit = {
+                    tag = GER has_country_flag = nwh_eastern_war
+                    nwh_kaiser = yes has_war_with = SOV
+                    FROM.FROM = { is_owned_by = SOV is_controlled_by = GER }
+                }
+                FROM.FROM = { nwh_partition = yes }
+            }
+        }
+    }
+    on_peaceconference_ended = {
+        effect = {
+            if = {
+                limit = { OR = { tag = GER tag = GVA } GER = { has_country_flag = nwh_arab_theatre } }
+                GER = { set_country_flag = nwh_arab_review }
+            }
+        }
+    }
+    on_annex = {
+        effect = {
+            if = {
+                limit = { OR = { tag = GER tag = GVA } FROM = { nwh_arab_target = yes } GER = { has_country_flag = nwh_arab_theatre } }
+                GER = { set_country_flag = nwh_arab_review }
+            }
+        }
+    }
+    on_capitulation = {
+        effect = {
+            if = {
+                limit = { has_country_flag = nwh_levant_rising }
+                set_country_flag = nwh_levant_broken
+            }
+            if = {
+                limit = { tag = FRA has_war_with = GER GER = { nwh_kaiser = yes } }
+                GER = { nwh_note_mandates = yes }
+            }
+            if = {
+                limit = {
+                    has_war_with = GER
+                    GER = { nwh_kaiser = yes is_faction_leader = yes }
+                    OR = { FROM = { tag = GER } FROM = { is_in_faction_with = GER } }
+                }
+                set_country_flag = nwh_defeated
+                if = {
+                    limit = { nwh_arab_target = yes has_country_flag = nwh_arab_campaign_target }
+                    nwh_arab_surrender = yes
+                }
+            }
+        }
+    }
+}

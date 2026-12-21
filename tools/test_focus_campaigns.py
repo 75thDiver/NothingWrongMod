@@ -70,9 +70,14 @@ class Campaigns(unittest.TestCase):
     def test_kaiser_and_congress(self):
         ger = tree("ger")
         k = "NW_DE_p_kaiser_"
-        self.assertEqual(groups(ger[k + "c5"]), [{k + "soundings", k + "ultimatum"}])
-        self.assertIn(k + "c4", leaves(val(ger[k + "d6"], "available"), "has_completed_focus"))
-        self.assertNotIn(k + "c4", leaves(val(ger[k + "d5"], "available"), "has_completed_focus"))
+        for node, required in {
+            "agreement": ("centre", "dnvp", "nlp"),
+            "epoch": ("home", "staff", "reform"),
+            "settlement": ("east", "west", "south", "asia"),
+        }.items():
+            self.assertEqual(groups(ger[k + node]), [{k + q} for q in required])
+        for node, arms in {"passage": ("vienna", "danube"), "coast": ("rally", "protectorate")}.items():
+            self.assertEqual(groups(ger[k + node]), [{k + q for q in arms}])
         s = "NW_DE_p_spd_"
         self.assertEqual(groups(ger[s + "congress"]), [{s + "a4"}, {s + "b4"}])
         self.assertNotIn("nwcompact.1", leaves(ger[s + "mandate"], "id"))

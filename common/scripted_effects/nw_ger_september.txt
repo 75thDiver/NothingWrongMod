@@ -94,6 +94,7 @@ nwb_breakup = {
         limit = { NOT = { has_global_flag = nw_september_war } tag = GER has_civil_war = no }
         nwb_upper = yes
         nwb_census = yes
+        log = "NW split: candidate=[?nwd_candidate] player front=[?nwb_allegiance] risk=[?nwb_risk] failures=[?nwb_fails]"
         nwb_war_setup = yes
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
@@ -734,6 +735,9 @@ nwb_breakup = {
             limit = { OR = { has_country_flag = nwb_dispatch_1 has_country_flag = nwb_dispatch_2 } }
             country_event = { id = nwlands.10 days = 1 }
         }
+        # Wait for the new tags, OOBs and individual wars to initialise.
+        set_country_flag = nwb_field_orders
+        country_event = { id = nwsept.215 days = 1 }
         mark_focus_tree_layout_dirty = yes
         nwb_follow_mandate = yes
     }

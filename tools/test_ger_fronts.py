@@ -40,11 +40,16 @@ class GermanFronts(TestCase):
                 self.assertEqual(tags, [])
                 continue
             target = {'kpd': 'SOCIALIST', 'council': 'COUNCILS', 'spd': 'REPUBLIC', 'christ': 'REPUBLIC',
-                      'peace': 'REPUBLIC', 'nation': 'REPUBLIC'}.get(side, 'CONSTITUTION')
+                      'peace': 'REPUBLIC', 'nation': 'REPUBLIC', 'court': 'CONSTITUTION', 'north': 'STAFF'}.get(side, side.upper())
             self.assertEqual(tags, ['NW_GER_' + target], side)
             for size in ('', 'medium', 'small'):
                 base = ROOT / 'gfx' / 'flags' / size
                 self.assertTrue((base / (tags[0] + '.tga')).is_file())
+                flags = {'fvp': 2, 'centre': 3, 'dnvp': 4, 'farm': 7, 'westarp': 8, 'nlp': 9,
+                         'union': 14, 'north': 17, 'silesia': 18}
+                if side in flags:
+                    self.assertEqual((base / (tags[0]+'.tga')).read_bytes(),
+                                     (base / f'NWC_{flags[side]}.tga').read_bytes())
                 if target == 'CONSTITUTION':
                     self.assertEqual((base / 'NW_GER_CONSTITUTION.tga').read_bytes(), (base / 'GER_neutrality.tga').read_bytes())
         end = val(self.fronts, 'nwb_end_front')

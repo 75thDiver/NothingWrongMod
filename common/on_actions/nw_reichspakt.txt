@@ -1,0 +1,44 @@
+on_actions = {
+    on_offer_join_faction = {
+        effect = {
+            if = { limit = { tag = GER has_country_flag = nwrp_council } FROM = { nwrp_register = yes } }
+        }
+    }
+    on_join_faction = {
+        effect = {
+            if = { limit = { nwrp_participant = yes } nwrp_register = yes }
+        }
+    }
+    on_leave_faction = {
+        effect = {
+            if = {
+                limit = { has_dynamic_modifier = { modifier = nwrp_member } }
+                remove_dynamic_modifier = { modifier = nwrp_member }
+                mark_focus_tree_layout_dirty = yes
+            }
+            if = { limit = { tag = GER } clr_country_flag = nwrp_council }
+        }
+    }
+    # Scripted accessions and saves made after the council in the previous version.
+    on_weekly_GER = {
+        effect = {
+            if = {
+                limit = {
+                    is_faction_leader = yes
+                    NOT = { has_country_flag = nwrp_convened_once }
+                    nwh_kaiser = yes
+                    has_completed_focus = NW_DE_p_kaiser_staff
+                    has_completed_focus = NW_DE_p_kaiser_pact
+                }
+                nwrp_convene = yes
+            }
+            else_if = {
+                limit = { nwrp_participant = yes }
+                every_allied_country = {
+                    limit = { nwrp_participant = yes NOT = { has_dynamic_modifier = { modifier = nwrp_member } } }
+                    nwrp_register = yes
+                }
+            }
+        }
+    }
+}

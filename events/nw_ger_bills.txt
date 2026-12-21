@@ -16,7 +16,7 @@ country_event = {
     picture = GFX_report_event_generic_factory
     is_triggered_only = yes
     trigger = { tag = GER has_country_flag = nw_parliament_active NOT = { has_country_flag = nwb_belligerent } }
-    immediate = { add_to_variable = { var = nwb_riots value = 1 } }
+    immediate = { hidden_effect = { add_to_variable = { var = nwb_riots value = 1 } } }
     option = {
         name = nwbills.2.a
         ai_chance = { factor = 55 }
@@ -26,10 +26,11 @@ country_event = {
     }
     option = {
         name = nwbills.2.b
+        custom_effect_tooltip = nwb_shutdown_tt
         ai_chance = { factor = 45 }
         add_to_variable = { var = nw_tension value = 10 }
         clamp_variable = { var = nw_tension min = 0 max = 100 }
-        set_country_flag = { flag = nwb_act_strike days = 60 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 60 }
+        set_country_flag = { flag = nwb_act_strike days = 60 value = 1 } nwb_update_laws = yes country_event = { id = nwbills.4 days = 60 }
     }
 }
 
@@ -39,7 +40,7 @@ country_event = {
     desc = nwbills.3.d
     picture = GFX_report_event_german_reichstag_gathering
     is_triggered_only = yes
-    option = { name = nwbills.3.a }
+    option = { name = nwbills.3.a custom_effect_tooltip = nwb_agenda_tt }
 }
 
 country_event = {
@@ -65,6 +66,7 @@ country_event = {
     }
     option = {
         name = nwb_petition_no
+        custom_effect_tooltip = nwb_refuse_3_tt
         ai_chance = { factor = 30 }
         add_to_variable = { var = nw_tension value = 3 }
         nwb_petition_end = yes
@@ -87,6 +89,7 @@ country_event = {
     }
     option = {
         name = nwb_petition_no
+        custom_effect_tooltip = nwb_refuse_7_tt
         ai_chance = { factor = 30 }
         add_to_variable = { var = nw_tension value = 7 }
         nwb_petition_end = yes

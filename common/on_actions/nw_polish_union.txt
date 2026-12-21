@@ -1,6 +1,32 @@
 on_actions = {
     # Release by treaty, a successful rebellion and a scripted peace can all
     # occur between weekly pulses. Only the three principals need a fallback.
+    on_daily = {
+        effect = {
+            if = {
+                limit = { tag = GAL NOT = { has_country_flag = nwpl_united } }
+                if = {
+                    limit = { is_subject = no NOT = { has_cosmetic_tag = NW_PL_LESSER } }
+                    nwpl_lwow_cabinet = yes
+                }
+                else_if = { limit = { is_subject = yes has_cosmetic_tag = NW_PL_LESSER } drop_cosmetic_tag = yes }
+            }
+            if = {
+                limit = { nwpl_part = yes }
+                if = { limit = { has_country_flag = nwpl_in_league OR = { is_subject = yes is_in_faction = no } } clr_country_flag = nwpl_in_league }
+                if = {
+                    limit = { is_in_faction = no nwpl_ally = yes
+                        OR = {
+                            AND = { NOT = { tag = POL } POL = { nwpl_ally = yes } }
+                            AND = { NOT = { tag = GAL } GAL = { nwpl_ally = yes } }
+                            AND = { NOT = { has_country_flag = nwpl_posen } has_global_flag = nwpl_west_exists event_target:nwpl_west = { nwpl_ally = yes } }
+                        }
+                    }
+                    nwpl_alliance = yes
+                }
+            }
+        }
+    }
     on_weekly = {
         effect = {
             if = {

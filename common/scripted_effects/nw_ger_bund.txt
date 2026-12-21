@@ -6,6 +6,19 @@ nwd_military = {
  clr_country_flag = nwb_reading_open
  clr_country_flag = nwb_petition_live
  add_ideas = nwd_generals
+ add_ideas = nwb_chancellor
+ set_party_name = { ideology = neutrality name = nwd_generals long_name = nwd_generals }
+ if = {
+    limit = { NOT = { has_country_flag = nwb_front_north } NOT = { has_country_flag = nwb_front_silesia } }
+    set_cosmetic_tag = NW_GER_STAFF
+    create_country_leader = {
+        name = "Курт фон Шлейхер"
+        picture = "gfx/leaders/NW/nw_ger_nwc_17.dds"
+        ideology = despotism
+        expire = "2000.1.1"
+        traits = { }
+    }
+ }
  mark_focus_tree_layout_dirty = yes
 }
 # Called in the member's scope. Membership is never inferred from being a German puppet.
@@ -315,7 +328,8 @@ nwd_resolve = {
     has_country_flag = nwd_promised
     check_variable = { nwd_candidate = 0 }
     has_country_flag = nwb_signed has_country_flag = nwb_budget
-    check_variable = { nwb_support > 198 }
+    has_country_flag = nwh_counted
+    nwh_balance = yes
    }
    set_variable = { nwd_candidate = 0 }
   }
