@@ -73,7 +73,7 @@ class GermanGuide(unittest.TestCase):
                 card = atom(val(mini, "spriteType"))
                 self.assertEqual(card, flag.replace("_flag_", "_card_"))
                 self.assertEqual(textures[card], textures[flag].replace("_page.", "_card."))
-                for sprite, size in ((flag, (280, 178)), (card, (176, 112))):
+                for sprite, size in ((flag, (280, 178)), (card, (210, 134))):
                     with (ROOT / textures[sprite]).open("rb") as src:
                         header = src.read(20)
                     self.assertEqual(header[:4], b"DDS ")
@@ -85,8 +85,8 @@ class GermanGuide(unittest.TestCase):
                 scale = float(val(mini, "scale"))
                 self.assertGreaterEqual(mx, x)
                 self.assertGreaterEqual(my, y)
-                self.assertLessEqual(my + 112 * scale, y + 29)
-                self.assertLessEqual(mx + 176 * scale, int(val(val(label, "position"), "x")))
+                self.assertLessEqual(my + 134 * scale, y + 29)
+                self.assertLessEqual(mx + 210 * scale, int(val(val(label, "position"), "x")))
                 self.assertLessEqual(int(val(val(label, "position"), "x")) + int(val(label, "maxWidth")), x + 202)
                 self.assertEqual(int(val(val(page, "position"), "y")) + 89,
                                  int(val(val(icons[route + "_face"], "position"), "y")) + 105)
@@ -104,6 +104,19 @@ class GermanGuide(unittest.TestCase):
                 self.assertFalse(face.endswith("_face"), key)
                 self.assertIn(face, sprites, key)
                 self.assertIn(flag, sprites, key)
+
+    def test_portrait_and_flag_share_a_baseline(self):
+        art = val(parse(read("interface/nw_ger_guide.gfx")), "spriteTypes")
+        textures = {atom(val(t, "name")): atom(val(t, "texturefile")) for t in vals(art, "spriteType")}
+        for key, tip in self.loc.items():
+            if not key.startswith("nwgr_tip") or "£" not in tip:
+                continue
+            with self.subTest(party=key):
+                face, flag = re.findall(r"£(GFX_\w+)£", tip)
+                for name, width in ((face, 100), (flag, 210)):
+                    with (ROOT / textures[name]).open("rb") as src:
+                        header = src.read(20)
+                    self.assertEqual(struct.unpack_from("<II", header, 12), (134, width))
 
     def test_links_follow_the_yellow_terms(self):
         zones = Counter()
