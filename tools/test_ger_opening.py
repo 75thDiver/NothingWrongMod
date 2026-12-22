@@ -81,7 +81,11 @@ class GermanOpening(TestCase):
     def test_preview_reproduces_every_real_government_and_front(self):
         gallery = val(parse(read("common/decisions/nw_fleet.txt")), "nwp_gallery")
         views = german_views(self.tree)
+        self.assertIsNone(val(gallery, "nwp_open_ger_front_silesia"))
+        self.assertIn("NW_DE_war_silesia_open", views["front_silesia"])
         for key, expected in views.items():
+            if key == "front_silesia":  # AI-only Polish ally
+                continue
             if key in ("start", "budget"):
                 continue
             with self.subTest(case=key):
@@ -106,12 +110,15 @@ class GermanOpening(TestCase):
         removed = {val(n.value, "ideology") for n in walk(preview) if n.key == "remove_country_leader_role"}
         self.assertEqual(removed, {n.key.removeprefix("nwp_cast_") for n in preview if n.key.startswith("nwp_cast_")})
         self.assertNotIn("retire_country_leader", {n.key for n in walk(preview)})
+        self.assertIsNone(val(preview, "nwp_ger_show_front_silesia"))
         for key in german_views(self.tree):
+            if key == "front_silesia":
+                continue
             if key in ("start", "budget"):
                 continue
             with self.subTest(case=key):
                 show = val(val(preview, "nwp_ger_show_" + key), "hidden_effect")
-                person = {"staff": "north", "front_court": "kaiser"}.get(key, key.removeprefix("front_"))
+                person = {"staff": "north", "front_court": "regent", "front_dnvp": "war_dnvp"}.get(key, key.removeprefix("front_"))
                 card = val(preview, "nwp_ger_card_" + person)
                 self.assertEqual("yes", val(show, "nwp_ger_card_" + person))
                 self.assertEqual("nwp_ger_snapshot", card[0].key)

@@ -9,6 +9,7 @@ scripted_gui = {
 		effects = {
 			nw_super_event_close_click = {
 				clr_country_flag = nw_cw_super_event_visible
+				nw_dispatch_next = yes
 			}
 		}
 	}
@@ -16,10 +17,17 @@ scripted_gui = {
  nw_republic_victory = {
   context_type = player_context
   window_name = "nw_republic_victory_window"
-  visible = { has_country_flag = nw_republic_victory_visible }
+  visible = {
+   has_country_flag = nw_republic_victory_visible
+   NOT = { has_country_flag = nw_cw_super_event_visible }
+   NOT = { has_country_flag = nw_alexei_tsar_lives_visible }
+  }
   ai_enabled = { always = no }
   effects = {
-   nw_republic_victory_close_click = { clr_country_flag = nw_republic_victory_visible }
+   nw_republic_victory_close_click = {
+    clr_country_flag = nw_republic_victory_visible
+    nw_dispatch_next = yes
+   }
   }
  }
 }

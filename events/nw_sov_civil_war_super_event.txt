@@ -13,8 +13,8 @@ country_event = {
 			set_global_flag = nw_cw_super_event_announced
 			every_country = {
 				limit = { is_ai = no }
-				set_country_flag = nw_cw_super_event_visible
-				scoped_play_song = "nw_workers_marseillaise"
+				set_country_flag = nw_cw_super_event_pending
+				nw_dispatch_next = yes
 			}
 		}
 	}
@@ -115,8 +115,8 @@ country_event = {
  immediate = {
   every_country = {
    limit = { is_ai = no }
-   set_country_flag = nw_republic_victory_visible
-   scoped_play_song = "nw_hymn_of_free_russia"
+   set_country_flag = nw_republic_victory_pending
+   nw_dispatch_next = yes
   }
  }
 }
@@ -152,4 +152,26 @@ country_event = {
 			log = "[NW CW] capitulation puppet loser=FIN overlord=SOV"
 		}
 	}
+}
+
+# Per viewer. This edition can wait behind a different front page.
+country_event = {
+ id = nw_russian_cw.7
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  set_country_flag = nw_cw_super_event_visible
+  scoped_play_song = "nw_workers_marseillaise"
+ }
+}
+
+# Per viewer. This edition can wait behind a different front page.
+country_event = {
+ id = nw_russian_cw.8
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  set_country_flag = nw_republic_victory_visible
+  scoped_play_song = "nw_hymn_of_free_russia"
+ }
 }

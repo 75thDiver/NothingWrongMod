@@ -1,6 +1,27 @@
 nw_dispatch_next = {
  if = {
-  limit = { NOT = { has_country_flag = nw_dispatch_open } }
+  limit = { nw_press_free = yes }
+  # The Russian editions used to open over one another. Only start the
+  # next viewer's track after the preceding page has actually closed.
+  if = {
+   limit = { has_country_flag = nw_cw_super_event_pending }
+   clr_country_flag = nw_cw_super_event_pending
+   country_event = { id = nw_russian_cw.7 }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_alexei_tsar_lives_pending }
+   clr_country_flag = nw_alexei_tsar_lives_pending
+   country_event = { id = nw_alexei_route.11 }
+  }
+  else_if = {
+   limit = { has_country_flag = nw_republic_victory_pending }
+   clr_country_flag = nw_republic_victory_pending
+   country_event = { id = nw_russian_cw.8 }
+  }
+  else = { nw_kir_show_next = yes }
+ }
+ if = {
+  limit = { nw_press_free = yes }
   if = {
    limit = { has_country_flag = nw_wait_fra }
    clr_country_flag = nw_wait_fra
@@ -14,6 +35,55 @@ nw_dispatch_next = {
    set_country_flag = nw_plate_hre
    set_country_flag = nw_dispatch_open
    scoped_play_song = "nw_dispatch_hre"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_gcw }
+   clr_country_flag = nw_wait_gcw
+   set_country_flag = nw_plate_gcw
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_gcw"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_kpd }
+   clr_country_flag = nw_wait_kpd
+   set_country_flag = nw_plate_kpd
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_kpd"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_court }
+   clr_country_flag = nw_wait_court
+   set_country_flag = nw_plate_court
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_court"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_dnvp }
+   clr_country_flag = nw_wait_dnvp
+   set_country_flag = nw_plate_dnvp
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_dnvp"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_union }
+   clr_country_flag = nw_wait_union
+   set_country_flag = nw_plate_union
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_union"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_spd }
+   clr_country_flag = nw_wait_spd
+   set_country_flag = nw_plate_spd
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_spd"
+  }
+  else_if = {
+   limit = { has_country_flag = nw_wait_council }
+   clr_country_flag = nw_wait_council
+   set_country_flag = nw_plate_council
+   set_country_flag = nw_dispatch_open
+   scoped_play_song = "nw_dispatch_council"
   }
   else_if = {
    limit = { has_country_flag = nw_wait_eng }
@@ -100,6 +170,62 @@ nw_bulletin_hre = {
  every_country = {
   limit = { is_ai = no }
   set_country_flag = nw_wait_hre
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_gcw = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_gcw
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_kpd = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_kpd
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_court = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_court
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_dnvp = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_dnvp
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_union = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_union
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_spd = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_spd
+  nw_dispatch_next = yes
+ }
+}
+
+nw_bulletin_council = {
+ every_country = {
+  limit = { is_ai = no }
+  set_country_flag = nw_wait_council
   nw_dispatch_next = yes
  }
 }

@@ -1,4 +1,4 @@
-"""Contracts for the three Polish administrations and the scripted armistices."""
+"""Contracts for the four Polish administrations and the scripted armistices."""
 from pathlib import Path
 import unittest
 
@@ -72,14 +72,15 @@ class PolishUnion(unittest.TestCase):
             else:
                 self.assertEqual(val(end, 'nwpl_armistice'), 'yes')
 
-    def test_all_six_pairs_have_matching_withdrawals(self):
+    def test_all_eight_pairs_have_matching_withdrawals(self):
         aid = val(self.effects, 'nwpl_reinforce')
         end = val(self.effects, 'nwpl_withdraw')
         names = ('east', 'west', 'south')
         wars = {f'nwpl_war_{a}_{b}' for a in names for b in names if a != b}
+        wars.update({"nwpl_war_silesia_east", "nwpl_war_silesia_south"})
         self.assertEqual({flag for flag in atoms(aid, 'set_country_flag') if flag.startswith('nwpl_war_')}, wars)
         self.assertEqual({flag for flag in atoms(end, 'clr_country_flag') if flag.startswith('nwpl_war_')}, wars)
-        self.assertEqual(atoms(aid, 'single_target_only'), ['yes'] * 6)
+        self.assertEqual(atoms(aid, 'single_target_only'), ['yes'] * 8)
         for block in (n.value for n in walk(end) if n.key == 'every_country'):
             self.assertIn(val(val(block, 'limit'), 'has_country_flag'), wars)
             self.assertEqual(atoms(block, 'white_peace'), ['event_target:nwpl_volunteer'])
@@ -89,7 +90,7 @@ class PolishUnion(unittest.TestCase):
         # start an intervention with them in the January 1936 test.
         aid = val(self.effects, 'nwpl_reinforce')
         pairs = [n.value for n in walk(aid) if n.key == 'add_to_war']
-        self.assertEqual(len(pairs), 6)
+        self.assertEqual(len(pairs), 8)
         self.assertFalse(any(n.key == 'declare_war_on' for n in walk(aid)))
         for join in pairs:
             self.assertEqual(val(join, 'targeted_alliance'), 'PREV.PREV')
@@ -97,7 +98,7 @@ class PolishUnion(unittest.TestCase):
             self.assertEqual(val(join, 'single_target_only'), 'yes')
         self.assertEqual(atoms(val(self.effects, 'nwpl_armistice'), 'nwdc_check_release'), ['yes'])
 
-    def test_dynamic_posen(self):
+    def test_posen_target(self):
         start = val(self.effects, 'nwpl_posen_start')
         self.assertEqual(val(start, 'save_global_event_target_as'), 'nwpl_west')
         self.assertIn('nwpl_posen', atoms(val(self.conditions, 'nwpl_three'), 'has_country_flag'))
@@ -119,6 +120,63 @@ class PolishUnion(unittest.TestCase):
         self.assertEqual(val(val(alternatives, 'event_target:nwpl_president'), 'is_ai'), 'yes')
         self.assertEqual(atoms(val(self.effects, 'nwpl_merge'), 'nwpl_ratification'), ['yes'])
         self.assertEqual(atoms(val(self.effects, 'nwpl_absorb'), 'has_country_flag'), ['nwpl_chair', 'nwpl_yes'])
+
+    def test_western_allies_are_not_enemies(self):
+        west = val(self.conditions, "nwpl_western")
+        self.assertCountEqual(atoms(west, "tag"), ["WPL", "SLP"])
+        split = read("common/scripted_effects/nw_ger_september.txt")
+        wars = val(split, "nwb_front_wars")
+        self.assertEqual(atoms(wars, "nwpl_western"), ["yes", "yes"])
+        self.assertEqual(atoms(val(split, "nwb_breakup"), "nwpl_silesia_start"), ["yes"])
+        self.assertIn("nwpl_fighting", atoms(val(self.effects, "nwpl_withdraw"), "has_country_flag"))
+        events = vals(read("events/nw_ger_september.txt"), "country_event")
+        choices = next(e for e in events if val(e, "id") == "nwsept.208")
+        play = next(o for o in vals(choices, "option") if val(o, "name") == "nwsept.208.posen")
+        self.assertEqual(val(val(val(play, "hidden_effect"), "WPL"), "change_tag_from"), "GER")
+        self.assertFalse(any(val(e, "id") == "nwsept.213" for e in events))
+
+    def test_assembly_is_in_posen_and_does_not_require_warsaw(self):
+        gate = val(self.conditions, "nwpl_three_west")
+        self.assertEqual(val(gate, "tag"), "WPL")
+        self.assertIsNone(val(gate, "POL"))
+        self.assertEqual(val(gate, "nwpl_free"), "yes")
+        for tag in ("GAL", "SLP"):
+            self.assertEqual(val(val(gate, tag), "nwpl_free"), "yes")
+            self.assertEqual(val(val(val(self.conditions, "nwpl_act_ready"), tag), "has_country_flag"), "nwpl_ratified")
+        act = val(self.effects, "nwpl_sign_act")
+        self.assertIn("nwpl_act_ready", [n.key for n in walk(act)])
+        self.assertCountEqual(atoms(act, "target"), ["SLP", "GAL"])
+        self.assertEqual(atoms(act, "transfer_troops"), ["yes", "yes"])
+        self.assertEqual(atoms(act, "set_cosmetic_tag"), ["NW_PL_SECOND"])
+        self.assertNotIn("nwpl_union_done", atoms(act, "set_global_flag"))
+        self.assertEqual(atoms(act, "nwpl_reinforce"), ["yes"])
+        self.assertFalse(atoms(act, "change_tag_from"))
+        self.assertEqual(atoms(val(self.effects, "nwpl_unite_east"), "target"), ["POL"])
+
+    def test_only_the_second_republic_unlocks_the_warsaw_programme(self):
+        tree = val(read("common/national_focus/nw_pol_free.txt"), "focus_tree")
+        paths = {val(f, "id"): f for f in vals(tree, "focus") if val(f, "id").startswith("NW_WPL_")}
+        self.assertEqual(len(paths), 8)
+        entry = paths["NW_WPL_poznan"]
+        self.assertEqual(val(val(entry, "allow_branch"), "has_country_flag"), "nwpl_second")
+        self.assertEqual(len(vals(paths["NW_WPL_border"], "prerequisite")), 2)
+        self.assertEqual(atoms(paths["NW_WPL_warsaw_act"], "nwpl_eastern_treaty"), ["yes"])
+        bonuses = val(read("common/dynamic_modifiers/nw_polish_union.txt"), "nwpl_vistula")
+        self.assertFalse(atoms(val(bonuses, "enable"), "is_core_of"))
+        states = val(val(paths["NW_WPL_reserve"], "completion_reward"), "hidden_effect")
+        self.assertCountEqual(atoms(val(val(states, "every_state"), "limit"), "is_core_of"), ["WPL", "POL"])
+        self.assertEqual(atoms(val(bonuses, "enable"), "has_war_with"), ["SOV"])
+        self.assertEqual(atoms(paths["NW_WPL_reserve"], "scope"), ["WPL"])
+
+    def test_warsaw_has_a_separate_clock_outside_the_russian_civil_war(self):
+        mission = val(read("common/decisions/nw_polish_union.txt")[0].value, "nwpl_warsaw_hold")
+        self.assertEqual(val(mission, "days_mission_timeout"), "365")
+        self.assertEqual(atoms(val(mission, "timeout_effect"), "nwpl_warsaw_peace"), ["yes"])
+        peace = val(self.effects, "nwpl_warsaw_peace")
+        self.assertEqual(atoms(peace, "white_peace"), ["SOV"])
+        self.assertEqual(atoms(peace, "nwpl_withdraw"), ["yes"])
+        self.assertEqual(atoms(val(self.effects, "nwpl_warsaw_rising"), "activate_mission"), ["nwpl_warsaw_hold"])
+        self.assertIn("nwpl_fighting", atoms(val(self.conditions, "nwpl_warsaw_can_rise"), "has_country_flag"))
 
     def test_programmes_are_visible_before_mandate(self):
         for file in ("pol", "pol_free"):

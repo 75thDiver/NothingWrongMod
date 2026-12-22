@@ -38,16 +38,17 @@ nwb_peacetime_colours = {
     else_if = { limit = { has_country_flag = nwb_front_court } set_cosmetic_tag = NW_GER_CONSTITUTION }
     else_if = { limit = { has_country_flag = nwb_front_fvp } set_cosmetic_tag = NW_GER_FVP }
     else_if = { limit = { has_country_flag = nwb_front_centre } set_cosmetic_tag = NW_GER_CENTRE }
-    else_if = { limit = { has_country_flag = nwb_front_dnvp } set_cosmetic_tag = NW_GER_DNVP }
+    else_if = { limit = { has_country_flag = nwb_front_dnvp } set_cosmetic_tag = NW_GER_DIRECTORATE }
     else_if = { limit = { has_country_flag = nwb_front_farm } set_cosmetic_tag = NW_GER_FARM }
     else_if = { limit = { has_country_flag = nwb_front_westarp } set_cosmetic_tag = NW_GER_WESTARP }
     else_if = { limit = { has_country_flag = nwb_front_nlp } set_cosmetic_tag = NW_GER_NLP }
     else_if = { limit = { has_country_flag = nwb_front_union } set_cosmetic_tag = NW_GER_UNION }
     else_if = { limit = { has_country_flag = nwb_front_north } set_cosmetic_tag = NW_GER_STAFF }
-    else_if = { limit = { has_country_flag = nwb_front_silesia } set_cosmetic_tag = NW_GER_SILESIA }
 }
 
 nwb_end_front = {
+    nwint_demobilise = yes
+    nwint_clean_bloc = yes
     nwa_clear_front = yes
     if = { limit = { tag = GER NOT = { has_country_flag = nwb_dynamic_front } } nwb_upper = yes nwb_census = yes nwb_regions = yes }
     clr_country_flag = nwb_second_wave
@@ -94,8 +95,11 @@ nwb_end_front = {
         clear_variable = nwb_backing
     }
     if = {
-        # After Berlin falls a dynamic winner can already match GER.
-        limit = { OR = { has_country_flag = nwb_dynamic_front NOT = { tag = GER } } }
+        # Opposition programmes follow the front, even when it held GER from day one.
+        limit = {
+            NOT = { has_country_flag = nwb_berlin_command }
+            OR = { has_country_flag = nwb_player_front has_country_flag = nwb_dynamic_front NOT = { tag = GER } }
+        }
         if = {
             limit = { has_country_flag = nwb_front_kpd }
             set_country_flag = nwb_intro_done
@@ -141,7 +145,6 @@ nwb_end_front = {
             set_country_flag = nwb_budget
             set_variable = { nwb_head = 5 }
             nwb_course_emergency = yes
-            add_ideas = nwb_chancellor
             clr_country_flag = nw_parliament_active
         }
         else_if = {
@@ -209,7 +212,7 @@ nwb_end_front = {
             set_country_flag = nwb_budget
             set_variable = { nwb_head = 15 }
             nwb_course_union = yes
-            add_ideas = nwb_chancellor
+            country_event = { id = nwint.30 days = 2 }
             clr_country_flag = nw_parliament_active
         }
         else_if = {
@@ -222,11 +225,15 @@ nwb_end_front = {
             clr_country_flag = nw_parliament_active
         }
         else_if = {
-            limit = { OR = { has_country_flag = nwb_front_north has_country_flag = nwb_front_silesia } }
+            limit = { has_country_flag = nwb_front_north }
             set_country_flag = nwb_successor
             set_variable = { nwb_head = 0 }
             nwb_course_crown = yes
             nwd_military = yes
+        }
+        else_if = {
+            limit = { nwpl_western = yes }
+            load_focus_tree = { tree = NW_POL_free_tree keep_completed = no }
         }
         else = { load_focus_tree = { tree = NW_generic_development keep_completed = no } }
     }
@@ -238,7 +245,13 @@ nwb_end_front = {
     if = {
         limit = { NOT = { has_country_flag = nwb_local_side } }
         nwb_peacetime_colours = yes
+        if = {
+            limit = { has_country_flag = nwint_broke_oath }
+            if = { limit = { has_idea = nwb_chancellor } remove_ideas = nwb_chancellor }
+        }
     }
+    clr_country_flag = nwb_player_front
+    clr_country_flag = nwb_berlin_command
     clr_country_flag = nwb_front_kpd
     clr_country_flag = nwb_front_spd
     clr_country_flag = nwb_front_fvp

@@ -36,17 +36,18 @@ class GermanFronts(TestCase):
             tags = [val(n.value, 'set_cosmetic_tag') for n in effect
                     if ballot(val(n.value, 'limit'), Counter({key: True}))]
             side = key.removeprefix('nwb_front_')
-            if side in ('bvp', 'rhein', 'city', 'polish'):
+            if side in ('bvp', 'rhein', 'city', 'polish', 'silesia'):
                 self.assertEqual(tags, [])
                 continue
             target = {'kpd': 'SOCIALIST', 'council': 'COUNCILS', 'spd': 'REPUBLIC', 'christ': 'REPUBLIC',
-                      'peace': 'REPUBLIC', 'nation': 'REPUBLIC', 'court': 'CONSTITUTION', 'north': 'STAFF'}.get(side, side.upper())
+                      'peace': 'REPUBLIC', 'nation': 'REPUBLIC', 'court': 'CONSTITUTION', 'north': 'STAFF',
+                      'dnvp': 'DIRECTORATE'}.get(side, side.upper())
             self.assertEqual(tags, ['NW_GER_' + target], side)
             for size in ('', 'medium', 'small'):
                 base = ROOT / 'gfx' / 'flags' / size
                 self.assertTrue((base / (tags[0] + '.tga')).is_file())
                 flags = {'fvp': 2, 'centre': 3, 'dnvp': 4, 'farm': 7, 'westarp': 8, 'nlp': 9,
-                         'union': 14, 'north': 17, 'silesia': 18}
+                         'union': 14, 'north': 17}
                 if side in flags:
                     self.assertEqual((base / (tags[0]+'.tga')).read_bytes(),
                                      (base / f'NWC_{flags[side]}.tga').read_bytes())
@@ -77,3 +78,93 @@ class GermanFronts(TestCase):
         self.assertEqual(len(transfers), len(set(transfers)))
         for who in transfers:
             self.assertIn('recruit_character = ' + who, read('history/general/nw_service.txt'))
+
+    def test_ger_is_reserved_for_german_contenders(self):
+        regions = {5: "BAY", 6: "RHI", 10: "HSA", 16: "WPL", 18: "SLP"}
+        effects = parse(read("common/scripted_effects/nw_ger_september.txt"))
+        switches = {v.key for v in walk(val(effects, "nwb_separatist_choice"))
+                    if isinstance(v.value, list) and val(v.value, "change_tag_from") == "GER"}
+        self.assertEqual(switches, set(regions.values()) - {"SLP"})
+        self.assertNotIn("create_dynamic_country", read("common/scripted_effects/nw_ger_kingdoms.txt"))
+        guard, = [val(n, "limit") for n in vals(val(self.breakup, "if"), "if")
+                  if val(n, "set_country_flag") == "nwb_choose_front"]
+        self.assertEqual(val(guard, "is_ai"), "no")
+        self.assertEqual(val(val(val(self.breakup, "if"), "limit"), "tag"), "GER")
+        setup = val(self.breakup, "if")
+        gates = {}
+        for branch in vals(setup, "if"):
+            front = next((node for node in branch if node.key.startswith("event_target:nwc_")), None)
+            if not front:
+                continue
+            index = int(front.key.split("_")[-1])
+            if index in regions:
+                tag = regions[index]
+                self.assertEqual(val(val(branch, tag), "save_global_event_target_as"), f"nwc_{index}")
+                self.assertEqual(val(val(val(branch, "limit"), tag), "exists"), "no")
+                self.assertNotIn("create_dynamic_country", [n.key for n in walk(branch)])
+                self.assertEqual(val(front.value, "load_oob"), f"nw_ger_front_{index}")
+                areas = {n.key for n in walk(branch) if n.key.isdigit() and val(n.value, "transfer_state_to") == tag}
+                self.assertIn(val(val(front.value, "set_capital"), "state"), areas)
+                if tag == "SLP":
+                    self.assertEqual(areas, {"67", "762"})
+                continue
+            binding = val(branch, "if")
+            with self.subTest(front=index):
+                self.assertEqual(val(binding, "save_global_event_target_as"), f"nwc_{index}")
+                self.assertEqual(val(binding, "set_country_flag"), "nwb_player_front")
+                self.assertNotIn("create_dynamic_country", [n.key for n in walk(binding)])
+                kept = {n.key for n in walk(binding) if n.key.isdigit()
+                        and val(n.value, "set_state_flag") == "nwb_player_district"}
+                moved = {n.key for n in walk(val(branch, "else")) if n.key.isdigit()
+                         and val(n.value, "transfer_state_to") == front.key}
+                self.assertEqual(kept, moved)
+                self.assertIn(val(val(front.value, "set_capital"), "state"), kept)
+                self.assertNotIn("64", kept)
+                gates[index + 1] = val(binding, "limit")
+        self.assertEqual(set(gates), set(range(1, 20)) - {i + 1 for i in regions})
+        for player in (False, True):
+            for choice in range(20):
+                flags = Counter(nwb_choose_front=player, nwb_allegiance=choice)
+                selected = [k for k, guard in gates.items() if ballot(guard, flags)]
+                self.assertEqual(selected, [choice] if player and choice in gates else [])
+
+    def test_preview_mandates_and_delayed_militia(self):
+        effects = parse(read("common/scripted_effects/nw_ger_september.txt"))
+        debug = val(parse(read("common/decisions/nw_ger_debug.txt")), "nwb_debug_war")
+        start = val(val(val(debug, "nwb_debug_mandate"), "complete_effect"), "hidden_effect")
+        order = [n.key for n in start]
+        self.assertLess(order.index("nwb_all_lists"), order.index("if"))
+        self.assertLess(order.index("nwp_reset_ger"), order.index("nwb_breakup"))
+        choices = {val(val(n.value, "set_variable"), "nwb_allegiance"):
+                   val(val(n.value, "limit"), "has_country_flag") for n in start
+                   if n.key in ("if", "else_if")}
+        militia = {val(val(n.value, "limit"), "has_country_flag"): val(n.value, "load_oob")
+                   for n in val(effects, "nwb_player_muster") if n.key in ("if", "else_if")}
+        self.assertEqual(len(choices), 18)
+        self.assertEqual(len(militia), 14)
+        for node in walk(self.breakup):
+            if not node.key.startswith("event_target:nwc_"):
+                continue
+            index = int(node.key.split("_")[-1])
+            flag = next(k for k in vals(node.value, "set_country_flag") if k.startswith("nwb_front_"))
+            if index == 18:
+                self.assertNotIn("19", choices)
+                self.assertNotIn(flag, militia)
+                continue
+            self.assertEqual(choices[str(index+1)], flag.replace("nwb_", "nwp_ger_"))
+            if index in (5, 6, 10, 16):
+                self.assertNotIn(flag, militia)
+                continue
+            self.assertEqual(militia[flag], f"nw_ger_front_{index}")
+            normal, = [n for n in vals(node.value, "if") if val(n, "load_oob")]
+            self.assertEqual(val(normal, "load_oob"), militia[flag])
+            self.assertEqual(val(val(val(normal, "limit"), "NOT"), "has_country_flag"), "nwb_player_front")
+        cabinet = val(effects, "nwb_separate_cabinet")
+        self.assertEqual(val(val(cabinet, "create_dynamic_country"), "save_global_event_target_as"), "nwb_berlin")
+        self.assertEqual(val(val(cabinet, "event_target:nwb_berlin"), "nwb_berlin_front"), "yes")
+        self.assertEqual(val(cabinet, "clear_global_event_target"), "nwb_berlin")
+        succession = next(n.value for n in val(self.fronts, "nwb_end_front")
+                          if val(n.value, "if") and val(val(n.value, "if"), "nwb_course_soviet"))
+        limit = val(succession, "limit")
+        self.assertIn("nwb_player_front", vals(val(limit, "OR"), "has_country_flag"))
+        self.assertEqual(val(val(limit, "NOT"), "has_country_flag"), "nwb_berlin_command")

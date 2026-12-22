@@ -1,0 +1,102 @@
+# A breakaway region negotiates independence under its own rules.
+nwint_active = {
+    has_global_flag = nw_september_lines
+    has_global_flag = nw_september_war
+    nwa_fighter = yes
+    NOT = { has_country_flag = nwb_regional }
+    NOT = { has_country_flag = nwb_local_side }
+}
+nwint_pending = {
+    tag = GER
+    exists = yes
+    has_capitulated = no
+    has_country_flag = nwint_vacant
+    NOT = { has_global_flag = nw_september_war }
+    NOT = { has_country_flag = nw_ger_war_started }
+}
+nwint_crown = {
+    OR = {
+        has_country_flag = nwb_front_court
+        has_country_flag = nwb_front_north
+        has_country_flag = nwb_front_westarp
+    }
+}
+nwint_workers = {
+    OR = {
+        has_country_flag = nwb_front_kpd
+        has_country_flag = nwb_front_spd
+        has_country_flag = nwb_front_council
+    }
+}
+nwint_right = {
+    OR = { has_country_flag = nwb_front_dnvp has_country_flag = nwb_front_union }
+}
+nwint_constitution = {
+    OR = {
+        has_country_flag = nwb_front_centre
+        has_country_flag = nwb_front_farm
+        has_country_flag = nwb_front_nlp
+        has_country_flag = nwb_front_christ
+    }
+}
+nwint_republic = {
+    OR = {
+        has_country_flag = nwb_front_fvp
+        has_country_flag = nwb_front_peace
+        has_country_flag = nwb_front_nation
+    }
+}
+# Only two independent fronts or a front and an existing bloc can negotiate.
+nwint_can_sign = {
+    nwint_active = yes
+    NOT = { has_country_flag = nwint_last_round }
+    OR = { is_in_faction = no has_country_flag = nwint_temporary }
+    nwint_crown = no
+}
+nwint_shared_target = {
+    any_enemy_country = {
+        nwa_fighter = yes
+        has_war_with = ROOT
+    }
+}
+nwint_candidate = {
+    nwint_can_sign = yes
+    has_war_with = ROOT
+    OR = { is_in_faction = no ROOT = { is_in_faction = no } }
+    OR = {
+        AND = { nwint_workers = yes ROOT = { nwint_workers = yes } }
+        AND = { nwint_constitution = yes ROOT = { nwint_constitution = yes } }
+        AND = { nwint_right = yes ROOT = { nwint_right = yes } }
+        AND = { nwint_republic = yes ROOT = { nwint_republic = yes } }
+    }
+    nwint_shared_target = yes
+}
+nwint_common_enemy = {
+    any_enemy_country = {
+        nwa_fighter = yes
+        has_war_with = FROM
+    }
+}
+nwint_partner = {
+    nwint_can_sign = yes
+    has_war_with = FROM
+    OR = { is_in_faction = no FROM = { is_in_faction = no } }
+    OR = {
+        AND = { nwint_workers = yes FROM = { nwint_workers = yes } }
+        AND = { nwint_constitution = yes FROM = { nwint_constitution = yes } }
+        AND = { nwint_right = yes FROM = { nwint_right = yes } }
+        AND = { nwint_republic = yes FROM = { nwint_republic = yes } }
+    }
+    nwint_common_enemy = yes
+}
+nwint_offer_alive = {
+    FROM = { nwint_can_sign = yes }
+    nwint_partner = yes
+}
+nwint_last_bloc = {
+    nwint_active = yes
+    OR = { has_country_flag = nwint_freikorps has_country_flag = nwint_temporary }
+    is_faction_leader = yes
+    any_other_country = { nwa_fighter = yes is_in_faction_with = PREV }
+    NOT = { any_other_country = { nwa_fighter = yes NOT = { is_in_faction_with = PREV } } }
+}

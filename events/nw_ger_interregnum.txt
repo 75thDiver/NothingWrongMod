@@ -1,0 +1,264 @@
+add_namespace = nwint
+
+news_event = {
+    id = nwint.1
+    title = nwint.1.t
+    desc = nwint.1.d
+    picture = GFX_news_event_gathering_protest
+    is_triggered_only = yes
+    major = yes
+    option = { name = nwint.1.a }
+}
+
+country_event = {
+    id = nwint.2
+    title = nwint.2.t
+    desc = nwint.2.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { nwint_pending = yes }
+    option = {
+        name = nwint.2.a
+        trigger = { nwint_pending = yes }
+        ai_chance = { factor = 45 }
+        add_political_power = -45
+        add_manpower = -4000
+        custom_effect_tooltip = nwint.limited
+        hidden_effect = { set_country_flag = nwint_partial }
+    }
+    option = {
+        name = nwint.2.b
+        ai_chance = { factor = 55 }
+        custom_effect_tooltip = nwint.full
+        if = {
+            limit = { nwint_pending = yes }
+            add_manpower = -8000
+            hidden_effect = { set_country_flag = nwint_desertion }
+        }
+    }
+}
+
+country_event = {
+    id = nwint.3
+    title = nwint.3.t
+    desc = nwint.3.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwint_pending = yes }
+    option = {
+        name = nwint.3.pledge
+        trigger = { check_variable = { nwb_allegiance > 0 } }
+        ai_chance = { factor = 0 }
+        custom_effect_tooltip = nwint.pledge
+        hidden_effect = { if = { limit = { nwint_pending = yes } nwb_breakup = yes } }
+    }
+    option = {
+        name = nwint.3.court
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = nwint.royal
+        hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 0 } nwb_breakup = yes } }
+    }
+    option = {
+        name = nwint.3.army
+        trigger = { is_ai = no }
+        ai_chance = { factor = 0 }
+        country_event = { id = nwint.4 }
+    }
+    option = {
+        name = nwint.3.civil
+        trigger = { is_ai = no }
+        ai_chance = { factor = 0 }
+        country_event = { id = nwint.5 }
+    }
+}
+country_event = {
+    id = nwint.4
+    title = nwint.4.t
+    desc = nwint.4.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwint_pending = yes }
+    option = { name = nwint.4.a trigger = { owns_state = 61 controls_state = 61 } hidden_effect = { set_country_flag = nwb_army if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 18 } nwb_breakup = yes } } }
+    option = { name = nwint.4.b trigger = { owns_state = 63 controls_state = 63 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 5 } nwb_breakup = yes } } }
+    option = { name = nwint.4.c trigger = { owns_state = 66 controls_state = 66 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 15 } nwb_breakup = yes } } }
+    option = { name = nwint.back country_event = { id = nwint.3 } }
+}
+country_event = {
+    id = nwint.5
+    title = nwint.5.t
+    desc = nwint.5.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { nwint_pending = yes }
+    option = { name = nwint.5.a trigger = { owns_state = 62 controls_state = 62 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 9 } nwb_breakup = yes } } }
+    option = { name = nwint.5.b trigger = { owns_state = 763 controls_state = 763 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 8 } nwb_breakup = yes } } }
+    option = { name = nwint.5.c trigger = { owns_state = 978 controls_state = 978 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 10 } nwb_breakup = yes } } }
+    option = { name = nwint.5.more country_event = { id = nwint.6 } }
+}
+country_event = {
+    id = nwint.6
+    title = nwint.6.t
+    desc = nwint.6.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { nwint_pending = yes }
+    option = { name = nwint.6.a trigger = { owns_state = 51 controls_state = 51 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 4 } nwb_breakup = yes } } }
+    option = { name = nwint.6.b trigger = { owns_state = 55 controls_state = 55 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 3 } nwb_breakup = yes } } }
+    option = { name = nwint.6.c trigger = { owns_state = 65 controls_state = 65 } hidden_effect = { if = { limit = { nwint_pending = yes } set_variable = { nwb_allegiance = 2 } nwb_breakup = yes } } }
+    option = { name = nwint.back country_event = { id = nwint.3 } }
+}
+
+country_event = {
+    id = nwint.10
+    title = nwint.10.t
+    desc = nwint.10.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwint_offer_alive = yes }
+    option = {
+        name = nwint.10.a
+        ai_chance = {
+            factor = 65
+            modifier = { factor = 2 surrender_progress > 0.3 }
+            modifier = { factor = 0.6 has_country_flag = nwb_front_nation }
+        }
+        custom_effect_tooltip = nwint.pact
+        hidden_effect = { nwint_accept = yes }
+    }
+    option = {
+        name = nwint.10.b
+        ai_chance = { factor = 35 }
+        hidden_effect = { if = { limit = { nwint_offer_alive = yes } FROM = { country_event = { id = nwint.12 } } } }
+    }
+}
+country_event = {
+    id = nwint.11
+    title = nwint.11.t
+    desc = nwint.11.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwint_active = yes has_country_flag = nwint_temporary }
+    option = { name = nwint.11.a }
+}
+country_event = {
+    id = nwint.12
+    title = nwint.12.t
+    desc = nwint.12.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { nwint_active = yes }
+    option = { name = nwint.12.a }
+}
+country_event = {
+    id = nwint.14
+    title = nwint.14.t
+    desc = nwint.14.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwint.14.a }
+}
+
+country_event = {
+    id = nwint.20
+    title = nwint.20.t
+    desc = nwint.20.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    trigger = { nwint_active = yes has_country_flag = nwint_convenor }
+    option = {
+        name = nwint.20.a
+        ai_chance = { factor = 65 }
+        add_political_power = -60
+        custom_effect_tooltip = nwint.accord
+        hidden_effect = {
+            if = { limit = { has_country_flag = nwint_convenor } set_country_flag = nwint_compromise nwint_table_motion = yes }
+        }
+    }
+    option = {
+        name = nwint.20.b
+        ai_chance = { factor = 35 }
+        custom_effect_tooltip = nwint.command
+        hidden_effect = { if = { limit = { has_country_flag = nwint_convenor } nwint_table_motion = yes } }
+    }
+}
+country_event = {
+    id = nwint.21
+    title = nwint.21.t
+    desc = { trigger = { FROM = { has_country_flag = nwint_compromise } } text = nwint.21.d }
+    desc = { trigger = { FROM = { NOT = { has_country_flag = nwint_compromise } } } text = nwint.21.order }
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { nwint_active = yes FROM = { has_country_flag = nwint_convenor } has_country_flag = nwint_freikorps }
+    option = {
+        name = nwint.21.a
+        ai_chance = { factor = 25 modifier = { factor = 12 FROM = { has_country_flag = nwint_compromise } } }
+        custom_effect_tooltip = nwint.sign
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = nwint_freikorps FROM = { has_country_flag = nwint_convenor } }
+                set_country_flag = nwint_signed
+                log = "NW German civil war: [This.GetTag] signed the agreement"
+            }
+        }
+    }
+    option = {
+        name = nwint.21.b
+        ai_chance = { factor = 75 }
+        custom_effect_tooltip = nwint.reject
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = nwint_freikorps FROM = { has_country_flag = nwint_convenor } }
+                log = "NW German civil war: [This.GetTag] refused the agreement"
+                FROM = { set_country_flag = nwint_refused }
+            }
+        }
+    }
+}
+country_event = {
+    id = nwint.22
+    title = nwint.22.t
+    desc = nwint.22.d
+    picture = GFX_report_event_german_reichstag_gathering
+    is_triggered_only = yes
+    option = { name = nwint.22.a }
+}
+
+# A missing delegate should not keep the civil war open forever.
+country_event = {
+    id = nwint.23
+    hidden = yes
+    is_triggered_only = yes
+    trigger = {
+        nwint_active = yes
+        has_country_flag = nwint_convenor
+        has_country_flag = nwint_signed
+        any_other_country = { nwa_fighter = yes has_country_flag = nwint_freikorps NOT = { has_country_flag = nwint_signed } }
+    }
+    immediate = {
+        log = "NW German civil war: command still missing after 35 days"
+        set_country_flag = nwint_refused
+    }
+}
+
+country_event = {
+    id = nwint.30
+    title = nwint.30.t
+    desc = nwint.30.d
+    picture = GFX_report_event_german_politician_speech
+    is_triggered_only = yes
+    trigger = { has_country_flag = nwint_broke_oath has_country_flag = nwb_union NOT = { has_country_flag = nwb_belligerent } }
+    option = {
+        name = nwint.30.a
+        ai_chance = { factor = 55 }
+        set_cosmetic_tag = NW_GER_UNION
+        add_political_power = 75
+        add_war_support = 0.05
+    }
+    option = {
+        name = nwint.30.b
+        ai_chance = { factor = 45 }
+        set_cosmetic_tag = NW_GER_REGENCY
+        set_country_flag = nwint_permanent_regent
+        add_ideas = nwint_regent_dictator
+    }
+}

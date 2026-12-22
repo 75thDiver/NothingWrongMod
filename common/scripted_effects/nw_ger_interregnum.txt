@@ -1,0 +1,306 @@
+# Normal play reaches this point only after the peaceful alternatives failed.
+# Debug layouts still invoke nwb_breakup directly.
+nwint_crisis = {
+    hidden_effect = {
+        if = {
+            limit = {
+                tag = GER has_capitulated = no has_civil_war = no
+                NOT = { has_country_flag = nwint_vacant }
+                NOT = { has_country_flag = nw_ger_war_started }
+                NOT = { has_global_flag = nw_september_war }
+            }
+            set_country_flag = nwint_vacant
+            set_country_flag = nwb_emergency_vote
+            clr_country_flag = nw_parliament_active
+            if = { limit = { has_idea = nwb_chancellor } remove_ideas = nwb_chancellor }
+            set_politics = { ruling_party = neutrality elections_allowed = no }
+            create_country_leader = {
+                name = "Пустой трон"
+                picture = "gfx/leaders/NW/nw_ger_empty_throne.dds"
+                ideology = nw_imperial_constitutionalism
+                expire = "2000.1.1"
+                traits = { }
+            }
+            news_event = { id = nwint.1 }
+            country_event = { id = nwint.2 days = 12 }
+            country_event = { id = nwint.3 days = 30 }
+            log = "NW German crisis: court in exile. Pledge=[?nwb_allegiance]"
+        }
+    }
+}
+
+nwint_regent = {
+    create_country_leader = {
+        name = "Август фон Макензен"
+        picture = "gfx/leaders/GER/portrait_ger_august_von_mackensen.dds"
+        ideology = nw_imperial_constitutionalism
+        expire = "2000.1.1"
+        traits = { }
+    }
+    set_country_flag = nwint_regency
+}
+
+# Only the royal parties and armies have a standing agreement. Assemble them
+# before the pairwise declarations, even when the player kept GER in opposition.
+nwint_found_freikorps = {
+    if = {
+        limit = {
+            nwint_crown = yes
+            is_in_faction = no
+            any_other_country = { nwa_fighter = yes nwint_crown = yes is_in_faction = no }
+        }
+        set_rule = { can_create_factions = yes }
+        create_faction = nwint_freikorps_name
+        set_rule = { can_create_factions = no }
+        if = {
+            limit = { is_faction_leader = yes }
+            set_country_flag = nwint_freikorps
+            save_event_target_as = nwint_hq
+            every_other_country = {
+                limit = { nwa_fighter = yes nwint_crown = yes is_in_faction = no }
+                save_event_target_as = nwint_ally
+                event_target:nwint_hq = { add_to_faction = event_target:nwint_ally }
+                if = { limit = { is_in_faction_with = event_target:nwint_hq } set_country_flag = nwint_freikorps }
+            }
+        }
+    }
+}
+
+nwint_deploy = {
+    every_country = {
+        limit = { nwa_fighter = yes has_country_flag = nwb_front_court }
+        nwint_regent = yes
+        nwint_found_freikorps = yes
+    }
+    # The capital may belong to another movement in a debug layout.
+    every_country = {
+        limit = { nwa_fighter = yes has_country_flag = nwb_front_westarp is_in_faction = no }
+        nwint_found_freikorps = yes
+    }
+    every_country = {
+        limit = { nwa_fighter = yes nwint_right = yes }
+        set_country_flag = nwint_broke_oath
+        if = { limit = { has_idea = nwb_chancellor } remove_ideas = nwb_chancellor }
+        nw_sync_subideology_effects = yes
+    }
+}
+
+# The defecting companies have already been deducted from the central reserve.
+# Do not transfer these formations during the initial division of regulars.
+nwint_deserters = {
+    if = {
+        limit = { has_country_flag = nwint_desertion }
+        every_country = {
+            limit = { nwa_fighter = yes has_country_flag = nwb_front_dnvp }
+            nwint_levy_0 = yes
+        }
+        clr_country_flag = nwint_desertion
+    }
+    else_if = {
+        limit = { has_country_flag = nwint_partial }
+        every_country = {
+            limit = { nwa_fighter = yes has_country_flag = nwb_front_dnvp }
+            add_manpower = 4000
+            add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = ROOT }
+        }
+        clr_country_flag = nwint_partial
+    }
+}
+
+nwint_invite = {
+    if = {
+        limit = { nwint_can_sign = yes }
+        every_enemy_country = {
+            limit = { nwint_candidate = yes }
+            country_event = { id = nwint.10 days = 1 }
+        }
+    }
+}
+
+nwint_create_bloc = {
+    set_rule = { can_create_factions = yes }
+    if = { limit = { nwint_workers = yes } create_faction = nwint_workers_name }
+    else_if = { limit = { nwint_right = yes } create_faction = nwint_right_name }
+    else_if = { limit = { nwint_constitution = yes } create_faction = nwint_constitution_name }
+    else = { create_faction = nwint_republic_name }
+    set_rule = { can_create_factions = no }
+    if = { limit = { is_faction_leader = yes } set_country_flag = nwint_temporary }
+}
+
+# Execute in the actual leader's scope, not necessarily the first signatory.
+nwint_admit = {
+    save_event_target_as = nwint_chair
+    every_country = {
+        limit = {
+            nwa_fighter = yes has_war_with = event_target:nwint_applicant
+            OR = { tag = event_target:nwint_chair is_in_faction_with = event_target:nwint_chair }
+        }
+        white_peace = event_target:nwint_applicant
+    }
+    add_to_faction = event_target:nwint_applicant
+    event_target:nwint_applicant = {
+        if = {
+            limit = { is_in_faction_with = event_target:nwint_chair }
+            set_country_flag = nwint_temporary
+            log = "NW armistice signed by [This.GetTag]"
+        }
+    }
+}
+
+nwint_accept = {
+    if = {
+        limit = { nwint_offer_alive = yes }
+        if = {
+            limit = { is_in_faction = no FROM = { is_in_faction = no } }
+            FROM = { nwint_create_bloc = yes }
+        }
+        if = {
+            limit = { is_in_faction = no }
+            save_event_target_as = nwint_applicant
+            FROM = { save_event_target_as = nwint_signer }
+        }
+        else = {
+            save_event_target_as = nwint_signer
+            FROM = { save_event_target_as = nwint_applicant }
+        }
+        every_country = {
+            limit = {
+                nwa_fighter = yes is_faction_leader = yes has_country_flag = nwint_temporary
+                OR = { tag = event_target:nwint_signer is_in_faction_with = event_target:nwint_signer }
+            }
+            nwint_admit = yes
+        }
+        if = { limit = { is_in_faction_with = FROM } FROM = { country_event = { id = nwint.11 } } }
+    }
+}
+
+# No external powers take part in the last round. Recreate only internal wars,
+# never the vanished fronts, the Polish alliance or the opening levies.
+nwint_break_bloc = {
+    every_country = {
+        limit = { nwa_fighter = yes OR = { has_country_flag = nwint_freikorps has_country_flag = nwint_temporary } }
+        set_country_flag = nwint_last_round
+        clr_country_flag = nwint_freikorps
+        clr_country_flag = nwint_temporary
+        clr_country_flag = nwint_convenor
+        clr_country_flag = nwint_signed
+        clr_country_flag = nwint_refused
+        clr_country_flag = nwint_compromise
+        if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+    }
+    every_country = {
+        limit = { nwa_fighter = yes has_country_flag = nwint_last_round }
+        if = { limit = { is_in_faction = yes } leave_faction = yes }
+    }
+    every_country = {
+        limit = { nwa_fighter = yes has_country_flag = nwint_last_round }
+        save_event_target_as = nwint_rival
+        every_other_country = {
+            limit = { nwa_fighter = yes has_country_flag = nwint_last_round NOT = { has_war_with = event_target:nwint_rival } }
+            declare_war_on = { target = event_target:nwint_rival type = annex_everything }
+        }
+        if = { limit = { is_ai = no } country_event = { id = nwint.14 } }
+    }
+    clr_global_flag = nwint_congress
+    log = "NW German civil war: internal truce over"
+}
+
+nwint_last_round_check = {
+    if = {
+        limit = { has_country_flag = nwint_freikorps }
+        if = {
+            limit = { NOT = { has_global_flag = nwint_congress } }
+            set_global_flag = nwint_congress
+            if = {
+                limit = { is_ai = yes any_other_country = { nwa_fighter = yes has_country_flag = nwint_freikorps is_ai = no } }
+                random_other_country = {
+                    limit = { nwa_fighter = yes has_country_flag = nwint_freikorps is_ai = no }
+                    nwint_call_congress = yes
+                }
+            }
+            else = { nwint_call_congress = yes }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = nwint_temporary }
+        log = "NW German civil war: temporary front ended [This.GetTag]"
+        nwint_break_bloc = yes
+    }
+}
+
+nwint_call_congress = {
+    set_country_flag = nwint_convenor
+    log = "NW German civil war: convening the royal commands [This.GetTag]"
+    country_event = { id = nwint.20 days = 1 }
+}
+
+nwint_table_motion = {
+    set_country_flag = nwint_signed
+    country_event = { id = nwint.23 days = 35 }
+    log = "NW German civil war: terms sent by [This.GetTag]"
+    every_other_country = {
+        limit = { nwa_fighter = yes has_country_flag = nwint_freikorps }
+        country_event = { id = nwint.21 days = 1 }
+    }
+}
+
+nwint_congress_count = {
+    if = {
+        limit = { has_country_flag = nwint_signed has_country_flag = nwint_refused }
+        log = "NW German civil war: no agreement among the royal commands"
+        nwint_break_bloc = yes
+    }
+    else_if = {
+        limit = {
+            has_country_flag = nwint_signed
+            NOT = { any_other_country = { nwa_fighter = yes NOT = { has_country_flag = nwint_signed } } }
+        }
+        save_event_target_as = nwint_government
+        every_country = {
+            limit = { nwa_fighter = yes has_country_flag = nwint_freikorps is_faction_leader = yes }
+            dismantle_faction = yes
+        }
+        every_other_country = {
+            limit = { nwa_fighter = yes has_country_flag = nwint_freikorps has_country_flag = nwint_signed }
+            save_event_target_as = nwint_command
+            nwint_demobilise = yes
+            nwa_clear_front = yes
+            clr_country_flag = nwb_belligerent
+            clr_country_flag = nw_fragment
+            nwint_clean_bloc = yes
+            event_target:nwint_government = { annex_country = { target = event_target:nwint_command transfer_troops = yes } }
+        }
+        if = { limit = { has_country_flag = nwint_compromise } add_stability = 0.04 }
+        clr_global_flag = nwint_congress
+        country_event = { id = nwint.22 }
+        log = "NW German civil war: single royal government [This.GetTag]"
+    }
+}
+
+nwint_clean_bloc = {
+    if = {
+        limit = { OR = { has_country_flag = nwint_temporary has_country_flag = nwint_freikorps } is_faction_leader = yes }
+        dismantle_faction = yes
+    }
+    clr_country_flag = nwint_last_round
+    clr_country_flag = nwint_freikorps
+    clr_country_flag = nwint_temporary
+    clr_country_flag = nwint_convenor
+    clr_country_flag = nwint_refused
+    clr_country_flag = nwint_signed
+    clr_country_flag = nwint_compromise
+    clr_country_flag = nwint_regency
+}
+
+nwint_fall = {
+    nwint_demobilise = yes
+    if = { limit = { has_country_flag = nwint_convenor } clr_global_flag = nwint_congress }
+    # Succession in the alliance is handled by the engine on annexation.
+    clr_country_flag = nwint_convenor
+    clr_country_flag = nwint_temporary
+    clr_country_flag = nwint_freikorps
+    clr_country_flag = nwint_last_round
+    clr_country_flag = nwint_signed
+    clr_country_flag = nwint_refused
+    clr_country_flag = nwint_regency
+}

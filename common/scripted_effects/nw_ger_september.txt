@@ -95,17 +95,30 @@ nwb_breakup = {
         nwb_upper = yes
         nwb_census = yes
         log = "NW split: candidate=[?nwd_candidate] player front=[?nwb_allegiance] risk=[?nwb_risk] failures=[?nwb_fails]"
+        clr_country_flag = nwint_vacant
         nwb_war_setup = yes
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
-        nwb_berlin_front = yes
+        # Only German contenders keep GER. Regional governments use their own tags.
+        if = {
+            limit = { is_ai = no check_variable = { nwb_allegiance > 0 } owns_state = 64 controls_state = 64 }
+            set_country_flag = nwb_choose_front
+        }
         if = {
             limit = {
                 owns_state = 57
                 controls_state = 57
                 NOT = { check_variable = { nwb_head = 1 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_0 }
-            if = { limit = { owns_state = 57 controls_state = 57 } 57 = { transfer_state_to = event_target:nwc_0 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 1 } }
+                save_global_event_target_as = nwc_0
+                set_country_flag = nwb_player_front
+                57 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_0 }
+                if = { limit = { owns_state = 57 controls_state = 57 } 57 = { transfer_state_to = event_target:nwc_0 } }
+            }
             event_target:nwc_0 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -124,10 +137,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_0
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_0 }
                 set_country_flag = nwb_front_kpd
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -136,8 +149,16 @@ nwb_breakup = {
                 controls_state = 65
                 NOT = { check_variable = { nwb_head = 2 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_1 }
-            if = { limit = { owns_state = 65 controls_state = 65 } 65 = { transfer_state_to = event_target:nwc_1 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 2 } }
+                save_global_event_target_as = nwc_1
+                set_country_flag = nwb_player_front
+                65 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_1 }
+                if = { limit = { owns_state = 65 controls_state = 65 } 65 = { transfer_state_to = event_target:nwc_1 } }
+            }
             event_target:nwc_1 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -156,7 +177,7 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_1
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_1 }
                 set_country_flag = nwb_front_spd
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
                 if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
@@ -168,8 +189,16 @@ nwb_breakup = {
                 controls_state = 55
                 NOT = { check_variable = { nwb_head = 3 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_2 }
-            if = { limit = { owns_state = 55 controls_state = 55 } 55 = { transfer_state_to = event_target:nwc_2 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 3 } }
+                save_global_event_target_as = nwc_2
+                set_country_flag = nwb_player_front
+                55 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_2 }
+                if = { limit = { owns_state = 55 controls_state = 55 } 55 = { transfer_state_to = event_target:nwc_2 } }
+            }
             event_target:nwc_2 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -188,10 +217,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_2
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_2 }
                 set_country_flag = nwb_front_fvp
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -200,8 +229,16 @@ nwb_breakup = {
                 controls_state = 51
                 NOT = { check_variable = { nwb_head = 4 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_3 }
-            if = { limit = { owns_state = 51 controls_state = 51 } 51 = { transfer_state_to = event_target:nwc_3 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 4 } }
+                save_global_event_target_as = nwc_3
+                set_country_flag = nwb_player_front
+                51 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_3 }
+                if = { limit = { owns_state = 51 controls_state = 51 } 51 = { transfer_state_to = event_target:nwc_3 } }
+            }
             event_target:nwc_3 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -220,10 +257,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_3
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_3 }
                 set_country_flag = nwb_front_centre
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -232,9 +269,18 @@ nwb_breakup = {
                 controls_state = 63
                 NOT = { check_variable = { nwb_head = 5 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_4 }
-            if = { limit = { owns_state = 63 controls_state = 63 } 63 = { transfer_state_to = event_target:nwc_4 } }
-            if = { limit = { owns_state = 807 controls_state = 807 } 807 = { transfer_state_to = event_target:nwc_4 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 5 } }
+                save_global_event_target_as = nwc_4
+                set_country_flag = nwb_player_front
+                63 = { set_state_flag = nwb_player_district }
+                if = { limit = { owns_state = 807 controls_state = 807 } 807 = { set_state_flag = nwb_player_district } }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_4 }
+                if = { limit = { owns_state = 63 controls_state = 63 } 63 = { transfer_state_to = event_target:nwc_4 } }
+                if = { limit = { owns_state = 807 controls_state = 807 } 807 = { transfer_state_to = event_target:nwc_4 } }
+            }
             event_target:nwc_4 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -247,34 +293,29 @@ nwb_breakup = {
                 create_country_leader = {
                     name = "Альфред Гугенберг"
                     picture = "gfx/leaders/NW/nw_ger_dnvp.dds"
-                    ideology = nw_national_monarchism
+                    ideology = nw_integral_nationalism
                     expire = "2000.1.1"
                     traits = { }
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_4
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_4 }
                 set_country_flag = nwb_front_dnvp
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
             limit = {
+                BAY = { exists = no }
                 owns_state = 53
                 controls_state = 53
                 has_country_flag = nwb_movement_bvp
             }
-            if = {
-                limit = { BAY = { exists = no } }
-                BAY = { save_global_event_target_as = nwc_5 }
-            }
-            else = {
-                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_5 }
-            }
-            if = { limit = { owns_state = 53 controls_state = 53 } 53 = { transfer_state_to = event_target:nwc_5 } }
-            if = { limit = { owns_state = 52 controls_state = 52 } 52 = { transfer_state_to = event_target:nwc_5 } }
-            if = { limit = { owns_state = 54 controls_state = 54 } 54 = { transfer_state_to = event_target:nwc_5 } }
+            53 = { transfer_state_to = BAY }
+            if = { limit = { owns_state = 52 controls_state = 52 } 52 = { transfer_state_to = BAY } }
+            if = { limit = { owns_state = 54 controls_state = 54 } 54 = { transfer_state_to = BAY } }
+            BAY = { save_global_event_target_as = nwc_5 }
             event_target:nwc_5 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -296,17 +337,17 @@ nwb_breakup = {
                 load_oob = nw_ger_front_5
                 set_country_flag = nwb_front_bvp set_country_flag = nwb_regional
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
             limit = {
+                RHI = { exists = no }
                 owns_state = 42
                 controls_state = 42
                 has_country_flag = nwb_movement_rhein
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_6 }
-            if = { limit = { owns_state = 42 controls_state = 42 } 42 = { transfer_state_to = event_target:nwc_6 } }
+            42 = { transfer_state_to = RHI }
+            RHI = { save_global_event_target_as = nwc_6 }
             event_target:nwc_6 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -328,7 +369,6 @@ nwb_breakup = {
                 load_oob = nw_ger_front_6
                 set_country_flag = nwb_front_rhein set_country_flag = nwb_regional
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
             }
         }
         if = {
@@ -337,9 +377,18 @@ nwb_breakup = {
                 controls_state = 763
                 NOT = { check_variable = { nwb_head = 8 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_7 }
-            if = { limit = { owns_state = 763 controls_state = 763 } 763 = { transfer_state_to = event_target:nwc_7 } }
-            if = { limit = { owns_state = 188 controls_state = 188 } 188 = { transfer_state_to = event_target:nwc_7 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 8 } }
+                save_global_event_target_as = nwc_7
+                set_country_flag = nwb_player_front
+                763 = { set_state_flag = nwb_player_district }
+                if = { limit = { owns_state = 188 controls_state = 188 } 188 = { set_state_flag = nwb_player_district } }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_7 }
+                if = { limit = { owns_state = 763 controls_state = 763 } 763 = { transfer_state_to = event_target:nwc_7 } }
+                if = { limit = { owns_state = 188 controls_state = 188 } 188 = { transfer_state_to = event_target:nwc_7 } }
+            }
             event_target:nwc_7 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -358,10 +407,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_7
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_7 }
                 set_country_flag = nwb_front_farm
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -370,8 +419,16 @@ nwb_breakup = {
                 controls_state = 62
                 NOT = { check_variable = { nwb_head = 9 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_8 }
-            if = { limit = { owns_state = 62 controls_state = 62 } 62 = { transfer_state_to = event_target:nwc_8 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 9 } }
+                save_global_event_target_as = nwc_8
+                set_country_flag = nwb_player_front
+                62 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_8 }
+                if = { limit = { owns_state = 62 controls_state = 62 } 62 = { transfer_state_to = event_target:nwc_8 } }
+            }
             event_target:nwc_8 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -390,10 +447,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_8
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_8 }
                 set_country_flag = nwb_front_westarp
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -402,8 +459,16 @@ nwb_breakup = {
                 controls_state = 978
                 NOT = { check_variable = { nwb_head = 10 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_9 }
-            if = { limit = { owns_state = 978 controls_state = 978 } 978 = { transfer_state_to = event_target:nwc_9 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 10 } }
+                save_global_event_target_as = nwc_9
+                set_country_flag = nwb_player_front
+                978 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_9 }
+                if = { limit = { owns_state = 978 controls_state = 978 } 978 = { transfer_state_to = event_target:nwc_9 } }
+            }
             event_target:nwc_9 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -422,22 +487,23 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_9
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_9 }
                 set_country_flag = nwb_front_nlp
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
             limit = {
+                HSA = { exists = no }
                 owns_state = 58
                 controls_state = 58
                 has_country_flag = nwb_movement_city
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_10 }
-            if = { limit = { owns_state = 58 controls_state = 58 } 58 = { transfer_state_to = event_target:nwc_10 } }
-            if = { limit = { owns_state = 909 controls_state = 909 } 909 = { transfer_state_to = event_target:nwc_10 } }
-            if = { limit = { owns_state = 912 controls_state = 912 } 912 = { transfer_state_to = event_target:nwc_10 } }
+            58 = { add_core_of = HSA transfer_state_to = HSA }
+            if = { limit = { owns_state = 909 controls_state = 909 } 909 = { add_core_of = HSA transfer_state_to = HSA } }
+            if = { limit = { owns_state = 912 controls_state = 912 } 912 = { add_core_of = HSA transfer_state_to = HSA } }
+            HSA = { save_global_event_target_as = nwc_10 }
             event_target:nwc_10 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -459,7 +525,6 @@ nwb_breakup = {
                 load_oob = nw_ger_front_10
                 set_country_flag = nwb_front_city set_country_flag = nwb_regional
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
             }
         }
         if = {
@@ -468,8 +533,16 @@ nwb_breakup = {
                 controls_state = 50
                 NOT = { check_variable = { nwb_head = 12 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_11 }
-            if = { limit = { owns_state = 50 controls_state = 50 } 50 = { transfer_state_to = event_target:nwc_11 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 12 } }
+                save_global_event_target_as = nwc_11
+                set_country_flag = nwb_player_front
+                50 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_11 }
+                if = { limit = { owns_state = 50 controls_state = 50 } 50 = { transfer_state_to = event_target:nwc_11 } }
+            }
             event_target:nwc_11 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -488,10 +561,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_11
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_11 }
                 set_country_flag = nwb_front_christ
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -500,8 +573,16 @@ nwb_breakup = {
                 controls_state = 56
                 NOT = { check_variable = { nwb_head = 13 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_12 }
-            if = { limit = { owns_state = 56 controls_state = 56 } 56 = { transfer_state_to = event_target:nwc_12 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 13 } }
+                save_global_event_target_as = nwc_12
+                set_country_flag = nwb_player_front
+                56 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_12 }
+                if = { limit = { owns_state = 56 controls_state = 56 } 56 = { transfer_state_to = event_target:nwc_12 } }
+            }
             event_target:nwc_12 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -520,10 +601,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_12
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_12 }
                 set_country_flag = nwb_front_council
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -532,8 +613,16 @@ nwb_breakup = {
                 controls_state = 60
                 NOT = { check_variable = { nwb_head = 14 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_13 }
-            if = { limit = { owns_state = 60 controls_state = 60 } 60 = { transfer_state_to = event_target:nwc_13 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 14 } }
+                save_global_event_target_as = nwc_13
+                set_country_flag = nwb_player_front
+                60 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_13 }
+                if = { limit = { owns_state = 60 controls_state = 60 } 60 = { transfer_state_to = event_target:nwc_13 } }
+            }
             event_target:nwc_13 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -552,10 +641,10 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_13
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_13 }
                 set_country_flag = nwb_front_peace
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -564,8 +653,16 @@ nwb_breakup = {
                 controls_state = 66
                 NOT = { check_variable = { nwb_head = 15 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_14 }
-            if = { limit = { owns_state = 66 controls_state = 66 } 66 = { transfer_state_to = event_target:nwc_14 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 15 } }
+                save_global_event_target_as = nwc_14
+                set_country_flag = nwb_player_front
+                66 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_14 }
+                if = { limit = { owns_state = 66 controls_state = 66 } 66 = { transfer_state_to = event_target:nwc_14 } }
+            }
             event_target:nwc_14 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -578,16 +675,16 @@ nwb_breakup = {
                 create_country_leader = {
                     name = "Генрих Класс"
                     picture = "gfx/leaders/NW/nw_ger_union.dds"
-                    ideology = nw_national_monarchism
+                    ideology = nw_integral_nationalism
                     expire = "2000.1.1"
                     traits = { }
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_14
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_14 }
                 set_country_flag = nwb_front_union
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
@@ -596,8 +693,16 @@ nwb_breakup = {
                 controls_state = 59
                 NOT = { check_variable = { nwb_head = 16 } }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_15 }
-            if = { limit = { owns_state = 59 controls_state = 59 } 59 = { transfer_state_to = event_target:nwc_15 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 16 } }
+                save_global_event_target_as = nwc_15
+                set_country_flag = nwb_player_front
+                59 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_15 }
+                if = { limit = { owns_state = 59 controls_state = 59 } 59 = { transfer_state_to = event_target:nwc_15 } }
+            }
             event_target:nwc_15 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -616,21 +721,22 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_15
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_15 }
                 set_country_flag = nwb_front_nation
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
             limit = {
+                WPL = { exists = no }
                 owns_state = 86
                 controls_state = 86
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_16 }
-            if = { limit = { owns_state = 86 controls_state = 86 } 86 = { transfer_state_to = event_target:nwc_16 } }
-            if = { limit = { owns_state = 68 controls_state = 68 } 68 = { transfer_state_to = event_target:nwc_16 } }
-            if = { limit = { owns_state = 85 controls_state = 85 } 85 = { transfer_state_to = event_target:nwc_16 } }
+            86 = { add_core_of = WPL transfer_state_to = WPL }
+            if = { limit = { owns_state = 68 controls_state = 68 } 68 = { add_core_of = WPL transfer_state_to = WPL } }
+            if = { limit = { owns_state = 85 controls_state = 85 } 85 = { add_core_of = WPL transfer_state_to = WPL } }
+            WPL = { save_global_event_target_as = nwc_16 }
             event_target:nwc_16 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -652,7 +758,6 @@ nwb_breakup = {
                 load_oob = nw_ger_front_16
                 set_country_flag = nwb_front_polish set_country_flag = nwb_regional
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
             }
         }
         if = {
@@ -661,8 +766,16 @@ nwb_breakup = {
                 controls_state = 61
                 OR = { check_variable = { nwb_risk > 9 } has_country_flag = nwb_army has_country_flag = nwb_martial }
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_17 }
-            if = { limit = { owns_state = 61 controls_state = 61 } 61 = { transfer_state_to = event_target:nwc_17 } }
+            if = {
+                limit = { has_country_flag = nwb_choose_front check_variable = { nwb_allegiance = 18 } }
+                save_global_event_target_as = nwc_17
+                set_country_flag = nwb_player_front
+                61 = { set_state_flag = nwb_player_district }
+            }
+            else = {
+                create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_17 }
+                if = { limit = { owns_state = 61 controls_state = 61 } 61 = { transfer_state_to = event_target:nwc_17 } }
+            }
             event_target:nwc_17 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
@@ -681,56 +794,63 @@ nwb_breakup = {
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
-                load_oob = nw_ger_front_17
+                if = { limit = { NOT = { has_country_flag = nwb_player_front } } load_oob = nw_ger_front_17 }
                 set_country_flag = nwb_front_north
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
+                if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
             }
         }
         if = {
             limit = {
-                owns_state = 5
-                controls_state = 5
-                OR = { check_variable = { nwb_risk > 9 } has_country_flag = nwb_army has_country_flag = nwb_martial }
+                SLP = { exists = no }
+                owns_state = 762
+                controls_state = 762
             }
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwc_18 }
-            if = { limit = { owns_state = 5 controls_state = 5 } 5 = { transfer_state_to = event_target:nwc_18 } }
-            if = { limit = { owns_state = 67 controls_state = 67 } 67 = { transfer_state_to = event_target:nwc_18 } }
-            if = { limit = { owns_state = 762 controls_state = 762 } 762 = { transfer_state_to = event_target:nwc_18 } }
+            762 = { add_core_of = SLP transfer_state_to = SLP }
+            if = { limit = { owns_state = 67 controls_state = 67 } 67 = { add_core_of = SLP transfer_state_to = SLP } }
+            SLP = { save_global_event_target_as = nwc_18 }
             event_target:nwc_18 = {
                 set_country_flag = nwb_belligerent
                 set_country_flag = nw_fragment
                 set_rule = { can_join_factions = no can_create_factions = no }
-                set_capital = { state = 5 }
+                set_capital = { state = 762 }
                 set_cosmetic_tag = NWC_18
-                set_politics = { ruling_party = neutrality elections_allowed = no }
-                set_popularities = { neutrality = 100 }
-                set_party_name = { ideology = neutrality name = nwb_faction18 long_name = nwb_faction18 }
+                set_politics = { ruling_party = democratic elections_allowed = no }
+                set_popularities = { democratic = 100 }
+                set_party_name = { ideology = democratic name = nwb_faction18 long_name = nwb_faction18 }
                 create_country_leader = {
-                    name = "Курт фон Хаммерштейн-Экворд"
-                    picture = "gfx/leaders/NW/nw_ger_nwc_18.dds"
-                    ideology = despotism
+                    name = "Силезский народный совет"
+                    picture = "gfx/leaders/NW/civil_war/collective/Portrait_CW_Collective_POL.png"
+                    ideology = liberalism
                     expire = "2000.1.1"
                     traits = { }
                 }
                 set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
                 add_manpower = 35000
                 load_oob = nw_ger_front_18
-                set_country_flag = nwb_front_silesia
+                set_country_flag = nwb_front_silesia set_country_flag = nwb_regional
                 load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-                reserve_dynamic_country = no
             }
         }
+        clr_country_flag = nwb_choose_front
+        if = {
+            limit = { has_country_flag = nwb_player_front }
+            nwb_separate_cabinet = yes
+        }
+        else = { nwb_berlin_front = yes }
+        log = "NW fronts: [This.GetTag] [This.GetName] leader=[This.GetLeader] mandate=[?nwb_allegiance]"
         every_country = {
             limit = { exists = yes has_country_flag = nwb_belligerent }
             nwb_field_command = yes
         }
+        nwint_deploy = yes
         nwb_front_wars = yes
-        # Join the Poznań wars only after the opposing fronts exist.
+        # Start both independence clocks once the joint German front exists.
         every_country = {
             limit = { exists = yes has_country_flag = nwb_front_polish has_country_flag = nwb_belligerent }
             nwpl_posen_start = yes
         }
+        if = { limit = { SLP = { exists = yes has_country_flag = nwb_front_silesia } } SLP = { nwpl_silesia_start = yes } }
         if = {
             limit = { OR = { has_country_flag = nwb_dispatch_1 has_country_flag = nwb_dispatch_2 } }
             country_event = { id = nwlands.10 days = 1 }
@@ -739,7 +859,10 @@ nwb_breakup = {
         set_country_flag = nwb_field_orders
         country_event = { id = nwsept.215 days = 1 }
         mark_focus_tree_layout_dirty = yes
-        nwb_follow_mandate = yes
+        nwb_separatist_choice = yes
+        if = { limit = { is_ai = no } set_country_flag = nwint_wait_posen }
+        else = { country_event = { id = nwsept.208 days = 1 } }
+        nw_bulletin_gcw = yes
     }
 }
 nwb_front_wars = {
@@ -748,7 +871,12 @@ nwb_front_wars = {
         limit = { exists = yes has_country_flag = nwb_belligerent }
         save_event_target_as = nwc_first
         every_other_country = {
-            limit = { exists = yes has_country_flag = nwb_belligerent NOT = { has_war_with = event_target:nwc_first } }
+            limit = {
+                exists = yes has_country_flag = nwb_belligerent
+                NOT = { has_war_with = event_target:nwc_first }
+                NOT = { is_in_faction_with = event_target:nwc_first }
+                NOT = { AND = { nwpl_western = yes event_target:nwc_first = { nwpl_western = yes } } }
+            }
             declare_war_on = { target = event_target:nwc_first type = annex_everything }
         }
     }
@@ -778,116 +906,119 @@ nwb_recover = {
     }
 }
 
-# Only move the human player after the front, OOB and war have been established.
-# An incumbent already leads its own side in Berlin.
-nwb_follow_mandate = {
+# Preserve the original split. Only the tag assigned to each participant changes.
+# Berlin gets the remainder after all existing party and regional allocations.
+nwb_separate_cabinet = {
+    create_dynamic_country = {
+        original_tag = GER
+        reserve_dynamic_country = yes
+        save_global_event_target_as = nwb_berlin
+    }
+    every_owned_state = {
+        limit = { NOT = { has_state_flag = nwb_player_district } }
+        transfer_state_to = event_target:nwb_berlin
+    }
+    every_owned_state = {
+        limit = { has_state_flag = nwb_player_district }
+        clr_state_flag = nwb_player_district
+    }
+    event_target:nwb_berlin = {
+        set_country_flag = nwb_berlin_command
+        set_country_flag = nwb_belligerent
+        set_country_flag = nw_fragment
+        set_country_flag = nw_ger_war_started
+        set_rule = { can_join_factions = no can_create_factions = no }
+        set_capital = { state = 64 }
+        set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+        set_variable = { nwb_head = GER.nwb_head }
+        set_country_flag = nwb_successor
+        if = { limit = { check_variable = { nwb_head = 1 } } nwb_form_kpd = yes }
+        else_if = { limit = { check_variable = { nwb_head = 2 } } nwb_form_spd = yes }
+        else_if = { limit = { check_variable = { nwb_head = 3 } } nwb_form_fvp = yes }
+        else_if = { limit = { check_variable = { nwb_head = 4 } } nwb_form_centre = yes }
+        else_if = { limit = { check_variable = { nwb_head = 5 } } nwb_form_dnvp = yes }
+        else_if = { limit = { check_variable = { nwb_head = 8 } } nwb_form_farm = yes }
+        else_if = { limit = { check_variable = { nwb_head = 9 } } nwb_form_westarp = yes }
+        else_if = { limit = { check_variable = { nwb_head = 10 } } nwb_form_nlp = yes }
+        else_if = { limit = { check_variable = { nwb_head = 12 } } nwb_form_christ = yes }
+        else_if = { limit = { check_variable = { nwb_head = 13 } } nwb_form_council = yes }
+        else_if = { limit = { check_variable = { nwb_head = 14 } } nwb_form_peace = yes }
+        else_if = { limit = { check_variable = { nwb_head = 15 } } nwb_form_union = yes }
+        else_if = { limit = { check_variable = { nwb_head = 16 } } nwb_form_nation = yes }
+        else = {
+            if = { limit = { GER = { has_country_flag = nwb_abdication } } set_country_flag = nwb_abdication }
+            if = { limit = { GER = { has_country_flag = nwb_louis } } set_country_flag = nwb_louis }
+            set_politics = { ruling_party = neutrality elections_allowed = no }
+            set_popularities = { neutrality = 100 }
+            set_party_name = { ideology = neutrality name = NW_GER_neutrality_party long_name = NW_GER_neutrality_party_long }
+        }
+        clr_country_flag = nw_parliament_active
+        nwb_berlin_front = yes
+        load_focus_tree = { tree = NW_GER_tree keep_completed = no }
+        reserve_dynamic_country = no
+    }
     if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 1 }
-            NOT = { has_country_flag = nwb_front_kpd }
-            event_target:nwc_0 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_kpd }
+        limit = { has_idea = nw_ger_crown_and_reichstag }
+        remove_ideas = nw_ger_crown_and_reichstag
+        event_target:nwb_berlin = { add_ideas = nw_ger_crown_and_reichstag }
+    }
+    if = {
+        limit = { has_idea = nw_ger_continental_workshop }
+        remove_ideas = nw_ger_continental_workshop
+        event_target:nwb_berlin = { add_ideas = nw_ger_continental_workshop }
+    }
+    if = {
+        limit = { has_idea = nw_ger_high_seas_fleet }
+        remove_ideas = nw_ger_high_seas_fleet
+        event_target:nwb_berlin = { add_ideas = nw_ger_high_seas_fleet }
+    }
+    clear_global_event_target = nwb_berlin
+    set_variable = { nwb_head = nwb_allegiance }
+    if = { limit = { has_idea = nwb_chancellor } remove_ideas = nwb_chancellor }
+    if = {
+        limit = { NOT = { has_country_flag = nw_overseas_war } nw_has_colonies = yes }
+        set_country_flag = nw_overseas_war
+        country_event = { id = nwoverseas.2 days = 2 }
+    }
+}
+
+# Only after the regulars have been distributed (nwsept.215).
+nwb_player_muster = {
+    if = { limit = { has_country_flag = nwb_front_kpd } load_oob = nw_ger_front_0 }
+    else_if = { limit = { has_country_flag = nwb_front_spd } load_oob = nw_ger_front_1 }
+    else_if = { limit = { has_country_flag = nwb_front_fvp } load_oob = nw_ger_front_2 }
+    else_if = { limit = { has_country_flag = nwb_front_centre } load_oob = nw_ger_front_3 }
+    else_if = { limit = { has_country_flag = nwb_front_dnvp } load_oob = nw_ger_front_4 }
+    else_if = { limit = { has_country_flag = nwb_front_farm } load_oob = nw_ger_front_7 }
+    else_if = { limit = { has_country_flag = nwb_front_westarp } load_oob = nw_ger_front_8 }
+    else_if = { limit = { has_country_flag = nwb_front_nlp } load_oob = nw_ger_front_9 }
+    else_if = { limit = { has_country_flag = nwb_front_christ } load_oob = nw_ger_front_11 }
+    else_if = { limit = { has_country_flag = nwb_front_council } load_oob = nw_ger_front_12 }
+    else_if = { limit = { has_country_flag = nwb_front_peace } load_oob = nw_ger_front_13 }
+    else_if = { limit = { has_country_flag = nwb_front_union } load_oob = nw_ger_front_14 }
+    else_if = { limit = { has_country_flag = nwb_front_nation } load_oob = nw_ger_front_15 }
+    else_if = { limit = { has_country_flag = nwb_front_north } load_oob = nw_ger_front_17 }
+}
+
+# Applied after land, commands, war declarations and the GER mobilisation order.
+nwb_separatist_choice = {
+    if = {
+        limit = { tag = GER is_ai = no NOT = { has_country_flag = nwb_player_front } }
+        if = {
+            limit = { check_variable = { nwb_allegiance = 6 } BAY = { exists = yes is_ai = yes has_country_flag = nwb_front_bvp } }
+            BAY = { change_tag_from = GER }
         }
-        event_target:nwc_0 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
+        else_if = {
+            limit = { check_variable = { nwb_allegiance = 7 } RHI = { exists = yes is_ai = yes has_country_flag = nwb_front_rhein } }
+            RHI = { change_tag_from = GER }
+        }
+        else_if = {
+            limit = { check_variable = { nwb_allegiance = 11 } HSA = { exists = yes is_ai = yes has_country_flag = nwb_front_city } }
+            HSA = { change_tag_from = GER }
+        }
+        else_if = {
+            limit = { check_variable = { nwb_allegiance = 17 } WPL = { exists = yes is_ai = yes has_country_flag = nwb_front_polish } }
+            WPL = { change_tag_from = GER }
         }
     }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 12 }
-            NOT = { has_country_flag = nwb_front_christ }
-            event_target:nwc_11 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_christ }
-        }
-        event_target:nwc_11 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 14 }
-            NOT = { has_country_flag = nwb_front_peace }
-            event_target:nwc_13 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_peace }
-        }
-        event_target:nwc_13 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 16 }
-            NOT = { has_country_flag = nwb_front_nation }
-            event_target:nwc_15 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_nation }
-        }
-        event_target:nwc_15 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 2 }
-            NOT = { has_country_flag = nwb_front_spd }
-            event_target:nwc_1 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_spd }
-        }
-        event_target:nwc_1 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 13 }
-            NOT = { has_country_flag = nwb_front_council }
-            event_target:nwc_12 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_council }
-        }
-        event_target:nwc_12 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 15 }
-            NOT = { has_country_flag = nwb_front_union }
-            event_target:nwc_14 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_union }
-        }
-        event_target:nwc_14 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 18 }
-            NOT = { has_country_flag = nwb_front_north }
-            event_target:nwc_17 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_north }
-        }
-        event_target:nwc_17 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else_if = {
-        limit = {
-            is_ai = no
-            check_variable = { nwb_allegiance = 19 }
-            NOT = { has_country_flag = nwb_front_silesia }
-            event_target:nwc_18 = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
-        }
-        event_target:nwc_18 = {
-            country_event = { id = nwsept.208 days = 1 }
-            change_tag_from = ROOT
-        }
-    }
-    else = { country_event = { id = nwsept.208 days = 1 } }
 }

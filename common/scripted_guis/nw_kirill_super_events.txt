@@ -1,118 +1,39 @@
 scripted_gui = {
- nw_kir_news_throne = {
+ nw_kir_press = {
   context_type = player_context
-  window_name = "nw_kir_news_throne_window"
-  visible = { has_country_flag = nw_kir_news_throne_visible }
+  window_name = "nw_kir_press_window"
+  visible = {
+   has_country_flag = nw_kir_showing
+   NOT = { has_country_flag = nw_black_regent_visible }
+   NOT = { has_country_flag = nw_cw_super_event_visible }
+   NOT = { has_country_flag = nw_alexei_tsar_lives_visible }
+   NOT = { has_country_flag = nw_republic_victory_visible }
+  }
   ai_enabled = { always = no }
+  triggers = {
+   print_throne_visible = { has_country_flag = nw_kir_news_throne_visible }
+   print_germany_visible = { has_country_flag = nw_kir_news_germany_visible }
+   print_france_visible = { has_country_flag = nw_kir_news_france_visible }
+   print_britain_visible = { has_country_flag = nw_kir_news_britain_visible }
+   print_austria_visible = { has_country_flag = nw_kir_news_austria_visible }
+   print_persia_visible = { has_country_flag = nw_kir_news_persia_visible }
+   print_turkey_visible = { has_country_flag = nw_kir_news_turkey_visible }
+   print_japan_visible = { has_country_flag = nw_kir_news_japan_visible }
+   print_empire_visible = { has_country_flag = nw_kir_news_empire_visible }
+  }
   effects = {
-   nw_kir_news_throne_close_click = {
+   nw_kir_press_close_click = {
     clr_country_flag = nw_kir_news_throne_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_germany = {
-  context_type = player_context
-  window_name = "nw_kir_news_germany_window"
-  visible = { has_country_flag = nw_kir_news_germany_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_germany_close_click = {
     clr_country_flag = nw_kir_news_germany_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_france = {
-  context_type = player_context
-  window_name = "nw_kir_news_france_window"
-  visible = { has_country_flag = nw_kir_news_france_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_france_close_click = {
     clr_country_flag = nw_kir_news_france_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_britain = {
-  context_type = player_context
-  window_name = "nw_kir_news_britain_window"
-  visible = { has_country_flag = nw_kir_news_britain_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_britain_close_click = {
     clr_country_flag = nw_kir_news_britain_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_austria = {
-  context_type = player_context
-  window_name = "nw_kir_news_austria_window"
-  visible = { has_country_flag = nw_kir_news_austria_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_austria_close_click = {
     clr_country_flag = nw_kir_news_austria_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_persia = {
-  context_type = player_context
-  window_name = "nw_kir_news_persia_window"
-  visible = { has_country_flag = nw_kir_news_persia_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_persia_close_click = {
     clr_country_flag = nw_kir_news_persia_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_turkey = {
-  context_type = player_context
-  window_name = "nw_kir_news_turkey_window"
-  visible = { has_country_flag = nw_kir_news_turkey_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_turkey_close_click = {
     clr_country_flag = nw_kir_news_turkey_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_japan = {
-  context_type = player_context
-  window_name = "nw_kir_news_japan_window"
-  visible = { has_country_flag = nw_kir_news_japan_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_japan_close_click = {
     clr_country_flag = nw_kir_news_japan_visible
-    clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
-   }
-  }
- }
- nw_kir_news_empire = {
-  context_type = player_context
-  window_name = "nw_kir_news_empire_window"
-  visible = { has_country_flag = nw_kir_news_empire_visible }
-  ai_enabled = { always = no }
-  effects = {
-   nw_kir_news_empire_close_click = {
     clr_country_flag = nw_kir_news_empire_visible
     clr_country_flag = nw_kir_showing
-    nw_kir_show_next = yes
+    nw_dispatch_next = yes
    }
   }
  }

@@ -86,7 +86,7 @@ def check_fronts():
         assert val(target, "state") == sector.key.split("_")[-1]
     sources = [*ROOT.glob("common/**/nw_ger*.txt"), *ROOT.glob("events/nw_ger*.txt")]
     scripts = "\n".join(read(p) for p in sources)
-    calls = set(re.findall(r"country_event\s*=\s*\{\s*id\s*=\s*(nw(?:sept|ber|lands|bills|register|bound|repair|overseas|compact)\.\d+)", scripts))
+    calls = set(re.findall(r"country_event\s*=\s*\{\s*id\s*=\s*(nw(?:sept|ber|lands|bills|register|bound|repair|overseas|compact|int|rva)\.\d+)", scripts))
     definitions = [val(n, "id") for p in ROOT.glob("events/nw_ger*.txt")
                    for n in vals(parse(read(p)), "country_event")]
     assert len(set(definitions)) == len(definitions)
@@ -110,7 +110,7 @@ def german_views(tree, *, postwar=False):
                                          "nwb_head": head})
     cases["uspd"] = cases["spd"].copy()
     cases["uspd"]["nwg_independents"] = True
-    regions = {"bvp", "rhein", "city", "polish", "saxony", "wur"}
+    regions = {"bvp", "rhein", "city", "polish", "silesia", "saxony", "wur"}
     for side in "kpd spd fvp centre dnvp bvp rhein farm westarp nlp city christ council peace union nation north silesia polish court saxony wur".split():
         cases["front_" + side] = Counter({"nwb_belligerent": True, "nwb_front_" + side: True,
                                            "nwb_regional": side in regions})
@@ -240,7 +240,7 @@ def check_programmes():
     tree = val(parse(read("common/national_focus/nw_ger.txt")), "focus_tree")
     fs = {val(f, "id"): f for f in vals(tree, "focus")}
     loc = set()
-    for file in ("focus_ger", "ger_mandates", "ger_programmes", "ger_recovery", "ger_crown"):
+    for file in ("focus_ger", "ger_mandates", "ger_programmes", "ger_recovery", "ger_crown", "ger_interregnum"):
         loc.update(re.findall(r"^ (NW_DE_\w+):0 ", read(f"localisation/russian/nw_{file}_l_russian.yml"), re.M))
     for k, f in fs.items():
         assert k.startswith("NW_DE_") and {k, k + "_desc"} <= loc, k
@@ -260,7 +260,7 @@ def check_programmes():
             assert set(visible) == set(views[case])
             assert all(k.startswith(("NW_DE_war_" + side + "_", "NW_DE_war_county_",
                                      "NW_DE_war_arms_", "NW_DE_war_aid_")) for k in visible)
-            assert ("NW_DE_war_county_0" in visible) == (side in {"bvp", "rhein", "city", "polish", "saxony", "wur"})
+            assert ("NW_DE_war_county_0" in visible) == (side in {"bvp", "rhein", "city", "polish", "silesia", "saxony", "wur"})
             assert sum("_dispatch" in k for k in visible) == (2 if side in {"kpd", "council"} else 0)
             check_routes(fs, visible, f"NW_DE_war_{side}_end", 30)
             continue

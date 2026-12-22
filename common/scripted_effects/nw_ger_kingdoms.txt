@@ -18,7 +18,7 @@ nwb_local_settlement = {
 }
 nwb_rebel_1 = {
     if = {
-        limit = { tag = GER nwb_home_1 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
+        limit = { tag = GER BAY = { exists = no } nwb_home_1 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
         nwb_upper = yes
         nwb_census = yes
         set_global_flag = nwb_local_war
@@ -31,13 +31,7 @@ nwb_rebel_1 = {
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
         nwb_field_command = yes
-        if = {
-            limit = { BAY = { exists = no } }
-            BAY = { save_global_event_target_as = nwb_local }
-        }
-        else = {
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwb_local }
-        }
+        BAY = { save_global_event_target_as = nwb_local }
         if = { limit = { owns_state = 52 controls_state = 52 NOT = { capital_scope = { state = 52 } } } 52 = { transfer_state_to = event_target:nwb_local } }
         if = { limit = { owns_state = 53 controls_state = 53 NOT = { capital_scope = { state = 53 } } } 53 = { transfer_state_to = event_target:nwb_local } }
         if = { limit = { owns_state = 54 controls_state = 54 NOT = { capital_scope = { state = 54 } } } 54 = { transfer_state_to = event_target:nwb_local } }
@@ -58,7 +52,6 @@ nwb_rebel_1 = {
             nwb_prepare_land_1 = yes
             nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-            if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }
         country_event = { id = nwlands.10 days = 1 }
         declare_war_on = { target = event_target:nwb_local type = annex_everything }
@@ -68,7 +61,7 @@ nwb_rebel_1 = {
 }
 nwb_rebel_2 = {
     if = {
-        limit = { tag = GER nwb_home_2 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
+        limit = { tag = GER SAX = { exists = no } nwb_home_2 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
         nwb_upper = yes
         nwb_census = yes
         set_global_flag = nwb_local_war
@@ -81,13 +74,7 @@ nwb_rebel_2 = {
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
         nwb_field_command = yes
-        if = {
-            limit = { SAX = { exists = no } }
-            SAX = { save_global_event_target_as = nwb_local }
-        }
-        else = {
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwb_local }
-        }
+        SAX = { save_global_event_target_as = nwb_local }
         if = { limit = { owns_state = 65 controls_state = 65 NOT = { capital_scope = { state = 65 } } } 65 = { transfer_state_to = event_target:nwb_local } }
         event_target:nwb_local = {
             set_country_flag = nwb_local_side
@@ -106,7 +93,6 @@ nwb_rebel_2 = {
             nwb_prepare_land_2 = yes
             nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-            if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }
         country_event = { id = nwlands.10 days = 1 }
         declare_war_on = { target = event_target:nwb_local type = annex_everything }
@@ -116,7 +102,7 @@ nwb_rebel_2 = {
 }
 nwb_rebel_3 = {
     if = {
-        limit = { tag = GER nwb_home_3 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
+        limit = { tag = GER WUR = { exists = no } nwb_home_3 = yes has_civil_war = no NOT = { has_global_flag = nw_september_war } }
         nwb_upper = yes
         nwb_census = yes
         set_global_flag = nwb_local_war
@@ -129,13 +115,7 @@ nwb_rebel_3 = {
         if = { limit = { NOT = { has_country_flag = nwb_settled } } set_variable = { nwb_head = 0 } }
         nwb_berlin_front = yes
         nwb_field_command = yes
-        if = {
-            limit = { WUR = { exists = no } }
-            WUR = { save_global_event_target_as = nwb_local }
-        }
-        else = {
-            create_dynamic_country = { original_tag = GER reserve_dynamic_country = yes set_country_flag = nwb_dynamic_front save_global_event_target_as = nwb_local }
-        }
+        WUR = { save_global_event_target_as = nwb_local }
         if = { limit = { owns_state = 50 controls_state = 50 NOT = { capital_scope = { state = 50 } } } 50 = { transfer_state_to = event_target:nwb_local } }
         event_target:nwb_local = {
             set_country_flag = nwb_local_side
@@ -154,7 +134,6 @@ nwb_rebel_3 = {
             nwb_prepare_land_3 = yes
             nwb_field_command = yes
             load_focus_tree = { tree = NW_GER_tree keep_completed = no }
-            if = { limit = { has_country_flag = nwb_dynamic_front } reserve_dynamic_country = no }
         }
         country_event = { id = nwlands.10 days = 1 }
         declare_war_on = { target = event_target:nwb_local type = annex_everything }

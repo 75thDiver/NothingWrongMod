@@ -1,6 +1,7 @@
-# The western committee is a dynamic tag, never POL or an assumed D-number.
+# The two western republics fight the same opponents on the German front.
+nwpl_western = { OR = { tag = WPL tag = SLP } }
 nwpl_part = {
-    OR = { tag = POL tag = GAL has_country_flag = nwpl_posen }
+    OR = { tag = POL tag = GAL nwpl_western = yes }
     NOT = { has_country_flag = nwpl_united }
 }
 
@@ -23,13 +24,17 @@ nwpl_free = {
         }
     }
     if = {
-        limit = { has_country_flag = nwpl_posen }
+        limit = { nwpl_western = yes }
         NOT = { has_country_flag = nwb_belligerent }
     }
+    if = { limit = { tag = GAL } NOT = { has_war_with = AUS } }
     NOT = { has_country_flag = nwdc_constituent }
 }
 
+# Previous Warsaw congress remains a fallback if the Silesian rising failed.
 nwpl_three = {
+    NOT = { country_exists = SLP }
+    WPL = { NOT = { has_country_flag = nwpl_second } }
     has_global_flag = nwpl_west_exists
     NOT = { has_global_flag = nwpl_union_done }
     POL = { nwpl_free = yes }
@@ -51,6 +56,7 @@ nwpl_emergency = {
             }
         }
         POL = { nwpl_free = yes }
+        SLP = { nwpl_free = yes }
         AND = { has_global_flag = nwpl_west_exists event_target:nwpl_west = { nwpl_free = yes } }
     }
 }
@@ -58,7 +64,7 @@ nwpl_emergency = {
 nwpl_enemy = {
     OR = {
         AND = { PREV = { tag = GAL } tag = AUS }
-        AND = { PREV = { has_country_flag = nwpl_posen } has_country_flag = nwb_belligerent }
+        AND = { PREV = { nwpl_western = yes } has_country_flag = nwb_belligerent }
     }
 }
 
@@ -83,4 +89,59 @@ nwpl_ally = {
         nwpl_free = yes
         AND = { tag = GAL NOT = { is_subject_of = AUS } }
     }
+}
+
+nwpl_three_west = {
+    tag = WPL
+    has_country_flag = nwpl_posen
+    nwpl_free = yes
+    NOT = { has_country_flag = nwpl_second }
+    NOT = { has_global_flag = nwpl_union_done }
+    NOT = { has_global_flag = nwpl_convened }
+    SLP = { has_country_flag = nwpl_silesia nwpl_free = yes NOT = { has_war_with = WPL } }
+    GAL = { nwpl_free = yes NOT = { has_war_with = WPL } NOT = { has_war_with = SLP } }
+}
+
+nwpl_second_sovereign = {
+    tag = WPL exists = yes is_subject = no has_capitulated = no
+    has_country_flag = nwpl_second
+}
+
+nwpl_east_ready = {
+    nwpl_second_sovereign = yes
+    NOT = { has_country_flag = nwpl_united }
+    POL = { nwpl_free = yes NOT = { has_war_with = WPL } }
+}
+
+nwpl_warsaw_can_rise = {
+    tag = POL is_subject_of = SOV has_capitulated = no
+    NOT = { has_war_with = WPL }
+    NOT = { has_country_flag = nwpl_fighting }
+    WPL = {
+        nwpl_second_sovereign = yes
+        NOT = { has_country_flag = nwpl_united }
+        NOT = { is_in_faction_with = SOV }
+    }
+}
+
+nwpl_act_ready = {
+    nwpl_three_west = yes
+    has_country_flag = nwpl_session
+    SLP = { has_country_flag = nwpl_ratified }
+    GAL = { has_country_flag = nwpl_ratified }
+}
+
+# No Polish government remains to receive the envoy after outright annexation.
+nwpl_occupied_warsaw = {
+    nwpl_second_sovereign = yes
+    NOT = { country_exists = POL }
+    NOT = { has_country_flag = nwpl_united }
+    SOV = { exists = yes owns_state = 10 NOT = { is_in_faction_with = WPL } }
+}
+nwpl_warsaw_recovered = {
+    nwpl_second_sovereign = yes
+    NOT = { country_exists = POL }
+    NOT = { has_country_flag = nwpl_united }
+    owns_state = 10 controls_state = 10
+    NOT = { has_war_with = SOV }
 }

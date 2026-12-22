@@ -62,7 +62,7 @@ nwb_debug_war = {
     }
     nwb_debug_crisis = {
         icon = generic_political_actions
-        visible = { nwb_debug_can_start = yes }
+        visible = { nwb_debug_can_start = yes nwp_play_ger = yes }
         cost = 0
         fire_only_once = yes
         complete_effect = {
@@ -76,7 +76,7 @@ nwb_debug_war = {
     }
     nwb_debug_lands = {
         icon = generic_political_actions
-        visible = { nwb_debug_can_start = yes }
+        visible = { nwb_debug_can_start = yes nwp_play_ger = yes }
         cost = 0
         fire_only_once = yes
         complete_effect = {
@@ -96,7 +96,7 @@ nwb_debug_war = {
     }
     nwb_debug_fronts = {
         icon = generic_political_actions
-        visible = { nwb_debug_can_start = yes }
+        visible = { nwb_debug_can_start = yes nwp_play_ger = yes }
         cost = 0
         fire_only_once = yes
         complete_effect = {
@@ -116,7 +116,7 @@ nwb_debug_war = {
     }
     nwb_debug_collapse = {
         icon = generic_political_actions
-        visible = { nwb_debug_can_start = yes }
+        visible = { nwb_debug_can_start = yes nwp_play_ger = yes }
         cost = 0
         fire_only_once = yes
         complete_effect = {
@@ -134,24 +134,42 @@ nwb_debug_war = {
         }
         ai_will_do = { factor = 0 }
     }
-    nwb_debug_switch = {
+    # Resolve the selected gallery entry before the normal reset clears it.
+    nwb_debug_mandate = {
         icon = hol_draw_up_staff_plans
-        target_root_trigger = { nwb_debug_can_switch = yes }
-        target_trigger = {
-            FROM = {
-                exists = yes
-                is_ai = yes
-                has_country_flag = nwb_belligerent
-                has_capitulated = no
-            }
-        }
-        visible = { nwb_debug_can_switch = yes }
-        available = {
-            FROM = { exists = yes is_ai = yes has_country_flag = nwb_belligerent has_capitulated = no }
-        }
+        visible = { nwb_debug_preview_army = yes }
         cost = 0
         complete_effect = {
-            FROM = { change_tag_from = ROOT }
+            hidden_effect = {
+                nwb_all_lists = yes
+                if = { limit = { has_country_flag = nwp_ger_front_kpd } set_variable = { nwb_allegiance = 1 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_spd } set_variable = { nwb_allegiance = 2 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_fvp } set_variable = { nwb_allegiance = 3 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_centre } set_variable = { nwb_allegiance = 4 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_dnvp } set_variable = { nwb_allegiance = 5 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_bvp } set_variable = { nwb_allegiance = 6 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_rhein } set_variable = { nwb_allegiance = 7 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_farm } set_variable = { nwb_allegiance = 8 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_westarp } set_variable = { nwb_allegiance = 9 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_nlp } set_variable = { nwb_allegiance = 10 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_city } set_variable = { nwb_allegiance = 11 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_christ } set_variable = { nwb_allegiance = 12 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_council } set_variable = { nwb_allegiance = 13 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_peace } set_variable = { nwb_allegiance = 14 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_union } set_variable = { nwb_allegiance = 15 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_nation } set_variable = { nwb_allegiance = 16 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_polish } set_variable = { nwb_allegiance = 17 } }
+                else_if = { limit = { has_country_flag = nwp_ger_front_north } set_variable = { nwb_allegiance = 18 } }
+                nwp_reset_ger = yes
+                set_country_flag = nwb_date200
+                set_country_flag = nwb_sept_check
+                nwb_measure = yes
+                set_country_flag = nwb_movement_bvp
+                set_country_flag = nwb_movement_rhein
+                set_country_flag = nwb_movement_city
+                set_variable = { nwb_risk = 10 }
+                nwb_breakup = yes
+            }
         }
         ai_will_do = { factor = 0 }
     }

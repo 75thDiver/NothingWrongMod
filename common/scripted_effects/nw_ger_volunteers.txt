@@ -1,0 +1,128 @@
+# Separate locked templates. Do not select or disband regulars by battalion type.
+nwint_demobilise = {
+    if = {
+        limit = { has_template = "Kriegsaufgebot" }
+        delete_unit_template_and_units = { division_template = "Kriegsaufgebot" disband = no }
+    }
+    if = {
+        limit = { has_template = "Freiwilligen-Infanterie" }
+        delete_unit_template_and_units = { division_template = "Freiwilligen-Infanterie" disband = no }
+    }
+    if = {
+        limit = { has_country_flag = nwint_militia_tech }
+        set_technology = { militia_tech = 0 popup = no }
+        clr_country_flag = nwint_militia_tech
+    }
+}
+
+nwint_levy_0 = {
+    if = {
+        limit = { NOT = { has_tech = militia_tech } }
+        set_country_flag = nwint_militia_tech
+        set_technology = { militia_tech = 1 popup = no }
+    }
+    if = {
+        limit = { NOT = { has_template = "Kriegsaufgebot" } }
+        division_template = {
+            name = "Kriegsaufgebot"
+            is_locked = yes
+            regiments = {
+                militia = { x = 0 y = 0 }
+                militia = { x = 0 y = 1 }
+                militia = { x = 1 y = 0 }
+                militia = { x = 1 y = 1 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Kriegsaufgebot\" start_experience_factor = 0.04 start_equipment_factor = 0.65"
+            owner = PREV
+        }
+        create_unit = {
+            division = "division_template = \"Kriegsaufgebot\" start_experience_factor = 0.04 start_equipment_factor = 0.65"
+            owner = PREV
+        }
+    }
+}
+
+nwint_levy_3 = {
+    if = {
+        limit = { NOT = { has_template = "Freiwilligen-Infanterie" } }
+        division_template = {
+            name = "Freiwilligen-Infanterie"
+            is_locked = yes
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+                infantry = { x = 1 y = 0 }
+                infantry = { x = 1 y = 1 }
+                infantry = { x = 1 y = 2 }
+                infantry = { x = 2 y = 0 }
+                infantry = { x = 2 y = 1 }
+                infantry = { x = 2 y = 2 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Freiwilligen-Infanterie\" start_experience_factor = 0.4 start_equipment_factor = 0.85"
+            owner = PREV
+        }
+    }
+}
+
+nwint_levy_7 = {
+    if = {
+        limit = { NOT = { has_template = "Freiwilligen-Infanterie" } }
+        division_template = {
+            name = "Freiwilligen-Infanterie"
+            is_locked = yes
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+                infantry = { x = 1 y = 0 }
+                infantry = { x = 1 y = 1 }
+                infantry = { x = 1 y = 2 }
+                infantry = { x = 2 y = 0 }
+                infantry = { x = 2 y = 1 }
+                infantry = { x = 2 y = 2 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Freiwilligen-Infanterie\" start_experience_factor = 0.8 start_equipment_factor = 0.95"
+            owner = PREV
+        }
+    }
+}
+
+nwint_levy_8 = {
+    if = {
+        limit = { NOT = { has_template = "Freiwilligen-Infanterie" } }
+        division_template = {
+            name = "Freiwilligen-Infanterie"
+            is_locked = yes
+            regiments = {
+                infantry = { x = 0 y = 0 }
+                infantry = { x = 0 y = 1 }
+                infantry = { x = 0 y = 2 }
+                infantry = { x = 1 y = 0 }
+                infantry = { x = 1 y = 1 }
+                infantry = { x = 1 y = 2 }
+                infantry = { x = 2 y = 0 }
+                infantry = { x = 2 y = 1 }
+                infantry = { x = 2 y = 2 }
+            }
+        }
+    }
+    capital_scope = {
+        create_unit = {
+            division = "division_template = \"Freiwilligen-Infanterie\" start_experience_factor = 0.95 start_equipment_factor = 1.0"
+            owner = PREV
+        }
+    }
+}

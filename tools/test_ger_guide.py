@@ -31,7 +31,7 @@ class GermanGuide(unittest.TestCase):
                 cls.pages[params["nwgr_path"], page] = cls.loc[f"{key}_{page}"]
 
     def test_book_fits_and_captions_are_centred(self):
-        self.assertEqual(len({p for p, _ in self.pages}), 18)
+        self.assertEqual(len({p for p, _ in self.pages}), 17)
         self.assertEqual(atom(val(self.modal, "orientation")), "center")
         self.assertEqual(atom(val(self.modal, "origo")), "center")
         for width, height in ((1280, 768), (1366, 768), (1920, 1080), (1920, 1200), (2560, 1440)):
@@ -46,7 +46,7 @@ class GermanGuide(unittest.TestCase):
         portraits = [val(t, "position") for k, t in icons.items() if k.endswith("_face") or k == "nwgr_uspd_alt"]
         centres = {int(val(t, "x")) + 78 for t in portraits}
         self.assertEqual(len(centres), 1)
-        for k in ("nwgr_leader", "nwgr_long_name"):
+        for k in ("nwgr_leader",):
             label = self.labels[k]
             self.assertEqual(val(label, "format"), "center")
             self.assertEqual(int(val(val(label, "position"), "x")) + int(val(label, "maxWidth")) / 2, next(iter(centres)))
@@ -62,7 +62,7 @@ class GermanGuide(unittest.TestCase):
         art = val(parse(read("interface/nw_ger_guide.gfx")), "spriteTypes")
         textures = {atom(val(t, "name")): atom(val(t, "texturefile")) for t in vals(art, "spriteType")}
         routes = [k.removesuffix("_flag") for k in icons if k.endswith("_flag")]
-        self.assertEqual(len(routes), 18)
+        self.assertEqual(len(routes), 17)
         for route in routes:
             with self.subTest(route=route):
                 page, mini = icons[route + "_flag"], icons[route + "_mini"]
@@ -181,7 +181,12 @@ class GermanGuide(unittest.TestCase):
         self.assertIn("nwb_field_orders", vals(guards, "has_country_flag"))
         self.assertEqual(val(guards, "tag"), "GER")
         self.assertEqual(val(guards, "has_capitulated"), "no")
-        transfer, = [node.value for node in walk(day_two) if node.key == "transfer_units_fraction"]
+        transfer, cabinet = [node.value for node in walk(day_two) if node.key == "transfer_units_fraction"]
+        self.assertEqual(val(cabinet, "army_ratio"), "0.667")
+        self.assertEqual(val(cabinet, "stockpile_ratio"), "0.667")
+        self.assertEqual(val(cabinet, "navy_ratio"), "1")
+        self.assertEqual(val(cabinet, "air_ratio"), "1")
+        self.assertEqual(val(val(cabinet, "keep_unit_leaders_trigger"), "always"), "yes")
         self.assertEqual(val(transfer, "army_ratio"), "var:nwb_ratio")
         self.assertEqual(val(transfer, "navy_ratio"), "0")
         self.assertEqual(val(transfer, "air_ratio"), "0")

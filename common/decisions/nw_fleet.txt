@@ -783,17 +783,47 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_country_flag = nwp_ger_active }
-  available = { always = yes }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_ger_active }
+  available = { is_debug = yes }
   cost = 0
-  complete_effect = { nwp_reset_ger = yes mark_focus_tree_layout_dirty = yes }
+  complete_effect = { nwp_reset_ger = yes clr_country_flag = nwp_list_war clr_country_flag = nwp_list_after mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_list_peace = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree }
+  available = { is_debug = yes OR = { has_country_flag = nwp_list_war has_country_flag = nwp_list_after } }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes clr_country_flag = nwp_list_war clr_country_flag = nwp_list_after mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_list_war = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree }
+  available = { is_debug = yes NOT = { has_country_flag = nwp_list_war } }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes clr_country_flag = nwp_list_war clr_country_flag = nwp_list_after set_country_flag = nwp_list_war mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_list_after = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree }
+  available = { is_debug = yes NOT = { has_country_flag = nwp_list_after } }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes clr_country_flag = nwp_list_war clr_country_flag = nwp_list_after set_country_flag = nwp_list_after mark_focus_tree_layout_dirty = yes }
   ai_will_do = { factor = 0 }
  }
  nwp_open_ger_kaiser = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_kaiser } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_kaiser } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_kaiser nwp_ger_show_kaiser = yes mark_focus_tree_layout_dirty = yes }
@@ -803,7 +833,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_staff } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_staff } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_staff nwp_ger_show_staff = yes mark_focus_tree_layout_dirty = yes }
@@ -813,7 +843,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_uspd } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_uspd } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_uspd nwp_ger_show_uspd = yes mark_focus_tree_layout_dirty = yes }
@@ -823,7 +853,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_kpd } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_kpd } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_kpd nwp_ger_show_kpd = yes mark_focus_tree_layout_dirty = yes }
@@ -833,7 +863,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_spd } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_spd } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_spd nwp_ger_show_spd = yes mark_focus_tree_layout_dirty = yes }
@@ -843,7 +873,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_fvp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_fvp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_fvp nwp_ger_show_fvp = yes mark_focus_tree_layout_dirty = yes }
@@ -853,7 +883,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_centre } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_centre } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_centre nwp_ger_show_centre = yes mark_focus_tree_layout_dirty = yes }
@@ -863,17 +893,27 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_dnvp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_list_after } NOT = { has_country_flag = nwp_ger_dnvp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_dnvp nwp_ger_show_dnvp = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_post_directorate = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_dnvp } }
+  available = { is_debug = yes always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_dnvp nwp_ger_win_directorate = yes mark_focus_tree_layout_dirty = yes }
   ai_will_do = { factor = 0 }
  }
  nwp_open_ger_farm = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_farm } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_farm } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_farm nwp_ger_show_farm = yes mark_focus_tree_layout_dirty = yes }
@@ -883,7 +923,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_westarp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_westarp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_westarp nwp_ger_show_westarp = yes mark_focus_tree_layout_dirty = yes }
@@ -893,7 +933,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_nlp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_list_war } NOT = { has_country_flag = nwp_ger_nlp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_nlp nwp_ger_show_nlp = yes mark_focus_tree_layout_dirty = yes }
@@ -903,7 +943,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_christ } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_christ } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_christ nwp_ger_show_christ = yes mark_focus_tree_layout_dirty = yes }
@@ -913,7 +953,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_council } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_council } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_council nwp_ger_show_council = yes mark_focus_tree_layout_dirty = yes }
@@ -923,7 +963,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_peace } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_peace } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_peace nwp_ger_show_peace = yes mark_focus_tree_layout_dirty = yes }
@@ -933,17 +973,27 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_union } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after OR = { NOT = { has_country_flag = nwp_ger_union } has_cosmetic_tag = NW_GER_REGENCY } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_union nwp_ger_show_union = yes mark_focus_tree_layout_dirty = yes }
+  ai_will_do = { factor = 0 }
+ }
+ nwp_post_regency = {
+  fire_only_once = no
+  days_re_enable = 0
+  icon = generic_political_actions
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after OR = { NOT = { has_country_flag = nwp_ger_union } NOT = { has_cosmetic_tag = NW_GER_REGENCY } } }
+  available = { is_debug = yes always = yes }
+  cost = 0
+  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_union nwp_ger_win_regency = yes mark_focus_tree_layout_dirty = yes }
   ai_will_do = { factor = 0 }
  }
  nwp_open_ger_nation = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_nation } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_after NOT = { has_country_flag = nwp_ger_nation } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_nation nwp_ger_show_nation = yes mark_focus_tree_layout_dirty = yes }
@@ -953,7 +1003,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_kpd } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_kpd } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_kpd nwp_ger_show_front_kpd = yes mark_focus_tree_layout_dirty = yes }
@@ -963,7 +1013,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_spd } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_spd } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_spd nwp_ger_show_front_spd = yes mark_focus_tree_layout_dirty = yes }
@@ -973,7 +1023,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_fvp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_fvp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_fvp nwp_ger_show_front_fvp = yes mark_focus_tree_layout_dirty = yes }
@@ -983,7 +1033,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_centre } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_centre } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_centre nwp_ger_show_front_centre = yes mark_focus_tree_layout_dirty = yes }
@@ -993,7 +1043,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_dnvp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_dnvp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_dnvp nwp_ger_show_front_dnvp = yes mark_focus_tree_layout_dirty = yes }
@@ -1003,7 +1053,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_bvp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_bvp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_bvp nwp_ger_show_front_bvp = yes mark_focus_tree_layout_dirty = yes }
@@ -1013,7 +1063,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_rhein } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_rhein } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_rhein nwp_ger_show_front_rhein = yes mark_focus_tree_layout_dirty = yes }
@@ -1023,7 +1073,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_farm } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_farm } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_farm nwp_ger_show_front_farm = yes mark_focus_tree_layout_dirty = yes }
@@ -1033,7 +1083,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_westarp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_westarp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_westarp nwp_ger_show_front_westarp = yes mark_focus_tree_layout_dirty = yes }
@@ -1043,7 +1093,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_nlp } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_nlp } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_nlp nwp_ger_show_front_nlp = yes mark_focus_tree_layout_dirty = yes }
@@ -1053,7 +1103,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_city } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_city } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_city nwp_ger_show_front_city = yes mark_focus_tree_layout_dirty = yes }
@@ -1063,7 +1113,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_christ } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_christ } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_christ nwp_ger_show_front_christ = yes mark_focus_tree_layout_dirty = yes }
@@ -1073,7 +1123,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_council } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_council } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_council nwp_ger_show_front_council = yes mark_focus_tree_layout_dirty = yes }
@@ -1083,7 +1133,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_peace } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_peace } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_peace nwp_ger_show_front_peace = yes mark_focus_tree_layout_dirty = yes }
@@ -1093,7 +1143,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_union } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_union } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_union nwp_ger_show_front_union = yes mark_focus_tree_layout_dirty = yes }
@@ -1103,7 +1153,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_nation } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_nation } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_nation nwp_ger_show_front_nation = yes mark_focus_tree_layout_dirty = yes }
@@ -1113,27 +1163,17 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_north } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_north } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_north nwp_ger_show_front_north = yes mark_focus_tree_layout_dirty = yes }
-  ai_will_do = { factor = 0 }
- }
- nwp_open_ger_front_silesia = {
-  fire_only_once = no
-  days_re_enable = 0
-  icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_silesia } }
-  available = { is_debug = yes }
-  cost = 0
-  complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_silesia nwp_ger_show_front_silesia = yes mark_focus_tree_layout_dirty = yes }
   ai_will_do = { factor = 0 }
  }
  nwp_open_ger_front_polish = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_polish } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_polish } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_polish nwp_ger_show_front_polish = yes mark_focus_tree_layout_dirty = yes }
@@ -1143,7 +1183,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_court } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_court } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_court nwp_ger_show_front_court = yes mark_focus_tree_layout_dirty = yes }
@@ -1153,7 +1193,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_saxony } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_saxony } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_saxony nwp_ger_show_front_saxony = yes mark_focus_tree_layout_dirty = yes }
@@ -1163,7 +1203,7 @@ nwp_gallery = {
   fire_only_once = no
   days_re_enable = 0
   icon = generic_political_actions
-  visible = { tag = GER has_focus_tree = NW_GER_tree NOT = { has_country_flag = nwp_ger_front_wur } }
+  visible = { tag = GER has_focus_tree = NW_GER_tree has_country_flag = nwp_list_war NOT = { has_country_flag = nwp_ger_front_wur } }
   available = { is_debug = yes }
   cost = 0
   complete_effect = { nwp_reset_ger = yes set_country_flag = nwp_ger_active set_country_flag = nwp_ger_front_wur nwp_ger_show_front_wur = yes mark_focus_tree_layout_dirty = yes }

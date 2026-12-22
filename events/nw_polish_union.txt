@@ -191,3 +191,124 @@ country_event = {
         add_stability = -0.015
     }
 }
+
+country_event = {
+    id = nwpol.30
+    title = nwpol.30.t
+    desc = nwpol.30.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { nwpl_three_west = yes }
+    option = {
+        name = nwpol.30.a
+        ai_chance = { factor = 95 }
+        custom_effect_tooltip = nwpl_sign_tt
+        hidden_effect = {
+            SLP = { nwpl_vote_west = yes }
+            GAL = { nwpl_vote_west = yes }
+            country_event = { id = nwpol.32 days = 14 }
+        }
+    }
+    option = {
+        name = nwpol.30.b
+        ai_chance = { factor = 5 }
+        clr_country_flag = nwpl_session
+        set_global_flag = { flag = nwpl_recess days = 90 value = 1 }
+    }
+}
+country_event = {
+    id = nwpol.31
+    title = nwpol.30.t
+    desc = nwpol.31.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { OR = { tag = GAL tag = SLP } WPL = { nwpl_three_west = yes has_country_flag = nwpl_session } }
+    option = {
+        name = nwpol.31.a
+        custom_effect_tooltip = nwpl_sign_tt
+        set_country_flag = { flag = nwpl_ratified days = 60 value = 1 }
+    }
+    option = { name = nwpol.31.b clr_country_flag = nwpl_ratified }
+}
+country_event = {
+    id = nwpol.32
+    title = nwpol.32.t
+    desc = { trigger = { nwpl_act_ready = yes } text = nwpol.32.y }
+    desc = { trigger = { nwpl_act_ready = no } text = nwpol.32.n }
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { tag = WPL has_country_flag = nwpl_session }
+    option = {
+        name = nwpol.32.a
+        trigger = { nwpl_act_ready = yes }
+        custom_effect_tooltip = nwpl_sign_tt
+        hidden_effect = { nwpl_sign_act = yes }
+    }
+    option = {
+        name = nwpol.32.b
+        trigger = { nwpl_act_ready = no }
+        set_global_flag = { flag = nwpl_recess days = 90 value = 1 }
+        clr_country_flag = nwpl_session
+    }
+}
+country_event = {
+    id = nwpol.33
+    title = nwpol.33.t
+    desc = nwpol.33.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { nwpl_warsaw_can_rise = yes }
+    option = {
+        name = nwpol.33.a
+        ai_chance = { factor = 85 }
+        custom_effect_tooltip = nwpl_revolt_tt
+        hidden_effect = { nwpl_warsaw_rising = yes }
+    }
+    option = {
+        name = nwpol.33.b
+        ai_chance = { factor = 15 }
+        WPL = { country_event = { id = nwpol.34 } }
+    }
+}
+country_event = {
+    id = nwpol.34
+    title = nwpol.34.t
+    desc = nwpol.34.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    option = { name = nwpol.34.a add_political_power = 45 }
+}
+country_event = {
+    id = nwpol.36
+    title = nwpol.36.t
+    desc = nwpol.36.d
+    picture = GFX_report_event_generic_parliament
+    is_triggered_only = yes
+    trigger = { tag = POL WPL = { nwpl_east_ready = yes } }
+    option = {
+        name = nwpol.36.a
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = nwpl_east_tt
+        set_country_flag = { flag = nwpl_eastern_signature days = 30 value = 1 }
+        WPL = { country_event = { id = nwpol.37 days = 1 } }
+    }
+    option = {
+        name = nwpol.36.b
+        trigger = { OR = { is_ai = no WPL = { is_ai = yes } } }
+        ai_chance = { factor = 10 }
+        WPL = {
+            set_country_flag = nwpl_refused
+            clr_country_flag = nwpl_wait_warsaw
+            country_event = { id = nwpol.34 }
+        }
+    }
+}
+country_event = {
+    id = nwpol.37
+    title = nwpol.37.t
+    desc = nwpol.37.d
+    picture = GFX_report_event_generic_conference
+    is_triggered_only = yes
+    trigger = { nwpl_east_ready = yes POL = { has_country_flag = nwpl_eastern_signature } }
+    option = { name = nwpol.37.a custom_effect_tooltip = nwpl_east_tt hidden_effect = { nwpl_unite_east = yes } }
+}

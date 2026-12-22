@@ -16,6 +16,11 @@ nwpl_posen_start = {
     nwpl_rise = yes
 }
 
+nwpl_silesia_start = {
+    set_country_flag = nwpl_silesia
+    nwpl_rise = yes
+}
+
 nwpl_break = {
     if = {
         limit = { tag = GAL is_subject_of = AUS }
@@ -45,7 +50,7 @@ nwpl_reinforce = {
             set_country_flag = nwpl_called_west
             every_enemy_country = {
                 limit = {
-                    nw_cw_independence_opponent = yes
+                    OR = { nw_cw_independence_opponent = yes AND = { tag = SOV PREV = { has_country_flag = nwpl_warsaw_revolt } } }
                     NOT = { has_war_with = event_target:nwpl_west }
                     NOT = { is_in_faction_with = event_target:nwpl_west }
                     NOT = { is_subject_of = event_target:nwpl_west }
@@ -74,13 +79,48 @@ nwpl_reinforce = {
         }
         if = {
             limit = {
+                NOT = { has_country_flag = nwpl_called_silesia }
+                SLP = { nwpl_free = yes NOT = { has_war_with = event_target:nwpl_applicant } }
+            }
+            set_country_flag = nwpl_called_silesia
+            every_enemy_country = {
+                limit = {
+                    OR = { nw_cw_independence_opponent = yes AND = { tag = SOV PREV = { has_country_flag = nwpl_warsaw_revolt } } }
+                    NOT = { has_war_with = SLP }
+                    NOT = { is_in_faction_with = SLP }
+                    NOT = { is_subject_of = SLP }
+                    NOT = { nwpl_part = yes }
+                }
+                save_event_target_as = nwpl_opponent
+                SLP = {
+                    add_to_war = {
+                        targeted_alliance = PREV.PREV
+                        enemy = PREV
+                        hostility_reason = asked_to_join
+                        single_target_only = yes
+                    }
+                    if = {
+                        limit = { has_war_with = event_target:nwpl_opponent }
+                        set_country_flag = nwpl_helping_east
+                        event_target:nwpl_opponent = { set_country_flag = nwpl_war_silesia_east }
+                    }
+                }
+            }
+            if = {
+                limit = { SLP = { has_country_flag = nwpl_helping_east } }
+                SLP = { country_event = { id = nwpol.4 } }
+            }
+            else = { clr_country_flag = nwpl_called_silesia }
+        }
+        if = {
+            limit = {
                 NOT = { has_country_flag = nwpl_called_south }
                 GAL = { nwpl_free = yes NOT = { has_war_with = event_target:nwpl_applicant } }
             }
             set_country_flag = nwpl_called_south
             every_enemy_country = {
                 limit = {
-                    nw_cw_independence_opponent = yes
+                    OR = { nw_cw_independence_opponent = yes AND = { tag = SOV PREV = { has_country_flag = nwpl_warsaw_revolt } } }
                     NOT = { has_war_with = GAL }
                     NOT = { is_in_faction_with = GAL }
                     NOT = { is_subject_of = GAL }
@@ -109,7 +149,7 @@ nwpl_reinforce = {
         }
     }
     if = {
-        limit = { has_country_flag = nwpl_posen }
+        limit = { nwpl_western = yes }
         if = {
             limit = {
                 NOT = { has_country_flag = nwpl_called_east }
@@ -253,13 +293,50 @@ nwpl_reinforce = {
             }
             else = { clr_country_flag = nwpl_called_west }
         }
+        if = {
+            limit = {
+                NOT = { has_country_flag = nwpl_called_silesia }
+                SLP = { nwpl_free = yes NOT = { has_war_with = event_target:nwpl_applicant } }
+            }
+            set_country_flag = nwpl_called_silesia
+            every_enemy_country = {
+                limit = {
+                    tag = AUS
+                    NOT = { has_war_with = SLP }
+                    NOT = { is_in_faction_with = SLP }
+                    NOT = { is_subject_of = SLP }
+                    NOT = { nwpl_part = yes }
+                }
+                save_event_target_as = nwpl_opponent
+                SLP = {
+                    add_to_war = {
+                        targeted_alliance = PREV.PREV
+                        enemy = PREV
+                        hostility_reason = asked_to_join
+                        single_target_only = yes
+                    }
+                    if = {
+                        limit = { has_war_with = event_target:nwpl_opponent }
+                        set_country_flag = nwpl_helping_south
+                        event_target:nwpl_opponent = { set_country_flag = nwpl_war_silesia_south }
+                    }
+                }
+            }
+            if = {
+                limit = { SLP = { has_country_flag = nwpl_helping_south } }
+                SLP = { country_event = { id = nwpol.4 } }
+            }
+            else = { clr_country_flag = nwpl_called_silesia }
+        }
     }
 }
 
 nwpl_withdraw = {
+    clr_country_flag = nwpl_warsaw_revolt
     clr_country_flag = nwpl_fighting
     clr_country_flag = nwpl_called_east
     clr_country_flag = nwpl_called_west
+    clr_country_flag = nwpl_called_silesia
     clr_country_flag = nwpl_called_south
     if = {
         limit = { tag = POL }
@@ -270,6 +347,22 @@ nwpl_withdraw = {
                 every_country = {
                     limit = { has_country_flag = nwpl_war_west_east }
                     clr_country_flag = nwpl_war_west_east
+                    if = {
+                        limit = { has_war_with = event_target:nwpl_volunteer }
+                        white_peace = event_target:nwpl_volunteer
+                    }
+                }
+                clr_country_flag = nwpl_helping_east
+                country_event = { id = nwpol.5 }
+            }
+        }
+        if = {
+            limit = { SLP = { exists = yes has_country_flag = nwpl_helping_east } }
+            SLP = {
+                save_event_target_as = nwpl_volunteer
+                every_country = {
+                    limit = { has_country_flag = nwpl_war_silesia_east }
+                    clr_country_flag = nwpl_war_silesia_east
                     if = {
                         limit = { has_war_with = event_target:nwpl_volunteer }
                         white_peace = event_target:nwpl_volunteer
@@ -297,7 +390,10 @@ nwpl_withdraw = {
         }
     }
     if = {
-        limit = { has_country_flag = nwpl_posen }
+        limit = {
+            nwpl_western = yes
+            NOT = { any_other_country = { nwpl_western = yes has_country_flag = nwpl_fighting has_capitulated = no is_subject = no } }
+        }
         if = {
             limit = {  POL = { exists = yes has_country_flag = nwpl_helping_west } }
             POL = {
@@ -365,6 +461,22 @@ nwpl_withdraw = {
                 country_event = { id = nwpol.5 }
             }
         }
+        if = {
+            limit = { SLP = { exists = yes has_country_flag = nwpl_helping_south } }
+            SLP = {
+                save_event_target_as = nwpl_volunteer
+                every_country = {
+                    limit = { has_country_flag = nwpl_war_silesia_south }
+                    clr_country_flag = nwpl_war_silesia_south
+                    if = {
+                        limit = { has_war_with = event_target:nwpl_volunteer }
+                        white_peace = event_target:nwpl_volunteer
+                    }
+                }
+                clr_country_flag = nwpl_helping_south
+                country_event = { id = nwpol.5 }
+            }
+        }
     }
 }
 
@@ -379,7 +491,7 @@ nwpl_armistice = {
         limit = {
             has_country_flag = nwpl_fighting
             has_capitulated = no is_subject = no
-            OR = { tag = GAL has_country_flag = nwpl_posen }
+            OR = { tag = GAL nwpl_western = yes }
         }
         nwpl_withdraw = yes
         save_event_target_as = nwpl_holdout
@@ -388,7 +500,7 @@ nwpl_armistice = {
             white_peace = event_target:nwpl_holdout
         }
         if = {
-            limit = { has_country_flag = nwpl_posen has_country_flag = nwb_belligerent }
+            limit = { nwpl_western = yes has_country_flag = nwb_belligerent }
             clr_country_flag = nwb_belligerent
             clr_country_flag = nw_fragment
             set_rule = { can_join_factions = yes can_create_factions = yes }
@@ -547,7 +659,7 @@ nwpl_alliance = {
             limit = { any_other_country = { nwpl_ally = yes is_in_faction = no NOT = { has_war_with = event_target:nwpl_new_partner } } }
             set_rule = { can_create_factions = yes }
             create_faction = nwpl_league_name
-            if = { limit = { has_country_flag = nwpl_posen has_country_flag = nwb_belligerent } set_rule = { can_create_factions = no } }
+            if = { limit = { nwpl_western = yes has_country_flag = nwb_belligerent } set_rule = { can_create_factions = no } }
             if = {
                 limit = { is_faction_leader = yes }
                 set_country_flag = nwpl_in_league
@@ -568,4 +680,126 @@ nwpl_exit_league = {
         else = { leave_faction = yes }
     }
     clr_country_flag = nwpl_in_league
+}
+
+
+# The Poznań act does not settle the eastern border. POL keeps its own
+# independence clock and can still accept or decline a later accession.
+nwpl_assemble = {
+    if = {
+        limit = {
+            nwpl_three_west = yes
+            NOT = { has_country_flag = nwpl_session }
+            NOT = { has_global_flag = nwpl_recess }
+        }
+        set_country_flag = { flag = nwpl_session days = 90 value = 1 }
+        SLP = { clr_country_flag = nwpl_ratified }
+        GAL = { clr_country_flag = nwpl_ratified }
+        country_event = { id = nwpol.30 }
+    }
+}
+
+nwpl_vote_west = {
+    if = { limit = { is_ai = yes } set_country_flag = { flag = nwpl_ratified days = 60 value = 1 } }
+    else = { country_event = { id = nwpol.31 } }
+}
+
+nwpl_sign_act = {
+    if = {
+        limit = { nwpl_act_ready = yes }
+        # Limit the new cores to the signatories' own national lands.
+        SLP = { every_owned_state = { limit = { is_core_of = SLP } add_core_of = WPL } }
+        GAL = { every_owned_state = { limit = { is_core_of = GAL } add_core_of = WPL } }
+        SLP = { if = { limit = { has_country_flag = nwpl_in_league } nwpl_exit_league = yes } }
+        GAL = { if = { limit = { has_country_flag = nwpl_in_league } nwpl_exit_league = yes } }
+        annex_country = { target = SLP transfer_troops = yes }
+        annex_country = { target = GAL transfer_troops = yes }
+        set_country_flag = nwpl_second
+        set_cosmetic_tag = NW_PL_SECOND
+        add_ideas = nwpl_joint_command
+        if = { limit = { NOT = { has_focus_tree = NW_POL_free_tree } } load_focus_tree = { tree = NW_POL_free_tree keep_completed = yes } }
+        mark_focus_tree_layout_dirty = yes
+        nwpl_alliance = yes
+        if = {
+            limit = { POL = { exists = yes has_country_flag = nwpl_fighting } }
+            POL = { nwpl_reinforce = yes }
+        }
+    }
+    else = { set_global_flag = { flag = nwpl_recess days = 90 value = 1 } }
+    clr_country_flag = nwpl_session
+}
+
+nwpl_eastern_treaty = {
+    if = {
+        limit = {
+            nwpl_east_ready = yes
+            NOT = { has_country_flag = nwpl_wait_warsaw }
+            NOT = { has_country_flag = nwpl_refused }
+        }
+        set_country_flag = { flag = nwpl_wait_warsaw days = 90 value = 1 }
+        POL = { country_event = { id = nwpol.36 } }
+    }
+}
+
+nwpl_unite_east = {
+    if = {
+        limit = { nwpl_east_ready = yes POL = { has_country_flag = nwpl_eastern_signature } }
+        POL = {
+            every_owned_state = { limit = { is_core_of = POL } add_core_of = WPL }
+            if = { limit = { has_country_flag = nwpl_in_league } nwpl_exit_league = yes }
+        }
+        if = { limit = { has_country_flag = nwpl_in_league } nwpl_exit_league = yes }
+        annex_country = { target = POL transfer_troops = yes }
+        set_global_flag = nwpl_union_done
+        set_country_flag = nwpl_united
+        clr_global_flag = nwpl_west_exists
+        clr_country_flag = nwpl_wait_warsaw
+        set_cosmetic_tag = NW_PL_SECOND
+        mark_focus_tree_layout_dirty = yes
+    }
+}
+
+nwpl_appeal = {
+    if = {
+        limit = { nwpl_occupied_warsaw = yes }
+        if = {
+            limit = { NOT = { has_war_with = SOV } NOT = { has_wargoal_against = SOV } }
+            create_wargoal = { target = SOV type = liberate_wargoal generator = { 10 87 90 92 97 98 } }
+        }
+    }
+    else_if = {
+        limit = { OR = { nwpl_east_ready = yes nwpl_warsaw_recovered = yes } }
+        add_stability = 0.05
+    }
+    else_if = {
+        limit = { POL = { nwpl_warsaw_can_rise = yes } }
+        POL = { country_event = { id = nwpol.33 } }
+    }
+    else_if = {
+        limit = { POL = { exists = yes has_country_flag = nwpl_fighting } }
+        POL = { nwpl_reinforce = yes }
+    }
+}
+
+nwpl_warsaw_rising = {
+    if = {
+        limit = { nwpl_warsaw_can_rise = yes }
+        SOV = { end_puppet = POL }
+        if = { limit = { is_in_faction_with = SOV } leave_faction = yes }
+        nw_crown_switch_tree = yes
+        set_country_flag = nwpl_warsaw_revolt
+        declare_war_on = { target = SOV type = annex_everything }
+        nwpl_rise = yes
+        activate_mission = nwpl_warsaw_hold
+    }
+}
+
+nwpl_warsaw_peace = {
+    if = {
+        limit = { tag = POL has_country_flag = nwpl_warsaw_revolt is_subject = no has_capitulated = no }
+        set_country_flag = nw_cw_independence_secured
+        nwpl_withdraw = yes
+        if = { limit = { has_war_with = SOV } white_peace = SOV }
+        country_event = { id = nwpol.6 }
+    }
 }

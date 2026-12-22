@@ -37,7 +37,7 @@ focus_tree = {
         relative_position_id = NW_POL_free_warrant
         x = -16 y = 1
         prerequisite = { focus = NW_POL_free_warrant }
-        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
+        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen has_country_flag = nwpl_silesia } }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1100 producer = ROOT } }
@@ -50,7 +50,7 @@ focus_tree = {
         relative_position_id = NW_POL_free_front
         x = -2 y = 1
         prerequisite = { focus = NW_POL_free_front }
-        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
+        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen has_country_flag = nwpl_silesia } }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ROOT } }
@@ -63,7 +63,7 @@ focus_tree = {
         relative_position_id = NW_POL_free_front
         x = 2 y = 1
         prerequisite = { focus = NW_POL_free_front }
-        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
+        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen has_country_flag = nwpl_silesia } }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { army_experience = 12 }
@@ -77,7 +77,7 @@ focus_tree = {
         x = 2 y = 1
         prerequisite = { focus = NW_POL_free_pickets }
         prerequisite = { focus = NW_POL_free_screens }
-        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
+        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen has_country_flag = nwpl_silesia } }
         cost = 7
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_manpower = 6500 }
@@ -90,7 +90,7 @@ focus_tree = {
         relative_position_id = NW_POL_free_reserves
         x = 0 y = 1
         prerequisite = { focus = NW_POL_free_reserves }
-        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen } }
+        allow_branch = { OR = { has_country_flag = nw_cw_participant has_country_flag = nwpl_revolt has_country_flag = nwpl_posen has_country_flag = nwpl_silesia } }
         cost = 5
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = ROOT } }
@@ -2236,5 +2236,161 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_POLITICAL }
         completion_reward = { add_stability = 0.025 add_political_power = 40 add_ideas = nw_crown_pl_settled }
         ai_will_do = { factor = 5 }
+    }
+
+    focus = {
+        id = NW_WPL_poznan
+        icon = GFX_focus_generic_court
+        allow_branch = { has_country_flag = nwpl_second }
+        x = 78 y = 0
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_political_power = 80 add_stability = 0.05
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_foundries
+        icon = GFX_goal_generic_construct_mil_factory
+        relative_position_id = NW_WPL_poznan
+        prerequisite = { focus = NW_WPL_poznan }
+        available = { owns_state = 762 controls_state = 762 }
+        x = -2 y = 1
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            762 = {
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+            }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_couriers
+        icon = GFX_focus_generic_railroad
+        relative_position_id = NW_WPL_poznan
+        prerequisite = { focus = NW_WPL_poznan }
+        x = 2 y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_equipment_to_stockpile = { type = train_equipment amount = 12 producer = ROOT }
+            add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = ROOT }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_reserve
+        icon = GFX_goal_generic_defence
+        relative_position_id = NW_WPL_foundries
+        prerequisite = { focus = NW_WPL_foundries }
+        x = 0 y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            custom_effect_tooltip = nwpl_defence_tt
+            hidden_effect = {
+                every_state = {
+                    limit = {
+                        OR = { is_core_of = WPL is_core_of = POL }
+                        OR = { is_owned_by = WPL is_owned_by = POL is_owned_by = SOV }
+                    }
+                    add_dynamic_modifier = { modifier = nwpl_vistula scope = WPL }
+                }
+            }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_depots
+        icon = GFX_goal_generic_small_arms
+        relative_position_id = NW_WPL_couriers
+        prerequisite = { focus = NW_WPL_couriers }
+        x = 0 y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            if = {
+                limit = { POL = { exists = yes is_subject = no NOT = { has_war_with = WPL } } }
+                POL = {
+                    add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3500 producer = WPL }
+                    add_equipment_to_stockpile = { type = support_equipment_1 amount = 350 producer = WPL }
+                }
+            }
+            else = { set_country_flag = nwpl_cached custom_effect_tooltip = nwpl_cache_tt }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_border
+        icon = GFX_goal_nw_scene_accord_blue
+        relative_position_id = NW_WPL_reserve
+        prerequisite = { focus = NW_WPL_reserve }
+        prerequisite = { focus = NW_WPL_depots }
+        available = {
+            OR = { nwpl_east_ready = yes nwpl_occupied_warsaw = yes nwpl_warsaw_recovered = yes POL = { nwpl_warsaw_can_rise = yes } POL = { has_country_flag = nwpl_fighting } }
+        }
+        x = 2 y = 1
+        cost = 7
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            if = { limit = { nwpl_occupied_warsaw = yes } custom_effect_tooltip = nwpl_occupied_tt }
+            else_if = { limit = { OR = { nwpl_east_ready = yes nwpl_warsaw_recovered = yes } } custom_effect_tooltip = nwpl_peace_tt }
+            else = { custom_effect_tooltip = nwpl_appeal_tt }
+            hidden_effect = {
+                set_country_flag = { flag = nwpl_envoys days = 120 value = 1 }
+                nwpl_appeal = yes
+            }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_columns
+        icon = GFX_focus_generic_soldier_salute
+        relative_position_id = NW_WPL_border
+        prerequisite = { focus = NW_WPL_border }
+        x = 0 y = 1
+        cost = 5
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            add_manpower = 20000
+            add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4000 producer = ROOT }
+            if = { limit = { POL = { has_country_flag = nwpl_fighting } } POL = { nwpl_reinforce = yes } }
+        }
+        ai_will_do = { factor = 14 }
+    }
+
+    focus = {
+        id = NW_WPL_warsaw_act
+        icon = GFX_goal_nw_scene_accord_gold
+        relative_position_id = NW_WPL_columns
+        prerequisite = { focus = NW_WPL_columns }
+        available = { OR = { nwpl_east_ready = yes nwpl_warsaw_recovered = yes } }
+        x = 0 y = 1
+        cost = 10
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            if = {
+                limit = { nwpl_warsaw_recovered = yes }
+                every_owned_state = { limit = { is_core_of = POL } add_core_of = WPL }
+                set_country_flag = nwpl_united
+                set_global_flag = nwpl_union_done
+                clr_global_flag = nwpl_west_exists
+                if = { limit = { has_country_flag = nwpl_in_league } nwpl_exit_league = yes }
+            }
+            else = {
+                custom_effect_tooltip = nwpl_east_tt
+                hidden_effect = { nwpl_eastern_treaty = yes }
+            }
+        }
+        ai_will_do = { factor = 14 }
     }
 }

@@ -10693,7 +10693,7 @@ focus_tree = {
         mutually_exclusive = { focus = NW_DE_ord_course }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
-            custom_effect_tooltip = nwi_open_tt hidden_effect = { nwi_open_board = yes } add_dynamic_modifier = { modifier = nwi_free_programme }
+            custom_effect_tooltip = nwi_open_tt hidden_effect = { nwi_open_board = yes country_event = { id = nwrva.1 } } add_dynamic_modifier = { modifier = nwi_free_programme }
             add_stability = 0.04
         }
         ai_will_do = { factor = 30 }
@@ -10710,7 +10710,7 @@ focus_tree = {
             custom_effect_tooltip = nwi_trust_tt hidden_effect = { nwi_underwrite = yes }
             add_political_power = 40
         }
-        ai_will_do = { factor = 11 }
+        ai_will_do = { factor = 11 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_coops
@@ -10723,7 +10723,7 @@ focus_tree = {
         completion_reward = {
             random_owned_controlled_state = { prioritize = { 65 64 51 } limit = { nwa_home = yes  } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
         }
-        ai_will_do = { factor = 11 }
+        ai_will_do = { factor = 11 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_exchange
@@ -10737,7 +10737,7 @@ focus_tree = {
             add_stability = 0.03
             add_political_power = 60
         }
-        ai_will_do = { factor = 11 }
+        ai_will_do = { factor = 11 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_streets
@@ -10750,7 +10750,7 @@ focus_tree = {
         completion_reward = {
             if = { limit = { any_owned_state = { nwa_home = yes is_controlled_by = ROOT infrastructure < 5 } } random_owned_controlled_state = { limit = { nwa_home = yes infrastructure < 5 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { add_equipment_to_stockpile = { type = motorized_equipment amount = 250 producer = ROOT } } if = { limit = { any_owned_state = { nwa_home = yes is_controlled_by = ROOT infrastructure < 5 } } random_owned_controlled_state = { limit = { nwa_home = yes infrastructure < 5 } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } else = { add_equipment_to_stockpile = { type = motorized_equipment amount = 250 producer = ROOT } }
         }
-        ai_will_do = { factor = 11 }
+        ai_will_do = { factor = 11 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_bills
@@ -10766,7 +10766,7 @@ focus_tree = {
             custom_effect_tooltip = nwi_trust_tt hidden_effect = { nwi_underwrite = yes }
             custom_effect_tooltip = nwi_bonus_gain3 hidden_effect = { add_to_variable = { nwi_free_gain = 0.03 } }
         }
-        ai_will_do = { factor = 11 }
+        ai_will_do = { factor = 11 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_forms
@@ -10779,7 +10779,7 @@ focus_tree = {
         completion_reward = {
             custom_effect_tooltip = nwi_speed_tt hidden_effect = { add_to_variable = { nwi_speed = 0.10 } }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_saxony
@@ -10793,7 +10793,7 @@ focus_tree = {
             random_owned_controlled_state = { prioritize = { 65 64 51 } limit = { nwa_home = yes  } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
             custom_effect_tooltip = nwi_bonus_gain4 hidden_effect = { add_to_variable = { nwi_free_gain = 0.04 } }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_rhine
@@ -10807,7 +10807,7 @@ focus_tree = {
             if = { limit = { owns_state = 64 controls_state = 64 owns_state = 57 controls_state = 57 can_build_railway = { start_state = 64 target_state = 57 build_only_on_allied = yes } } build_railway = { level = 4 start_state = 64 target_state = 57 build_only_on_allied = yes } }
             add_equipment_to_stockpile = { type = train_equipment amount = 22 producer = ROOT }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_cables
@@ -10821,7 +10821,7 @@ focus_tree = {
             random_owned_controlled_state = { prioritize = { 65 64 51 } limit = { nwa_home = yes  } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
             custom_effect_tooltip = nwi_bonus_repair6 hidden_effect = { add_to_variable = { nwi_free_repair = 0.06 } }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_patents
@@ -10835,7 +10835,7 @@ focus_tree = {
             custom_effect_tooltip = nwi_bonus_gain5 hidden_effect = { add_to_variable = { nwi_free_gain = 0.05 } }
             custom_effect_tooltip = nwi_bonus_start4 hidden_effect = { add_to_variable = { nwi_free_start = 0.04 } }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_schools
@@ -10849,11 +10849,11 @@ focus_tree = {
             custom_effect_tooltip = nwi_bonus_cap4 hidden_effect = { add_to_variable = { nwi_free_cap = 0.04 } }
             add_stability = 0.02
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_insurance
-        icon = GFX_focus_generic_industrialists
+        icon = GFX_focus_generic_improve_the_administration
         x = 102 y = 7
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
@@ -10862,17 +10862,19 @@ focus_tree = {
         prerequisite = { focus = NW_DE_free_industry_schools }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
-            custom_effect_tooltip = nwi_trust_tt hidden_effect = { nwi_underwrite = yes }
+            custom_effect_tooltip = nwi_trust_tt
+            custom_effect_tooltip = nwi_rva_insure_tt
+            hidden_effect = { nwi_underwrite = yes nwi_rva_inquiry = yes }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 8 modifier = { factor = 5 check_variable = { nwi_rva_stage = 2 } } }
     }
     focus = {
         id = NW_DE_free_industry_cement
         icon = GFX_goal_generic_construction2
-        x = 98 y = 8
+        x = 98 y = 9
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_insurance }
+        prerequisite = { focus = NW_DE_free_industry_audit }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
             custom_effect_tooltip = nwi_speed_tt hidden_effect = { add_to_variable = { nwi_speed = 0.10 } }
@@ -10882,10 +10884,10 @@ focus_tree = {
     focus = {
         id = NW_DE_free_industry_wheels
         icon = GFX_focus_generic_truck
-        x = 102 y = 8
+        x = 102 y = 9
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_insurance }
+        prerequisite = { focus = NW_DE_free_industry_audit }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
             add_equipment_to_stockpile = { type = motorized_equipment amount = 450 producer = ROOT }
@@ -10896,10 +10898,10 @@ focus_tree = {
     focus = {
         id = NW_DE_free_industry_factoring
         icon = GFX_goal_generic_production
-        x = 106 y = 8
+        x = 106 y = 9
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_insurance }
+        prerequisite = { focus = NW_DE_free_industry_audit }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
             custom_effect_tooltip = nwi_bonus_start6 hidden_effect = { add_to_variable = { nwi_free_start = 0.06 } }
@@ -10910,7 +10912,7 @@ focus_tree = {
     focus = {
         id = NW_DE_free_industry_chemical
         icon = GFX_goal_generic_oil_refinery
-        x = 98 y = 9
+        x = 98 y = 10
         cost = 10
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
         prerequisite = { focus = NW_DE_free_industry_cement }
@@ -10924,7 +10926,7 @@ focus_tree = {
     focus = {
         id = NW_DE_free_industry_berlin
         icon = GFX_focus_generic_railroad
-        x = 102 y = 9
+        x = 102 y = 10
         cost = 7
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
         prerequisite = { focus = NW_DE_free_industry_wheels }
@@ -10938,7 +10940,7 @@ focus_tree = {
     focus = {
         id = NW_DE_free_industry_cottages
         icon = GFX_goal_generic_construct_civ_factory
-        x = 106 y = 9
+        x = 106 y = 10
         cost = 10
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
         prerequisite = { focus = NW_DE_free_industry_factoring }
@@ -10950,18 +10952,16 @@ focus_tree = {
     }
     focus = {
         id = NW_DE_free_industry_audit
-        icon = GFX_focus_generic_improve_the_administration
-        x = 102 y = 10
+        icon = GFX_focus_generic_court
+        x = 102 y = 8
         cost = 10
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_chemical }
-        prerequisite = { focus = NW_DE_free_industry_berlin }
-        prerequisite = { focus = NW_DE_free_industry_cottages }
+        prerequisite = { focus = NW_DE_free_industry_insurance }
         available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
-            custom_effect_tooltip = nwi_clean_contracts_tt hidden_effect = { nwi_clean_contracts = yes }
+            custom_effect_tooltip = nwi_clean_contracts_tt hidden_effect = { nwi_clean_contracts = yes nwi_rva_verdict = yes }
         }
-        ai_will_do = { factor = 8 }
+        ai_will_do = { factor = 100 }
     }
     focus = {
         id = NW_DE_free_industry_markets
@@ -10969,8 +10969,9 @@ focus_tree = {
         x = 99 y = 11
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_audit }
-        available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
+        prerequisite = { focus = NW_DE_free_industry_chemical }
+        prerequisite = { focus = NW_DE_free_industry_berlin }
+        available = { has_completed_focus = NW_DE_free_industry_audit hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
             add_stability = 0.03
             random_owned_controlled_state = { prioritize = { 65 64 51 } limit = { nwa_home = yes  } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
@@ -10983,8 +10984,9 @@ focus_tree = {
         x = 105 y = 11
         cost = 5
         allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } OR = { AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 0 } NOT = { has_country_flag = nwd_staff } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 9 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 4 } } AND = { has_country_flag = nwb_house check_variable = { nwb_head = 3 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 8 } } AND = { has_country_flag = nwb_crown check_variable = { nwb_head = 10 } } } } has_country_flag = nwp_ger_kaiser has_country_flag = nwp_ger_westarp has_country_flag = nwp_ger_centre has_country_flag = nwp_ger_fvp has_country_flag = nwp_ger_farm has_country_flag = nwp_ger_nlp } }
-        prerequisite = { focus = NW_DE_free_industry_audit }
-        available = { hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
+        prerequisite = { focus = NW_DE_free_industry_berlin }
+        prerequisite = { focus = NW_DE_free_industry_cottages }
+        available = { has_completed_focus = NW_DE_free_industry_audit hidden_trigger = { nwp_play_ger = yes nwi_free_cabinet = yes } }
         completion_reward = {
             custom_effect_tooltip = nwi_bonus_output4 hidden_effect = { add_to_variable = { nwi_free_output = 0.04 } }
             custom_effect_tooltip = nwi_bonus_gain4 hidden_effect = { add_to_variable = { nwi_free_gain = 0.04 } }
@@ -14103,17 +14105,22 @@ focus_tree = {
         icon = GFX_goal_nw_ger_roll
         x = 7 y = 0
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
-        completion_reward = { add_manpower = 2500 }
-        ai_will_do = { factor = 20 }
+        completion_reward = {
+            custom_effect_tooltip = nwint_levy_0_tt
+            hidden_effect = {
+                if = { limit = { nwa_fighter = yes } nwint_levy_0 = yes }
+            }
+        }
+        ai_will_do = { factor = 60 }
     }
     focus = {
         id = NW_DE_war_arms_1
         icon = GFX_goal_nw_ger_lorry
         x = 5 y = 1
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 35 producer = ROOT } }
@@ -14124,7 +14131,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_field_phone
         x = 9 y = 1
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 55 producer = ROOT } }
@@ -14135,19 +14142,24 @@ focus_tree = {
         icon = GFX_goal_nw_ger_epaulette
         x = 7 y = 2
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_1 }
         prerequisite = { focus = NW_DE_war_arms_2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
-        completion_reward = { add_command_power = 12 }
-        ai_will_do = { factor = 20 }
+        completion_reward = {
+            custom_effect_tooltip = nwint_levy_3_tt
+            hidden_effect = {
+                if = { limit = { nwa_fighter = yes } nwint_levy_3 = yes }
+            }
+        }
+        ai_will_do = { factor = 60 }
     }
     focus = {
         id = NW_DE_war_arms_4
         icon = GFX_goal_nw_ger_table
         x = 7 y = 3
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_3 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { army_experience = 9 }
@@ -14158,7 +14170,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_helmets
         x = 5 y = 4
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_manpower = 2500 }
@@ -14169,7 +14181,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_rifles
         x = 9 y = 4
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment amount = 420 producer = ROOT } }
@@ -14180,30 +14192,40 @@ focus_tree = {
         icon = GFX_goal_nw_ger_colours
         x = 7 y = 5
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_5 }
         prerequisite = { focus = NW_DE_war_arms_6 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
-        completion_reward = { add_war_support = 0.015 }
-        ai_will_do = { factor = 20 }
+        completion_reward = {
+            custom_effect_tooltip = nwint_levy_7_tt
+            hidden_effect = {
+                if = { limit = { nwa_fighter = yes } nwint_levy_7 = yes }
+            }
+        }
+        ai_will_do = { factor = 60 }
     }
     focus = {
         id = NW_DE_war_arms_8
         icon = GFX_goal_nw_ger_binoculars
         x = 7 y = 6
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_arms_7 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
-        completion_reward = { army_experience = 9 }
-        ai_will_do = { factor = 20 }
+        completion_reward = {
+            custom_effect_tooltip = nwint_levy_8_tt
+            hidden_effect = {
+                if = { limit = { nwa_fighter = yes } nwint_levy_8 = yes }
+            }
+        }
+        ai_will_do = { factor = 60 }
     }
     focus = {
         id = NW_DE_war_aid_0
         icon = GFX_goal_nw_ger_desk
         x = 39 y = 0
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_political_power = 22 }
         ai_will_do = { factor = 20 }
@@ -14213,7 +14235,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_meal
         x = 37 y = 1
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_stability = 0.015 }
@@ -14224,7 +14246,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_ambulance
         x = 41 y = 1
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 35 producer = ROOT } }
@@ -14235,7 +14257,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_kit
         x = 39 y = 2
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_1 }
         prerequisite = { focus = NW_DE_war_aid_2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -14247,7 +14269,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_semaphore
         x = 39 y = 3
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_3 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_command_power = 12 }
@@ -14258,7 +14280,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_bonds
         x = 37 y = 4
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_political_power = 22 }
@@ -14269,7 +14291,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_milk
         x = 41 y = 4
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_stability = 0.015 }
@@ -14280,7 +14302,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_suitcase
         x = 39 y = 5
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_5 }
         prerequisite = { focus = NW_DE_war_aid_6 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -14292,7 +14314,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_parcel
         x = 39 y = 6
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_silesia has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent  } has_country_flag = nwp_ger_front_kpd has_country_flag = nwp_ger_front_spd has_country_flag = nwp_ger_front_fvp has_country_flag = nwp_ger_front_centre has_country_flag = nwp_ger_front_dnvp has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_farm has_country_flag = nwp_ger_front_westarp has_country_flag = nwp_ger_front_nlp has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_christ has_country_flag = nwp_ger_front_council has_country_flag = nwp_ger_front_peace has_country_flag = nwp_ger_front_union has_country_flag = nwp_ger_front_nation has_country_flag = nwp_ger_front_north has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_court has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_aid_7 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_war_support = 0.015 }
@@ -14303,7 +14325,7 @@ focus_tree = {
         icon = GFX_focus_ROM_expand_rural_towns
         x = 54 y = 0
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_silesia has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_political_power = 22 }
         ai_will_do = { factor = 20 }
@@ -14313,7 +14335,7 @@ focus_tree = {
         icon = GFX_goal_generic_small_arms
         x = 52 y = 1
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_silesia has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_county_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment amount = 420 producer = ROOT } }
@@ -14324,7 +14346,7 @@ focus_tree = {
         icon = GFX_focus_generic_population_growth
         x = 56 y = 1
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_silesia has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_county_0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_stability = 0.015 }
@@ -14335,7 +14357,7 @@ focus_tree = {
         icon = GFX_focus_ROM_improve_rural_literacy
         x = 54 y = 2
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent OR = { has_country_flag = nwb_front_bvp has_country_flag = nwb_front_rhein has_country_flag = nwb_front_city has_country_flag = nwb_front_polish has_country_flag = nwb_front_silesia has_country_flag = nwb_front_saxony has_country_flag = nwb_front_wur } } has_country_flag = nwp_ger_front_bvp has_country_flag = nwp_ger_front_rhein has_country_flag = nwp_ger_front_city has_country_flag = nwp_ger_front_polish has_country_flag = nwp_ger_front_saxony has_country_flag = nwp_ger_front_wur } }
         prerequisite = { focus = NW_DE_war_county_1 }
         prerequisite = { focus = NW_DE_war_county_2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -14351,6 +14373,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_kpd_armistice
+        icon = GFX_focus_generic_diplomatic_treaty
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_kpd } has_country_flag = nwp_ger_front_kpd } }
+        prerequisite = { focus = NW_DE_war_kpd_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.workers
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_kpd_civil0
@@ -14534,6 +14577,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_spd_armistice
+        icon = GFX_focus_generic_diplomatic_treaty
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_spd } has_country_flag = nwp_ger_front_spd } }
+        prerequisite = { focus = NW_DE_war_spd_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.workers
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_spd_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 17 y = 1
@@ -14693,6 +14757,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_fvp_armistice
+        icon = GFX_goal_generic_alliance
+        x = 29 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_fvp } has_country_flag = nwp_ger_front_fvp } }
+        prerequisite = { focus = NW_DE_war_fvp_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.republic
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_fvp_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 23 y = 1
@@ -14848,6 +14933,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_centre_armistice
+        icon = GFX_focus_generic_treaty
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_centre } has_country_flag = nwp_ger_front_centre } }
+        prerequisite = { focus = NW_DE_war_centre_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.constitution
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_centre_civil0
@@ -15007,6 +15113,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_dnvp_armistice
+        icon = GFX_goal_generic_forceful_treaty
+        x = 17 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_dnvp } has_country_flag = nwp_ger_front_dnvp } }
+        prerequisite = { focus = NW_DE_war_dnvp_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.right
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_dnvp_civil0
@@ -15482,6 +15609,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_farm_armistice
+        icon = GFX_focus_generic_treaty
+        x = 29 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_farm } has_country_flag = nwp_ger_front_farm } }
+        prerequisite = { focus = NW_DE_war_farm_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.constitution
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_farm_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 23 y = 1
@@ -15794,6 +15942,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_nlp_armistice
+        icon = GFX_focus_generic_treaty
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_nlp } has_country_flag = nwp_ger_front_nlp } }
+        prerequisite = { focus = NW_DE_war_nlp_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.constitution
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_nlp_civil0
@@ -16112,6 +16281,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_christ_armistice
+        icon = GFX_focus_generic_treaty
+        x = 29 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_christ } has_country_flag = nwp_ger_front_christ } }
+        prerequisite = { focus = NW_DE_war_christ_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.constitution
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_christ_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 23 y = 1
@@ -16269,6 +16459,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_council_armistice
+        icon = GFX_focus_generic_diplomatic_treaty
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_council } has_country_flag = nwp_ger_front_council } }
+        prerequisite = { focus = NW_DE_war_council_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.workers
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_council_civil0
@@ -16456,6 +16667,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_peace_armistice
+        icon = GFX_goal_generic_alliance
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_peace } has_country_flag = nwp_ger_front_peace } }
+        prerequisite = { focus = NW_DE_war_peace_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.republic
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_peace_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 20 y = 1
@@ -16614,6 +16846,27 @@ focus_tree = {
         ai_will_do = { factor = 20 }
     }
     focus = {
+        id = NW_DE_war_union_armistice
+        icon = GFX_goal_generic_forceful_treaty
+        x = 17 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_union } has_country_flag = nwp_ger_front_union } }
+        prerequisite = { focus = NW_DE_war_union_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.right
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
+    }
+    focus = {
         id = NW_DE_war_union_civil0
         icon = GFX_focus_generic_improve_the_administration
         x = 17 y = 2
@@ -16769,6 +17022,27 @@ focus_tree = {
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
+    }
+    focus = {
+        id = NW_DE_war_nation_armistice
+        icon = GFX_goal_generic_alliance
+        x = 23 y = 1
+        cost = 1
+        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_nation } has_country_flag = nwp_ger_front_nation } }
+        prerequisite = { focus = NW_DE_war_nation_open }
+        available = {
+            hidden_trigger = { nwp_play_ger = yes }
+            custom_trigger_tooltip = {
+                tooltip = nwint.republic
+                nwint_can_sign = yes
+                any_enemy_country = { nwint_candidate = yes }
+            }
+        }
+        completion_reward = {
+            custom_effect_tooltip = nwint.invite
+            hidden_effect = { nwint_invite = yes }
+        }
+        ai_will_do = { factor = 95 }
     }
     focus = {
         id = NW_DE_war_nation_civil0
@@ -17088,7 +17362,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_front_silesia
         x = 23 y = 0
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { set_country_flag = nwa_orders_open custom_effect_tooltip = nwa_front_tt add_manpower = 4000 }
         ai_will_do = { factor = 20 }
@@ -17098,7 +17372,7 @@ focus_tree = {
         icon = GFX_focus_generic_improve_the_administration
         x = 20 y = 2
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_field0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_political_power = 22 }
@@ -17109,7 +17383,7 @@ focus_tree = {
         icon = GFX_focus_generic_vote
         x = 20 y = 3
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 22 producer = ROOT } }
@@ -17120,7 +17394,7 @@ focus_tree = {
         icon = GFX_focus_generic_home_defense
         x = 23 y = 4
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil1 }
         prerequisite = { focus = NW_DE_war_silesia_field2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -17132,7 +17406,7 @@ focus_tree = {
         icon = GFX_focus_generic_military_academy
         x = 27 y = 5
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil2 }
         mutually_exclusive = { focus = NW_DE_war_silesia_civil4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -17144,7 +17418,7 @@ focus_tree = {
         icon = GFX_goal_generic_national_unity
         x = 31 y = 5
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil2 }
         mutually_exclusive = { focus = NW_DE_war_silesia_civil3 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
@@ -17156,7 +17430,7 @@ focus_tree = {
         icon = GFX_focus_NOR_restore_public_trust_in_the_storting
         x = 29 y = 6
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil3 focus = NW_DE_war_silesia_civil4 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_stability = 0.015 }
@@ -17167,7 +17441,7 @@ focus_tree = {
         icon = GFX_focus_generic_manpower
         x = 23 y = 1
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_open }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_manpower = 2500 }
@@ -17178,7 +17452,7 @@ focus_tree = {
         icon = GFX_focus_AST_lithgow_small_arms_factory
         x = 26 y = 2
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_field0 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment amount = 420 producer = ROOT } }
@@ -17189,7 +17463,7 @@ focus_tree = {
         icon = GFX_focus_generic_truck
         x = 26 y = 3
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_field1 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment amount = 35 producer = ROOT } }
@@ -17200,7 +17474,7 @@ focus_tree = {
         icon = GFX_goal_generic_army_doctrines
         x = 17 y = 6
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { army_experience = 9 }
@@ -17211,7 +17485,7 @@ focus_tree = {
         icon = GFX_focus_generic_reinforcing_the_supply_network
         x = 23 y = 6
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_civil2 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = support_equipment amount = 55 producer = ROOT } }
@@ -17222,7 +17496,7 @@ focus_tree = {
         icon = GFX_SOV_great_commander_ccp_2d_sov_compatibility
         x = 23 y = 7
         cost = 1
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_field3 }
         prerequisite = { focus = NW_DE_war_silesia_field4 }
         prerequisite = { focus = NW_DE_war_silesia_civil5 }
@@ -17235,7 +17509,7 @@ focus_tree = {
         icon = GFX_focus_CHI_demonstrate_our_resolve
         x = 23 y = 8
         cost = 2
-        allow_branch = { OR = { AND = { NOT = { has_country_flag = nwp_ger_active } has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia } has_country_flag = nwp_ger_front_silesia } }
+        allow_branch = { has_country_flag = nwb_belligerent has_country_flag = nwb_front_silesia }
         prerequisite = { focus = NW_DE_war_silesia_field5 }
         available = { has_country_flag = nwb_belligerent  hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_timed_idea = { idea = nwb_campaign_silesia days = 120 } add_stability = 0.01 hidden_effect = { set_country_flag = nwb_war_charter } custom_effect_tooltip = nwb_charter_tt hidden_effect = { set_country_flag = nwx_pledge_silesia if = { limit = { has_completed_focus = NW_DE_war_silesia_civil4 } set_country_flag = nwx_civil_seal } else = { clr_country_flag = nwx_civil_seal } } custom_effect_tooltip = nwx_pledge_tt }
@@ -17887,7 +18161,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_budget
         x = 156 y = 0
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_political_power = 35 }
         ai_will_do = { factor = 20 }
@@ -17897,7 +18171,7 @@ focus_tree = {
         icon = GFX_focus_generic_improve_the_administration
         x = 156 y = 1
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_roll }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { nwa_register = yes if = { limit = { has_country_flag = nwa_amnesty } add_stability = 0.025 } else_if = { limit = { has_country_flag = nwa_hearings } add_political_power = 30 } else = { add_stability = 0.01 } }
@@ -17908,7 +18182,7 @@ focus_tree = {
         icon = GFX_focus_generic_railroad
         x = 150 y = 2
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_town }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = train_equipment amount = 10 producer = ROOT } }
@@ -17919,7 +18193,7 @@ focus_tree = {
         icon = GFX_focus_generic_manpower
         x = 162 y = 2
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_town }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { army_experience = 18 }
@@ -17930,7 +18204,7 @@ focus_tree = {
         icon = GFX_goal_generic_construct_civ_factory
         x = 148 y = 3
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_fact }
         mutually_exclusive = { focus = NW_DE_restore_arm }
         available = { hidden_trigger = { nwp_play_ger = yes } }
@@ -17942,7 +18216,7 @@ focus_tree = {
         icon = GFX_goal_generic_construct_mil_factory
         x = 152 y = 3
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_fact }
         mutually_exclusive = { focus = NW_DE_restore_civil }
         available = { hidden_trigger = { nwp_play_ger = yes } }
@@ -17954,7 +18228,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_discharge
         x = 160 y = 3
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_reg }
         mutually_exclusive = { focus = NW_DE_restore_school }
         available = { hidden_trigger = { nwp_play_ger = yes } }
@@ -17966,7 +18240,7 @@ focus_tree = {
         icon = GFX_focus_generic_military_academy
         x = 164 y = 3
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_reg }
         mutually_exclusive = { focus = NW_DE_restore_leave }
         available = { hidden_trigger = { nwp_play_ger = yes } }
@@ -17978,7 +18252,7 @@ focus_tree = {
         icon = GFX_focus_AUS_lawmaking_leniency
         x = 156 y = 3
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_town }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { if = { limit = { has_country_flag = nwa_amnesty } if = { limit = { has_idea = nwa_relief } remove_ideas = nwa_relief } add_manpower = 8000 } else_if = { limit = { has_country_flag = nwa_hearings } if = { limit = { has_idea = nwa_tribunal } remove_ideas = nwa_tribunal } add_stability = 0.03 } else = { add_political_power = -25 add_stability = 0.04 } }
@@ -17989,7 +18263,7 @@ focus_tree = {
         icon = GFX_goal_generic_construction
         x = 150 y = 4
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_civil focus = NW_DE_restore_arm }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { if = { limit = { nwa_cut_off = yes } random_owned_controlled_state = { limit = { nwa_home = yes } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } else = { add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ROOT } } }
@@ -18000,7 +18274,7 @@ focus_tree = {
         icon = GFX_goal_generic_small_arms
         x = 162 y = 4
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_leave focus = NW_DE_restore_school }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = ROOT } }
@@ -18011,7 +18285,7 @@ focus_tree = {
         icon = GFX_goal_generic_national_unity
         x = 156 y = 5
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_supply }
         prerequisite = { focus = NW_DE_restore_court }
         prerequisite = { focus = NW_DE_restore_depot }
@@ -18024,7 +18298,7 @@ focus_tree = {
         icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
         x = 156 y = 6
         cost = 5
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_check }
         available = { hidden_trigger = { nwp_play_ger = yes } }
         completion_reward = { add_stability = 0.04 add_political_power = 45 }
@@ -18035,7 +18309,7 @@ focus_tree = {
         icon = GFX_goal_nw_ger_strasbourg
         x = 156 y = 7
         cost = 10
-        allow_branch = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } }
+        allow_branch = { OR = { AND = { has_country_flag = nwa_victory has_country_flag = nwb_intro_done has_country_flag = nwb_settled NOT = { has_country_flag = nwb_belligerent } NOT = { has_country_flag = nwp_ger_active } } AND = { has_country_flag = nwp_ger_active has_country_flag = nwp_list_after } } }
         prerequisite = { focus = NW_DE_restore_peace }
         available = { nwa_claimant = yes hidden_trigger = { nwp_play_ger = yes } }
         bypass = { owns_state = 28 }

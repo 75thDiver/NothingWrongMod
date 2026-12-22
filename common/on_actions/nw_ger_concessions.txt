@@ -6,6 +6,7 @@ on_actions = {
                 limit = { has_country_flag = nwi_market }
                 if = {
                     limit = { nwi_active = yes }
+                    if = { limit = { NOT = { has_variable = nwi_rva_stage } } nwi_rva_restore = yes }
                     nwi_reprice = yes
                     # Older saves kept a separate chance that increased after a loss.
                     if = { limit = { has_variable = nwi_chance } nwi_restore_odds = yes }
@@ -15,6 +16,7 @@ on_actions = {
                     if = {
                         limit = { check_variable = { nwi_quarter < 1 } }
                         set_variable = { nwi_quarter = 90 }
+                        nwi_rva_quarterly = yes
                         nwi_issue_bonds = yes
                     }
                     else_if = {

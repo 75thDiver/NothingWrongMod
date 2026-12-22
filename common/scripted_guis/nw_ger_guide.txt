@@ -4,9 +4,13 @@ scripted_gui = {
         parent_window_token = politics_tab
         window_name = "nwgr_button_window"
         ai_enabled = { always = no }
-        visible = { OR = { tag = GER has_country_flag = nwb_belligerent has_country_flag = nwb_successor } }
+        visible = {
+            NOT = { has_country_flag = nwb_regional }
+            OR = { tag = GER has_country_flag = nwb_successor has_country_flag = nwb_dynamic_front }
+        }
         effects = {
             nwgr_open_click = {
+                clr_country_flag = nwgr_wartime
                 set_country_flag = nwgr_reading
                 set_variable = { nwgr_path = 1 }
                 set_variable = { nwgr_page = 1 }
@@ -18,7 +22,7 @@ scripted_gui = {
         context_type = player_context
         window_name = "nwgr_modal"
         ai_enabled = { always = no }
-        visible = { has_country_flag = nwgr_reading }
+        visible = { has_country_flag = nwgr_reading NOT = { has_country_flag = nwb_regional } }
         triggers = {
             nwgr_thumb_uspd_visible = { always = no }
             nwgr_thumb_staff_visible = { always = no }
@@ -36,127 +40,140 @@ scripted_gui = {
             nwgr_thumb_spd_visible = { always = no }
             nwgr_thumb_union_visible = { always = no }
             nwgr_thumb_westarp_visible = { always = no }
+            nwgr_mode_peace_visible = { check_variable = { nwgr_path < 11 } }
+            nwgr_mode_war_visible = { check_variable = { nwgr_path < 11 } }
+            nwgr_mode_peace_click_enabled = { has_country_flag = nwgr_wartime }
+            nwgr_mode_war_click_enabled = { NOT = { has_country_flag = nwgr_wartime } }
             nwgr_prev_visible = { check_variable = { nwgr_page > 1 } }
             nwgr_next_visible = { check_variable = { nwgr_page < nwgr_count } }
-            nwgr_ref_1_1_1_57_visible = { check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_1_2_1_17_visible = { check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_1_2_6_29_visible = { check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_1_2_6_22_visible = { check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_1_2_6_17_visible = { check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_1_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_1_2_1_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_1_2_6_29_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_1_2_6_22_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_1_2_6_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 1 } check_variable = { nwgr_page = 2 } }
             nwgr_kaiser_face_visible = { check_variable = { nwgr_path = 1 } }
             nwgr_kaiser_flag_visible = { check_variable = { nwgr_path = 1 } }
-            nwgr_ref_2_1_5_22_visible = { check_variable = { nwgr_path = 2 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_2_1_5_22_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 2 } check_variable = { nwgr_page = 1 } }
             nwgr_staff_face_visible = { check_variable = { nwgr_path = 2 } }
             nwgr_staff_flag_visible = { check_variable = { nwgr_path = 2 } }
-            nwgr_ref_3_1_1_57_visible = { check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_3_2_1_53_visible = { check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_3_2_3_0_visible = { check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_3_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_3_2_1_53_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_3_2_3_0_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 3 } check_variable = { nwgr_page = 2 } }
             nwgr_westarp_face_visible = { check_variable = { nwgr_path = 3 } }
             nwgr_westarp_flag_visible = { check_variable = { nwgr_path = 3 } }
-            nwgr_ref_4_1_1_57_visible = { check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_4_2_1_17_visible = { check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_4_2_2_0_visible = { check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_4_2_3_19_visible = { check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_4_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_4_2_1_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_4_2_2_0_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_4_2_3_19_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 4 } check_variable = { nwgr_page = 2 } }
             nwgr_farm_face_visible = { check_variable = { nwgr_path = 4 } }
             nwgr_farm_flag_visible = { check_variable = { nwgr_path = 4 } }
-            nwgr_ref_5_1_1_57_visible = { check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_5_2_1_62_visible = { check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_5_2_1_17_visible = { check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_5_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_5_2_1_62_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_5_2_1_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 5 } check_variable = { nwgr_page = 2 } }
             nwgr_nlp_face_visible = { check_variable = { nwgr_path = 5 } }
             nwgr_nlp_flag_visible = { check_variable = { nwgr_path = 5 } }
-            nwgr_ref_6_1_1_57_visible = { check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_6_1_7_55_visible = { check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_6_1_7_45_visible = { check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_6_1_8_21_visible = { check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_6_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_6_1_7_55_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_6_1_7_45_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_6_1_8_21_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 6 } check_variable = { nwgr_page = 1 } }
             nwgr_dnvp_face_visible = { check_variable = { nwgr_path = 6 } }
-            nwgr_dnvp_flag_visible = { check_variable = { nwgr_path = 6 } }
-            nwgr_ref_7_1_1_57_visible = { check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_7_1_8_21_visible = { check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_7_1_8_10_visible = { check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
+            nwgr_dnvp_flag_visible = { check_variable = { nwgr_path = 6 } NOT = { has_country_flag = nwgr_wartime } }
+            nwgr_dnvp_campaign_visible = { check_variable = { nwgr_path = 6 } has_country_flag = nwgr_wartime }
+            nwgr_directorate_mini_visible = { check_variable = { nwgr_path = 6 } has_country_flag = nwgr_wartime }
+            nwgr_dnvp_mini_visible = { NOT = { AND = { check_variable = { nwgr_path = 6 } has_country_flag = nwgr_wartime } } }
+            nwgr_ref_7_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_7_1_8_21_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_7_1_8_10_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 7 } check_variable = { nwgr_page = 1 } }
             nwgr_fvp_face_visible = { check_variable = { nwgr_path = 7 } }
             nwgr_fvp_flag_visible = { check_variable = { nwgr_path = 7 } }
-            nwgr_ref_8_1_1_57_visible = { check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_8_1_7_38_visible = { check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_8_1_7_0_visible = { check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_8_2_1_20_visible = { check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_8_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_8_1_7_38_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_8_1_7_0_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_8_2_1_20_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 8 } check_variable = { nwgr_page = 2 } }
             nwgr_centre_face_visible = { check_variable = { nwgr_path = 8 } }
             nwgr_centre_flag_visible = { check_variable = { nwgr_path = 8 } }
-            nwgr_ref_9_1_1_57_visible = { check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_9_1_7_44_visible = { check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_9_1_8_46_visible = { check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_9_1_1_57_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_9_1_7_44_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_9_1_8_46_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 9 } check_variable = { nwgr_page = 1 } }
             nwgr_spd_face_visible = { check_variable = { nwgr_path = 9 } }
             nwgr_spd_flag_visible = { check_variable = { nwgr_path = 9 } }
-            nwgr_ref_10_1_2_11_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_10_1_3_17_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_10_2_1_48_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_10_2_1_24_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_10_2_3_43_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } has_dlc = "Gotterdammerung" }
-            nwgr_alt_10_2_3_43_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } NOT = { has_dlc = "Gotterdammerung" } }
-            nwgr_ref_10_2_5_0_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } has_dlc = "Gotterdammerung" }
-            nwgr_alt_10_2_5_0_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } NOT = { has_dlc = "Gotterdammerung" } }
+            nwgr_ref_10_1_2_11_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_10_1_3_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_10_2_1_48_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_10_2_1_24_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_10_2_3_43_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } has_dlc = "Gotterdammerung" }
+            nwgr_alt_10_2_3_43_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } NOT = { has_dlc = "Gotterdammerung" } NOT = { has_country_flag = nwgr_wartime } }
+            nwgr_ref_10_2_5_0_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } has_dlc = "Gotterdammerung" }
+            nwgr_alt_10_2_5_0_visible = { check_variable = { nwgr_path = 10 } check_variable = { nwgr_page = 2 } NOT = { has_dlc = "Gotterdammerung" } NOT = { has_country_flag = nwgr_wartime } }
             nwgr_uspd_alt_visible = { check_variable = { nwgr_path = 10 } NOT = { has_dlc = "Gotterdammerung" } }
             nwgr_uspd_face_visible = { check_variable = { nwgr_path = 10 } has_dlc = "Gotterdammerung" }
             nwgr_uspd_flag_visible = { check_variable = { nwgr_path = 10 } }
-            nwgr_ref_11_2_1_54_visible = { check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_11_2_1_45_visible = { check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_11_2_2_61_visible = { check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_11_2_3_0_visible = { check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_11_2_1_54_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_11_2_1_45_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_11_2_2_61_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_11_2_3_0_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 11 } check_variable = { nwgr_page = 2 } }
             nwgr_christ_face_visible = { check_variable = { nwgr_path = 11 } }
             nwgr_christ_flag_visible = { check_variable = { nwgr_path = 11 } }
-            nwgr_ref_12_2_1_52_visible = { check_variable = { nwgr_path = 12 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_12_2_1_45_visible = { check_variable = { nwgr_path = 12 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_12_2_1_52_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 12 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_12_2_1_45_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 12 } check_variable = { nwgr_page = 2 } }
             nwgr_nation_face_visible = { check_variable = { nwgr_path = 12 } }
             nwgr_nation_flag_visible = { check_variable = { nwgr_path = 12 } }
-            nwgr_ref_13_2_1_33_visible = { check_variable = { nwgr_path = 13 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_13_2_1_23_visible = { check_variable = { nwgr_path = 13 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_13_2_1_33_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 13 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_13_2_1_23_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 13 } check_variable = { nwgr_page = 2 } }
             nwgr_kpd_face_visible = { check_variable = { nwgr_path = 13 } }
             nwgr_kpd_flag_visible = { check_variable = { nwgr_path = 13 } }
-            nwgr_ref_14_2_1_40_visible = { check_variable = { nwgr_path = 14 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_14_2_1_17_visible = { check_variable = { nwgr_path = 14 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_14_2_1_40_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 14 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_14_2_1_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 14 } check_variable = { nwgr_page = 2 } }
             nwgr_council_face_visible = { check_variable = { nwgr_path = 14 } }
             nwgr_council_flag_visible = { check_variable = { nwgr_path = 14 } }
-            nwgr_ref_15_2_1_39_visible = { check_variable = { nwgr_path = 15 } check_variable = { nwgr_page = 2 } }
-            nwgr_ref_15_2_2_1_visible = { check_variable = { nwgr_path = 15 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_15_2_1_39_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 15 } check_variable = { nwgr_page = 2 } }
+            nwgr_ref_15_2_2_1_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 15 } check_variable = { nwgr_page = 2 } }
             nwgr_union_face_visible = { check_variable = { nwgr_path = 15 } }
             nwgr_union_flag_visible = { check_variable = { nwgr_path = 15 } }
-            nwgr_ref_16_2_3_7_visible = { check_variable = { nwgr_path = 16 } check_variable = { nwgr_page = 2 } }
-            nwgr_silesia_face_visible = { check_variable = { nwgr_path = 16 } }
-            nwgr_silesia_flag_visible = { check_variable = { nwgr_path = 16 } }
-            nwgr_ref_17_1_1_50_visible = { check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_17_1_2_25_visible = { check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_17_1_2_17_visible = { check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_17_1_1_50_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_17_1_2_25_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_17_1_2_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 17 } check_variable = { nwgr_page = 1 } }
             nwgr_peace_face_visible = { check_variable = { nwgr_path = 17 } }
             nwgr_peace_flag_visible = { check_variable = { nwgr_path = 17 } }
-            nwgr_ref_18_1_1_50_visible = { check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_18_1_2_25_visible = { check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
-            nwgr_ref_18_1_2_17_visible = { check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_18_1_1_50_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_18_1_2_25_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
+            nwgr_ref_18_1_2_17_visible = { NOT = { has_country_flag = nwgr_wartime } check_variable = { nwgr_path = 18 } check_variable = { nwgr_page = 1 } }
             nwgr_bund_face_visible = { check_variable = { nwgr_path = 18 } }
             nwgr_bund_flag_visible = { check_variable = { nwgr_path = 18 } }
-            nwgr_leader_visible = { NOT = { check_variable = { nwgr_path = 16 } } }
-            nwgr_long_name_visible = { check_variable = { nwgr_path = 16 } }
         }
         effects = {
+            nwgr_mode_war_click = {
+                set_variable = { nwgr_peace_pages = nwgr_count }
+                set_country_flag = nwgr_wartime
+                set_variable = { nwgr_page = 1 }
+                set_variable = { nwgr_count = 2 }
+            }
+            nwgr_mode_peace_click = {
+                clr_country_flag = nwgr_wartime
+                set_variable = { var = nwgr_count value = nwgr_peace_pages }
+                clear_variable = nwgr_peace_pages
+                set_variable = { nwgr_page = 1 }
+            }
             nwgr_prev_click = { subtract_from_variable = { nwgr_page = 1 } }
             nwgr_next_click = { add_to_variable = { nwgr_page = 1 } }
-            nwgr_close_click = { clr_country_flag = nwgr_reading clear_variable = nwgr_path clear_variable = nwgr_count clear_variable = nwgr_page }
-            nwgr_kaiser_click = { set_variable = { nwgr_path = 1 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 4 } }
-            nwgr_staff_click = { set_variable = { nwgr_path = 2 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_westarp_click = { set_variable = { nwgr_path = 3 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
-            nwgr_farm_click = { set_variable = { nwgr_path = 4 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
-            nwgr_nlp_click = { set_variable = { nwgr_path = 5 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
-            nwgr_dnvp_click = { set_variable = { nwgr_path = 6 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_fvp_click = { set_variable = { nwgr_path = 7 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_centre_click = { set_variable = { nwgr_path = 8 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_spd_click = { set_variable = { nwgr_path = 9 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_uspd_click = { set_variable = { nwgr_path = 10 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_christ_click = { set_variable = { nwgr_path = 11 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_nation_click = { set_variable = { nwgr_path = 12 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_kpd_click = { set_variable = { nwgr_path = 13 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_council_click = { set_variable = { nwgr_path = 14 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_union_click = { set_variable = { nwgr_path = 15 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_silesia_click = { set_variable = { nwgr_path = 16 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_peace_click = { set_variable = { nwgr_path = 17 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
-            nwgr_bund_click = { set_variable = { nwgr_path = 18 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_close_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages clr_country_flag = nwgr_reading clear_variable = nwgr_path clear_variable = nwgr_count clear_variable = nwgr_page }
+            nwgr_kaiser_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 1 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 4 } }
+            nwgr_staff_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 2 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_westarp_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 3 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
+            nwgr_farm_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 4 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
+            nwgr_nlp_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 5 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 3 } }
+            nwgr_dnvp_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 6 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_fvp_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 7 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_centre_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 8 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_spd_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 9 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_uspd_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 10 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_christ_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 11 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_nation_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 12 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_kpd_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 13 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_council_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 14 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_union_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 15 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_peace_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 17 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
+            nwgr_bund_click = { clr_country_flag = nwgr_wartime clear_variable = nwgr_peace_pages set_variable = { nwgr_path = 18 } set_variable = { nwgr_page = 1 } set_variable = { nwgr_count = 2 } }
         }
     }
 }

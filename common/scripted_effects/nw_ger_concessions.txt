@@ -7,6 +7,7 @@ nwi_open_board = {
     set_variable = { nwi_goods = 0.80 }
     set_variable = { nwi_speed = 0 }
     nwi_restore_odds = yes
+    nwi_rva_restore = yes
     if = { limit = { has_completed_focus = NW_DE_free_industry_forms } add_to_variable = { nwi_speed = 0.10 } }
     if = { limit = { has_completed_focus = NW_DE_free_industry_cement } add_to_variable = { nwi_speed = 0.10 } }
     set_variable = { nwi_quarter = 90 }
@@ -26,6 +27,7 @@ nwi_open_board = {
 nwi_close_board = {
     clr_country_flag = nwi_market
     set_country_flag = nwi_suspended
+    nwi_rva_apply = yes
     if = { limit = { has_active_mission = nwi_contract } remove_mission = nwi_contract }
     if = { limit = { has_active_mission = nwi_cooling_off } remove_mission = nwi_cooling_off }
     if = { limit = { has_active_mission = nwi_debenture } remove_mission = nwi_debenture }
@@ -224,6 +226,8 @@ nwi_complete_order = {
     }
     set_variable = { nwi_site^nwi_idx = 0 }
     set_variable = { nwi_work^nwi_idx = 0 }
+    # Suppliers submit a bill even if the site fails inspection.
+    if = { limit = { check_variable = { nwi_rva_stage < 2 } } set_country_flag = nwi_rva_statement }
 }
 nwi_sign_order = {
     set_variable = { nwi_order = 0 }
@@ -256,6 +260,7 @@ nwi_sign_order = {
         }
         set_temp_variable = { nwi_rate = 1 }
         add_to_temp_variable = { nwi_rate = nwi_speed }
+        add_to_temp_variable = { nwi_rate = nwi_rva_delay }
         divide_variable = { nwi_days = nwi_rate }
         round_variable = nwi_days
     }
@@ -480,4 +485,78 @@ nwi_debug_start = {
 nwi_refresh_allocation = {
     add_offsite_building = { type = industrial_complex level = 1 }
     add_offsite_building = { type = industrial_complex level = -1 }
+}
+
+# The ledger survives a cabinet change. Only occupied boards pay the surcharge.
+# 0 new office, 1 disputed charges, 2 duplicate invoices, 3 inquiry, 4 judgment.
+nwi_rva_restore = {
+    if = { limit = { NOT = { has_variable = nwi_rva_stage } } set_variable = { nwi_rva_stage = 0 } }
+    # Includes games saved before the office was added. Never replay a trial.
+    if = {
+        limit = { has_completed_focus = NW_DE_free_industry_audit }
+        set_variable = { nwi_rva_stage = 4 }
+    }
+    else_if = {
+        limit = { has_completed_focus = NW_DE_free_industry_insurance check_variable = { nwi_rva_stage < 3 } }
+        set_variable = { nwi_rva_stage = 3 }
+    }
+    nwi_rva_apply = yes
+}
+nwi_rva_apply = {
+    set_variable = { nwi_rva_delay = 0 }
+    set_variable = { nwi_rva_output = 0 }
+    set_variable = { nwi_rva_power = 0 }
+    if = {
+        limit = { nwi_active = yes check_variable = { nwi_rva_stage > 0 } check_variable = { nwi_rva_stage < 4 } }
+        set_variable = { nwi_rva_delay = -0.05 }
+        if = {
+            limit = { check_variable = { nwi_rva_stage > 1 } }
+            set_variable = { nwi_rva_delay = -0.10 }
+            set_variable = { nwi_rva_output = -0.05 }
+        }
+        if = {
+            limit = { check_variable = { nwi_rva_stage = 3 } }
+            set_variable = { nwi_rva_power = -0.10 }
+        }
+        if = {
+            limit = { NOT = { has_dynamic_modifier = { modifier = nwi_rva_arrears } } }
+            add_dynamic_modifier = { modifier = nwi_rva_arrears }
+        }
+    }
+    else_if = {
+        limit = { has_dynamic_modifier = { modifier = nwi_rva_arrears } }
+        remove_dynamic_modifier = { modifier = nwi_rva_arrears }
+    }
+    force_update_dynamic_modifier = yes
+}
+# One statement per quarter, irrespective of how many crews reported.
+nwi_rva_quarterly = {
+    if = {
+        limit = { has_country_flag = nwi_rva_statement }
+        clr_country_flag = nwi_rva_statement
+        if = {
+            limit = { check_variable = { nwi_rva_stage < 2 } }
+            add_to_variable = { nwi_rva_stage = 1 }
+            nwi_rva_apply = yes
+            if = { limit = { check_variable = { nwi_rva_stage = 2 } } country_event = { id = nwrva.2 } }
+        }
+    }
+}
+nwi_rva_inquiry = {
+    if = {
+        limit = { check_variable = { nwi_rva_stage < 3 } }
+        clr_country_flag = nwi_rva_statement
+        set_variable = { nwi_rva_stage = 3 }
+        nwi_rva_apply = yes
+        country_event = { id = nwrva.3 }
+    }
+}
+nwi_rva_verdict = {
+    if = {
+        limit = { NOT = { check_variable = { nwi_rva_stage = 4 } } }
+        clr_country_flag = nwi_rva_statement
+        set_variable = { nwi_rva_stage = 4 }
+        nwi_rva_apply = yes
+        country_event = { id = nwrva.4 }
+    }
 }

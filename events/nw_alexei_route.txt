@@ -112,8 +112,8 @@ country_event = {
 		if = { limit = { is_ai = yes } news_event = { id = nw_alexei_route.1 days = 1 } }
 		every_country = {
 			limit = { is_ai = no }
-			set_country_flag = nw_alexei_tsar_lives_visible
-			scoped_play_song = "nw_god_save_the_tsar"
+			set_country_flag = nw_alexei_tsar_lives_pending
+			nw_dispatch_next = yes
 		}
 	}
 }
@@ -138,4 +138,15 @@ news_event = {
  is_triggered_only = yes
  fire_only_once = yes
  option = { name = nw_alexei_route.bread_read }
+}
+
+# Per viewer. This edition can wait behind a different front page.
+country_event = {
+ id = nw_alexei_route.11
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  set_country_flag = nw_alexei_tsar_lives_visible
+  scoped_play_song = "nw_god_save_the_tsar"
+ }
 }

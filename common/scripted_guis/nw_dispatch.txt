@@ -16,18 +16,66 @@ scripted_gui = {
   ai_enabled = { always = no }
   triggers = {
    nw_plate_fra_visible = { has_country_flag = nw_plate_fra }
+   nw_emblem_fra_visible = { has_country_flag = nw_plate_fra }
    nw_plate_hre_visible = { has_country_flag = nw_plate_hre }
+   nw_emblem_hre_visible = { has_country_flag = nw_plate_hre }
+   nw_plate_gcw_visible = { has_country_flag = nw_plate_gcw }
+   nw_plate_kpd_visible = { has_country_flag = nw_plate_kpd }
+   nw_plate_court_visible = { has_country_flag = nw_plate_court }
+   nw_plate_dnvp_visible = { has_country_flag = nw_plate_dnvp }
+   nw_plate_union_visible = { has_country_flag = nw_plate_union }
+   nw_plate_spd_visible = { has_country_flag = nw_plate_spd }
+   nw_plate_council_visible = { has_country_flag = nw_plate_council }
+   nw_emblem_gcw_visible = { has_country_flag = nw_plate_gcw }
+   nw_emblem_kpd_visible = { has_country_flag = nw_plate_kpd }
+   nw_emblem_court_visible = { has_country_flag = nw_plate_court }
+   nw_emblem_dnvp_visible = { has_country_flag = nw_plate_dnvp }
+   nw_emblem_union_visible = { has_country_flag = nw_plate_union }
+   nw_emblem_spd_visible = { has_country_flag = nw_plate_spd }
+   nw_emblem_council_visible = { has_country_flag = nw_plate_council }
    nw_plate_eng_visible = { has_country_flag = nw_plate_eng }
+   nw_emblem_eng_visible = { has_country_flag = nw_plate_eng }
    nw_plate_ita_visible = { has_country_flag = nw_plate_ita }
+   nw_emblem_ita_visible = { has_country_flag = nw_plate_ita }
    nw_plate_spm_visible = { has_country_flag = nw_plate_spm }
+   nw_emblem_spm_visible = { has_country_flag = nw_plate_spm }
    nw_plate_aus_visible = { has_country_flag = nw_plate_aus }
+   nw_emblem_aus_visible = { has_country_flag = nw_plate_aus }
    nw_plate_usa_visible = { has_country_flag = nw_plate_usa }
+   nw_emblem_usa_visible = { has_country_flag = nw_plate_usa }
   }
   effects = {
    nw_dispatch_close_click = {
     clr_country_flag = nw_dispatch_open
     clr_country_flag = nw_plate_fra
     clr_country_flag = nw_plate_hre
+    if = {
+     limit = { has_country_flag = nw_plate_gcw has_country_flag = nwint_wait_posen }
+     clr_country_flag = nwint_wait_posen
+     if = { limit = { has_country_flag = nwb_belligerent } country_event = { id = nwsept.208 } }
+    }
+    if = {
+     limit = {
+      has_country_flag = nw_press_review_pending
+      OR = {
+       has_country_flag = nw_plate_kpd
+       has_country_flag = nw_plate_court
+       has_country_flag = nw_plate_dnvp
+       has_country_flag = nw_plate_union
+       has_country_flag = nw_plate_spd
+       has_country_flag = nw_plate_council
+      }
+     }
+     clr_country_flag = nw_press_review_pending
+     country_event = { id = nwsept.211 }
+    }
+    clr_country_flag = nw_plate_gcw
+    clr_country_flag = nw_plate_kpd
+    clr_country_flag = nw_plate_court
+    clr_country_flag = nw_plate_dnvp
+    clr_country_flag = nw_plate_union
+    clr_country_flag = nw_plate_spd
+    clr_country_flag = nw_plate_council
     clr_country_flag = nw_plate_eng
     clr_country_flag = nw_plate_ita
     clr_country_flag = nw_plate_spm

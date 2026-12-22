@@ -24,9 +24,46 @@ nwpl_council = {
         cancel_effect = { if = { limit = { has_country_flag = nwpl_fighting } nwpl_failed = yes } }
         timeout_effect = { nwpl_armistice = yes }
     }
+    nwpl_warsaw_hold = {
+        icon = generic_civil_war
+        activation = { always = no }
+        available = { always = no }
+        selectable_mission = no
+        is_good = yes
+        days_mission_timeout = 365
+        cancel_trigger = {
+            OR = { has_capitulated = yes is_subject = yes NOT = { has_country_flag = nwpl_warsaw_revolt } }
+        }
+        cancel_effect = { if = { limit = { has_country_flag = nwpl_warsaw_revolt } nwpl_failed = yes } }
+        timeout_effect = { nwpl_warsaw_peace = yes }
+    }
+    nwpl_posen_congress = {
+        icon = generic_political_actions
+        visible = { tag = WPL nwpl_free = yes NOT = { has_country_flag = nwpl_second } country_exists = SLP }
+        available = { nwpl_three_west = yes NOT = { has_global_flag = nwpl_recess } NOT = { has_country_flag = nwpl_session } }
+        cost = 0
+        complete_effect = { nwpl_assemble = yes }
+        ai_will_do = { factor = 0 }
+    }
+    nwpl_renew_appeal = {
+        icon = generic_political_actions
+        visible = {
+            nwpl_second_sovereign = yes
+            has_completed_focus = NW_WPL_border
+            POL = { nwpl_warsaw_can_rise = yes }
+        }
+        available = { NOT = { has_country_flag = nwpl_envoys } }
+        cost = 50
+        days_re_enable = 120
+        complete_effect = {
+            set_country_flag = { flag = nwpl_envoys days = 120 value = 1 }
+            nwpl_appeal = yes
+        }
+        ai_will_do = { factor = 2 }
+    }
     nwpl_delegates = {
         icon = generic_political_actions
-        visible = { nwpl_free = yes }
+        visible = { nwpl_free = yes NOT = { country_exists = SLP } NOT = { WPL = { has_country_flag = nwpl_second } } }
         available = { nwpl_three = yes NOT = { has_global_flag = nwpl_convened } NOT = { has_global_flag = nwpl_recess } }
         cost = 0
         complete_effect = { POL = { nwpl_invite = yes } }
